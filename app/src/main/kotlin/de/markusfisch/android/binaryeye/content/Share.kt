@@ -77,12 +77,12 @@ fun <T> Context.shareAsFile(content: T, fileName: String) {
 	val (bytes, mimeType) = when (content) {
 		is ByteArray -> Pair(
 			content,
-			"text/plain"
+			"application/octet-stream"
 		)
 
 		is String -> Pair(
 			content.toByteArray(),
-			"application/octet-stream"
+			"text/plain"
 		)
 
 		else -> throw IllegalArgumentException(
