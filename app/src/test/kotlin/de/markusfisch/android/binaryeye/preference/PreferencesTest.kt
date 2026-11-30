@@ -31,6 +31,37 @@ class PreferencesTest {
 	}
 
 	@Test
+	fun recreatedProfileUsesTheSameSettingsAsANewProfile() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val workSettings = context.getSharedPreferences("Work", 0)
+
+		prefs.loadExpertProfile(context)
+		prefs.showCropHandle = true
+		prefs.showCrosshairs = false
+
+		assertTrue(prefs.addProfile(context, "Work"))
+		prefs.load(context, "Work")
+		prefs.showCropHandle = false
+		prefs.showCrosshairs = true
+
+		prefs.loadExpertProfile(context)
+		assertTrue(prefs.removeProfile(context, "Work"))
+		assertTrue(workSettings.all.isEmpty())
+
+		// Simulate settings left behind by an older version.
+		workSettings.edit()
+			.putBoolean("show_crop_handle", false)
+			.putBoolean("show_crosshairs", true)
+			.apply()
+
+		assertTrue(prefs.addProfile(context, "Work"))
+		prefs.load(context, "Work")
+		assertTrue(prefs.showCropHandle)
+		assertFalse(prefs.showCrosshairs)
+	}
+
+	@Test
 	fun historyDoesNotCarryOverBetweenProfiles() {
 		val context = RuntimeEnvironment.getApplication()
 		val prefs = Preferences().apply { init(context) }

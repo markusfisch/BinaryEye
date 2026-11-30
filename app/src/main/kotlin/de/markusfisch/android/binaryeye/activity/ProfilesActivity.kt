@@ -85,7 +85,7 @@ class ProfilesActivity : AbstractBaseActivity() {
 			.setView(view)
 			.setPositiveButton(android.R.string.ok) { _, _ ->
 				val name = editText.text.toString().trim()
-				if (name.isNotEmpty() && prefs.addProfile(name)) {
+				if (prefs.addProfile(this, name)) {
 					prefs.load(this, name)
 					refreshProfiles()
 				} else {
@@ -101,11 +101,7 @@ class ProfilesActivity : AbstractBaseActivity() {
 		MaterialAlertDialogBuilder(this)
 			.setMessage(R.string.profile_remove_confirm)
 			.setPositiveButton(android.R.string.ok) { _, _ ->
-				val isCurrent = prefs.profile == profileName
-				prefs.removeProfile(profileName)
-				if (isCurrent) {
-					prefs.load(this, null)
-				}
+				prefs.removeProfile(this, profileName)
 				refreshProfiles()
 			}
 			.setNegativeButton(android.R.string.cancel) { _, _ -> }

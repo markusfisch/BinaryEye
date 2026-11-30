@@ -311,20 +311,33 @@ class Preferences {
 		update()
 	}
 
-	fun addProfile(name: String): Boolean {
-		if (!name.matches("^[a-zA-Z0-9_-]+$".toRegex()) ||
-			profiles.contains(name)
-		) {
+	fun addProfile(context: Context, name: String): Boolean {
+		if (!isAvailableProfileName(name)) {
 			return false
 		}
-		profiles.add(name)
-		saveProfiles()
+		// Older versions left the settings of deleted profiles behind.
+		context.getSharedPreferences(name, Context.MODE_PRIVATE).edit { clear() }
+		registerProfile(name)
 		return true
 	}
 
-	fun removeProfile(name: String): Boolean {
+	private fun isAvailableProfileName(name: String): Boolean =
+		name.matches("^[a-zA-Z0-9_-]+$".toRegex()) && name !in profiles
+
+	private fun registerProfile(name: String) {
+		profiles.add(name)
+		saveProfiles()
+	}
+
+	fun removeProfile(context: Context, name: String): Boolean {
 		if (!profiles.remove(name)) {
 			return false
+		}
+		if (name != "${context.packageName}_preferences") {
+			context.getSharedPreferences(name, Context.MODE_PRIVATE).edit { clear() }
+		}
+		if (profile == name) {
+			load(context, null)
 		}
 		saveProfiles()
 		return true
@@ -458,7 +471,7 @@ class Preferences {
 
 	internal fun importProfile(context: Context, profile: ProfileImport): Boolean {
 		val (name, json) = profile
-		if (name in profiles || name == "${context.packageName}_preferences") {
+		if (!isAvailableProfileName(name)) {
 			return false
 		}
 		val target = context.getSharedPreferences(
@@ -537,7 +550,8 @@ class Preferences {
 			return false
 		}
 
-		return addProfile(name)
+		registerProfile(name)
+		return true
 	}
 
 	fun update() {
