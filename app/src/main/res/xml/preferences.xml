@@ -39,6 +39,12 @@
 			android:key="try_harder"
 			android:title="@string/try_harder"
 			android:summary="@string/try_harder_summary"/>
+		<ListPreference
+			android:key="gallery_scan_resolution"
+			android:title="@string/gallery_scan_resolution"
+			android:entries="@array/gallery_scan_resolution_names"
+			android:entryValues="@array/gallery_scan_resolution_values"
+			android:defaultValue="4"/>
 		<androidx.preference.SwitchPreferenceCompat
 			android:defaultValue="false"
 			android:key="bulk_mode"

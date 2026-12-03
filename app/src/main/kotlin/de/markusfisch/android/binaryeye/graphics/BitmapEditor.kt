@@ -14,6 +14,7 @@ import android.os.ParcelFileDescriptor
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
+import de.markusfisch.android.binaryeye.preference.GalleryScanLimits
 import java.io.Closeable
 import java.io.File
 import java.io.IOException
@@ -25,10 +26,6 @@ import kotlin.math.roundToInt
 private const val IMAGE_TARGET_SIZE = 1024
 private const val MAX_IMAGE_FILE_SIZE = 64 * 1024 * 1024
 
-// Keep the preview small, but allow more detail in a selected region.
-private const val MAX_REGION_SIZE = 4096
-private const val MAX_REGION_PIXELS = 4L * 1024 * 1024
-
 internal class ImportedImage(
 	private var source: ParcelFileDescriptor?,
 	val preview: Bitmap,
@@ -38,16 +35,21 @@ internal class ImportedImage(
 ) : Closeable {
 	@Synchronized
 	@Suppress("DEPRECATION") // Keep the isShareable overload for API 21.
-	fun decodeRegion(rect: RectF, rotation: Float): Bitmap? {
+	fun decodeRegion(
+		rect: RectF,
+		rotation: Float,
+		limits: GalleryScanLimits = GalleryScanLimits.DEFAULT
+	): Bitmap? {
 		return try {
 			val fd = source?.fileDescriptor ?: return null
 			val region = getImageRegion(sourceWidth, sourceHeight, rect, rotation)
 				?: return null
 			val sample = max(
-				regionSampleSize(region.source.width(), region.source.height()),
+				regionSampleSize(region.source.width(), region.source.height(), limits),
 				regionSampleSize(
 					ceil(region.rotated.width()).toInt(),
-					ceil(region.rotated.height()).toInt()
+					ceil(region.rotated.height()).toInt(),
+					limits
 				)
 			)
 			// Opening a region decoder is unnecessary if the preview already
@@ -64,16 +66,25 @@ internal class ImportedImage(
 				}
 				val bitmap = decoder.decodeRegion(region.source, options)
 					?: return null
+				var result: Bitmap? = null
 				try {
 					val width = ceil(region.rotated.width() / sample).toInt()
 					val height = ceil(region.rotated.height() / sample).toInt()
 					// The bounding box of a rotated region can include empty corners.
-					if (width < 1 || height < 1 || width > MAX_REGION_SIZE ||
-						height > MAX_REGION_SIZE || width.toLong() * height > MAX_REGION_PIXELS
+					if (!limits.contains(width, height) ||
+						!limits.contains(bitmap.width, bitmap.height)
 					) {
 						return null
 					}
-					val output = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+					// Avoid allocating a second large bitmap for an exact,
+					// unrotated crop (including a whole-image scan).
+					if (region.sourceToRotated.isIdentity &&
+						region.rotated == RectF(region.source) &&
+						bitmap.width == width && bitmap.height == height
+					) {
+						result = bitmap.fixTransparency()
+						return result
+					}
 					val transform = Matrix().apply {
 						setRectToRect(
 							RectF(0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat()),
@@ -84,18 +95,21 @@ internal class ImportedImage(
 						postTranslate(-region.rotated.left, -region.rotated.top)
 						postScale(width / region.rotated.width(), height / region.rotated.height())
 					}
-					var fixed: Bitmap? = null
+					val output = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
 					try {
 						Canvas(output).drawBitmap(bitmap, transform, Paint(Paint.FILTER_BITMAP_FLAG))
-						fixed = output.fixTransparency()
-						fixed
+						bitmap.recycle()
+						result = output.fixTransparency()
+						result
 					} finally {
-						if (fixed !== output) {
+						if (result !== output) {
 							output.recycle()
 						}
 					}
 				} finally {
-					bitmap.recycle()
+					if (result !== bitmap && !bitmap.isRecycled) {
+						bitmap.recycle()
+					}
 				}
 			} finally {
 				decoder.recycle()
@@ -195,12 +209,16 @@ internal fun getImageRegion(
 	return ImageRegion(source, selected, transform)
 }
 
-internal fun regionSampleSize(width: Int, height: Int): Int {
+internal fun regionSampleSize(
+	width: Int,
+	height: Int,
+	limits: GalleryScanLimits = GalleryScanLimits.DEFAULT
+): Int {
 	var sample = 1
 	while (true) {
 		val w = (width.toLong() + sample - 1) / sample
 		val h = (height.toLong() + sample - 1) / sample
-		if (w <= MAX_REGION_SIZE && h <= MAX_REGION_SIZE && w * h <= MAX_REGION_PIXELS) {
+		if (w <= limits.maxDimension && h <= limits.maxDimension && w * h <= limits.maxPixels) {
 			return sample
 		}
 		sample *= 2

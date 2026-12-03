@@ -456,4 +456,7 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Finish scanning</string>
 	<string name="send_again">Send again</string>
+	<string name="gallery_scan_resolution">Maximum gallery scan resolution</string>
+	<string name="gallery_scan_resolution_summary">%1$s. Higher resolutions require more memory and may be reduced on low-memory devices.</string>
+	<string name="gallery_scan_resolution_original">Original (memory limited)</string>
 </resources>

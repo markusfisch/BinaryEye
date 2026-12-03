@@ -1,6 +1,7 @@
 package de.markusfisch.android.binaryeye.preference
 
 import android.app.Application
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -191,5 +192,41 @@ class PreferencesTest {
 
 		prefs.load(context, "forwarding")
 		assertEquals("https://example.com", prefs.sendScanUrl)
+	}
+
+	@Test
+	fun galleryScanResolutionIsProfileSpecificAndExported() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val profile = checkNotNull(prefs.parseProfileImport(
+			"""{"type":"binaryeye_profile","name":"gallery","gallery_scan_resolution":"12"}"""
+		))
+		assertTrue(prefs.importProfile(context, profile))
+		prefs.load(context, profile.name)
+		assertEquals(GalleryScanResolution.MP_12, prefs.galleryScanResolution)
+		assertEquals("12", JSONObject(prefs.toJson(context, profile.name))
+			.getString(Preferences.GALLERY_SCAN_RESOLUTION))
+
+		prefs.load(context, "empty")
+		assertEquals(GalleryScanResolution.DEFAULT, prefs.galleryScanResolution)
+		prefs.load(context, profile.name)
+		assertEquals(GalleryScanResolution.MP_12, prefs.galleryScanResolution)
+	}
+
+	@Test
+	fun invalidGalleryScanResolutionUsesDefault() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		context.getSharedPreferences("bad_gallery", 0).edit()
+			.putString(Preferences.GALLERY_SCAN_RESOLUTION, "-1").apply()
+		prefs.load(context, "bad_gallery")
+		assertEquals(GalleryScanResolution.DEFAULT, prefs.galleryScanResolution)
+
+		val profile = checkNotNull(prefs.parseProfileImport(
+			"""{"type":"binaryeye_profile","name":"invalid_gallery","gallery_scan_resolution":"unknown"}"""
+		))
+		assertTrue(prefs.importProfile(context, profile))
+		prefs.load(context, profile.name)
+		assertEquals(GalleryScanResolution.DEFAULT, prefs.galleryScanResolution)
 	}
 }

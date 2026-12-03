@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.RectF
 import android.net.Uri
+import de.markusfisch.android.binaryeye.preference.GalleryScanResolution
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -69,6 +70,40 @@ class ImportedImageTest {
 				}
 			}
 			assertNull(image.decodeRegion(RectF(.25f, 0f, .5f, 1f), 0f))
+		} finally {
+			file.delete()
+		}
+	}
+
+	@Test
+	fun userSelectedLimitRecoversEntireCameraImage() {
+		val context = RuntimeEnvironment.getApplication()
+		val file = File.createTempFile("source-", ".jpg", context.cacheDir)
+		try {
+			val original = Bitmap.createBitmap(4000, 3000, Bitmap.Config.ARGB_8888)
+			try {
+				original.eraseColor(Color.WHITE)
+				file.outputStream().use {
+					original.compress(Bitmap.CompressFormat.JPEG, 90, it)
+				}
+			} finally {
+				original.recycle()
+			}
+			checkNotNull(context.openImageUri(Uri.fromFile(file))).use { image ->
+				val whole = RectF(0f, 0f, 1f, 1f)
+				// The default cannot improve on the 2000 x 1500 preview.
+				assertEquals(2000, image.preview.width)
+				assertNull(image.decodeRegion(whole, 0f))
+				val limits = GalleryScanResolution.MP_12.limits(256L * 1024 * 1024)
+				val decoded = checkNotNull(image.decodeRegion(whole, 0f, limits))
+				try {
+					assertEquals(4000, decoded.width)
+					assertEquals(3000, decoded.height)
+				} finally {
+					decoded.recycle()
+					image.preview.recycle()
+				}
+			}
 		} finally {
 			file.delete()
 		}

@@ -329,6 +329,11 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		when (preference.key) {
 			AUTOMATED_ACTIONS -> return updateAutomatedActionsSummary(preference)
 			IGNORE_CODES -> return updateIgnoreCodesSummary(preference)
+			Preferences.GALLERY_SCAN_RESOLUTION -> {
+				val entry = (preference as ListPreference).entry
+				preference.summary = getString(R.string.gallery_scan_resolution_summary, entry)
+				return
+			}
 			BEEP_TONE_NAME -> {
 				setBeepToneSummary(preference)
 				return
@@ -386,6 +391,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setIcon("zoom_by_swiping", R.drawable.ic_action_search)
 		setIcon("auto_rotate", R.drawable.ic_action_down)
 		setIcon("try_harder", R.drawable.ic_action_search)
+		setIcon(Preferences.GALLERY_SCAN_RESOLUTION, R.drawable.ic_action_crop)
 		setIcon("bulk_mode", R.drawable.ic_action_bulk_mode)
 		setIcon(DEFAULT_CAMERA, R.drawable.ic_action_switch_camera)
 		setIcon(CAMERA_INTENT, R.drawable.ic_action_switch_camera)

@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.graphics
 import android.app.Application
 import android.graphics.Rect
 import android.graphics.RectF
+import de.markusfisch.android.binaryeye.preference.GalleryScanResolution
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -89,5 +90,27 @@ class ImageRegionTest {
 		assertEquals(4, regionSampleSize(8160, 6120))
 		assertEquals(1, regionSampleSize(4096, 1024))
 		assertEquals(2, regionSampleSize(4096, 1025))
+	}
+
+	@Test
+	fun higherLimitAllowsWholeCameraImages() {
+		val heap = 1024L * 1024 * 1024
+		assertEquals(2, regionSampleSize(4000, 3000))
+		assertEquals(1, regionSampleSize(4000, 3000, GalleryScanResolution.MP_12.limits(heap)))
+		assertEquals(2, regionSampleSize(4000, 3000, GalleryScanResolution.MP_8.limits(heap)))
+		assertEquals(1, regionSampleSize(8160, 6120, GalleryScanResolution.MP_50.limits(heap)))
+		assertEquals(1, regionSampleSize(12000, 9000, GalleryScanResolution.ORIGINAL.limits(heap)))
+	}
+
+	@Test
+	fun largeResolutionChoicesRespectMemoryBudget() {
+		val heap = 64L * 1024 * 1024
+		for (resolution in GalleryScanResolution.values()) {
+			val limits = resolution.limits(heap)
+			val sample = regionSampleSize(8160, 6120, limits)
+			assertTrue(sample >= 4)
+			assertTrue(limits.contains((8160 + sample - 1) / sample, (6120 + sample - 1) / sample))
+			assertTrue(limits.maxPixels <= heap / 8)
+		}
 	}
 }

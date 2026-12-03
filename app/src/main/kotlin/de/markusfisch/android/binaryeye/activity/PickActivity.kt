@@ -53,6 +53,9 @@ class PickActivity : AppCompatActivity() {
 	private val formats = prefs.barcodeFormats.toFormatSet()
 	private var scanJob: Job? = null
 	private val scanLock = Mutex()
+	private val galleryScanLimits = prefs.galleryScanResolution.limits(
+		Runtime.getRuntime().maxMemory()
+	)
 
 	private var cropImageView: CropImageView? = null
 	private var detectorView: DetectorView? = null
@@ -175,26 +178,30 @@ class PickActivity : AppCompatActivity() {
 			// Serialize scans so rapidly changing the ROI cannot accumulate
 			// several large bitmaps and native readers at the same time.
 			val roi = getNormalizedRoi(mappedRect, viewRoi)
-			val decoded = scanLock.withLock {
-				val preview = image.preview.crop(roi, imageRotation, pivotX, pivotY)
-				val result = preview?.let {
-					try {
-						decodeCrop(it)
-					} finally {
-						if (it !== image.preview) {
-							it.recycle()
+			val decoded = try {
+				scanLock.withLock {
+					val preview = image.preview.crop(roi, imageRotation, pivotX, pivotY)
+					val result = preview?.let {
+						try {
+							decodeCrop(it)
+						} finally {
+							if (it !== image.preview) {
+								it.recycle()
+							}
+						}
+					}
+					ensureActive()
+					result ?: image.decodeRegion(roi, imageRotation, galleryScanLimits)?.let { bitmap ->
+						try {
+							ensureActive()
+							decodeCrop(bitmap)
+						} finally {
+							bitmap.recycle()
 						}
 					}
 				}
-				ensureActive()
-				result ?: image.decodeRegion(roi, imageRotation)?.let { bitmap ->
-					try {
-						ensureActive()
-						decodeCrop(bitmap)
-					} finally {
-						bitmap.recycle()
-					}
-				}
+			} catch (_: OutOfMemoryError) {
+				null
 			} ?: return@launch
 			val (scan, width, height) = decoded
 			val croppedInView = Rect(
