@@ -12,8 +12,10 @@ const val DEFAULT_CAMERA_FRONT = "front"
 const val DEFAULT_CAMERA_OTHER = "other"
 
 fun availableDefaultCameras(context: Context): List<String> {
+	// The platform can retain the manager through a process-wide fold callback.
+	val appContext = context.applicationContext
 	val lensFacings = try {
-		(context.getSystemService(Context.CAMERA_SERVICE) as CameraManager)
+		(appContext.getSystemService(Context.CAMERA_SERVICE) as CameraManager)
 			.run {
 				cameraIdList.mapNotNull { id ->
 					getCameraCharacteristics(id)
