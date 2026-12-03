@@ -81,5 +81,10 @@
 				android:hint="@string/automated_action_intent_uri_hint"
 				android:inputType="textUri"/>
 		</LinearLayout>
+		<CheckBox
+			android:id="@+id/action_enabled"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/automated_action_enabled"/>
 	</LinearLayout>
 </ScrollView>

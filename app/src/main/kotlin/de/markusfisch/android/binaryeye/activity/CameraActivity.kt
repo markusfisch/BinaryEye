@@ -1196,22 +1196,84 @@ class CameraActivity : AppCompatActivity() {
 
 	private fun importProfile(text: String): Boolean {
 		val profile = prefs.parseProfileImport(text) ?: return false
+		val preview = buildList {
+			add(getString(R.string.profile_import_set_default))
+			if (profile.openWithUrl.isNotEmpty()) {
+				add(getString(R.string.profile_import_open_with, profile.openWithUrl))
+			}
+			if (profile.defaultSearchUrl.isNotEmpty()) {
+				add(getString(R.string.profile_import_search, profile.defaultSearchUrl))
+			}
+			if (profile.opensImmediately || profile.usesKdeConnect || profile.actions.isNotEmpty()) {
+				add(getString(R.string.profile_import_disabled_options))
+			}
+		}.joinToString("\n\n")
+
+		fun save(allowUrl: Boolean, allowBluetooth: Boolean) {
+			decoding = true
+			if (prefs.importProfile(this, profile, allowUrl, allowBluetooth)) {
+				switchProfile(profile.name)
+			} else {
+				toast(R.string.profile_invalid_name)
+			}
+		}
+
+		fun confirmBluetooth(allowUrl: Boolean) {
+			val host = profile.bluetoothHost
+			if (host == null) {
+				save(allowUrl, false)
+			} else {
+				confirmImportedForwarding(
+					getString(R.string.send_scan_bluetooth),
+					getString(R.string.profile_import_bluetooth, host)
+				) { allowBluetooth -> save(allowUrl, allowBluetooth) }
+			}
+		}
+
+		var accepted = false
 		MaterialAlertDialogBuilder(this)
 			.setTitle(getString(R.string.current_profile, profile.name))
-			.setMessage(R.string.profile_import_set_default)
-			.setPositiveButton(android.R.string.ok) { _, _ ->
-				if (prefs.importProfile(this, profile)) {
-					switchProfile(profile.name)
-				} else {
-					toast(R.string.profile_invalid_name)
-				}
-			}
+			.setMessage(preview)
+			.setPositiveButton(android.R.string.ok) { _, _ -> accepted = true }
 			.setNegativeButton(android.R.string.cancel, null)
 			.setOnDismissListener {
-				decoding = true
+				if (!accepted) {
+					decoding = true
+				} else {
+					val url = profile.forwardingUrl
+					if (url == null) {
+						confirmBluetooth(false)
+					} else {
+						confirmImportedForwarding(
+							getString(R.string.send_scan_active),
+							getString(R.string.profile_import_forward_url, url)
+						) { allowUrl -> confirmBluetooth(allowUrl) }
+					}
+				}
 			}
 			.show()
 		return true
+	}
+
+	private fun confirmImportedForwarding(
+		title: String,
+		message: String,
+		onDecision: (Boolean) -> Unit
+	) {
+		var decision: Boolean? = null
+		MaterialAlertDialogBuilder(this)
+			.setTitle(title)
+			.setMessage(message)
+			.setPositiveButton(R.string.profile_import_allow_forwarding) { _, _ ->
+				decision = true
+			}
+			.setNegativeButton(R.string.profile_import_skip_forwarding) { _, _ ->
+				decision = false
+			}
+			.setOnDismissListener {
+				decision?.let(onDecision) ?: run { decoding = true }
+			}
+			.show()
 	}
 
 	companion object {

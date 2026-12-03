@@ -112,6 +112,15 @@
 	<string name="profile_remove_confirm">Remove this profile?</string>
 	<string name="profile_share_qr">Share profile as QR code</string>
 	<string name="profile_import_set_default">Import and activate this profile?</string>
+	<string name="profile_import_forward_url">Send future scans to this URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Send future scans to this Bluetooth device?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Allow forwarding</string>
+	<string name="profile_import_skip_forwarding">Skip forwarding</string>
+	<string name="profile_import_open_with">URL for opening unknown content\n\n%1$s</string>
+	<string name="profile_import_search">Default search URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Any automatic actions, automatic opening and KDE Connect forwarding in this profile will start disabled.</string>
+	<string name="automated_action_enabled">Enable action</string>
+	<string name="automated_action_disabled">%1$s (disabled)</string>
 	<string name="current_profile">Profile: %s</string>
 	<string name="custom_locale">Custom language</string>
 	<string name="follow_system_settings">Follow system settings</string>

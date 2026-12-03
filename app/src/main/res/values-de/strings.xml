@@ -104,6 +104,15 @@
 	<string name="profile_remove_confirm">Dieses Profil entfernen?</string>
 	<string name="profile_share_qr">Profil als QR-Code teilen</string>
 	<string name="profile_import_set_default">Dieses Profil importieren und aktivieren?</string>
+	<string name="profile_import_forward_url">Zukünftige Scans an diese URL senden?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Zukünftige Scans an dieses Bluetooth-Gerät senden?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Weiterleitung erlauben</string>
+	<string name="profile_import_skip_forwarding">Ohne Weiterleitung</string>
+	<string name="profile_import_open_with">URL zum Öffnen unbekannter Inhalte\n\n%1$s</string>
+	<string name="profile_import_search">Standard-Such-URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Automatische Aktionen, automatisches Öffnen und Weiterleitung über KDE Connect sind nach dem Import deaktiviert.</string>
+	<string name="automated_action_enabled">Aktion aktivieren</string>
+	<string name="automated_action_disabled">%1$s (deaktiviert)</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Spracheinstellung</string>
 	<string name="follow_system_settings">Systemeinstellung übernehmen</string>

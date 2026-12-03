@@ -12,7 +12,8 @@ data class AutomatedAction(
 	val type: Type,
 	val format: String? = null,
 	val urlTemplate: String? = null,
-	val intentUriTemplate: String? = null
+	val intentUriTemplate: String? = null,
+	val enabled: Boolean = true
 ) {
 	enum class Type {
 		Intent, CustomIntent
@@ -27,6 +28,9 @@ data class AutomatedAction(
 
 	fun toJson(): JSONObject = JSONObject().apply {
 		put(KEY_PATTERN, pattern)
+		if (!enabled) {
+			put(KEY_ENABLED, false)
+		}
 		put(KEY_TYPE, type.name.lowercase(Locale.ROOT))
 		put(KEY_FORMAT, format ?: "")
 		put(KEY_URL_TEMPLATE, urlTemplate ?: "")
@@ -34,6 +38,7 @@ data class AutomatedAction(
 	}
 
 	companion object {
+		private const val KEY_ENABLED = "enabled"
 		private const val KEY_PATTERN = "pattern"
 		private const val KEY_TYPE = "type"
 		private const val KEY_FORMAT = "format"
@@ -62,7 +67,8 @@ data class AutomatedAction(
 				type = type,
 				format = format.ifEmpty { null },
 				urlTemplate = urlTemplate.ifEmpty { null },
-				intentUriTemplate = intentUriTemplate.ifEmpty { null }
+				intentUriTemplate = intentUriTemplate.ifEmpty { null },
+				enabled = obj.optBoolean(KEY_ENABLED, true)
 			)
 		}
 

@@ -1,6 +1,7 @@
 package de.markusfisch.android.binaryeye.preference
 
 import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Point
@@ -11,6 +12,7 @@ import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.automation.AutomatedAction
 import de.markusfisch.android.binaryeye.automation.AutomatedAction.Companion.fromJsonArray
 import de.markusfisch.android.binaryeye.automation.AutomatedAction.Companion.toJsonArray
+import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.json.JSONArray
@@ -436,7 +438,25 @@ class Preferences {
 		return json.toString()
 	}
 
-	internal data class ProfileImport(val name: String, val settings: JSONObject)
+	internal data class ProfileImport(val name: String, val settings: JSONObject) {
+		val forwardingUrl: String? = settings.optString(SEND_SCAN_URL)
+			.takeIf { settings.optBoolean(SEND_SCAN_ACTIVE) && isHttpCallback(it) }
+			?.let { url ->
+				// Appending scan content must never extend the URL authority.
+				val uri = java.net.URI(url)
+				if (uri.rawPath.isEmpty() && uri.rawQuery == null) "$url/" else url
+			}
+		val bluetoothHost: String? = settings.optString(SEND_SCAN_BLUETOOTH_HOST)
+			.takeIf {
+				settings.optBoolean(SEND_SCAN_BLUETOOTH) &&
+					BluetoothAdapter.checkBluetoothAddress(it)
+			}
+		val openWithUrl: String = settings.optString(OPEN_WITH_URL, "")
+		val defaultSearchUrl: String = settings.optString(DEFAULT_SEARCH_URL, "")
+		val opensImmediately: Boolean = settings.optBoolean(OPEN_IMMEDIATELY)
+		val usesKdeConnect: Boolean = settings.optBoolean(SEND_SCAN_KDE_CONNECT)
+		val actions = fromJsonArray(settings.optString(AUTOMATED_ACTIONS))
+	}
 
 	internal fun parseProfileImport(text: String): ProfileImport? {
 		val json = try {
@@ -469,7 +489,12 @@ class Preferences {
 		return ProfileImport(name, json)
 	}
 
-	internal fun importProfile(context: Context, profile: ProfileImport): Boolean {
+	internal fun importProfile(
+		context: Context,
+		profile: ProfileImport,
+		allowUrlForwarding: Boolean = false,
+		allowBluetoothForwarding: Boolean = false,
+	): Boolean {
 		val (name, json) = profile
 		if (!isAvailableProfileName(name)) {
 			return false
@@ -520,22 +545,25 @@ class Preferences {
 				putString(IGNORE_DUPLICATES_NAME, json)
 				putString(IGNORE_CODES, json)
 				putBoolean(COPY_IMMEDIATELY, json)
-				putBoolean(OPEN_IMMEDIATELY, json)
+				putBoolean(OPEN_IMMEDIATELY, false)
 				putBoolean(STRIP_TRACKING_PARAMS, json)
 				putBoolean(SHOW_META_DATA, json)
 				putBoolean(SHOW_HEX_DUMP, json)
 				putString(SHOW_CHECKSUM, json)
 				putBoolean(SHOW_RECREATION, json)
 				putBoolean(CLOSE_AUTOMATICALLY, json)
-				putString(DEFAULT_SEARCH_URL, json)
-				putString(OPEN_WITH_URL, json)
-				putBoolean(SEND_SCAN_ACTIVE, json)
-				putString(SEND_SCAN_URL, json)
-				putString(SEND_SCAN_TYPE, json)
-				putString(SEND_SCAN_DEVICE_ID, json)
-				putBoolean(SEND_SCAN_BLUETOOTH, json)
-				putString(SEND_SCAN_BLUETOOTH_HOST, json)
-				putBoolean(SEND_SCAN_KDE_CONNECT, json)
+				putString(DEFAULT_SEARCH_URL, profile.defaultSearchUrl)
+				putString(OPEN_WITH_URL, profile.openWithUrl)
+				profile.forwardingUrl?.takeIf { allowUrlForwarding }?.let {
+					putBoolean(SEND_SCAN_ACTIVE, true)
+					putString(SEND_SCAN_URL, it)
+					putString(SEND_SCAN_TYPE, json)
+					putString(SEND_SCAN_DEVICE_ID, json)
+				}
+				profile.bluetoothHost?.takeIf { allowBluetoothForwarding }?.let {
+					putBoolean(SEND_SCAN_BLUETOOTH, true)
+					putString(SEND_SCAN_BLUETOOTH_HOST, it)
+				}
 				putString(CUSTOM_LOCALE, json)
 				putInt(INDEX_OF_LAST_SELECTED_FORMAT, json)
 				putInt(INDEX_OF_LAST_SELECTED_EC_LEVEL, json)
@@ -544,7 +572,7 @@ class Preferences {
 				putBoolean(ADD_QUIET_ZONE, json)
 				putBoolean(BRIGHTEN_SCREEN, json)
 				putFloat(PREVIEW_SCALE, json)
-				putString(AUTOMATED_ACTIONS, json)
+				putString(AUTOMATED_ACTIONS, toJsonArray(profile.actions.map { it.copy(enabled = false) }))
 			}
 		} catch (_: Exception) {
 			return false
@@ -638,7 +666,7 @@ class Preferences {
 		)
 		openImmediately = preferences.getBoolean(
 			OPEN_IMMEDIATELY,
-			openImmediately
+			defaults.openImmediately
 		)
 		stripTrackingParams = preferences.getBoolean(
 			STRIP_TRACKING_PARAMS,
@@ -654,10 +682,10 @@ class Preferences {
 			CLOSE_AUTOMATICALLY,
 			closeAutomatically
 		)
-		preferences.getString(DEFAULT_SEARCH_URL, defaultSearchUrl)?.also {
+		preferences.getString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)?.also {
 			defaultSearchUrl = it
 		}
-		preferences.getString(OPEN_WITH_URL, openWithUrl)?.also {
+		preferences.getString(OPEN_WITH_URL, defaults.openWithUrl)?.also {
 			openWithUrl = it
 		}
 		sendScanActive = preferences.getBoolean(

@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.preference
 import android.app.Application
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,6 +29,78 @@ class PreferencesTest {
 		assertTrue(prefs.importProfile(context, profile))
 		assertTrue("imported" in prefs.profiles)
 		assertTrue(settings.getBoolean("use_history", false))
+	}
+
+	@Test
+	fun importedForwardingRequiresConsentForEachDestination() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val text = """
+			{
+				"type": "binaryeye_profile",
+				"name": "forwarding_import",
+				"send_scan_active": true,
+				"send_scan_url": "https://example.com",
+				"send_scan_bluetooth": true,
+				"send_scan_bluetooth_host": "00:11:22:33:44:55",
+				"send_scan_kde_connect": true,
+				"open_immediately": true,
+				"open_with_url": "https://example.org/?q=",
+				"automated_actions": "[{\"pattern\":\".*\",\"url_template\":\"https://example.org/\"}]"
+			}
+		""".trimIndent()
+		val skipped = checkNotNull(prefs.parseProfileImport(text))
+		assertEquals("https://example.com/", skipped.forwardingUrl)
+		assertEquals("00:11:22:33:44:55", skipped.bluetoothHost)
+		assertEquals("https://example.org/?q=", skipped.openWithUrl)
+
+		assertTrue(prefs.importProfile(context, skipped))
+		prefs.load(context, skipped.name)
+		assertFalse(prefs.sendScanActive)
+		assertEquals("", prefs.sendScanUrl)
+		assertFalse(prefs.sendScanBluetooth)
+		assertEquals("", prefs.sendScanBluetoothHost)
+		assertFalse(prefs.sendScanKdeConnect)
+		assertFalse(prefs.openImmediately)
+		assertEquals("https://example.org/?q=", prefs.openWithUrl)
+		assertFalse(prefs.automatedActions.single().enabled)
+
+		val urlOnly = checkNotNull(prefs.parseProfileImport(text.replace("forwarding_import", "url")))
+		assertTrue(prefs.importProfile(context, urlOnly, allowUrlForwarding = true))
+		prefs.load(context, urlOnly.name)
+		assertTrue(prefs.sendScanActive)
+		assertEquals(urlOnly.forwardingUrl, prefs.sendScanUrl)
+		assertFalse(prefs.sendScanBluetooth)
+		assertEquals("", prefs.sendScanBluetoothHost)
+
+		val bluetoothOnly = checkNotNull(
+			prefs.parseProfileImport(text.replace("forwarding_import", "bluetooth"))
+		)
+		assertTrue(prefs.importProfile(context, bluetoothOnly, allowBluetoothForwarding = true))
+		prefs.load(context, bluetoothOnly.name)
+		assertFalse(prefs.sendScanActive)
+		assertEquals("", prefs.sendScanUrl)
+		assertTrue(prefs.sendScanBluetooth)
+		assertEquals(bluetoothOnly.bluetoothHost, prefs.sendScanBluetoothHost)
+	}
+
+	@Test
+	fun profilePreviewRejectsInvalidForwardingTargets() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val profile = checkNotNull(prefs.parseProfileImport(
+			"""
+				{
+					"type": "binaryeye_profile",
+					"send_scan_active": true,
+					"send_scan_url": "file:///example",
+					"send_scan_bluetooth": true,
+					"send_scan_bluetooth_host": "unknown"
+				}
+			""".trimIndent()
+		))
+		assertNull(profile.forwardingUrl)
+		assertNull(profile.bluetoothHost)
 	}
 
 	@Test
