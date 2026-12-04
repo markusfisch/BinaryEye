@@ -40,6 +40,12 @@
 			android:title="@string/try_harder"
 			android:summary="@string/try_harder_summary"/>
 		<ListPreference
+			android:key="gallery_scan_strategy"
+			android:title="@string/gallery_scan_strategy"
+			android:entries="@array/gallery_scan_strategy_names"
+			android:entryValues="@array/gallery_scan_strategy_values"
+			android:defaultValue="automatic"/>
+		<ListPreference
 			android:key="gallery_scan_resolution"
 			android:title="@string/gallery_scan_resolution"
 			android:entries="@array/gallery_scan_resolution_names"

@@ -96,6 +96,11 @@ class Preferences {
 			apply(TRY_HARDER, value)
 			field = value
 		}
+	internal var galleryScanStrategy = GalleryScanStrategy.AUTOMATIC
+		private set(value) {
+			apply(GALLERY_SCAN_STRATEGY, value.value)
+			field = value
+		}
 	internal var galleryScanResolution = GalleryScanResolution.DEFAULT
 		private set(value) {
 			apply(GALLERY_SCAN_RESOLUTION, value.value)
@@ -401,6 +406,7 @@ class Preferences {
 		json.put(ZOOM_BY_SWIPING, p, defaults.zoomBySwiping)
 		json.put(AUTO_ROTATE, p, defaults.autoRotate)
 		json.put(TRY_HARDER, p, defaults.tryHarder)
+		json.put(GALLERY_SCAN_STRATEGY, p, defaults.galleryScanStrategy.value)
 		json.put(GALLERY_SCAN_RESOLUTION, p, defaults.galleryScanResolution.value)
 		json.put(BULK_MODE, p, defaults.bulkMode)
 		json.put(DEFAULT_CAMERA, p, defaults.defaultCamera)
@@ -533,6 +539,14 @@ class Preferences {
 				putBoolean(ZOOM_BY_SWIPING, json)
 				putBoolean(AUTO_ROTATE, json)
 				putBoolean(TRY_HARDER, json)
+				if (json.has(GALLERY_SCAN_STRATEGY)) {
+					putString(
+						GALLERY_SCAN_STRATEGY,
+						GalleryScanStrategy.fromValue(
+							json.optString(GALLERY_SCAN_STRATEGY)
+						).value
+					)
+				}
 				if (json.has(GALLERY_SCAN_RESOLUTION)) {
 					putString(
 						GALLERY_SCAN_RESOLUTION,
@@ -631,6 +645,9 @@ class Preferences {
 		zoomBySwiping = preferences.getBoolean(ZOOM_BY_SWIPING, zoomBySwiping)
 		autoRotate = preferences.getBoolean(AUTO_ROTATE, autoRotate)
 		tryHarder = preferences.getBoolean(TRY_HARDER, tryHarder)
+		galleryScanStrategy = GalleryScanStrategy.fromValue(
+			preferences.getString(GALLERY_SCAN_STRATEGY, null)
+		)
 		galleryScanResolution = GalleryScanResolution.fromValue(
 			preferences.getString(GALLERY_SCAN_RESOLUTION, null)
 		)
@@ -879,6 +896,7 @@ class Preferences {
 		putBoolean(ZOOM_BY_SWIPING, defaults.zoomBySwiping)
 		putBoolean(AUTO_ROTATE, defaults.autoRotate)
 		putBoolean(TRY_HARDER, defaults.tryHarder)
+		putString(GALLERY_SCAN_STRATEGY, defaults.galleryScanStrategy.value)
 		putString(GALLERY_SCAN_RESOLUTION, defaults.galleryScanResolution.value)
 		putBoolean(BULK_MODE, defaults.bulkMode)
 		putString(DEFAULT_CAMERA, defaults.defaultCamera)
@@ -992,6 +1010,7 @@ class Preferences {
 		private const val ZOOM_BY_SWIPING = "zoom_by_swiping"
 		private const val AUTO_ROTATE = "auto_rotate"
 		private const val TRY_HARDER = "try_harder"
+		const val GALLERY_SCAN_STRATEGY = "gallery_scan_strategy"
 		const val GALLERY_SCAN_RESOLUTION = "gallery_scan_resolution"
 		private const val BULK_MODE = "bulk_mode"
 		private const val DEFAULT_CAMERA = "default_camera"

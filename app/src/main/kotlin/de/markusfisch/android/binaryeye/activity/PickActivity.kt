@@ -23,6 +23,8 @@ import de.markusfisch.android.binaryeye.graphics.crop
 import de.markusfisch.android.binaryeye.graphics.mapPosition
 import de.markusfisch.android.binaryeye.graphics.openImageUri
 import de.markusfisch.android.binaryeye.media.releaseToneGenerators
+import de.markusfisch.android.binaryeye.preference.HighResolutionScan
+import de.markusfisch.android.binaryeye.preference.scan
 import de.markusfisch.android.binaryeye.view.colorSystemAndToolBars
 import de.markusfisch.android.binaryeye.view.initBars
 import de.markusfisch.android.binaryeye.view.scanFeedback
@@ -53,6 +55,7 @@ class PickActivity : AppCompatActivity() {
 	private val formats = prefs.barcodeFormats.toFormatSet()
 	private var scanJob: Job? = null
 	private val scanLock = Mutex()
+	private val galleryScanStrategy = prefs.galleryScanStrategy
 	private val galleryScanLimits = prefs.galleryScanResolution.limits(
 		Runtime.getRuntime().maxMemory()
 	)
@@ -180,25 +183,31 @@ class PickActivity : AppCompatActivity() {
 			val roi = getNormalizedRoi(mappedRect, viewRoi)
 			val decoded = try {
 				scanLock.withLock {
-					val preview = image.preview.crop(roi, imageRotation, pivotX, pivotY)
-					val result = preview?.let {
-						try {
-							decodeCrop(it)
-						} finally {
-							if (it !== image.preview) {
-								it.recycle()
+					galleryScanStrategy.scan(
+						preview = {
+							ensureActive()
+							image.preview.crop(roi, imageRotation, pivotX, pivotY)?.let { bitmap ->
+								try {
+									decodeCrop(bitmap)
+								} finally {
+									if (bitmap !== image.preview) {
+										bitmap.recycle()
+									}
+								}
+							}
+						},
+						highResolution = {
+							ensureActive()
+							image.decodeRegion(roi, imageRotation, galleryScanLimits)?.let { bitmap ->
+								try {
+									ensureActive()
+									HighResolutionScan(decodeCrop(bitmap))
+								} finally {
+									bitmap.recycle()
+								}
 							}
 						}
-					}
-					ensureActive()
-					result ?: image.decodeRegion(roi, imageRotation, galleryScanLimits)?.let { bitmap ->
-						try {
-							ensureActive()
-							decodeCrop(bitmap)
-						} finally {
-							bitmap.recycle()
-						}
-					}
+					)
 				}
 			} catch (_: OutOfMemoryError) {
 				null

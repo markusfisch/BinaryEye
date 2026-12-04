@@ -229,4 +229,40 @@ class PreferencesTest {
 		prefs.load(context, profile.name)
 		assertEquals(GalleryScanResolution.DEFAULT, prefs.galleryScanResolution)
 	}
+
+	@Test
+	fun galleryScanStrategyIsProfileSpecificAndExported() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val profile = checkNotNull(prefs.parseProfileImport(
+			"""{"type":"binaryeye_profile","name":"gallery_strategy","gallery_scan_strategy":"maximum_quality"}"""
+		))
+		assertTrue(prefs.importProfile(context, profile))
+		prefs.load(context, profile.name)
+		assertEquals(GalleryScanStrategy.MAXIMUM_QUALITY, prefs.galleryScanStrategy)
+		assertEquals("maximum_quality", JSONObject(prefs.toJson(context, profile.name))
+			.getString(Preferences.GALLERY_SCAN_STRATEGY))
+
+		prefs.load(context, "empty")
+		assertEquals(GalleryScanStrategy.AUTOMATIC, prefs.galleryScanStrategy)
+		prefs.load(context, profile.name)
+		assertEquals(GalleryScanStrategy.MAXIMUM_QUALITY, prefs.galleryScanStrategy)
+	}
+
+	@Test
+	fun invalidGalleryScanStrategyUsesDefault() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		context.getSharedPreferences("bad_gallery_strategy", 0).edit()
+			.putString(Preferences.GALLERY_SCAN_STRATEGY, "unknown").apply()
+		prefs.load(context, "bad_gallery_strategy")
+		assertEquals(GalleryScanStrategy.AUTOMATIC, prefs.galleryScanStrategy)
+
+		val profile = checkNotNull(prefs.parseProfileImport(
+			"""{"type":"binaryeye_profile","name":"invalid_gallery_strategy","gallery_scan_strategy":"unknown"}"""
+		))
+		assertTrue(prefs.importProfile(context, profile))
+		prefs.load(context, profile.name)
+		assertEquals(GalleryScanStrategy.AUTOMATIC, prefs.galleryScanStrategy)
+	}
 }
