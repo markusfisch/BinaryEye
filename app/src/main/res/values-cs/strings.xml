@@ -108,6 +108,13 @@
 	<string name="profile_remove_confirm">Odebrat tento profil?</string>
 	<string name="profile_share_qr">Sdílet profil jako QR kód</string>
 	<string name="profile_import_set_default">Importovat a aktivovat tento profil?</string>
+	<string name="profile_import_forward_url">Odesílat budoucí skeny na tuto adresu URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Odesílat budoucí skeny do tohoto zařízení Bluetooth?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Povolit přeposílání</string>
+	<string name="profile_import_skip_forwarding">Bez přeposílání</string>
+	<string name="profile_import_open_with">Adresa URL pro otevírání neznámého obsahu\n\n%1$s</string>
+	<string name="profile_import_search">Výchozí adresa URL pro vyhledávání\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Automatické akce, automatické otevírání a přeposílání přes KDE Connect budou v tomto profilu po importu vypnuté.</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Nastavit jazyk</string>
 	<string name="follow_system_settings">Podle systému</string>
@@ -188,6 +195,8 @@
 	</plurals>
 	<string name="automated_action_add">Přidat akci</string>
 	<string name="automated_action_edit">Upravit akci</string>
+	<string name="automated_action_enabled">Povolit akci</string>
+	<string name="automated_action_disabled">%1$s (vypnuto)</string>
 	<string name="automated_action_regex">Regulární výraz</string>
 	<string name="automated_action_regex_hint">např. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regulární výraz je povinný</string>

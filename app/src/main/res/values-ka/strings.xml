@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">წაიშალოს ეს პროფილი?</string>
 	<string name="profile_share_qr">პროფილის QR კოდად გაზიარება</string>
 	<string name="profile_import_set_default">გსურთ ამ პროფილის იმპორტი და გააქტიურება?</string>
+	<string name="profile_import_forward_url">გაიგზავნოს მომავალი სკანირების შედეგები ამ URL-ზე?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">გაიგზავნოს მომავალი სკანირების შედეგები ამ Bluetooth მოწყობილობაზე?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">გადაგზავნის დაშვება</string>
+	<string name="profile_import_skip_forwarding">გადაგზავნის გამოტოვება</string>
+	<string name="profile_import_open_with">URL უცნობი შიგთავსის გასახსნელად\n\n%1$s</string>
+	<string name="profile_import_search">ძებნის ნაგულისხმევი URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">იმპორტის შემდეგ ამ პროფილში ავტომატური მოქმედებები, ავტომატური გახსნა და KDE Connect-ით გადაგზავნა გამორთული იქნება.</string>
 	<string name="current_profile">პროფილი: %s</string>
 	<string name="custom_locale">შერჩეული ენა</string>
 	<string name="follow_system_settings">სისტემის პარამეტრების მინიჭება</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">მოქმედების დამატება</string>
 	<string name="automated_action_edit">მოქმედების რედაქტირება</string>
+	<string name="automated_action_enabled">მოქმედების ჩართვა</string>
+	<string name="automated_action_disabled">%1$s (გამორთულია)</string>
 	<string name="automated_action_regex">რეგულარული გამოსახულება</string>
 	<string name="automated_action_regex_hint">მაგ. ^https?://.*</string>
 	<string name="automated_action_regex_required">რეგულარული გამოსახულება აუცილებელია</string>

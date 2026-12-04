@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">Bu profil kaldırılsın mı?</string>
 	<string name="profile_share_qr">Profili QR kodu olarak paylaş</string>
 	<string name="profile_import_set_default">Bu profil içe aktarılsın ve etkinleştirilsin mi?</string>
+	<string name="profile_import_forward_url">Sonraki taramalar bu URL’ye gönderilsin mi?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Sonraki taramalar bu Bluetooth cihazına gönderilsin mi?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">İletmeye izin ver</string>
+	<string name="profile_import_skip_forwarding">İletmeyi atla</string>
+	<string name="profile_import_open_with">Bilinmeyen içeriği açmak için URL\n\n%1$s</string>
+	<string name="profile_import_search">Varsayılan arama URL’si\n\n%1$s</string>
+	<string name="profile_import_disabled_options">İçe aktarıldıktan sonra bu profilde otomatik eylemler, otomatik açma ve KDE Connect ile iletme devre dışı olacaktır.</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Özel yerel</string>
 	<string name="follow_system_settings">Sistem ayarlarını izle</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">Eylem ekle</string>
 	<string name="automated_action_edit">Eylemi düzenle</string>
+	<string name="automated_action_enabled">Eylemi etkinleştir</string>
+	<string name="automated_action_disabled">%1$s (devre dışı)</string>
 	<string name="automated_action_regex">Düzenli ifade</string>
 	<string name="automated_action_regex_hint">örn. ^https?://.*</string>
 	<string name="automated_action_regex_required">Düzenli ifade gerekli</string>

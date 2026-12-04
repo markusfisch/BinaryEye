@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">Eltávolítja ezt a profilt?</string>
 	<string name="profile_share_qr">Profil megosztása QR-kódként</string>
 	<string name="profile_import_set_default">Importálja és aktiválja ezt a profilt?</string>
+	<string name="profile_import_forward_url">Elküldi a későbbi beolvasások eredményét erre az URL-re?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Elküldi a későbbi beolvasások eredményét erre a Bluetooth-eszközre?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Továbbítás engedélyezése</string>
+	<string name="profile_import_skip_forwarding">Továbbítás kihagyása</string>
+	<string name="profile_import_open_with">URL az ismeretlen tartalom megnyitásához\n\n%1$s</string>
+	<string name="profile_import_search">Alapértelmezett keresési URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Az importálás után ebben a profilban az automatikus műveletek, az automatikus megnyitás és a KDE Connecten keresztüli továbbítás ki lesz kapcsolva.</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Egyéni nyelv</string>
 	<string name="follow_system_settings">Rendszerbeállítások követése</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">Művelet hozzáadása</string>
 	<string name="automated_action_edit">Művelet szerkesztése</string>
+	<string name="automated_action_enabled">Művelet engedélyezése</string>
+	<string name="automated_action_disabled">%1$s (letiltva)</string>
 	<string name="automated_action_regex">Reguláris kifejezés</string>
 	<string name="automated_action_regex_hint">pl. ^https?://.*</string>
 	<string name="automated_action_regex_required">A reguláris kifejezés kötelező</string>

@@ -201,6 +201,8 @@
 	</plurals>
 	<string name="automated_action_add">Dodaj akcję</string>
 	<string name="automated_action_edit">Edytuj akcję</string>
+	<string name="automated_action_enabled">Włącz działanie</string>
+	<string name="automated_action_disabled">%1$s (wyłączone)</string>
 	<string name="automated_action_regex">Wyrażenie regularne</string>
 	<string name="automated_action_regex_hint">np. ^https?://.*</string>
 	<string name="automated_action_regex_required">Wyrażenie regularne jest wymagane</string>
@@ -261,6 +263,13 @@
 	<string name="profile_remove_confirm">Usunąć ten profil?</string>
 	<string name="profile_share_qr">Udostępnij profil jako kod QR</string>
 	<string name="profile_import_set_default">Zaimportować i aktywować ten profil?</string>
+	<string name="profile_import_forward_url">Wysyłać kolejne skany na ten adres URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Wysyłać kolejne skany do tego urządzenia Bluetooth?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Zezwól na przekazywanie</string>
+	<string name="profile_import_skip_forwarding">Pomiń przekazywanie</string>
+	<string name="profile_import_open_with">Adres URL do otwierania nieznanej zawartości\n\n%1$s</string>
+	<string name="profile_import_search">Domyślny adres URL wyszukiwania\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Po zaimportowaniu tego profilu automatyczne działania, automatyczne otwieranie i przekazywanie przez KDE Connect będą wyłączone.</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Język niestandardowy</string>
 	<string name="follow_system_settings">Zgodny z ustawieniami systemu</string>

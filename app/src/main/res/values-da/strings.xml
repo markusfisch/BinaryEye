@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">Fjern denne profil?</string>
 	<string name="profile_share_qr">Del profil som QR-kode</string>
 	<string name="profile_import_set_default">Vil du importere og aktivere denne profil?</string>
+	<string name="profile_import_forward_url">Skal fremtidige scanninger sendes til denne URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Skal fremtidige scanninger sendes til denne Bluetooth-enhed?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Tillad videresendelse</string>
+	<string name="profile_import_skip_forwarding">Spring videresendelse over</string>
+	<string name="profile_import_open_with">URL til åbning af ukendt indhold\n\n%1$s</string>
+	<string name="profile_import_search">Standard-URL til søgning\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Automatiske handlinger, automatisk åbning og videresendelse via KDE Connect er slået fra i denne profil efter import.</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Brugerdefineret sprog</string>
 	<string name="follow_system_settings">Følg systemindstillingerne</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">Tilføj handling</string>
 	<string name="automated_action_edit">Rediger handling</string>
+	<string name="automated_action_enabled">Aktivér handling</string>
+	<string name="automated_action_disabled">%1$s (deaktiveret)</string>
 	<string name="automated_action_regex">Regulært udtryk</string>
 	<string name="automated_action_regex_hint">f.eks. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex påkrævet</string>

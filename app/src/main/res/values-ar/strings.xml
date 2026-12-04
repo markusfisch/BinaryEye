@@ -112,6 +112,13 @@
 	<string name="profile_remove_confirm">إزالة هذا الملف الشخصي؟</string>
 	<string name="profile_share_qr">مشاركة الملف الشخصي كرمز QR</string>
 	<string name="profile_import_set_default">هل تريد استيراد هذا الملف الشخصي وتفعيله؟</string>
+	<string name="profile_import_forward_url">هل تريد إرسال عمليات المسح المستقبلية إلى عنوان URL هذا؟\n\n%1$s</string>
+	<string name="profile_import_bluetooth">هل تريد إرسال عمليات المسح المستقبلية إلى جهاز Bluetooth هذا؟\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">السماح بإعادة التوجيه</string>
+	<string name="profile_import_skip_forwarding">تخطي إعادة التوجيه</string>
+	<string name="profile_import_open_with">عنوان URL لفتح المحتوى غير المعروف\n\n%1$s</string>
+	<string name="profile_import_search">عنوان URL الافتراضي للبحث\n\n%1$s</string>
+	<string name="profile_import_disabled_options">ستكون الإجراءات التلقائية والفتح التلقائي وإعادة التوجيه عبر KDE Connect معطلة في هذا الملف الشخصي بعد الاستيراد.</string>
 	<string name="current_profile">الملف الشخصي: %s</string>
 	<string name="custom_locale">تغيير اللغة</string>
 	<string name="follow_system_settings">اتبع إعدادات النظام</string>
@@ -196,6 +203,8 @@
 	</plurals>
 	<string name="automated_action_add">إضافة إجراء</string>
 	<string name="automated_action_edit">تعديل الإجراء</string>
+	<string name="automated_action_enabled">تفعيل الإجراء</string>
+	<string name="automated_action_disabled">%1$s (معطل)</string>
 	<string name="automated_action_regex">تعبير نمطي</string>
 	<string name="automated_action_regex_hint">مثل ^https?://.*</string>
 	<string name="automated_action_regex_required">التعبير النمطي مطلوب</string>

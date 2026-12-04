@@ -103,6 +103,13 @@
 	<string name="profile_remove_confirm">Hapus profil ini?</string>
 	<string name="profile_share_qr">Bagikan profil sebagai kode QR</string>
 	<string name="profile_import_set_default">Impor dan aktifkan profil ini?</string>
+	<string name="profile_import_forward_url">Kirim hasil pemindaian berikutnya ke URL ini?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Kirim hasil pemindaian berikutnya ke perangkat Bluetooth ini?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Izinkan penerusan</string>
+	<string name="profile_import_skip_forwarding">Lewati penerusan</string>
+	<string name="profile_import_open_with">URL untuk membuka konten yang tidak dikenal\n\n%1$s</string>
+	<string name="profile_import_search">URL pencarian bawaan\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Tindakan otomatis, pembukaan otomatis, dan penerusan melalui KDE Connect akan dinonaktifkan di profil ini setelah diimpor.</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Bahasa lainnya</string>
 	<string name="follow_system_settings">Ikuti pengaturan sistem</string>
@@ -178,6 +185,8 @@
 	</plurals>
 	<string name="automated_action_add">Tambah tindakan</string>
 	<string name="automated_action_edit">Edit tindakan</string>
+	<string name="automated_action_enabled">Aktifkan tindakan</string>
+	<string name="automated_action_disabled">%1$s (dinonaktifkan)</string>
 	<string name="automated_action_regex">Regex</string>
 	<string name="automated_action_regex_hint">mis. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex wajib diisi</string>

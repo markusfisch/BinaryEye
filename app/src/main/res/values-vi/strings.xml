@@ -103,6 +103,13 @@
 	<string name="profile_remove_confirm">Xóa hồ sơ này?</string>
 	<string name="profile_share_qr">Chia sẻ hồ sơ dưới dạng mã QR</string>
 	<string name="profile_import_set_default">Nhập và kích hoạt hồ sơ này?</string>
+	<string name="profile_import_forward_url">Gửi các kết quả quét sau này đến URL này?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Gửi các kết quả quét sau này đến thiết bị Bluetooth này?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Cho phép chuyển tiếp</string>
+	<string name="profile_import_skip_forwarding">Bỏ qua chuyển tiếp</string>
+	<string name="profile_import_open_with">URL để mở nội dung không xác định\n\n%1$s</string>
+	<string name="profile_import_search">URL tìm kiếm mặc định\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Sau khi nhập hồ sơ này, các thao tác tự động, tính năng tự động mở và chuyển tiếp qua KDE Connect sẽ bị tắt.</string>
 	<string name="current_profile">Hồ sơ: %s</string>
 	<string name="custom_locale">Tùy chọn ngôn ngữ</string>
 	<string name="follow_system_settings">Theo cài đặt của máy</string>
@@ -178,6 +185,8 @@
 	</plurals>
 	<string name="automated_action_add">Thêm hành động</string>
 	<string name="automated_action_edit">Chỉnh sửa hành động</string>
+	<string name="automated_action_enabled">Bật thao tác</string>
+	<string name="automated_action_disabled">%1$s (đã tắt)</string>
 	<string name="automated_action_regex">Biểu thức chính quy</string>
 	<string name="automated_action_regex_hint">ví dụ ^https?://.*</string>
 	<string name="automated_action_regex_required">Cần biểu thức chính quy</string>
