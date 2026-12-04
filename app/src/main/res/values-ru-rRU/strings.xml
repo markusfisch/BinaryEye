@@ -108,6 +108,13 @@
 	<string name="profile_remove_confirm">Удалить этот профиль?</string>
 	<string name="profile_share_qr">Поделиться профилем как QR код</string>
 	<string name="profile_import_set_default">Импортировать и активировать этот профиль?</string>
+	<string name="profile_import_forward_url">Отправлять результаты следующих сканирований на этот URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Отправлять результаты следующих сканирований на это устройство Bluetooth?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Разрешить пересылку</string>
+	<string name="profile_import_skip_forwarding">Пропустить пересылку</string>
+	<string name="profile_import_open_with">URL для открытия неизвестного содержимого\n\n%1$s</string>
+	<string name="profile_import_search">URL поиска по умолчанию\n\n%1$s</string>
+	<string name="profile_import_disabled_options">После импорта в этом профиле автоматические действия, автоматическое открытие и пересылка через KDE Connect будут отключены.</string>
 	<string name="current_profile">Профиль: %s</string>
 	<string name="custom_locale">Выбрать язык</string>
 	<string name="follow_system_settings">Как в системе</string>
@@ -188,6 +195,8 @@
 	</plurals>
 	<string name="automated_action_add">Добавить действие</string>
 	<string name="automated_action_edit">Изменить действие</string>
+	<string name="automated_action_enabled">Включить действие</string>
+	<string name="automated_action_disabled">%1$s (отключено)</string>
 	<string name="automated_action_regex">Регулярное выражение</string>
 	<string name="automated_action_regex_hint">например ^https?://.*</string>
 	<string name="automated_action_regex_required">Требуется регулярное выражение</string>

@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">Remover este perfil?</string>
 	<string name="profile_share_qr">Compartilhar perfil como código QR</string>
 	<string name="profile_import_set_default">Importar e ativar este perfil?</string>
+	<string name="profile_import_forward_url">Enviar as próximas leituras para esta URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Enviar as próximas leituras para este dispositivo Bluetooth?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Permitir encaminhamento</string>
+	<string name="profile_import_skip_forwarding">Pular encaminhamento</string>
+	<string name="profile_import_open_with">URL para abrir conteúdo desconhecido\n\n%1$s</string>
+	<string name="profile_import_search">URL de pesquisa padrão\n\n%1$s</string>
+	<string name="profile_import_disabled_options">As ações automáticas, a abertura automática e o encaminhamento via KDE Connect ficarão desativados neste perfil após a importação.</string>
 	<string name="current_profile">Perfil: %s</string>
 	<string name="custom_locale">Idioma customizado</string>
 	<string name="follow_system_settings">Seguir configurações do sistema</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">Adicionar ação</string>
 	<string name="automated_action_edit">Editar ação</string>
+	<string name="automated_action_enabled">Ativar ação</string>
+	<string name="automated_action_disabled">%1$s (desativada)</string>
 	<string name="automated_action_regex">Expressão regular</string>
 	<string name="automated_action_regex_hint">ex.: ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex obrigatório</string>

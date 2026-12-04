@@ -103,6 +103,13 @@
 	<string name="profile_remove_confirm">このプロファイルを削除しますか？</string>
 	<string name="profile_share_qr">プロファイルをQRコードとして共有</string>
 	<string name="profile_import_set_default">このプロファイルをインポートして有効にしますか？</string>
+	<string name="profile_import_forward_url">今後のスキャン結果をこの URL に送信しますか？\n\n%1$s</string>
+	<string name="profile_import_bluetooth">今後のスキャン結果をこの Bluetooth デバイスに送信しますか？\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">転送を許可</string>
+	<string name="profile_import_skip_forwarding">転送をスキップ</string>
+	<string name="profile_import_open_with">不明なコンテンツを開くための URL\n\n%1$s</string>
+	<string name="profile_import_search">既定の検索 URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">インポート後、このプロファイルでは自動アクション、自動で開く機能、KDE Connect 経由の転送が無効になります。</string>
 	<string name="current_profile">プロファイル: %s</string>
 	<string name="custom_locale">言語の変更</string>
 	<string name="follow_system_settings">システム設定に従う</string>
@@ -178,6 +185,8 @@
 	</plurals>
 	<string name="automated_action_add">アクションを追加</string>
 	<string name="automated_action_edit">アクションを編集</string>
+	<string name="automated_action_enabled">アクションを有効にする</string>
+	<string name="automated_action_disabled">%1$s (無効)</string>
 	<string name="automated_action_regex">正規表現</string>
 	<string name="automated_action_regex_hint">例: ^https?://.*</string>
 	<string name="automated_action_regex_required">正規表現が必要です</string>

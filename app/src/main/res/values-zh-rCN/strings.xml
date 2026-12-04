@@ -103,6 +103,13 @@
 	<string name="profile_remove_confirm">删除此配置文件？</string>
 	<string name="profile_share_qr">将配置文件分享为二维码</string>
 	<string name="profile_import_set_default">导入并激活此配置文件？</string>
+	<string name="profile_import_forward_url">将后续扫描结果发送到此网址吗？\n\n%1$s</string>
+	<string name="profile_import_bluetooth">将后续扫描结果发送到此蓝牙设备吗？\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">允许转发</string>
+	<string name="profile_import_skip_forwarding">跳过转发</string>
+	<string name="profile_import_open_with">用于打开未知内容的网址\n\n%1$s</string>
+	<string name="profile_import_search">默认搜索网址\n\n%1$s</string>
+	<string name="profile_import_disabled_options">导入此配置后，自动操作、自动打开和通过 KDE Connect 转发均默认关闭。</string>
 	<string name="current_profile">配置文件：%s</string>
 	<string name="custom_locale">设定语言</string>
 	<string name="follow_system_settings">跟随系统设置</string>
@@ -178,6 +185,8 @@
 	</plurals>
 	<string name="automated_action_add">添加操作</string>
 	<string name="automated_action_edit">编辑操作</string>
+	<string name="automated_action_enabled">启用操作</string>
+	<string name="automated_action_disabled">%1$s (已禁用)</string>
 	<string name="automated_action_regex">正则表达式</string>
 	<string name="automated_action_regex_hint">例如 ^https?://.*</string>
 	<string name="automated_action_regex_required">需要正则表达式</string>

@@ -116,7 +116,7 @@
 	<string name="profile_import_bluetooth">Vuoi inviare future scansioni a questo dispositivo Bluetooth?\n\n%1$s</string>
 	<string name="profile_import_allow_forwarding">Consenti inoltro</string>
 	<string name="profile_import_skip_forwarding">Salta inoltro</string>
-	<string name="profile_import_open_with">URL per l'apertura di contenuti sconosciuti.\n\n%1$s</string>
+	<string name="profile_import_open_with">URL per l\'apertura di contenuti sconosciuti.\n\n%1$s</string>
 	<string name="profile_import_search">URL ricerca predefinita\n\n%1$s</string>
 	<string name="profile_import_disabled_options">Qualsiasi azione o apertura automatica e inoltro di KDE Connect in questo profilo verrà inizialmente disabilitata.</string>
 	<string name="automated_action_enabled">Abilita azione</string>

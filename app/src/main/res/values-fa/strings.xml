@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">این نمایه حذف شود؟</string>
 	<string name="profile_share_qr">اشتراک‌گذاری نمایه به‌صورت کد QR</string>
 	<string name="profile_import_set_default">این نمایه وارد و فعال شود؟</string>
+	<string name="profile_import_forward_url">اسکن‌های بعدی به این نشانی اینترنتی ارسال شوند؟\n\n%1$s</string>
+	<string name="profile_import_bluetooth">اسکن‌های بعدی به این دستگاه بلوتوث ارسال شوند؟\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">اجازهٔ ارسال</string>
+	<string name="profile_import_skip_forwarding">رد کردن ارسال</string>
+	<string name="profile_import_open_with">نشانی اینترنتی برای باز کردن محتوای ناشناخته\n\n%1$s</string>
+	<string name="profile_import_search">نشانی اینترنتی پیش‌فرض جستجو\n\n%1$s</string>
+	<string name="profile_import_disabled_options">پس از درون‌ریزی، عملیات خودکار، باز کردن خودکار و ارسال از طریق KDE Connect در این نمایه غیرفعال خواهند بود.</string>
 	<string name="current_profile">نمایه: %s</string>
 	<string name="custom_locale">زبان سفارشی</string>
 	<string name="follow_system_settings">پیروی از زبان سامانه</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">افزودن اقدام</string>
 	<string name="automated_action_edit">ویرایش اقدام</string>
+	<string name="automated_action_enabled">فعال کردن عملیات</string>
+	<string name="automated_action_disabled">%1$s (غیرفعال)</string>
 	<string name="automated_action_regex">عبارت منظم</string>
 	<string name="automated_action_regex_hint">مثلاً ^https?://.*</string>
 	<string name="automated_action_regex_required">عبارت منظم لازم است</string>

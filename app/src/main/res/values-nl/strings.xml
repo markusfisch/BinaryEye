@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">Dit profiel verwijderen?</string>
 	<string name="profile_share_qr">Profiel delen als QR-code</string>
 	<string name="profile_import_set_default">Dit profiel importeren en activeren?</string>
+	<string name="profile_import_forward_url">Toekomstige scans naar deze URL sturen?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Toekomstige scans naar dit Bluetooth-apparaat sturen?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Doorsturen toestaan</string>
+	<string name="profile_import_skip_forwarding">Doorsturen overslaan</string>
+	<string name="profile_import_open_with">URL voor het openen van onbekende inhoud\n\n%1$s</string>
+	<string name="profile_import_search">Standaardzoek-URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Automatische acties, automatisch openen en doorsturen via KDE Connect staan na het importeren van dit profiel uit.</string>
 	<string name="current_profile">Profiel: %s</string>
 	<string name="custom_locale">Taal instelling</string>
 	<string name="follow_system_settings">Systeeminstellingen volgen</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">Actie toevoegen</string>
 	<string name="automated_action_edit">Actie bewerken</string>
+	<string name="automated_action_enabled">Actie inschakelen</string>
+	<string name="automated_action_disabled">%1$s (uitgeschakeld)</string>
 	<string name="automated_action_regex">Reguliere expressie</string>
 	<string name="automated_action_regex_hint">bijv. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex vereist</string>

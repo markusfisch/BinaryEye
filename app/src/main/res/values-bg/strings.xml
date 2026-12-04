@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">Премахване на този профил?</string>
 	<string name="profile_share_qr">Сподели профил като QR код</string>
 	<string name="profile_import_set_default">Да се импортира и активира ли този профил?</string>
+	<string name="profile_import_forward_url">Да се изпращат ли бъдещите сканирания към този URL адрес?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Да се изпращат ли бъдещите сканирания към това Bluetooth устройство?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Разрешаване на препращането</string>
+	<string name="profile_import_skip_forwarding">Без препращане</string>
+	<string name="profile_import_open_with">URL адрес за отваряне на непознато съдържание\n\n%1$s</string>
+	<string name="profile_import_search">URL адрес по подразбиране за търсене\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Автоматичните действия, автоматичното отваряне и препращането чрез KDE Connect в този профил ще бъдат изключени след импортиране.</string>
 	<string name="current_profile">Профил: %s</string>
 	<string name="custom_locale">Персонализиран език</string>
 	<string name="follow_system_settings">Следване на системните настройки</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">Добавяне на действие</string>
 	<string name="automated_action_edit">Редактиране на действие</string>
+	<string name="automated_action_enabled">Включване на действието</string>
+	<string name="automated_action_disabled">%1$s (изключено)</string>
 	<string name="automated_action_regex">Регулярен израз</string>
 	<string name="automated_action_regex_hint">напр. ^https?://.*</string>
 	<string name="automated_action_regex_required">Регулярен израз е задължителен</string>

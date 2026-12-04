@@ -161,6 +161,13 @@
 	<string name="profile_empty">Vēl nav profilu</string>
 	<string name="profile_share_qr">Kopīgot profilu kā QR kodu</string>
 	<string name="profile_import_set_default">Vai importēt un aktivizēt šo profilu?</string>
+	<string name="profile_import_forward_url">Vai turpmākos skenēšanas rezultātus sūtīt uz šo URL?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">Vai turpmākos skenēšanas rezultātus sūtīt uz šo Bluetooth ierīci?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">Atļaut pārsūtīšanu</string>
+	<string name="profile_import_skip_forwarding">Izlaist pārsūtīšanu</string>
+	<string name="profile_import_open_with">URL nezināma satura atvēršanai\n\n%1$s</string>
+	<string name="profile_import_search">Noklusējuma meklēšanas URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">Pēc importēšanas šajā profilā automātiskās darbības, automātiska atvēršana un pārsūtīšana ar KDE Connect būs atspējota.</string>
 	<string name="custom_locale">Pielāgota valoda</string>
 	<string name="follow_system_settings">Sekot sistēmas iestatījumiem</string>
 	<string name="show_crop_handle">Rādīt apgriešanas ierobežotāju</string>
@@ -225,6 +232,8 @@
 	</plurals>
 	<string name="automated_action_add">Pievienot darbību</string>
 	<string name="automated_action_edit">Rediģēt darbību</string>
+	<string name="automated_action_enabled">Iespējot darbību</string>
+	<string name="automated_action_disabled">%1$s (atspējota)</string>
 	<string name="automated_action_regex_required">Nepieciešama regulārā izteiksme</string>
 	<string name="automated_action_regex_invalid">Nederīga regulārā izteiksme</string>
 	<string name="automated_action_type">Darbības tips</string>

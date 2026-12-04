@@ -104,6 +104,13 @@
 	<string name="profile_remove_confirm">এই প্রোফাইলটি সরাবেন?</string>
 	<string name="profile_share_qr">প্রোফাইলটি QR কোড হিসেবে শেয়ার করুন</string>
 	<string name="profile_import_set_default">এই প্রোফাইলটি আমদানি ও সক্রিয় করবেন?</string>
+	<string name="profile_import_forward_url">পরবর্তী স্ক্যানগুলো কি এই URL-এ পাঠানো হবে?\n\n%1$s</string>
+	<string name="profile_import_bluetooth">পরবর্তী স্ক্যানগুলো কি এই Bluetooth ডিভাইসে পাঠানো হবে?\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">ফরওয়ার্ড করার অনুমতি দিন</string>
+	<string name="profile_import_skip_forwarding">ফরওয়ার্ড করা এড়িয়ে যান</string>
+	<string name="profile_import_open_with">অজানা বিষয়বস্তু খোলার URL\n\n%1$s</string>
+	<string name="profile_import_search">ডিফল্ট অনুসন্ধান URL\n\n%1$s</string>
+	<string name="profile_import_disabled_options">আমদানির পর এই প্রোফাইলে স্বয়ংক্রিয় কাজ, স্বয়ংক্রিয়ভাবে খোলা এবং KDE Connect-এর মাধ্যমে ফরওয়ার্ড করা বন্ধ থাকবে।</string>
 	<string name="current_profile">প্রোফাইল: %s</string>
 	<string name="custom_locale">আলাদা ভাষা</string>
 	<string name="follow_system_settings">ব্যবস্থার পছন্দসমূহ অনুসরণ করো</string>
@@ -180,6 +187,8 @@
 	</plurals>
 	<string name="automated_action_add">ক্রিয়া যোগ করুন</string>
 	<string name="automated_action_edit">ক্রিয়া সম্পাদনা</string>
+	<string name="automated_action_enabled">কাজটি চালু করুন</string>
+	<string name="automated_action_disabled">%1$s (বন্ধ)</string>
 	<string name="automated_action_regex">রেগেক্স</string>
 	<string name="automated_action_regex_hint">উদাহরণ ^https?://.*</string>
 	<string name="automated_action_regex_required">রেগেক্স প্রয়োজন</string>

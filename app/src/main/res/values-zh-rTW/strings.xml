@@ -103,6 +103,13 @@
 	<string name="profile_remove_confirm">刪除此設定檔？</string>
 	<string name="profile_share_qr">將設定檔分享為 QR 碼</string>
 	<string name="profile_import_set_default">匯入並啟用此設定檔？</string>
+	<string name="profile_import_forward_url">要將後續掃描結果傳送到這個網址嗎？\n\n%1$s</string>
+	<string name="profile_import_bluetooth">要將後續掃描結果傳送到這部藍牙裝置嗎？\n\n%1$s</string>
+	<string name="profile_import_allow_forwarding">允許轉送</string>
+	<string name="profile_import_skip_forwarding">略過轉送</string>
+	<string name="profile_import_open_with">用於開啟未知內容的網址\n\n%1$s</string>
+	<string name="profile_import_search">預設搜尋網址\n\n%1$s</string>
+	<string name="profile_import_disabled_options">匯入此設定檔後，自動動作、自動開啟及透過 KDE Connect 轉送的功能均預設停用。</string>
 	<string name="current_profile">設定檔：%s</string>
 	<string name="custom_locale">設定語言</string>
 	<string name="follow_system_settings">跟隨系統設定</string>
@@ -178,6 +185,8 @@
 	</plurals>
 	<string name="automated_action_add">新增操作</string>
 	<string name="automated_action_edit">編輯操作</string>
+	<string name="automated_action_enabled">啟用動作</string>
+	<string name="automated_action_disabled">%1$s (已停用)</string>
 	<string name="automated_action_regex">正則表達式</string>
 	<string name="automated_action_regex_hint">例如 ^https?://.*</string>
 	<string name="automated_action_regex_required">需要正則表達式</string>
