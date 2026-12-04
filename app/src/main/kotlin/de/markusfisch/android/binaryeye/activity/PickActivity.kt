@@ -18,10 +18,13 @@ import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.applyLocale
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
+import de.markusfisch.android.binaryeye.graphics.ImportedImage
 import de.markusfisch.android.binaryeye.graphics.crop
-import de.markusfisch.android.binaryeye.graphics.loadImageUri
 import de.markusfisch.android.binaryeye.graphics.mapPosition
+import de.markusfisch.android.binaryeye.graphics.openImageUri
 import de.markusfisch.android.binaryeye.media.releaseToneGenerators
+import de.markusfisch.android.binaryeye.preference.HighResolutionScan
+import de.markusfisch.android.binaryeye.preference.scan
 import de.markusfisch.android.binaryeye.view.colorSystemAndToolBars
 import de.markusfisch.android.binaryeye.view.initBars
 import de.markusfisch.android.binaryeye.view.scanFeedback
@@ -36,7 +39,11 @@ import de.markusfisch.android.zxingcpp.ZxingCpp.Result
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
@@ -47,6 +54,11 @@ class PickActivity : AppCompatActivity() {
 	private val scope = CoroutineScope(Dispatchers.IO + parentJob)
 	private val formats = prefs.barcodeFormats.toFormatSet()
 	private var scanJob: Job? = null
+	private val scanLock = Mutex()
+	private val galleryScanStrategy = prefs.galleryScanStrategy
+	private val galleryScanLimits = prefs.galleryScanResolution.limits(
+		Runtime.getRuntime().maxMemory()
+	)
 
 	private var cropImageView: CropImageView? = null
 	private var detectorView: DetectorView? = null
@@ -77,28 +89,34 @@ class PickActivity : AppCompatActivity() {
 		}
 
 		val uri = getImageUri()
-		lifecycleScope.launch {
-			val bitmap = withContext(Dispatchers.IO) {
-				uri?.let { loadImageUri(it) }
-			}
-			if (isFinishing) {
-				return@launch
-			}
-			if (bitmap == null) {
-				applicationContext.toast(R.string.error_no_content)
-				finish()
-			} else {
-				initImageViews(bitmap)
+		lifecycleScope.launch(Dispatchers.IO) {
+			// Own the original image descriptor until the picker is destroyed.
+			// This also closes it if image loading is cancelled.
+			uri?.let { openImageUri(it) }.use { image ->
+				withContext(Dispatchers.Main) {
+					if (!isFinishing) {
+						if (image == null) {
+							applicationContext.toast(R.string.error_no_content)
+							finish()
+						} else {
+							initImageViews(image)
+						}
+					}
+				}
+				if (image != null) {
+					awaitCancellation()
+				}
 			}
 		}
 	}
 
-	private fun initImageViews(bitmap: Bitmap) {
+	private fun initImageViews(image: ImportedImage) {
+		val bitmap = image.preview
 		cropImageView = (findViewById(R.id.image) as CropImageView).apply {
 			restrictTranslation = false
 			freeRotation = prefs.freeRotation
 			onScan = {
-				scanWithinBounds(bitmap)
+				scanWithinBounds(image)
 			}
 			runAfterLayout = {
 				minWidth = min(
@@ -111,7 +129,7 @@ class PickActivity : AppCompatActivity() {
 		}
 
 		detectorView?.onRoiChanged = {
-			scanWithinBounds(bitmap)
+			scanWithinBounds(image)
 		}
 
 		findViewById<View>(R.id.scan).setOnClickListener {
@@ -152,19 +170,49 @@ class PickActivity : AppCompatActivity() {
 		)
 	}
 
-	private fun scanWithinBounds(bitmap: Bitmap) {
+	private fun scanWithinBounds(image: ImportedImage) {
 		val dv = detectorView ?: return
 		val crop = dv.currentCrop() ?: return
 		val (viewRoi, mappedRect, imageRotation, pivotX, pivotY) = crop
 		result = null
 		scanJob?.cancel()
 		scanJob = scope.launch {
-			val cropped = bitmap.crop(
-				getNormalizedRoi(mappedRect, viewRoi),
-				imageRotation,
-				pivotX,
-				pivotY
-			) ?: return@launch
+			// Cancelling a coroutine cannot interrupt a native decode.
+			// Serialize scans so rapidly changing the ROI cannot accumulate
+			// several large bitmaps and native readers at the same time.
+			val roi = getNormalizedRoi(mappedRect, viewRoi)
+			val decoded = try {
+				scanLock.withLock {
+					galleryScanStrategy.scan(
+						preview = {
+							ensureActive()
+							image.preview.crop(roi, imageRotation, pivotX, pivotY)?.let { bitmap ->
+								try {
+									decodeCrop(bitmap)
+								} finally {
+									if (bitmap !== image.preview) {
+										bitmap.recycle()
+									}
+								}
+							}
+						},
+						highResolution = {
+							ensureActive()
+							image.decodeRegion(roi, imageRotation, galleryScanLimits)?.let { bitmap ->
+								try {
+									ensureActive()
+									HighResolutionScan(decodeCrop(bitmap))
+								} finally {
+									bitmap.recycle()
+								}
+							}
+						}
+					)
+				}
+			} catch (_: OutOfMemoryError) {
+				null
+			} ?: return@launch
+			val (scan, width, height) = decoded
 			val croppedInView = Rect(
 				max(viewRoi.left, mappedRect.left.roundToInt()),
 				max(viewRoi.top, mappedRect.top.roundToInt()),
@@ -173,31 +221,36 @@ class PickActivity : AppCompatActivity() {
 			)
 			val matrix = Matrix().apply {
 				setScale(
-					croppedInView.width().toFloat() / cropped.width,
-					croppedInView.height().toFloat() / cropped.height
+					croppedInView.width().toFloat() / width,
+					croppedInView.height().toFloat() / height
 				)
 				postTranslate(
 					croppedInView.left.toFloat(),
 					croppedInView.top.toFloat()
 				)
 			}
-			cropped.decode()?.firstOrNull()?.let {
-				withContext(Dispatchers.Main) {
-					if (isFinishing || crop != dv.currentCrop()) {
-						return@withContext
-					}
-					result = crop to it
-					scanFeedback()
-					dv.update(
-						matrix.mapPosition(
-							it.position,
-							dv.coordinates
-						)
-					)
+			withContext(Dispatchers.Main) {
+				if (isFinishing || crop != dv.currentCrop()) {
+					return@withContext
 				}
+				result = crop to scan
+				scanFeedback()
+				dv.update(
+					matrix.mapPosition(
+						scan.position,
+						dv.coordinates
+					)
+				)
 			}
 		}
 	}
+
+	private data class DecodedCrop(val result: Result, val width: Int, val height: Int)
+
+	private fun decodeCrop(bitmap: Bitmap): DecodedCrop? =
+		bitmap.decode()?.let {
+			DecodedCrop(it, bitmap.width, bitmap.height)
+		}
 
 	// By default, ZXing uses LOCAL_AVERAGE, but this does not work
 	// well with inverted barcodes on low-contrast backgrounds.
@@ -213,10 +266,10 @@ class PickActivity : AppCompatActivity() {
 		ZxingCpp.readBitmap(
 			this, 0, 0, width, height, 0,
 			options.apply { binarizer = Binarizer.LOCAL_AVERAGE }
-		) ?: ZxingCpp.readBitmap(
+		)?.firstOrNull() ?: ZxingCpp.readBitmap(
 			this, 0, 0, width, height, 0,
 			options.apply { binarizer = Binarizer.GLOBAL_HISTOGRAM }
-		)
+		)?.firstOrNull()
 	}
 
 	override fun onDestroy() {

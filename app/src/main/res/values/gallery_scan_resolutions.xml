@@ -1,0 +1,18 @@
+<resources>
+	<string-array name="gallery_scan_resolution_names">
+		<item>4 MP</item>
+		<item>8 MP</item>
+		<item>12 MP</item>
+		<item>24 MP</item>
+		<item>50 MP</item>
+		<item>@string/gallery_scan_resolution_original</item>
+	</string-array>
+	<string-array name="gallery_scan_resolution_values">
+		<item>4</item>
+		<item>8</item>
+		<item>12</item>
+		<item>24</item>
+		<item>50</item>
+		<item>original</item>
+	</string-array>
+</resources>

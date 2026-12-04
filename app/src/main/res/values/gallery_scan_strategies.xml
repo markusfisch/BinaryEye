@@ -1,0 +1,12 @@
+<resources>
+	<string-array name="gallery_scan_strategy_names">
+		<item>@string/gallery_scan_strategy_fast</item>
+		<item>@string/gallery_scan_strategy_automatic</item>
+		<item>@string/gallery_scan_strategy_maximum_quality</item>
+	</string-array>
+	<string-array name="gallery_scan_strategy_values">
+		<item>fast</item>
+		<item>automatic</item>
+		<item>maximum_quality</item>
+	</string-array>
+</resources>
