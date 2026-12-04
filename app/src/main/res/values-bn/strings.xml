@@ -448,4 +448,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">স্ক্যান শেষ করুন</string>
 	<string name="send_again">আবার পাঠান</string>
+	<string name="scan_detail">বিশদ স্ক্যান</string>
 </resources>

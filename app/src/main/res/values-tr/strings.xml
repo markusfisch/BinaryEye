@@ -448,4 +448,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Taramayı bitir</string>
 	<string name="send_again">Yeniden gönder</string>
+	<string name="scan_detail">Ayrıntılı tarama</string>
 </resources>

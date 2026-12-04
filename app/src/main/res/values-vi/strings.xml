@@ -446,4 +446,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Kết thúc quét</string>
 	<string name="send_again">Gửi lại</string>
+	<string name="scan_detail">Quét chi tiết</string>
 </resources>

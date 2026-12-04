@@ -446,4 +446,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">스캔 종료</string>
 	<string name="send_again">다시 보내기</string>
+	<string name="scan_detail">정밀 스캔</string>
 </resources>

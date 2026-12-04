@@ -449,4 +449,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Terminer la lecture</string>
 	<string name="send_again">Renvoyer</string>
+	<string name="scan_detail">Scan détaillé</string>
 </resources>

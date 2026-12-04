@@ -448,4 +448,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Beolvasás befejezése</string>
 	<string name="send_again">Újraküldés</string>
+	<string name="scan_detail">Részletes beolvasás</string>
 </resources>

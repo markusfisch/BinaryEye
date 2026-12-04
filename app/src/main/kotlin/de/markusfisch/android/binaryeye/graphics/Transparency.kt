@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.core.graphics.createBitmap
 
 fun Bitmap.fixTransparency(): Bitmap {
+	if (!hasAlpha()) return this
 	val result = analyzeTransparency()
 	val cfg = config
 	return if (cfg != null && result.hasTransparentPixels) {
@@ -24,23 +25,25 @@ fun Bitmap.fixTransparency(): Bitmap {
 }
 
 private fun Bitmap.analyzeTransparency(): Result {
-	val pixels = IntArray(width * height)
-	getPixels(pixels, 0, width, 0, 0, width, height)
+	val pixels = IntArray(width)
 	var transparent = 0
 	var visible = 0
 	var bright = 0
-	for (pixel in pixels) {
-		val alpha = (pixel shr 24) and 0xff
-		if (alpha < 0xff) {
-			++transparent
-		}
-		if (alpha > 0) {
-			++visible
-			if (
-				((pixel shr 16) and 0xff) +
-				((pixel shr 8) and 0xff) +
-				(pixel and 0xff) > 128
-			) ++bright
+	for (y in 0 until height) {
+		getPixels(pixels, 0, width, 0, y, width, 1)
+		for (pixel in pixels) {
+			val alpha = (pixel shr 24) and 0xff
+			if (alpha < 0xff) {
+				++transparent
+			}
+			if (alpha > 0) {
+				++visible
+				if (
+					((pixel shr 16) and 0xff) +
+					((pixel shr 8) and 0xff) +
+					(pixel and 0xff) > 128
+				) ++bright
+			}
 		}
 	}
 	return Result(

@@ -448,4 +448,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Завършване на сканирането</string>
 	<string name="send_again">Изпращане отново</string>
+	<string name="scan_detail">Детайлно сканиране</string>
 </resources>

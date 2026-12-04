@@ -468,4 +468,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">إنهاء المسح</string>
 	<string name="send_again">إرسال مرة أخرى</string>
+	<string name="scan_detail">مسح دقيق</string>
 </resources>

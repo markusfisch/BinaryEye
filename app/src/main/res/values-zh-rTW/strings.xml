@@ -446,4 +446,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">結束掃描</string>
 	<string name="send_again">重新傳送</string>
+	<string name="scan_detail">精細掃描</string>
 </resources>

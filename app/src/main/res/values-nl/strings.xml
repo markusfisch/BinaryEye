@@ -448,4 +448,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Scannen beëindigen</string>
 	<string name="send_again">Opnieuw verzenden</string>
+	<string name="scan_detail">Detailscan</string>
 </resources>

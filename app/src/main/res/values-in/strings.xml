@@ -446,4 +446,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Selesaikan pemindaian</string>
 	<string name="send_again">Kirim ulang</string>
+	<string name="scan_detail">Pindai detail</string>
 </resources>

@@ -19,7 +19,8 @@ import de.markusfisch.android.binaryeye.app.applyLocale
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
 import de.markusfisch.android.binaryeye.graphics.crop
-import de.markusfisch.android.binaryeye.graphics.loadImageUri
+import de.markusfisch.android.binaryeye.graphics.ImportedImage
+import de.markusfisch.android.binaryeye.graphics.openImageUri
 import de.markusfisch.android.binaryeye.graphics.mapPosition
 import de.markusfisch.android.binaryeye.media.releaseToneGenerators
 import de.markusfisch.android.binaryeye.view.colorSystemAndToolBars
@@ -33,20 +34,25 @@ import de.markusfisch.android.zxingcpp.ZxingCpp
 import de.markusfisch.android.zxingcpp.ZxingCpp.Binarizer
 import de.markusfisch.android.zxingcpp.ZxingCpp.ReaderOptions
 import de.markusfisch.android.zxingcpp.ZxingCpp.Result
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
 class PickActivity : AppCompatActivity() {
-	private val parentJob = Job()
-	private val scope = CoroutineScope(Dispatchers.IO + parentJob)
 	private val formats = prefs.barcodeFormats.toFormatSet()
 	private var scanJob: Job? = null
+	private val scanLock = Mutex()
+	private var detailCrop: Crop? = null
+	private var detailScanItem: MenuItem? = null
+	private var importedImage: ImportedImage? = null
 
 	private var cropImageView: CropImageView? = null
 	private var detectorView: DetectorView? = null
@@ -77,18 +83,19 @@ class PickActivity : AppCompatActivity() {
 		}
 
 		val uri = getImageUri()
-		lifecycleScope.launch {
-			val bitmap = withContext(Dispatchers.IO) {
-				uri?.let { loadImageUri(it) }
-			}
-			if (isFinishing) {
-				return@launch
-			}
-			if (bitmap == null) {
-				applicationContext.toast(R.string.error_no_content)
-				finish()
-			} else {
-				initImageViews(bitmap)
+		lifecycleScope.launch(Dispatchers.IO) {
+			uri?.let { openImageUri(it) }.use { image ->
+				withContext(Dispatchers.Main) {
+					if (isFinishing) return@withContext
+					if (image == null) {
+						applicationContext.toast(R.string.error_no_content)
+						finish()
+					} else {
+						importedImage = image
+						initImageViews(image.preview)
+					}
+				}
+				if (image != null) awaitCancellation()
 			}
 		}
 	}
@@ -98,7 +105,7 @@ class PickActivity : AppCompatActivity() {
 			restrictTranslation = false
 			freeRotation = prefs.freeRotation
 			onScan = {
-				scanWithinBounds(bitmap)
+				scanWithinBounds()
 			}
 			runAfterLayout = {
 				minWidth = min(
@@ -111,7 +118,7 @@ class PickActivity : AppCompatActivity() {
 		}
 
 		detectorView?.onRoiChanged = {
-			scanWithinBounds(bitmap)
+			scanWithinBounds()
 		}
 
 		findViewById<View>(R.id.scan).setOnClickListener {
@@ -152,50 +159,82 @@ class PickActivity : AppCompatActivity() {
 		)
 	}
 
-	private fun scanWithinBounds(bitmap: Bitmap) {
+	private fun updateDetailScanItem() {
+		val crop = detectorView?.currentCrop()
+		detailScanItem?.isVisible = crop != null && canScanDetail(crop)
+	}
+
+	private fun canScanDetail(crop: Crop): Boolean {
+		val bounds = cropImageView?.getBoundsRect() ?: return false
+		val zoomed = crop.image.width() > bounds.width() + 1f ||
+			crop.image.height() > bounds.height() + 1f
+		return zoomed && importedImage?.hasMoreDetail(
+			getNormalizedRoi(crop.image, crop.roi), crop.rotation
+		) == true
+	}
+
+	private fun scanWithinBounds(detail: Boolean = false) {
+		val image = importedImage ?: return
 		val dv = detectorView ?: return
 		val crop = dv.currentCrop() ?: return
-		val (viewRoi, mappedRect, imageRotation, pivotX, pivotY) = crop
-		result = null
+		updateDetailScanItem()
+		if (detail) {
+			if (!canScanDetail(crop) || (detailCrop == crop && scanJob?.isActive == true)) return
+		} else if (detailCrop == crop) {
+			// A delayed preview callback must not supersede a scan of the same selection.
+			return
+		}
 		scanJob?.cancel()
-		scanJob = scope.launch {
-			val cropped = bitmap.crop(
-				getNormalizedRoi(mappedRect, viewRoi),
-				imageRotation,
-				pivotX,
-				pivotY
-			) ?: return@launch
-			val croppedInView = Rect(
-				max(viewRoi.left, mappedRect.left.roundToInt()),
-				max(viewRoi.top, mappedRect.top.roundToInt()),
-				min(viewRoi.right, mappedRect.right.roundToInt()),
-				min(viewRoi.bottom, mappedRect.bottom.roundToInt())
-			)
-			val matrix = Matrix().apply {
-				setScale(
-					croppedInView.width().toFloat() / cropped.width,
-					croppedInView.height().toFloat() / cropped.height
-				)
-				postTranslate(
-					croppedInView.left.toFloat(),
-					croppedInView.top.toFloat()
-				)
-			}
-			cropped.decode()?.firstOrNull()?.let {
-				withContext(Dispatchers.Main) {
-					if (isFinishing || crop != dv.currentCrop()) {
-						return@withContext
+		detailCrop = if (detail) crop else null
+		detailScanItem?.isEnabled = !detail
+		if (!detail || result?.first != crop) result = null
+		scanJob = lifecycleScope.launch {
+			try {
+				val decoded = withContext(Dispatchers.IO) {
+					// Cancellation cannot interrupt a native decode.
+					scanLock.withLock {
+						val roi = getNormalizedRoi(crop.image, crop.roi)
+						val bitmap = if (detail) {
+							image.decodeRegion(roi, crop.rotation)
+						} else {
+							image.preview.crop(roi, crop.rotation, crop.pivotX, crop.pivotY)
+						} ?: return@withLock null
+						try {
+							ensureActive()
+							bitmap.decode()?.firstOrNull()?.let { scan ->
+								scan to resultMatrix(crop, bitmap.width, bitmap.height)
+							}
+						} catch (_: OutOfMemoryError) {
+							null
+						} finally {
+							if (bitmap !== image.preview) bitmap.recycle()
+						}
 					}
-					result = crop to it
-					scanFeedback()
-					dv.update(
-						matrix.mapPosition(
-							it.position,
-							dv.coordinates
-						)
-					)
 				}
+				if (isFinishing || crop != dv.currentCrop()) return@launch
+				if (decoded != null) {
+					val (scan, matrix) = decoded
+					result = crop to scan
+					scanFeedback()
+					dv.update(matrix.mapPosition(scan.position, dv.coordinates))
+				} else if (detail) {
+					applicationContext.toast(R.string.no_barcode_found)
+				}
+			} finally {
+				if (detailCrop === crop) detailScanItem?.isEnabled = true
 			}
+		}
+	}
+
+	private fun resultMatrix(crop: Crop, width: Int, height: Int): Matrix {
+		val (roi, image) = crop
+		val left = max(roi.left, image.left.roundToInt())
+		val top = max(roi.top, image.top.roundToInt())
+		val right = min(roi.right, image.right.roundToInt())
+		val bottom = min(roi.bottom, image.bottom.roundToInt())
+		return Matrix().apply {
+			setScale((right - left).toFloat() / width, (bottom - top).toFloat() / height)
+			postTranslate(left.toFloat(), top.toFloat())
 		}
 	}
 
@@ -222,12 +261,15 @@ class PickActivity : AppCompatActivity() {
 	override fun onDestroy() {
 		super.onDestroy()
 		detectorView?.storeCropHandlePos()
-		parentJob.cancel()
 		releaseToneGenerators()
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		menuInflater.inflate(R.menu.activity_pick, menu)
+		detailScanItem = menu.findItem(R.id.scan_detail).apply {
+			isEnabled = detailCrop == null || scanJob?.isActive != true
+		}
+		updateDetailScanItem()
 		freeRotationItem = menu.findItem(R.id.toggle_free).apply {
 			updateFreeRotationIcon()
 		}
@@ -236,6 +278,11 @@ class PickActivity : AppCompatActivity() {
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		return when (item.itemId) {
+			R.id.scan_detail -> {
+				scanWithinBounds(detail = true)
+				true
+			}
+
 			R.id.rotate -> {
 				rotateClockwise()
 				true

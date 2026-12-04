@@ -453,4 +453,5 @@
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
 	<string name="finish_scanning">Beigt skenēšanu</string>
 	<string name="send_again">Sūtīt vēlreiz</string>
+	<string name="scan_detail">Detalizēta skenēšana</string>
 </resources>
