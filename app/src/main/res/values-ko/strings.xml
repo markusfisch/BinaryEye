@@ -278,6 +278,10 @@
 	<string name="export_json">JSON 파일</string>
 	<string name="export_database">SQLite 데이터베이스</string>
 	<string name="saved_in_downloads">다운로드에 저장되었습니다</string>
+	<string name="import_from_file">파일에서 가져오기</string>
+	<string name="import_result">가져옴: %1$d, 건너뜀: %2$d</string>
+	<string name="error_importing_file">데이터베이스 내보내기만 가져올 수 있습니다</string>
+	<string name="import_confirm">가져올 스캔: %1$d\n이미 기록에 있거나 읽을 수 없음: %2$d</string>
 	<string name="rotate_image_cw">이미지를 시계 방향으로 회전</string>
 	<string name="toggle_free_rotation">자유 회전 전환</string>
 	<string name="pick_file">파일 선택</string>

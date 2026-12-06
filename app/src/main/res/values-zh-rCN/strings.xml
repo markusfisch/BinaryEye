@@ -278,6 +278,10 @@
 	<string name="export_json">JSON</string>
 	<string name="export_database">导出 SQLite 数据库</string>
 	<string name="saved_in_downloads">已保存到下载目录</string>
+	<string name="import_from_file">从文件导入</string>
+	<string name="import_result">已导入：%1$d，已跳过：%2$d</string>
+	<string name="error_importing_file">只能导入数据库导出文件</string>
+	<string name="import_confirm">要导入的扫描：%1$d\n已在历史记录中或无法读取：%2$d</string>
 	<string name="rotate_image_cw">顺时针旋转图片</string>
 	<string name="toggle_free_rotation">切换自由旋转</string>
 	<string name="pick_file">选择一个文件</string>

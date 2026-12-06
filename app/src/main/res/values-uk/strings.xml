@@ -288,6 +288,10 @@
 	<string name="export_json">JSON файл</string>
 	<string name="export_database">Експортувати базу даних SQLite</string>
 	<string name="saved_in_downloads">Збережено в Завантаженнях</string>
+	<string name="import_from_file">Імпортувати з файлу</string>
+	<string name="import_result">Імпортовано: %1$d, пропущено: %2$d</string>
+	<string name="error_importing_file">Імпортувати можна лише експорт бази даних</string>
+	<string name="import_confirm">Сканувань для імпорту: %1$d\nВже в історії або нечитабельні: %2$d</string>
 	<string name="rotate_image_cw">Повернути зображення за годинниковою стрілкою</string>
 	<string name="toggle_free_rotation">Увімкнути вільне обертання</string>
 	<string name="pick_file">Вибрати файл</string>

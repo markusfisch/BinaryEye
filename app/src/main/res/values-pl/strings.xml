@@ -45,6 +45,10 @@
 	<string name="sms_send">Wyślij SMS</string>
 	<string name="mail_send">Wyślij e-mail</string>
 	<string name="saved_in_downloads">Zapisano w pobranych</string>
+	<string name="import_from_file">Importuj z pliku</string>
+	<string name="import_result">Zaimportowano: %1$d, pominięto: %2$d</string>
+	<string name="error_importing_file">Można importować tylko eksporty bazy danych</string>
+	<string name="import_confirm">Skany do zaimportowania: %1$d\nJuż w historii lub nieczytelne: %2$d</string>
 	<string name="separator_ruler">Linijka</string>
 	<string name="scan_code">Skanuj kod</string>
 	<string name="error_correction_level">Poziom korekcji błędów</string>

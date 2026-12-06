@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ParsedContentType
 import de.markusfisch.android.binaryeye.content.parseData
@@ -212,39 +213,79 @@ class Database {
 
 			else -> Unit
 		}
-		return db.insert(
-			SCANS,
-			null,
-			ContentValues().apply {
-				put(SCANS_DATETIME, scan.dateTime)
-				put(SCANS_TEXT, scan.text)
-				if (scan.raw != null) {
-					put(SCANS_RAW, scan.raw)
-				}
-				put(SCANS_FORMAT, scan.format.name)
-				scan.errorCorrectionLevel?.let {
-					put(SCANS_ERROR_CORRECTION_LEVEL, it)
-				}
-				put(SCANS_VERSION, scan.version)
-				put(SCANS_DATA_MASK, scan.dataMask)
-				if (scan.symbol != null) {
-					put(SCANS_SYMBOL_WIDTH, scan.symbol.width)
-					put(SCANS_SYMBOL_HEIGHT, scan.symbol.height)
-					put(SCANS_SYMBOL_DATA, scan.symbol.data)
-				}
-				put(SCANS_SEQUENCE_SIZE, scan.sequenceSize)
-				put(SCANS_SEQUENCE_INDEX, scan.sequenceIndex)
-				put(SCANS_SEQUENCE_ID, scan.sequenceId)
-				scan.country?.let { put(SCANS_GTIN_COUNTRY, it) }
-				scan.addOn?.let { put(SCANS_GTIN_ADD_ON, it) }
-				scan.price?.let { put(SCANS_GTIN_PRICE, it) }
-				scan.issueNumber?.let { put(SCANS_GTIN_ISSUE_NUMBER, it) }
-				put(SCANS_PINNED, if (scan.pinned) 1 else 0)
-				put(
-					SCANS_CONTENT_TYPE,
-					getContentType(scan.text, scan.raw, scan.format.name).name
-				)
-			}
+		return db.insert(SCANS, null, scan.toContentValues())
+	}
+
+	// Inserts all or nothing and skips scans that are already there.
+	fun importScans(scans: List<Scan>): Int = db.transaction {
+		scans.count {
+			!hasScan(it) && insert(SCANS, null, it.toContentValues()) > 0
+		}
+	}
+
+	// Returns the scans importScans() would insert, without writing.
+	// Repeated scans within the list are kept only once, like
+	// importScans() does when it sees its own earlier inserts.
+	fun filterNewScans(scans: List<Scan>): List<Scan> {
+		val seen = HashSet<String>()
+		return scans.filter { seen.add(it.importKey()) && !hasScan(it) }
+	}
+
+	private fun Scan.importKey() = listOf(
+		dateTime,
+		format.name,
+		text.ifEmpty { raw?.toHexString() ?: "" }
+	).joinToString("\u0000")
+
+	// Binary scans have no text, so they are compared by their bytes.
+	private fun hasScan(scan: Scan): Boolean {
+		val rawHex = if (scan.text.isEmpty()) {
+			scan.raw?.toHexString()?.uppercase() ?: return false
+		} else {
+			""
+		}
+		return db.rawQuery(
+			"""SELECT 1
+				FROM $SCANS
+				WHERE $SCANS_DATETIME = ?
+					AND $SCANS_FORMAT = ?
+					AND $SCANS_TEXT = ?
+					AND ($SCANS_TEXT != '' OR hex($SCANS_RAW) = ?)
+				LIMIT 1
+			""".trimMargin(),
+			arrayOf(scan.dateTime, scan.format.name, scan.text, rawHex)
+		).use { it.moveToFirst() }
+	}
+
+	private fun Scan.toContentValues() = ContentValues().apply {
+		put(SCANS_DATETIME, dateTime)
+		put(SCANS_TEXT, text)
+		if (raw != null) {
+			put(SCANS_RAW, raw)
+		}
+		put(SCANS_FORMAT, format.name)
+		errorCorrectionLevel?.let {
+			put(SCANS_ERROR_CORRECTION_LEVEL, it)
+		}
+		put(SCANS_VERSION, version)
+		put(SCANS_DATA_MASK, dataMask)
+		if (symbol != null) {
+			put(SCANS_SYMBOL_WIDTH, symbol.width)
+			put(SCANS_SYMBOL_HEIGHT, symbol.height)
+			put(SCANS_SYMBOL_DATA, symbol.data)
+		}
+		put(SCANS_SEQUENCE_SIZE, sequenceSize)
+		put(SCANS_SEQUENCE_INDEX, sequenceIndex)
+		put(SCANS_SEQUENCE_ID, sequenceId)
+		country?.let { put(SCANS_GTIN_COUNTRY, it) }
+		addOn?.let { put(SCANS_GTIN_ADD_ON, it) }
+		price?.let { put(SCANS_GTIN_PRICE, it) }
+		issueNumber?.let { put(SCANS_GTIN_ISSUE_NUMBER, it) }
+		label?.let { put(SCANS_NAME, it) }
+		put(SCANS_PINNED, if (pinned) 1 else 0)
+		put(
+			SCANS_CONTENT_TYPE,
+			getContentType(text, raw, format.name).name
 		)
 	}
 

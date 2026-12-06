@@ -280,6 +280,10 @@
 	<string name="export_json">JSON файл</string>
 	<string name="export_database">SQLite база данни</string>
 	<string name="saved_in_downloads">Запазено в изтеглянията</string>
+	<string name="import_from_file">Внасяне от файл</string>
+	<string name="import_result">Внесени: %1$d, пропуснати: %2$d</string>
+	<string name="error_importing_file">Могат да се внасят само експортирани бази данни</string>
+	<string name="import_confirm">Сканирания за внасяне: %1$d\nВече в историята или нечетими: %2$d</string>
 	<string name="rotate_image_cw">Завъртете изображението по часовниковата стрелка</string>
 	<string name="toggle_free_rotation">Превключване на свободното въртене</string>
 	<string name="pick_file">Изберете файл</string>

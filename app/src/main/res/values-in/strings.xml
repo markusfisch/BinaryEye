@@ -278,6 +278,10 @@
 	<string name="export_json">Ekspor sebagai JSON</string>
 	<string name="export_database">Ekspor basis data SQLite</string>
 	<string name="saved_in_downloads">Simpan di dalam unduhan</string>
+	<string name="import_from_file">Impor dari berkas</string>
+	<string name="import_result">Diimpor: %1$d, dilewati: %2$d</string>
+	<string name="error_importing_file">Hanya ekspor basis data yang bisa diimpor</string>
+	<string name="import_confirm">Pindaian yang akan diimpor: %1$d\nSudah ada di riwayat atau tidak terbaca: %2$d</string>
 	<string name="rotate_image_cw">Putar gambar searah jarum jam</string>
 	<string name="toggle_free_rotation">Nyala/matikan rotasi bebas</string>
 	<string name="pick_file">Vælg en fil</string>

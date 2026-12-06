@@ -280,6 +280,10 @@
 	<string name="export_json">Arquivo JSON</string>
 	<string name="export_database">Base de dados SQLite</string>
 	<string name="saved_in_downloads">Salvo nos Downloads</string>
+	<string name="import_from_file">Importar de arquivo</string>
+	<string name="import_result">Importados: %1$d, ignorados: %2$d</string>
+	<string name="error_importing_file">Só é possível importar exportações de banco de dados</string>
+	<string name="import_confirm">Escaneamentos a importar: %1$d\nJá no histórico ou ilegíveis: %2$d</string>
 	<string name="rotate_image_cw">Girar a imagem no sentido horário</string>
 	<string name="toggle_free_rotation">Girar livremente</string>
 	<string name="pick_file">Escolha um arquivo</string>

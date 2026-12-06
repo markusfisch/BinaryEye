@@ -281,6 +281,10 @@
 	<string name="export_json">Exporter en tant que JSON</string>
 	<string name="export_database">Exporter la base de données SQLite</string>
 	<string name="saved_in_downloads">Sauvegardé dans les Téléchargements</string>
+	<string name="import_from_file">Importer depuis un fichier</string>
+	<string name="import_result">Importés : %1$d, ignorés : %2$d</string>
+	<string name="error_importing_file">Seuls les exports de base de données peuvent être importés</string>
+	<string name="import_confirm">Scans à importer : %1$d\nDéjà dans l’historique ou illisibles : %2$d</string>
 	<string name="rotate_image_cw">Tourner l\'image dans le sens horaire</string>
 	<string name="toggle_free_rotation">Activer la rotation libre</string>
 	<string name="pick_file">Choisir un fichier</string>
