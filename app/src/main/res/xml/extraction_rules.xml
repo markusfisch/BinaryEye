@@ -1,8 +1,10 @@
 <data-extraction-rules>
 	<cloud-backup>
 		<include domain="root" path="."/>
+		<include domain="database" path="history.db"/>
 	</cloud-backup>
 	<device-transfer>
 		<include domain="root" path="."/>
+		<include domain="database" path="history.db"/>
 	</device-transfer>
 </data-extraction-rules>

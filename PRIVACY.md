@@ -2,6 +2,9 @@
 
 Binary Eye does not collect any personal information.
 
+Android can include your scan history in backups and device transfers
+according to your system backup settings.
+
 If you have any questions or suggestions about my Privacy Policy, do not
 hesitate to contact me.
 
