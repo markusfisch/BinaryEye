@@ -534,5 +534,8 @@ private fun InputStream.readBytesMax(max: Int): ByteArray {
 		}
 		offset += read
 	}
+	if (offset == max && read() != -1) {
+		throw IOException("File exceeds the barcode import limit")
+	}
 	return result.copyOf(offset)
 }
