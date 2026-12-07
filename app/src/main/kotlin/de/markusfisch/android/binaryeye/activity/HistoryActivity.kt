@@ -33,10 +33,10 @@ import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.shareAsFile
 import de.markusfisch.android.binaryeye.content.shareText
 import de.markusfisch.android.binaryeye.database.Database
-import de.markusfisch.android.binaryeye.database.exportCsv
-import de.markusfisch.android.binaryeye.database.exportJson
 import de.markusfisch.android.binaryeye.database.HistoryImport
 import de.markusfisch.android.binaryeye.database.copyHistoryImport
+import de.markusfisch.android.binaryeye.database.exportCsv
+import de.markusfisch.android.binaryeye.database.exportJson
 import de.markusfisch.android.binaryeye.io.askForFileName
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.view.lockStatusBarColor
@@ -458,8 +458,8 @@ class HistoryActivity : AbstractBaseActivity() {
 					)
 				} ?: return@useVisibility
 				val message = when (delimiter) {
-				"db" -> db.exportDatabase(name, query)
-				else -> db.getScansDetailed(query).use {
+					"db" -> db.exportDatabase(name, query)
+					else -> db.getScansDetailed(query).use {
 						when (delimiter) {
 							"json" -> ac.exportJson(name, it)
 							else -> ac.exportCsv(name, it, delimiter)
