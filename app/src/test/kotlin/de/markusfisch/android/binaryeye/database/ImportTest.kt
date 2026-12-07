@@ -139,6 +139,37 @@ class ImportTest {
 	}
 
 	@Test
+	fun preservesLegacyMetadata() {
+		val file = files.newFile("legacy.db")
+		SQLiteDatabase.openOrCreateDatabase(file, null).use {
+			it.execSQL(
+				"""CREATE TABLE scans (
+					_datetime DATETIME NOT NULL,
+					content TEXT NOT NULL,
+					format TEXT NOT NULL,
+					version_number INTEGER,
+					possible_country TEXT,
+					upc_ean_extension TEXT,
+					suggested_price TEXT,
+					issue_number INTEGER)"""
+			)
+			it.execSQL(
+				"""INSERT INTO scans VALUES
+					('2020-01-01 00:00:00:000', 'old', 'QR_CODE', 4, 'DE', '12', '1.99', 7)"""
+			)
+		}
+
+		assertEquals(1, import(file.readBytes())?.imported)
+
+		val scan = storedScans().single()
+		assertEquals("4", scan.version)
+		assertEquals("DE", scan.country)
+		assertEquals("12", scan.addOn)
+		assertEquals("1.99", scan.price)
+		assertEquals("7", scan.issueNumber)
+	}
+
+	@Test
 	fun skipsInvalidRows() {
 		val result = import(
 			oldDatabase(

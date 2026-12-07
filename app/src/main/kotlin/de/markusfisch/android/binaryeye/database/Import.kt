@@ -74,7 +74,7 @@ private fun Cursor.toImportedScan(): Scan? {
 		errorCorrectionLevel = getStringOrNull(
 			Database.SCANS_ERROR_CORRECTION_LEVEL
 		),
-		version = getStringOrNull(Database.SCANS_VERSION),
+		version = getStringOrNull(Database.SCANS_VERSION, Database.SCANS_VERSION_NUMBER),
 		dataMask = getIntOrDefault(Database.SCANS_DATA_MASK, -1),
 		symbol = getBitMatrix(
 			Database.SCANS_SYMBOL_WIDTH,
@@ -84,10 +84,22 @@ private fun Cursor.toImportedScan(): Scan? {
 		sequenceSize = getIntOrDefault(Database.SCANS_SEQUENCE_SIZE, -1),
 		sequenceIndex = getIntOrDefault(Database.SCANS_SEQUENCE_INDEX, -1),
 		sequenceId = getString(Database.SCANS_SEQUENCE_ID),
-		country = getStringOrNull(Database.SCANS_GTIN_COUNTRY),
-		addOn = getStringOrNull(Database.SCANS_GTIN_ADD_ON),
-		price = getStringOrNull(Database.SCANS_GTIN_PRICE),
-		issueNumber = getStringOrNull(Database.SCANS_GTIN_ISSUE_NUMBER),
+		country = getStringOrNull(
+			Database.SCANS_GTIN_COUNTRY,
+			Database.SCANS_POSSIBLE_COUNTRY
+		),
+		addOn = getStringOrNull(
+			Database.SCANS_GTIN_ADD_ON,
+			Database.SCANS_UPC_EAN_EXTENSION
+		),
+		price = getStringOrNull(
+			Database.SCANS_GTIN_PRICE,
+			Database.SCANS_SUGGESTED_PRICE
+		),
+		issueNumber = getStringOrNull(
+			Database.SCANS_GTIN_ISSUE_NUMBER,
+			Database.SCANS_ISSUE_NUMBER
+		),
 		dateTime = dateTime,
 		label = getStringOrNull(Database.SCANS_NAME),
 		pinned = getIntOrDefault(Database.SCANS_PINNED, 0) != 0
@@ -95,8 +107,11 @@ private fun Cursor.toImportedScan(): Scan? {
 }
 
 // Keeps NULL and "" apart so a database import restores rows exactly.
-private fun Cursor.getStringOrNull(name: String): String? {
-	val idx = getColumnIndex(name)
+private fun Cursor.getStringOrNull(name: String, legacyName: String? = null): String? {
+	var idx = getColumnIndex(name)
+	if (idx < 0 && legacyName != null) {
+		idx = getColumnIndex(legacyName)
+	}
 	return if (idx < 0 || isNull(idx)) null else getString(idx)
 }
 
