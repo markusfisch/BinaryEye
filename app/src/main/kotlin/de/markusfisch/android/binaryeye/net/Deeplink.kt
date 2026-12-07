@@ -15,13 +15,13 @@ fun isScanDeeplink(text: String) = listOf(
 
 fun isContinuousScanDeeplink(text: String) =
 	isScanDeeplink(text) &&
-		text.toUri().getQueryParameter("continuous") == "true"
+			text.toUri().getQueryParameter("continuous") == "true"
 
 fun isHttpCallback(url: String): Boolean = try {
 	val uri = java.net.URI(url)
 	(uri.scheme == "https" || uri.scheme == "http") &&
-		!uri.host.isNullOrEmpty() && uri.rawUserInfo == null &&
-		uri.rawFragment == null && (uri.port == -1 || uri.port in 1..65535)
+			!uri.host.isNullOrEmpty() && uri.rawUserInfo == null &&
+			uri.rawFragment == null && (uri.port == -1 || uri.port in 1..65535)
 } catch (_: java.net.URISyntaxException) {
 	false
 }

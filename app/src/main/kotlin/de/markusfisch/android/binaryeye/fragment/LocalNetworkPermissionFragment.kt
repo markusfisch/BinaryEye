@@ -26,7 +26,7 @@ fun FragmentActivity.withLocalNetworkPermission(callback: (Boolean) -> Unit) {
 		return
 	}
 	val fragment = manager.findFragmentByTag(LOCAL_NETWORK_PERMISSION_TAG)
-		as? LocalNetworkPermissionFragment ?: LocalNetworkPermissionFragment().also {
+			as? LocalNetworkPermissionFragment ?: LocalNetworkPermissionFragment().also {
 		manager.beginTransaction().add(it, LOCAL_NETWORK_PERMISSION_TAG).commitNow()
 	}
 	fragment.request(callback)

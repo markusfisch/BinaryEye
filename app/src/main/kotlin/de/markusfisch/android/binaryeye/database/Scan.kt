@@ -110,7 +110,7 @@ internal class ScanContent(
 
 	fun matches(text: String, format: String, raw: ByteArray?): Boolean =
 		this.text == text && this.format == format &&
-			(text.isNotEmpty() || this.raw.contentEquals(raw))
+				(text.isNotEmpty() || this.raw.contentEquals(raw))
 }
 
 fun Result.toScan(): Scan {

@@ -14,6 +14,7 @@ data class Gs1Medication(
 /** Parses plain or human-readable GS1 data in medicine Data Matrix codes. */
 object Gs1MedicationParser {
 	private val element = Regex("\\(([0-9]{2,4})\\)")
+
 	// GS1 AI encodable character set 82, with at most 20 characters.
 	private val variableValue = Regex("[!\"%-?A-Z_a-z]{1,20}")
 	private const val GROUP_SEPARATOR = '\u001d'
@@ -131,9 +132,9 @@ object Gs1MedicationParser {
 		currentYear: Int
 	): Gs1Medication? {
 		if (elements.any { (ai, value) ->
-			(ai == "10" || ai == "21" || ai in nationalReimbursementAis) &&
-				!variableValue.matches(value)
-		}) {
+				(ai == "10" || ai == "21" || ai in nationalReimbursementAis) &&
+						!variableValue.matches(value)
+			}) {
 			return null
 		}
 		val gtin = elements["01"]?.takeIf(::isValidGtin)

@@ -449,7 +449,7 @@ class Preferences {
 		val bluetoothHost: String? = settings.optString(SEND_SCAN_BLUETOOTH_HOST)
 			.takeIf {
 				settings.optBoolean(SEND_SCAN_BLUETOOTH) &&
-					BluetoothAdapter.checkBluetoothAddress(it)
+						BluetoothAdapter.checkBluetoothAddress(it)
 			}
 		val openWithUrl: String = settings.optString(OPEN_WITH_URL, "")
 		val defaultSearchUrl: String = settings.optString(DEFAULT_SEARCH_URL, "")
@@ -572,7 +572,10 @@ class Preferences {
 				putBoolean(ADD_QUIET_ZONE, json)
 				putBoolean(BRIGHTEN_SCREEN, json)
 				putFloat(PREVIEW_SCALE, json)
-				putString(AUTOMATED_ACTIONS, toJsonArray(profile.actions.map { it.copy(enabled = false) }))
+				putString(
+					AUTOMATED_ACTIONS,
+					toJsonArray(profile.actions.map { it.copy(enabled = false) })
+				)
 			}
 		} catch (_: Exception) {
 			return false

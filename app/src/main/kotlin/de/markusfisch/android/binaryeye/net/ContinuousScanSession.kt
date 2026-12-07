@@ -41,12 +41,14 @@ class ContinuousScanSession : ViewModel() {
 			ScanContent(it, savedState.getString("lastFormat"), savedState.getByteArray("lastRaw"))
 		}
 		payload = savedState?.getString("payload")
-		setState(when {
-			url == null -> State.READY
-			payload != null -> State.FAILED
-			savedState?.getBoolean("approved") == true -> State.READY
-			else -> State.APPROVAL
-		})
+		setState(
+			when {
+				url == null -> State.READY
+				payload != null -> State.FAILED
+				savedState?.getBoolean("approved") == true -> State.READY
+				else -> State.APPROVAL
+			}
+		)
 	}
 
 	fun approve() {

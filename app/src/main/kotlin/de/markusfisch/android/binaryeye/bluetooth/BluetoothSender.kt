@@ -25,9 +25,9 @@ fun Scan.sendBluetoothAsync(
 				close()
 			}
 			val connected = connectedHost == host ||
-				connect(host) || connect(host)
+					connect(host) || connect(host)
 			connected to (connected && (send(text) ||
-				(connect(host) && send(text))))
+					(connect(host) && send(text))))
 		}
 		withContext(Dispatchers.Main) {
 			callback(connected, sent)

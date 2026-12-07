@@ -127,6 +127,7 @@ class PickActivity : AppCompatActivity() {
 			Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(
 				intent, Intent.EXTRA_STREAM, Uri::class.java
 			)
+
 			Intent.ACTION_VIEW -> intent.data
 			else -> null
 		}

@@ -68,8 +68,8 @@ import de.markusfisch.android.binaryeye.graphics.setFrameToView
 import de.markusfisch.android.binaryeye.kdeconnect.sendToKdeConnect
 import de.markusfisch.android.binaryeye.media.releaseToneGenerators
 import de.markusfisch.android.binaryeye.net.ContinuousScanSession
-import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.net.isContinuousScanDeeplink
+import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.net.isScanDeeplink
 import de.markusfisch.android.binaryeye.net.sendAsync
 import de.markusfisch.android.binaryeye.net.urlEncode
@@ -132,6 +132,7 @@ class CameraActivity : AppCompatActivity() {
 	private var callbackUrl: String? = null
 	private lateinit var callbackSession: ContinuousScanSession
 	private var callbackDialog: AlertDialog? = null
+
 	@Volatile
 	private var callbackDelay = false
 	private val continuousBack = object : OnBackPressedCallback(false) {
@@ -144,6 +145,7 @@ class CameraActivity : AppCompatActivity() {
 	private var bulkMode = prefs.bulkMode
 	private var restrictFormat: String? = null
 	private var searchTerm: Regex? = null
+
 	@Volatile
 	private var ignoreNext: ScanContent? = null
 	private var requestCameraPermission = true
@@ -403,11 +405,13 @@ class CameraActivity : AppCompatActivity() {
 			ContinuousScanSession.State.APPROVAL -> {
 				val valid = isHttpCallback(callbackUrl!!)
 				callbackDialog = MaterialAlertDialogBuilder(this)
-					.setTitle(if (valid) {
-						R.string.send_scan_active
-					} else {
-						R.string.background_request_failed
-					})
+					.setTitle(
+						if (valid) {
+							R.string.send_scan_active
+						} else {
+							R.string.background_request_failed
+						}
+					)
 					.setMessage(callbackUrl)
 					.setCancelable(false)
 					.setPositiveButton(android.R.string.ok) { _, _ ->
@@ -425,10 +429,12 @@ class CameraActivity : AppCompatActivity() {
 				errorFeedback()
 				callbackDialog = MaterialAlertDialogBuilder(this)
 					.setTitle(R.string.background_request_failed)
-					.setMessage(listOfNotNull(
-						callbackSession.lastText,
-						callbackSession.error
-					).joinToString("\n\n"))
+					.setMessage(
+						listOfNotNull(
+							callbackSession.lastText,
+							callbackSession.error
+						).joinToString("\n\n")
+					)
 					.setCancelable(false)
 					.setPositiveButton(R.string.send_again) { _, _ -> callbackSession.retry() }
 					.setNegativeButton(android.R.string.cancel) { _, _ -> finishContinuousScan() }
@@ -747,8 +753,8 @@ class CameraActivity : AppCompatActivity() {
 		startActivity(EncodeActivity.newIntent(this, text).apply {
 			addFlags(
 				Intent.FLAG_ACTIVITY_NO_HISTORY or
-					Intent.FLAG_ACTIVITY_CLEAR_TASK or
-					Intent.FLAG_ACTIVITY_NEW_TASK
+						Intent.FLAG_ACTIVITY_CLEAR_TASK or
+						Intent.FLAG_ACTIVITY_NEW_TASK
 			)
 		})
 		finish()

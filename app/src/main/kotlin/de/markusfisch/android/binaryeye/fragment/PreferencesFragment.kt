@@ -127,7 +127,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 				"de.markusfisch.android.binaryeye.activity.CameraIntentActivity"
 			)
 			isChecked = manager.getComponentEnabledSetting(component) ==
-				PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+					PackageManager.COMPONENT_ENABLED_STATE_ENABLED
 			onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, value ->
 				manager.setComponentEnabledSetting(
 					component,

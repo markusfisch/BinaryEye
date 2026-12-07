@@ -137,7 +137,7 @@ class ScansAdapter(
 				medication != null -> medication.gtin
 
 				text.isNullOrEmpty() ||
-					contentType == ParsedContentType.GS1_DATA ->
+						contentType == ParsedContentType.GS1_DATA ->
 					getContentPreview(
 						context,
 						text ?: "",
