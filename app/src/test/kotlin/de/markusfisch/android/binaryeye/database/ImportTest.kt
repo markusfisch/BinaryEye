@@ -92,6 +92,20 @@ class ImportTest {
 	}
 
 	@Test
+	fun preservesTextMatchingBinaryContentAsHex() {
+		val text = textScans.first().copy(text = "00ff")
+		val binary = text.copy(text = "", raw = byteArrayOf(0, -1))
+		db.importScans(listOf(text, binary))
+		val snapshot = snapshot()
+		db.removeScans()
+
+		val result = import(snapshot)
+
+		assertEquals(2, result?.imported)
+		assertEquals(0, result?.skipped)
+	}
+
+	@Test
 	fun skipsScansAlreadyInHistory() {
 		val binary = Scan(
 			text = "",

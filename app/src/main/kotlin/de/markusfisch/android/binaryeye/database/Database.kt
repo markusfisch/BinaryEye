@@ -227,15 +227,16 @@ class Database {
 	// Repeated scans within the list are kept only once, like
 	// importScans() does when it sees its own earlier inserts.
 	fun filterNewScans(scans: List<Scan>): List<Scan> {
-		val seen = HashSet<String>()
+		val seen = HashSet<List<String>>()
 		return scans.filter { seen.add(it.importKey()) && !hasScan(it) }
 	}
 
 	private fun Scan.importKey() = listOf(
 		dateTime,
 		format.name,
-		text.ifEmpty { raw?.toHexString() ?: "" }
-	).joinToString("\u0000")
+		text,
+		if (text.isEmpty()) raw?.toHexString().orEmpty() else ""
+	)
 
 	// Binary scans have no text, so they are compared by their bytes.
 	private fun hasScan(scan: Scan): Boolean {
