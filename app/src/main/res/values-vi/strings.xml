@@ -278,6 +278,10 @@
 	<string name="export_json">Tệp JSON</string>
 	<string name="export_database">Cơ sở dữ liệu SQLite</string>
 	<string name="saved_in_downloads">Lưu vào Downloads</string>
+	<string name="import_from_file">Nhập từ tệp</string>
+	<string name="import_result">Đã nhập: %1$d, đã bỏ qua: %2$d</string>
+	<string name="error_importing_file">Chỉ có thể nhập tệp xuất cơ sở dữ liệu</string>
+	<string name="import_confirm">Lượt quét sẽ nhập: %1$d\nĐã có trong lịch sử hoặc không đọc được: %2$d</string>
 	<string name="rotate_image_cw">Quay ảnh theo chiều kim đồng hồ</string>
 	<string name="toggle_free_rotation">Chuyển đổi quay tự do</string>
 	<string name="pick_file">Chọn một tập tin</string>

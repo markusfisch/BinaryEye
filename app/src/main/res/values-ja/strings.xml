@@ -278,6 +278,10 @@
 	<string name="export_json">JSONファイル</string>
 	<string name="export_database">SQLiteデータベース</string>
 	<string name="saved_in_downloads">ダウンロードフォルダに保存されました</string>
+	<string name="import_from_file">ファイルからインポート</string>
+	<string name="import_result">インポート: %1$d件、スキップ: %2$d件</string>
+	<string name="error_importing_file">インポートできるのはデータベースのエクスポートのみです</string>
+	<string name="import_confirm">インポートするスキャン: %1$d件\n履歴に既にあるか読み取れないもの: %2$d件</string>
 	<string name="rotate_image_cw">時計回りに回転</string>
 	<string name="toggle_free_rotation">自由回転を切り替える</string>
 	<string name="pick_file">ファイルを選択</string>

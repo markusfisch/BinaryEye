@@ -295,6 +295,10 @@
 	<string name="export_json">JSON file</string>
 	<string name="export_database">SQLite database</string>
 	<string name="saved_in_downloads">Saved in downloads</string>
+	<string name="import_from_file">Import from file</string>
+	<string name="import_result">Imported: %1$d, skipped: %2$d</string>
+	<string name="error_importing_file">Only database exports can be imported</string>
+	<string name="import_confirm">Scans to import: %1$d\nAlready in history or unreadable: %2$d</string>
 	<string name="rotate_image_cw">Rotate image clockwise</string>
 	<string name="toggle_free_rotation">Toggle free rotation</string>
 	<string name="pick_file">Pick a file</string>

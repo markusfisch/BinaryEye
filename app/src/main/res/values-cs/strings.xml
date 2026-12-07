@@ -288,6 +288,10 @@
 	<string name="export_json">soubor JSON</string>
 	<string name="export_database">SQLite databáze</string>
 	<string name="saved_in_downloads">Uloženo do složky Stahování</string>
+	<string name="import_from_file">Importovat ze souboru</string>
+	<string name="import_result">Importováno: %1$d, přeskočeno: %2$d</string>
+	<string name="error_importing_file">Importovat lze jen exporty databáze</string>
+	<string name="import_confirm">Skenů k importu: %1$d\nJiž v historii nebo nečitelné: %2$d</string>
 	<string name="rotate_image_cw">Otočit obrázek po směru hodinových ručiček</string>
 	<string name="toggle_free_rotation">Přepnout zámek natočení</string>
 	<string name="pick_file">Vybrat soubor</string>

@@ -280,6 +280,10 @@
 	<string name="export_json">JSON-fájl</string>
 	<string name="export_database">SQLite adatbázis</string>
 	<string name="saved_in_downloads">Elmentve a letöltésekbe</string>
+	<string name="import_from_file">Importálás fájlból</string>
+	<string name="import_result">Importálva: %1$d, kihagyva: %2$d</string>
+	<string name="error_importing_file">Csak adatbázis-exportok importálhatók</string>
+	<string name="import_confirm">Importálandó beolvasások: %1$d\nMár az előzményekben vagy olvashatatlan: %2$d</string>
 	<string name="rotate_image_cw">Kép forgatása jobbra</string>
 	<string name="toggle_free_rotation">Szabad forgatás váltása</string>
 	<string name="pick_file">Válasszon egy fájlt</string>

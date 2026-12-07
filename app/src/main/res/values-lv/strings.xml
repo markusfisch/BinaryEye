@@ -319,6 +319,10 @@
 	<string name="export_csv_comma">CSV fails ar komatiem</string>
 	<string name="export_csv_semicolon">CSV fails ar semikoliem</string>
 	<string name="saved_in_downloads">Saglabāts lejupielādēs</string>
+	<string name="import_from_file">Importēt no faila</string>
+	<string name="import_result">Importēti: %1$d, izlaisti: %2$d</string>
+	<string name="error_importing_file">Var importēt tikai datubāzes eksportus</string>
+	<string name="import_confirm">Importējamie skenējumi: %1$d\nJau vēsturē vai nenolasāmi: %2$d</string>
 	<string name="rotate_image_cw">Pagriezt attēlu pulksteņrādītāja virzienā</string>
 	<string name="toggle_free_rotation">Pārslēgt brīvu pagriešanu</string>
 	<string name="pick_file">Izvēlieties failu</string>

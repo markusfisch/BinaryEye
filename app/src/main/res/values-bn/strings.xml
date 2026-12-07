@@ -280,6 +280,10 @@
 	<string name="export_json">জেসন নথি</string>
 	<string name="export_database">এসকিউলাইট তথ্যভিত্তি</string>
 	<string name="saved_in_downloads">ডাউনলোডে সংরক্ষিত</string>
+	<string name="import_from_file">নথি থেকে আমদানি করো</string>
+	<string name="import_result">আমদানি করা হয়েছে: %1$d, বাদ দেওয়া হয়েছে: %2$d</string>
+	<string name="error_importing_file">শুধু ডেটাবেস রপ্তানি আমদানি করা যায়</string>
+	<string name="import_confirm">আমদানি করার স্ক্যান: %1$d\nইতিহাসে আগে থেকেই আছে বা পড়া যায় না: %2$d</string>
 	<string name="rotate_image_cw">ছবি ঘড়ির দিকে ঘুরাও</string>
 	<string name="toggle_free_rotation">মুক্ত ঘূর্ণন টগল করুন</string>
 	<string name="pick_file">একটি ফাইল চয়ন করুন</string>

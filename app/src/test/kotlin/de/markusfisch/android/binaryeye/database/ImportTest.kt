@@ -1,0 +1,236 @@
+package de.markusfisch.android.binaryeye.database
+
+import android.app.Application
+import android.database.sqlite.SQLiteDatabase
+import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
+class ImportTest {
+	@get:Rule
+	val files = TemporaryFolder()
+
+	private val context = RuntimeEnvironment.getApplication()
+	private lateinit var db: Database
+
+	private val textScans = listOf(
+		Scan(
+			text = "Line one\nLine \"two\", with; delimiters",
+			raw = null,
+			format = BarcodeFormat.QRCode,
+			errorCorrectionLevel = "M",
+			version = "4",
+			sequenceSize = 2,
+			sequenceIndex = 1,
+			sequenceId = "abc",
+			dateTime = "2026-01-02 03:04:05:006",
+			label = "Shopping, list",
+			pinned = true
+		),
+		Scan(
+			text = "=HYPERLINK(\"http://example.com\")",
+			raw = null,
+			format = BarcodeFormat.EAN13,
+			country = "DE",
+			addOn = "12",
+			price = "1.99",
+			issueNumber = "7",
+			dateTime = "2026-01-03 03:04:05:006"
+		)
+	)
+
+	@Before
+	fun setUp() {
+		db = Database().apply { open(context) }
+	}
+
+	@Test
+	fun roundTripsDatabaseWithBinaryContent() {
+		val binary = Scan(
+			text = "",
+			raw = byteArrayOf(0, -1, 16),
+			format = BarcodeFormat.DataMatrix,
+			dateTime = "2026-01-04 03:04:05:006"
+		)
+		db.importScans(textScans + binary)
+		val snapshot = snapshot()
+		db.removeScans()
+
+		val result = import(snapshot)
+
+		assertEquals(3, result?.imported)
+		assertEquals(0, result?.skipped)
+		assertEquals((textScans + binary).keys(), storedScans().keys())
+	}
+
+	@Test
+	fun skipsScansAlreadyInHistory() {
+		val binary = Scan(
+			text = "",
+			raw = byteArrayOf(0, -1),
+			format = BarcodeFormat.Aztec,
+			dateTime = "2026-01-05 03:04:05:006"
+		)
+		db.importScans(textScans + binary)
+		val snapshot = snapshot()
+		db.removeScans()
+		db.importScans(textScans.take(1) + binary)
+
+		val result = import(snapshot)
+
+		assertEquals(1, result?.imported)
+		assertEquals(2, result?.skipped)
+		assertEquals((textScans + binary).keys(), storedScans().keys())
+	}
+
+	@Test
+	fun importsOldDatabaseSchema() {
+		val result = import(
+			oldDatabase("('2020-01-01 00:00:00:000', 'old', 'QR_CODE')")
+		)
+
+		assertEquals(1, result?.imported)
+		val scan = storedScans().single()
+		assertEquals("old", scan.text)
+		assertEquals(BarcodeFormat.QRCode, scan.format)
+		assertEquals(-1, scan.sequenceSize)
+	}
+
+	@Test
+	fun skipsInvalidRows() {
+		val result = import(
+			oldDatabase(
+				"('2026-01-01 00:00:00:000', 'ok', 'QR_CODE')",
+				"('2026-01-01 00:00:00:000', 'bad', 'NOPE')",
+				"('2026-01-01 00:00:00:000', '', 'QR_CODE')",
+				"('', 'no date', 'QR_CODE')"
+			)
+		)
+
+		assertEquals(1, result?.imported)
+		assertEquals(3, result?.skipped)
+	}
+
+	@Test
+	fun rejectsOtherFiles() {
+		db.importScans(textScans)
+		val csv = db.getScansDetailed().use { it.exportCsv(",") }
+		val noScans = files.newFile("other.db")
+		SQLiteDatabase.openOrCreateDatabase(noScans, null).use {
+			it.execSQL("CREATE TABLE notes (text TEXT)")
+		}
+		val otherFiles = listOf(
+			ByteArray(0),
+			"just some text".toByteArray(),
+			csv.toByteArray(),
+			"SQLite format 3\u0000 but not really a database".toByteArray(),
+			noScans.readBytes()
+		)
+		for (bytes in otherFiles) {
+			assertNull(String(bytes), import(bytes))
+		}
+		assertEquals(2, storedScans().size)
+	}
+
+	@Test
+	fun previewWritesNothing() {
+		db.importScans(textScans)
+		val snapshot = snapshot()
+		db.removeScans()
+
+		val preview = preview(snapshot)
+
+		assertEquals(2, preview?.scans?.size)
+		assertEquals(0, preview?.skipped)
+		assertEquals(0, storedScans().size)
+	}
+
+	@Test
+	fun previewCountsRepeatedRowsOnce() {
+		val row = "('2026-01-01 00:00:00:000', 'twice', 'QR_CODE')"
+		val twice = oldDatabase(row, row)
+
+		val preview = preview(twice)
+		val result = import(twice)
+
+		assertEquals(1, preview?.scans?.size)
+		assertEquals(1, preview?.skipped)
+		assertEquals(1, result?.imported)
+		assertEquals(1, result?.skipped)
+	}
+
+	private fun snapshot(): ByteArray {
+		val file = files.newFile()
+		copyDatabaseSnapshot(
+			context.getDatabasePath(Database.FILE_NAME).path,
+			file
+		)
+		return file.readBytes()
+	}
+
+	// A database from before most columns were added.
+	private fun oldDatabase(vararg rows: String): ByteArray {
+		val file = File(files.root, "old-${System.nanoTime()}.db")
+		SQLiteDatabase.openOrCreateDatabase(file, null).use {
+			it.execSQL(
+				"""CREATE TABLE scans (
+					_id INTEGER PRIMARY KEY AUTOINCREMENT,
+					_datetime DATETIME NOT NULL,
+					content TEXT NOT NULL,
+					format TEXT NOT NULL)"""
+			)
+			for (row in rows) {
+				it.execSQL(
+					"INSERT INTO scans (_datetime, content, format) VALUES $row"
+				)
+			}
+		}
+		return file.readBytes()
+	}
+
+	private class Outcome(val imported: Int, val skipped: Int)
+
+	private fun preview(bytes: ByteArray) = db.previewImport(
+		bytes.inputStream(),
+		files.root
+	)
+
+	// What the history screen does after the user confirms.
+	private fun import(bytes: ByteArray): Outcome? = preview(bytes)?.let {
+		val imported = db.importScans(it.scans)
+		Outcome(imported, it.skipped + it.scans.size - imported)
+	}
+
+	private fun storedScans(): List<Scan> = db.getScansDetailed().use {
+		val scans = mutableListOf<Scan>()
+		while (it.moveToNext()) {
+			db.getScan(it.getLong(Database.SCANS_ID))?.let { scan ->
+				scans.add(scan)
+			}
+		}
+		scans
+	}
+
+	// Everything an export keeps; ids and derived values differ.
+	// Database.getScan() reads NULL columns as "".
+	private fun List<Scan>.keys() = map {
+		listOf(
+			it.dateTime, it.text, it.raw?.toHexString(), it.format,
+			it.label.orEmpty(), it.pinned, it.errorCorrectionLevel.orEmpty(),
+			it.version.orEmpty(), it.sequenceSize, it.sequenceIndex,
+			it.sequenceId, it.country.orEmpty(), it.addOn.orEmpty(),
+			it.price.orEmpty(), it.issueNumber.orEmpty()
+		)
+	}.sortedBy { it[0] as String }
+}

@@ -280,6 +280,10 @@
 	<string name="export_json">JSON fil</string>
 	<string name="export_database">SQLite-database</string>
 	<string name="saved_in_downloads">Gemt i downloads</string>
+	<string name="import_from_file">Importer fra fil</string>
+	<string name="import_result">Importeret: %1$d, sprunget over: %2$d</string>
+	<string name="error_importing_file">Kun databaseeksporter kan importeres</string>
+	<string name="import_confirm">Scanninger der importeres: %1$d\nAllerede i historikken eller ulæselige: %2$d</string>
 	<string name="rotate_image_cw">Roter billedet med uret</string>
 	<string name="toggle_free_rotation">Slå fri rotation til/fra</string>
 	<string name="pick_file">Vælg en fil</string>
