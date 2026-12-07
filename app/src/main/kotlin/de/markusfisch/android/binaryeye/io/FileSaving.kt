@@ -8,6 +8,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.widget.EditText
 import androidx.annotation.MainThread
+import androidx.annotation.RequiresApi
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.alertDialog
 import java.io.File
@@ -51,34 +52,70 @@ fun Context.writeExternalFile(
 	mimeType: String,
 	write: (outputStream: OutputStream) -> Unit
 ): Boolean = try {
-	openExternalOutputStream(fileName, mimeType).use { write(it) }
+	if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+		writeLegacyDownload(fileName, write)
+	} else {
+		writeMediaStoreDownload(fileName, mimeType, write)
+	}
 	true
 } catch (_: IOException) {
 	false
+} catch (_: SecurityException) {
+	false
 }
 
-private fun Context.openExternalOutputStream(
+private fun writeLegacyDownload(
 	fileName: String,
-	mimeType: String
-): OutputStream = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+	write: (OutputStream) -> Unit
+) {
 	val file = File(
 		Environment.getExternalStoragePublicDirectory(
 			Environment.DIRECTORY_DOWNLOADS
 		),
 		fileName
 	)
-	if (file.exists()) {
+	if (!file.createNewFile()) {
 		throw IOException()
 	}
-	FileOutputStream(file)
-} else {
+	var complete = false
+	try {
+		FileOutputStream(file).use(write)
+		complete = true
+	} finally {
+		if (!complete) {
+			file.delete()
+		}
+	}
+}
+
+@RequiresApi(Build.VERSION_CODES.Q)
+private fun Context.writeMediaStoreDownload(
+	fileName: String,
+	mimeType: String,
+	write: (OutputStream) -> Unit
+) {
 	val resolver = contentResolver
 	val uri = resolver.insert(
 		MediaStore.Downloads.EXTERNAL_CONTENT_URI,
 		ContentValues().apply {
 			put(MediaStore.Downloads.DISPLAY_NAME, fileName)
 			put(MediaStore.Downloads.MIME_TYPE, mimeType)
+			put(MediaStore.Downloads.IS_PENDING, 1)
 		}
 	) ?: throw IOException()
-	resolver.openOutputStream(uri) ?: throw IOException()
+	var published = false
+	try {
+		val stream = resolver.openOutputStream(uri) ?: throw IOException()
+		stream.use(write)
+		published = resolver.update(uri, ContentValues().apply {
+			put(MediaStore.Downloads.IS_PENDING, 0)
+		}, null, null) > 0
+		if (!published) {
+			throw IOException()
+		}
+	} finally {
+		if (!published) {
+			resolver.delete(uri, null, null)
+		}
+	}
 }
