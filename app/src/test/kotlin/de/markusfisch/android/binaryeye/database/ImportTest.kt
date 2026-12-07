@@ -2,9 +2,11 @@ package de.markusfisch.android.binaryeye.database
 
 import android.app.Application
 import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteException
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -53,6 +55,21 @@ class ImportTest {
 	@Before
 	fun setUp() {
 		db = Database().apply { open(context) }
+	}
+
+	@Test
+	fun rollsBackWhenAnInsertFails() {
+		val path = context.getDatabasePath(Database.FILE_NAME).path
+		SQLiteDatabase.openDatabase(path, null, SQLiteDatabase.OPEN_READWRITE).use {
+			it.execSQL(
+				"""CREATE TRIGGER reject_ean BEFORE INSERT ON scans
+					WHEN NEW.format = 'EAN13'
+					BEGIN SELECT RAISE(ABORT, 'Test insert failure'); END"""
+			)
+		}
+
+		assertThrows(SQLiteException::class.java) { db.importScans(textScans) }
+		assertEquals(0, storedScans().size)
 	}
 
 	@Test

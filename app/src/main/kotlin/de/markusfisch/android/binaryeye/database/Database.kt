@@ -219,7 +219,7 @@ class Database {
 	// Inserts all or nothing and skips scans that are already there.
 	fun importScans(scans: List<Scan>): Int = db.transaction {
 		scans.count {
-			!hasScan(it) && insert(SCANS, null, it.toContentValues()) > 0
+			!hasScan(it) && insertOrThrow(SCANS, null, it.toContentValues()) > 0
 		}
 	}
 
