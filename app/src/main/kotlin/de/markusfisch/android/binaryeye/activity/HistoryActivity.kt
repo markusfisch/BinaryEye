@@ -428,6 +428,7 @@ class HistoryActivity : AbstractBaseActivity() {
 	}
 
 	private fun askToExportToFile() {
+		val query = filter
 		scope.launch {
 			val ac = this@HistoryActivity
 			progressView.useVisibility {
@@ -456,8 +457,8 @@ class HistoryActivity : AbstractBaseActivity() {
 					)
 				} ?: return@useVisibility
 				val message = when (delimiter) {
-					"db" -> db.exportDatabase(name)
-					else -> db.getScansDetailed(filter).use {
+				"db" -> db.exportDatabase(name, query)
+				else -> db.getScansDetailed(query).use {
 						when (delimiter) {
 							"json" -> ac.exportJson(name, it)
 							else -> ac.exportCsv(name, it, delimiter)

@@ -5,7 +5,12 @@ import android.database.sqlite.SQLiteDatabase
 import de.markusfisch.android.binaryeye.database.Database.Companion.SCANS
 import java.io.File
 
-internal fun copyDatabaseSnapshot(sourcePath: String, destination: File) {
+internal fun copyDatabaseSnapshot(
+	sourcePath: String,
+	destination: File,
+	whereClause: String = "",
+	whereArguments: Array<out String> = emptyArray()
+) {
 	// An error in an attached database must never let Android delete the live history.
 	SQLiteDatabase.openDatabase(
 		destination.path,
@@ -22,7 +27,10 @@ internal fun copyDatabaseSnapshot(sourcePath: String, destination: File) {
 				arrayOf(SCANS)
 			)
 			snapshot.execSQL(schema)
-			snapshot.execSQL("INSERT INTO main.$SCANS SELECT * FROM source.$SCANS")
+			snapshot.execSQL(
+				"INSERT INTO main.$SCANS SELECT * FROM source.$SCANS $whereClause",
+				whereArguments
+			)
 			snapshot.execSQL("DELETE FROM main.sqlite_sequence WHERE name = ?", arrayOf(SCANS))
 			snapshot.execSQL(
 				"INSERT INTO main.sqlite_sequence SELECT * FROM source.sqlite_sequence WHERE name = ?",

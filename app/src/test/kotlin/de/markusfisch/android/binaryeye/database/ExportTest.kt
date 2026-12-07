@@ -20,6 +20,24 @@ class ExportTest {
 	val files = TemporaryFolder()
 
 	@Test
+	fun snapshotIncludesOnlyMatchingRows() {
+		val source = files.newFile("history.db")
+		val snapshot = files.newFile("snapshot.db")
+		SQLiteDatabase.openOrCreateDatabase(source, null).use { db ->
+			db.execSQL("CREATE TABLE scans (_id INTEGER PRIMARY KEY AUTOINCREMENT, content TEXT)")
+			db.execSQL("INSERT INTO scans (content) VALUES ('keep'), ('omit')")
+			copyDatabaseSnapshot(db.path, snapshot, "WHERE content LIKE ?", arrayOf("%keep%"))
+		}
+		SQLiteDatabase.openDatabase(snapshot.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+			db.rawQuery("SELECT content FROM scans", null).use {
+				assertEquals(1, it.count)
+				assertTrue(it.moveToFirst())
+				assertEquals("keep", it.getString(0))
+			}
+		}
+	}
+
+	@Test
 	fun snapshotIncludesCommittedWalFrames() {
 		val source = files.newFile("history.db")
 		val snapshot = files.newFile("snapshot.db")

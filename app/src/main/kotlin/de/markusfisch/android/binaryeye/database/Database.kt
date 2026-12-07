@@ -29,10 +29,12 @@ class Database {
 		fillMissingContentTypes()
 	}
 
-	fun exportDatabase(fileName: String): Boolean = try {
+	fun exportDatabase(fileName: String, query: String?): Boolean = try {
 		val snapshot = File.createTempFile("history-export-", ".db", context.cacheDir)
 		try {
-			copyDatabaseSnapshot(db.path, snapshot)
+			copyDatabaseSnapshot(
+				db.path, snapshot, getWhereClause(query), getWhereArguments(query).orEmpty()
+			)
 			context.writeExternalFile(fileName, "application/vnd.sqlite3") { output ->
 				snapshot.inputStream().use { it.copyTo(output) }
 			}
