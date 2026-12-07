@@ -35,7 +35,8 @@ import de.markusfisch.android.binaryeye.content.shareText
 import de.markusfisch.android.binaryeye.database.Database
 import de.markusfisch.android.binaryeye.database.exportCsv
 import de.markusfisch.android.binaryeye.database.exportJson
-import de.markusfisch.android.binaryeye.database.previewImport
+import de.markusfisch.android.binaryeye.database.HistoryImport
+import de.markusfisch.android.binaryeye.database.copyHistoryImport
 import de.markusfisch.android.binaryeye.io.askForFileName
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.view.lockStatusBarColor
@@ -476,65 +477,76 @@ class HistoryActivity : AbstractBaseActivity() {
 		scope.launch {
 			val ac = this@HistoryActivity
 			progressView.useVisibility {
-				val preview = try {
-					ac.contentResolver.openInputStream(uri)?.use {
-						db.previewImport(it, ac.cacheDir)
+				val source = try {
+					ac.contentResolver.openInputStream(uri)?.let {
+						copyHistoryImport(it, ac.cacheDir)
 					}
 				} catch (_: IOException) {
 					null
 				} catch (_: SecurityException) {
 					null
 				}
-				if (preview == null) {
+				if (source == null) {
 					withContext(Dispatchers.Main) {
 						ac.toast(R.string.error_importing_file)
 					}
 					return@useVisibility
 				}
-				// Nothing to confirm if every row would be skipped.
-				if (preview.scans.isNotEmpty() &&
-					alertDialog<Boolean>(ac) { resume ->
-						setTitle(R.string.import_from_file)
-						setMessage(
-							ac.getString(
-								R.string.import_confirm,
-								preview.scans.size,
-								preview.skipped
-							)
-						)
-						setPositiveButton(android.R.string.ok) { _, _ ->
-							resume(true)
-						}
-						setNegativeButton(android.R.string.cancel) { _, _ ->
-							resume(false)
-						}
-					} != true
-				) {
-					return@useVisibility
+				source.use { importHistory(it) }
+			}
+		}
+	}
+
+	private suspend fun importHistory(source: HistoryImport) {
+		val preview = source.preview(db)
+		if (preview == null) {
+			withContext(Dispatchers.Main) {
+				toast(R.string.error_importing_file)
+			}
+			return
+		}
+		// Nothing to confirm if every row would be skipped.
+		if (preview.count > 0 &&
+			alertDialog<Boolean>(this) { resume ->
+				setTitle(R.string.import_from_file)
+				setMessage(
+					getString(
+						R.string.import_confirm,
+						preview.count,
+						preview.skipped
+					)
+				)
+				setPositiveButton(android.R.string.ok) { _, _ ->
+					resume(true)
 				}
-				val imported = try {
-					db.importScans(preview.scans)
-				} catch (_: SQLiteException) {
-					null
+				setNegativeButton(android.R.string.cancel) { _, _ ->
+					resume(false)
 				}
-				withContext(Dispatchers.Main) {
-					if (imported == null) {
-						// The file was fine, writing the history failed.
-						ac.toast(R.string.error_saving_file)
-					} else {
-						// Scans added since the preview are skipped too.
-						val skipped = preview.skipped +
-								preview.scans.size - imported
-						ac.toast(
-							ac.getString(
-								R.string.import_result,
-								imported,
-								skipped
-							)
-						)
-						updateAndClearFilter()
-					}
-				}
+			} != true
+		) {
+			return
+		}
+		val imported = try {
+			if (preview.count == 0) 0 else source.import(db, preview)
+		} catch (_: SQLiteException) {
+			null
+		}
+		withContext(Dispatchers.Main) {
+			if (imported == null) {
+				// The file was fine, writing the history failed.
+				toast(R.string.error_saving_file)
+			} else {
+				// Scans added since the preview are skipped too.
+				val skipped = preview.skipped +
+						preview.count - imported
+				toast(
+					getString(
+						R.string.import_result,
+						imported,
+						skipped
+					)
+				)
+				updateAndClearFilter()
 			}
 		}
 	}

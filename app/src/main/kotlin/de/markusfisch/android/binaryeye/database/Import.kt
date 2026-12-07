@@ -5,60 +5,82 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
+import java.io.Closeable
 import java.io.DataInputStream
 import java.io.File
-import java.io.IOException
 import java.io.InputStream
+import java.util.BitSet
 
-// Scans that are not in the history yet, and how many rows were left out
-// because they are already there or cannot be read.
-class ImportPreview(val scans: List<Scan>, val skipped: Int)
-
-// Reads a database file written by the history export.
-// Writes nothing; pass the scans to importScans() to save them.
-fun Database.previewImport(
+internal fun copyHistoryImport(
 	inputStream: InputStream,
 	tempDir: File
-): ImportPreview? = try {
-	readScans(inputStream, tempDir)?.let { rows ->
-		val newScans = filterNewScans(rows.filterNotNull())
-		ImportPreview(newScans, rows.size - newScans.size)
+): HistoryImport? {
+	var temporary: File? = null
+	var complete = false
+	try {
+		val source = inputStream.use { input ->
+			val header = ByteArray(SQLITE_HEADER.size)
+			DataInputStream(input).readFully(header)
+			if (!header.contentEquals(SQLITE_HEADER)) {
+				return null
+			}
+			val file = File.createTempFile("history-import-", ".db", tempDir)
+			temporary = file
+			file.outputStream().use {
+				it.write(header)
+				input.copyTo(it)
+			}
+			HistoryImport(file)
+		}
+		complete = true
+		return source
+	} finally {
+		if (!complete) {
+			temporary?.let(SQLiteDatabase::deleteDatabase)
+		}
 	}
-} catch (_: IOException) {
-	null
-} catch (_: SQLiteException) {
-	null
 }
 
-// Returns one entry per row, null for rows that cannot be read.
-private fun readScans(inputStream: InputStream, tempDir: File): List<Scan?>? {
-	val header = ByteArray(SQLITE_HEADER.size)
-	DataInputStream(inputStream).readFully(header)
-	if (!header.contentEquals(SQLITE_HEADER)) {
-		return null
+internal class HistoryImport(private val file: File) : Closeable {
+	class Preview(internal val rows: BitSet, val skipped: Int) {
+		val count: Int = rows.cardinality()
 	}
-	val file = File.createTempFile("history-import-", ".db", tempDir)
-	try {
-		file.outputStream().use {
-			it.write(header)
-			inputStream.copyTo(it)
-		}
+
+	fun preview(target: Database): Preview? = try {
+		readRows { target.previewImport(it) }
+	} catch (_: SQLiteException) {
+		null
+	}
+
+	fun import(target: Database, preview: Preview): Int = readRows { rows ->
+		target.importScans(
+			rows.filterIndexed { index, _ -> preview.rows[index] }
+				.filterNotNull().asIterable()
+		)
+	}
+
+	override fun close() {
+		SQLiteDatabase.deleteDatabase(file)
+	}
+
+	private fun <T> readRows(block: (Sequence<Scan?>) -> T): T =
 		SQLiteDatabase.openDatabase(
 			file.path,
 			null,
 			SQLiteDatabase.OPEN_READONLY
 		).use { source ->
-			source.rawQuery("SELECT * FROM ${Database.SCANS}", null).use {
-				val rows = mutableListOf<Scan?>()
-				while (it.moveToNext()) {
-					rows.add(it.toImportedScan())
-				}
-				return rows
+			// Both passes use the same order on the private, read-only snapshot.
+			source.rawQuery(
+				"SELECT * FROM ${Database.SCANS} ORDER BY ${Database.SCANS_DATETIME}, rowid",
+				null
+			).use { cursor ->
+				block(sequence {
+					while (cursor.moveToNext()) {
+						yield(cursor.toImportedScan())
+					}
+				})
 			}
 		}
-	} finally {
-		SQLiteDatabase.deleteDatabase(file)
-	}
 }
 
 // Columns missing from older database versions fall back to defaults.

@@ -16,6 +16,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
@@ -213,7 +214,7 @@ class ImportTest {
 
 		val preview = preview(snapshot)
 
-		assertEquals(2, preview?.scans?.size)
+		assertEquals(2, preview?.count)
 		assertEquals(0, preview?.skipped)
 		assertEquals(0, storedScans().size)
 	}
@@ -226,7 +227,7 @@ class ImportTest {
 		val preview = preview(twice)
 		val result = import(twice)
 
-		assertEquals(1, preview?.scans?.size)
+		assertEquals(1, preview?.count)
 		assertEquals(1, preview?.skipped)
 		assertEquals(1, result?.imported)
 		assertEquals(1, result?.skipped)
@@ -263,15 +264,19 @@ class ImportTest {
 
 	private class Outcome(val imported: Int, val skipped: Int)
 
-	private fun preview(bytes: ByteArray) = db.previewImport(
-		bytes.inputStream(),
-		files.root
-	)
+	private fun preview(bytes: ByteArray) = openImport(bytes)?.use { it.preview(db) }
 
 	// What the history screen does after the user confirms.
-	private fun import(bytes: ByteArray): Outcome? = preview(bytes)?.let {
-		val imported = db.importScans(it.scans)
-		Outcome(imported, it.skipped + it.scans.size - imported)
+	private fun import(bytes: ByteArray): Outcome? = openImport(bytes)?.use {
+		val preview = it.preview(db) ?: return null
+		val imported = it.import(db, preview)
+		Outcome(imported, preview.skipped + preview.count - imported)
+	}
+
+	private fun openImport(bytes: ByteArray): HistoryImport? = try {
+		copyHistoryImport(bytes.inputStream(), files.root)
+	} catch (_: IOException) {
+		null
 	}
 
 	private fun storedScans(): List<Scan> = db.getScansDetailed().use {

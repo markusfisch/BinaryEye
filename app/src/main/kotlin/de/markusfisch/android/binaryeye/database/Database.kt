@@ -18,6 +18,7 @@ import de.markusfisch.android.binaryeye.zxingcpp.oldToNewFormatNames
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import java.io.File
 import java.io.IOException
+import java.util.BitSet
 
 class Database {
 	private lateinit var db: SQLiteDatabase
@@ -219,18 +220,30 @@ class Database {
 	}
 
 	// Inserts all or nothing and skips scans that are already there.
-	fun importScans(scans: List<Scan>): Int = db.transaction {
+	fun importScans(scans: Iterable<Scan>): Int = db.transaction {
 		scans.count {
 			!hasScan(it) && insertOrThrow(SCANS, null, it.toContentValues()) > 0
 		}
 	}
 
-	// Returns the scans importScans() would insert, without writing.
-	// Repeated scans within the list are kept only once, like
-	// importScans() does when it sees its own earlier inserts.
-	fun filterNewScans(scans: List<Scan>): List<Scan> {
+	// Input is ordered by timestamp, so only one timestamp's keys are needed.
+	internal fun previewImport(scans: Sequence<Scan?>): HistoryImport.Preview {
+		val rows = BitSet()
 		val seen = HashSet<List<String>>()
-		return scans.filter { seen.add(it.importKey()) && !hasScan(it) }
+		var dateTime: String? = null
+		var skipped = 0
+		scans.forEachIndexed { index, scan ->
+			if (scan != null && dateTime != scan.dateTime) {
+				dateTime = scan.dateTime
+				seen.clear()
+			}
+			if (scan != null && seen.add(scan.importKey()) && !hasScan(scan)) {
+				rows.set(index)
+			} else {
+				skipped++
+			}
+		}
+		return HistoryImport.Preview(rows, skipped)
 	}
 
 	private fun Scan.importKey() = listOf(
@@ -417,9 +430,10 @@ class Database {
 	).type
 
 	private class OpenHelper(context: Context) :
-		SQLiteOpenHelper(context, FILE_NAME, null, 11) {
+		SQLiteOpenHelper(context, FILE_NAME, null, 12) {
 		override fun onCreate(db: SQLiteDatabase) {
 			db.createScans()
+			db.createScanDateIndex()
 		}
 
 		override fun onUpgrade(
@@ -456,6 +470,9 @@ class Database {
 			}
 			if (oldVersion < 11) {
 				db.addContentTypeColumn()
+			}
+			if (oldVersion < 12) {
+				db.createScanDateIndex()
 			}
 		}
 	}
@@ -524,6 +541,10 @@ class Database {
 
 		private fun SQLiteDatabase.addRawColumn() {
 			execSQL("ALTER TABLE $SCANS ADD COLUMN $SCANS_RAW BLOB".trimMargin())
+		}
+
+		private fun SQLiteDatabase.createScanDateIndex() {
+			execSQL("CREATE INDEX scans_datetime ON $SCANS ($SCANS_DATETIME)")
 		}
 
 		private fun SQLiteDatabase.addMetaDataColumns() {
