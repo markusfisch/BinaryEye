@@ -41,10 +41,7 @@ object WifiConnector {
 		val inputMap = parseMap(input) ?: return null
 		val parsedData = SimpleDataAccessor.of(inputMap) ?: return null
 		return try {
-			if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
-				// WifiConfiguration is deprecated in Android Q but
-				// because it's only possible in R to query network
-				// suggestions, we still use the deprecated API on Q.
+			if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
 				@Suppress("DEPRECATION")
 				WifiConfiguration().apply(parsedData)
 			} else {
