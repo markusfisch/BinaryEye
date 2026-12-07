@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
+import java.io.DataInputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -19,13 +20,7 @@ fun Database.previewImport(
 	inputStream: InputStream,
 	tempDir: File
 ): ImportPreview? = try {
-	val bytes = inputStream.readBytes()
-	if (bytes.size < SQLITE_HEADER.size ||
-		!bytes.copyOf(SQLITE_HEADER.size).contentEquals(SQLITE_HEADER)
-	) {
-		null
-	} else {
-		val rows = readScans(bytes, tempDir)
+	readScans(inputStream, tempDir)?.let { rows ->
 		val newScans = filterNewScans(rows.filterNotNull())
 		ImportPreview(newScans, rows.size - newScans.size)
 	}
@@ -36,10 +31,18 @@ fun Database.previewImport(
 }
 
 // Returns one entry per row, null for rows that cannot be read.
-private fun readScans(bytes: ByteArray, tempDir: File): List<Scan?> {
+private fun readScans(inputStream: InputStream, tempDir: File): List<Scan?>? {
+	val header = ByteArray(SQLITE_HEADER.size)
+	DataInputStream(inputStream).readFully(header)
+	if (!header.contentEquals(SQLITE_HEADER)) {
+		return null
+	}
 	val file = File.createTempFile("history-import-", ".db", tempDir)
 	try {
-		file.writeBytes(bytes)
+		file.outputStream().use {
+			it.write(header)
+			inputStream.copyTo(it)
+		}
 		SQLiteDatabase.openDatabase(
 			file.path,
 			null,
