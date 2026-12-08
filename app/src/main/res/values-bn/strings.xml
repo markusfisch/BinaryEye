@@ -31,6 +31,8 @@
 	<string name="sequence_index">ক্রমিক সূচী</string>
 	<string name="sequence_id">ক্রম আইডি</string>
 	<string name="tracking_number">ট্র্যাকিং নম্বর</string>
+	<string name="read_sequence">ক্রম পড়া হচ্ছে, %2$d এর মধ্যে %1$d</string>
+	<string name="cancel_sequence">ক্রম বাতিল করুন</string>
 	<string name="gtin_issue_number">সমস্যা ক্রম</string>
 	<string name="gtin_country">তৈরির সম্ভাব্য দেশ</string>
 	<string name="gtin_price">প্রস্তসবিত দাম</string>

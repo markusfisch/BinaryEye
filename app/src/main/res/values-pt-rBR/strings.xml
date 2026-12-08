@@ -31,6 +31,8 @@
 	<string name="sequence_index">Índice da sequência</string>
 	<string name="sequence_id">ID da sequência</string>
 	<string name="tracking_number">Número de rastreamento</string>
+	<string name="read_sequence">Lendo sequência, %1$d de %2$d</string>
+	<string name="cancel_sequence">Cancelar sequência</string>
 	<string name="gtin_issue_number">Número do issue</string>
 	<string name="gtin_country">Possível país de fabricação</string>
 	<string name="gtin_price">Preço sugerido</string>

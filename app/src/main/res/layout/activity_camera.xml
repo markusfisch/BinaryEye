@@ -30,5 +30,12 @@
 			android:id="@+id/flash"
 			android:contentDescription="@string/toggle_flash"
 			android:src="@drawable/ic_action_flash"/>
+		<com.google.android.material.floatingactionbutton.FloatingActionButton
+			style="@style/FAB"
+			android:id="@+id/cancel_sequence"
+			android:layout_marginBottom="@dimen/fab_clearance"
+			android:contentDescription="@string/cancel_sequence"
+			android:src="@drawable/ic_action_remove"
+			android:visibility="gone"/>
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 </merge>

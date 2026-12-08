@@ -66,6 +66,8 @@
 	<string name="sequence_index">Indeks sekwencji</string>
 	<string name="sequence_id">Identyfikator sekwencji</string>
 	<string name="tracking_number">Numer śledzenia</string>
+	<string name="read_sequence">Odczyt sekwencji, %1$d z %2$d</string>
+	<string name="cancel_sequence">Anuluj sekwencję</string>
 	<string name="export_csv_comma">CSV z przecinkami</string>
 	<string name="export_csv_semicolon">CSV ze średnikami</string>
 	<string name="shortcut_encode">Stwórz kod kreskowy</string>

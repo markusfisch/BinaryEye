@@ -31,6 +31,8 @@
 	<string name="sequence_index">اندیکس دنباله</string>
 	<string name="sequence_id">شناسه دنباله</string>
 	<string name="tracking_number">شماره رهگیری</string>
+	<string name="read_sequence">خواندن دنباله، %1$d از %2$d</string>
+	<string name="cancel_sequence">لغو دنباله</string>
 	<string name="gtin_issue_number">شمارهٔ اشکال</string>
 	<string name="gtin_country">کشور احتمالی سازنده</string>
 	<string name="gtin_price">قیمت پیشنهادی</string>

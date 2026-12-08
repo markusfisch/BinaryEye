@@ -31,6 +31,8 @@
 	<string name="sequence_index">Sequenzindex</string>
 	<string name="sequence_id">Sequenz-ID</string>
 	<string name="tracking_number">Sendungsnummer</string>
+	<string name="read_sequence">Sequenz lesen, %1$d von %2$d</string>
+	<string name="cancel_sequence">Sequenz abbrechen</string>
 	<string name="gtin_issue_number">Ausgabe Nummer</string>
 	<string name="gtin_country">Mögliches Ursprungsland</string>
 	<string name="gtin_price">Preisvorschlag</string>

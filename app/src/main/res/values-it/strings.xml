@@ -39,6 +39,8 @@
 	<string name="sequence_index">Indice sequenza</string>
 	<string name="sequence_id">ID sequenza</string>
 	<string name="tracking_number">Numero tracciamento</string>
+	<string name="read_sequence">Lettura sequenza, %1$d di %2$d</string>
+	<string name="cancel_sequence">Annulla sequenza</string>
 	<string name="gtin_issue_number">Numero edizione</string>
 	<string name="gtin_country">Probabile nazione fabbricazione</string>
 	<string name="gtin_price">Prezzo consigliato</string>

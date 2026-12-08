@@ -31,6 +31,8 @@
 	<string name="sequence_index">Sekvens indeks</string>
 	<string name="sequence_id">Sekvens ID</string>
 	<string name="tracking_number">Sporingsnummer</string>
+	<string name="read_sequence">Læser sekvens, %1$d af %2$d</string>
+	<string name="cancel_sequence">Annuller sekvens</string>
 	<string name="gtin_issue_number">Udstedelsesnummer</string>
 	<string name="gtin_country">Muligt fremstillingsland</string>
 	<string name="gtin_price">Vejledende pris</string>

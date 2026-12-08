@@ -31,6 +31,8 @@
 	<string name="sequence_index">Volgorde index</string>
 	<string name="sequence_id">Sequentie-ID</string>
 	<string name="tracking_number">Trackingnummer</string>
+	<string name="read_sequence">Reeks lezen, %1$d van %2$d</string>
+	<string name="cancel_sequence">Reeks annuleren</string>
 	<string name="gtin_issue_number">Uitgiftenummer</string>
 	<string name="gtin_country">Mogelijk land van fabricage</string>
 	<string name="gtin_price">Adviesprijs</string>

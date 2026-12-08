@@ -33,6 +33,8 @@
 	<string name="sequence_index">Index sekvence</string>
 	<string name="sequence_id">ID sekvence</string>
 	<string name="tracking_number">Sledovací číslo</string>
+	<string name="read_sequence">Čtení sekvence, %1$d z %2$d</string>
+	<string name="cancel_sequence">Zrušit sekvenci</string>
 	<string name="gtin_issue_number">Číslo edice</string>
 	<string name="gtin_country">Možná země původu</string>
 	<string name="gtin_price">Doporučená cena</string>

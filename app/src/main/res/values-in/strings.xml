@@ -30,6 +30,8 @@
 	<string name="sequence_index">Indeks sekuens</string>
 	<string name="sequence_id">ID Sekuens</string>
 	<string name="tracking_number">Nomor pelacakan</string>
+	<string name="read_sequence">Membaca urutan, %1$d dari %2$d</string>
+	<string name="cancel_sequence">Batalkan urutan</string>
 	<string name="gtin_issue_number">Nomor pindaian</string>
 	<string name="gtin_country">Kemungkinan negara pembuat</string>
 	<string name="gtin_price">Harga yang disarankan</string>

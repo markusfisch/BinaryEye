@@ -30,6 +30,8 @@
 	<string name="sequence_index">序列索引</string>
 	<string name="sequence_id">序列 ID</string>
 	<string name="tracking_number">追踪号码</string>
+	<string name="read_sequence">正在读取序列，第 %1$d 个，共 %2$d 个</string>
+	<string name="cancel_sequence">取消序列</string>
 	<string name="gtin_issue_number">发行编号</string>
 	<string name="gtin_country">可能产地</string>
 	<string name="gtin_price">建议价格</string>
