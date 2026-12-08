@@ -392,8 +392,19 @@ class EncodeActivity : AbstractBaseActivity() {
 		}
 		val uri = data.toUri()
 		return Bundle().apply {
-			uri.getQueryParameter("content")?.let {
-				putString(CONTENT_TEXT, it)
+			val raw = uri.getQueryParameter("raw")
+			if (raw != null) {
+				val bytes = try {
+					raw.hexToByteArray()
+				} catch (_: IllegalArgumentException) {
+					toast(R.string.error_encoding_barcode)
+					return null
+				}
+				putByteArray(CONTENT_RAW, bytes)
+			} else {
+				uri.getQueryParameter("content")?.let {
+					putString(CONTENT_TEXT, it)
+				}
 			}
 			uri.getQueryParameter("format")?.let {
 				putString(FORMAT, it)

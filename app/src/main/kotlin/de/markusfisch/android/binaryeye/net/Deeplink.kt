@@ -32,13 +32,19 @@ fun isEncodeDeeplink(text: String) = listOf(
 	"https://$HOSTNAME/$ENCODE_PATH"
 ).any { text.startsWith(it) }
 
-fun createEncodeDeeplink(format: String, content: String): String {
+fun createEncodeDeeplink(format: String, content: String): String =
+	createEncodeDeeplink(format, "content", content)
+
+fun createEncodeDeeplink(format: String, content: ByteArray): String =
+	createEncodeDeeplink(format, "raw", content.toHexString())
+
+private fun createEncodeDeeplink(format: String, parameter: String, content: String): String {
 	return Uri.Builder()
 		.scheme("https")
 		.authority(HOSTNAME)
 		.appendPath(ENCODE_PATH)
 		.appendQueryParameter("format", format)
-		.appendQueryParameter("content", content)
+		.appendQueryParameter(parameter, content)
 		.build()
 		.toString()
 }

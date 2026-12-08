@@ -247,10 +247,10 @@ class BarcodeActivity : AbstractBaseActivity() {
 		toast(R.string.copied_to_clipboard)
 	}
 
-	private fun deeplinkToCopy() = createEncodeDeeplink(
-		format = barcode.format.name,
-		content = barcode.textOrHex(),
-	)
+	private fun deeplinkToCopy() = when (val content = barcode.content) {
+		is ByteArray -> createEncodeDeeplink(barcode.format.name, content)
+		else -> createEncodeDeeplink(barcode.format.name, barcode.textOrHex())
+	}
 
 	private fun Context.pickFileType(
 		title: Int,

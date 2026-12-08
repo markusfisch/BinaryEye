@@ -638,10 +638,11 @@ class DecodeActivity : AbstractBaseActivity() {
 		content
 	}
 
-	private fun deeplinkToCopy() = createEncodeDeeplink(
-		format = format,
-		content = textOrHex(),
-	)
+	private fun deeplinkToCopy() = if (isBinary) {
+		createEncodeDeeplink(format, originalBytes)
+	} else {
+		createEncodeDeeplink(format, content)
+	}
 
 	private fun copyPasswordToClipboard() {
 		val ac = action
