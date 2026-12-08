@@ -235,6 +235,7 @@ enum class ContentTemplate(
 
 enum class WifiSecurity(val labelResId: Int, val type: String) {
 	WPA(R.string.wifi_security_wpa, "WPA"),
+	SAE(R.string.wifi_security_sae, "SAE"),
 	WEP(R.string.wifi_security_wep, "WEP"),
 	NONE(R.string.wifi_security_none, "nopass")
 }
@@ -315,6 +316,14 @@ private fun buildWifi(values: Map<String, String>): TemplateResult {
 	}
 	when (security) {
 		WifiSecurity.WPA -> if (!password.isValidWpaPassphrase()) {
+			return invalid(KEY_PASSWORD)
+		}
+
+		// SAE has no raw hex keys.
+		WifiSecurity.SAE -> if (
+			password.length !in 8..63 ||
+			password.any { it.code !in 32..126 }
+		) {
 			return invalid(KEY_PASSWORD)
 		}
 

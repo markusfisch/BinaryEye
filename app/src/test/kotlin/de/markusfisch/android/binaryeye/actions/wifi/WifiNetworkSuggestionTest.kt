@@ -2,6 +2,7 @@ package de.markusfisch.android.binaryeye.actions.wifi
 
 import android.net.wifi.WifiNetworkSuggestion
 import android.os.Build
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -21,5 +22,14 @@ class WifiNetworkSuggestionTest {
 
 		assertTrue(hidden.build().isHiddenSsid)
 		assertFalse(visible.build().isHiddenSsid)
+	}
+
+	@Test
+	fun acceptsSaeAsWpa3() {
+		for (type in listOf("SAE", "WPA3")) {
+			val suggestion = WifiConnector.parse("WIFI:S:example;T:$type;P:secret123;;")
+				as WifiNetworkSuggestion.Builder
+			assertEquals("secret123", suggestion.build().passphrase)
+		}
 	}
 }

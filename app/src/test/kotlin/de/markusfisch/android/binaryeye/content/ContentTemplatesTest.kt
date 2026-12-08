@@ -42,8 +42,20 @@ class ContentTemplatesTest {
 			"WIFI:T:nopass;S:Cafe;;",
 			ContentTemplate.WIFI.content(
 				KEY_SSID to "Cafe",
-				KEY_SECURITY to "2",
+				KEY_SECURITY to WifiSecurity.NONE.ordinal.toString(),
 				KEY_PASSWORD to "ignored"
+			)
+		)
+	}
+
+	@Test
+	fun buildsWpa3WifiAsSae() {
+		assertEquals(
+			"WIFI:T:SAE;S:Net;P:secret123;;",
+			ContentTemplate.WIFI.content(
+				KEY_SSID to "Net",
+				KEY_SECURITY to WifiSecurity.SAE.ordinal.toString(),
+				KEY_PASSWORD to "secret123"
 			)
 		)
 	}

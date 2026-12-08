@@ -20,7 +20,9 @@ internal const val ADD_WIFI_NETWORK_REQUEST = 2
 
 /**
  * Normal:
- * WIFI:S:[network SSID];T:<WPA|WEP|nopass|>;P:[network password];H:<true|false|>;;
+ * WIFI:S:[network SSID];T:<WPA|SAE|WEP|nopass|>;P:[network password];H:<true|false|>;;
+ *
+ * SAE (as written by Android) and WPA3 both mean WPA3 Personal.
  *
  * WPA2 enterprise (EAP):
  * WIFI:S:[network SSID];T:WPA2-EAP;H:<true|false|nopass|>;E:[EAP method];PH2:[Phase 2 method];AI:[anonymous identity];I:[identity];P:[password];;
@@ -201,7 +203,7 @@ object WifiConnector {
 						})
 					}
 
-					"WPA3" -> {
+					"WPA3", "SAE" -> {
 						data.password?.let { setWpa3Passphrase(it) }
 					}
 
@@ -265,7 +267,9 @@ object WifiConnector {
 					allowedGroupCiphers.set(WifiConfiguration.GroupCipher.WEP104)
 				}
 
-				"WPA" -> {
+				// WifiConfiguration can't do SAE before Android Q, so try
+				// WPA2 in case the network runs in WPA3 transition mode.
+				"WPA", "WPA3", "SAE" -> {
 					passwordWithQuotes?.let {
 						preSharedKey = it
 					} ?: return null
