@@ -1,5 +1,7 @@
 package de.markusfisch.android.binaryeye.actions.wifi
 
+import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -10,7 +12,11 @@ import android.net.wifi.WifiNetworkSuggestion
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.RequiresApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.Locale
+
+internal const val ADD_WIFI_NETWORK_REQUEST = 2
 
 /**
  * Normal:
@@ -55,7 +61,8 @@ object WifiConnector {
 		}
 	}
 
-	fun addNetwork(context: Context, config: Any): Boolean {
+	// A null result means that the system dialog is still awaiting a decision.
+	suspend fun addNetwork(context: Context, config: Any): Boolean? {
 		if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_WIFI)) {
 			return false
 		}
@@ -63,8 +70,19 @@ object WifiConnector {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
 			config is WifiNetworkSuggestion.Builder
 		) {
-			context.suggestNetworkFromBuilder(config)
-			return true
+			val activity = context as? Activity ?: return false
+			return withContext(Dispatchers.Main) {
+				try {
+					activity.suggestNetworkFromBuilder(config)
+					null
+				} catch (_: ActivityNotFoundException) {
+					false
+				} catch (_: IllegalArgumentException) {
+					false
+				} catch (_: SecurityException) {
+					false
+				}
+			}
 		}
 
 		val wifiManager = context.applicationContext.getSystemService(
@@ -309,17 +327,18 @@ private fun WifiManager.addNetworkFromBuilder(
 }
 
 @RequiresApi(Build.VERSION_CODES.R)
-private fun Context.suggestNetworkFromBuilder(
+private fun Activity.suggestNetworkFromBuilder(
 	builder: WifiNetworkSuggestion.Builder
 ) {
 	val suggestion = builder.build()
-	startActivity(
+	startActivityForResult(
 		Intent(Settings.ACTION_WIFI_ADD_NETWORKS).apply {
 			putParcelableArrayListExtra(
 				Settings.EXTRA_WIFI_NETWORK_LIST,
 				arrayListOf(suggestion)
 			)
-		}
+		},
+		ADD_WIFI_NETWORK_REQUEST
 	)
 }
 

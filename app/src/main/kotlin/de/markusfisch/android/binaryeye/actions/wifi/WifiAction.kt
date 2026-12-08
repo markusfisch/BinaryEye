@@ -23,12 +23,15 @@ object WifiAction : Action() {
 
 	override suspend fun execute(context: Context, data: ByteArray) {
 		withContext(Dispatchers.IO) {
-			executed = WifiConnector.parse(String(data))?.let {
-				WifiConnector.addNetwork(context, it)
-			} ?: false
+			val config = WifiConnector.parse(String(data))
+			val result = if (config == null) false else WifiConnector.addNetwork(context, config)
+			executed = result == true
+			if (result == null) {
+				return@withContext
+			}
 			withContext(Dispatchers.Main) {
 				context.toast(
-					if (executed) {
+					if (result) {
 						R.string.wifi_added
 					} else {
 						R.string.wifi_config_failed

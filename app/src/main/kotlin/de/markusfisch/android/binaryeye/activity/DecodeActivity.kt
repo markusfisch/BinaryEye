@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.DocumentsContract
+import android.provider.Settings
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableString
@@ -29,6 +30,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.ActionRegistry
+import de.markusfisch.android.binaryeye.actions.wifi.ADD_WIFI_NETWORK_REQUEST
 import de.markusfisch.android.binaryeye.actions.wifi.WifiAction
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.adapter.toFormatDescriptionResId
@@ -111,6 +113,23 @@ class DecodeActivity : AbstractBaseActivity() {
 	) {
 		super.onActivityResult(requestCode, resultCode, resultData)
 		when (requestCode) {
+			ADD_WIFI_NETWORK_REQUEST -> {
+				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && resultCode == Activity.RESULT_OK) {
+					val status = resultData?.getIntegerArrayListExtra(
+						Settings.EXTRA_WIFI_NETWORK_RESULT_LIST
+					)?.singleOrNull()
+					when (status) {
+						Settings.ADD_WIFI_RESULT_SUCCESS -> {
+							toast(R.string.wifi_added)
+							maybeBackOrFinish()
+						}
+
+						Settings.ADD_WIFI_RESULT_ALREADY_EXISTS -> Unit
+						else -> toast(R.string.wifi_config_failed)
+					}
+				}
+			}
+
 			OPEN_DOCUMENT -> {
 				if (resultCode == Activity.RESULT_OK) {
 					val uri = resultData?.data ?: return
