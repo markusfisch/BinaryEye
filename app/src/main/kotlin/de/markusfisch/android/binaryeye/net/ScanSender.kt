@@ -86,16 +86,17 @@ private fun Scan.send(
 	else -> null
 }
 
-private fun buildUrl(url: String, arguments: String): String {
+internal fun buildUrl(url: String, arguments: String): String {
 	if (arguments.isEmpty()) {
 		return url
 	}
+	val base = url.substringBefore('#')
 	val separator = when {
-		url.endsWith("?") || url.endsWith("&") -> ""
-		url.contains("?") -> "&"
-		else -> "?"
+		'?' !in base -> "?"
+		base.endsWith("?") || base.endsWith("&") -> ""
+		else -> "&"
 	}
-	return url + separator + arguments
+	return base + separator + arguments + url.substring(base.length)
 }
 
 private fun Scan.asUrlArguments(
