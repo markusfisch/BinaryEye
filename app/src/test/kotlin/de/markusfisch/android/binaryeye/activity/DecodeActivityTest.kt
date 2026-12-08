@@ -1,0 +1,84 @@
+package de.markusfisch.android.binaryeye.activity
+
+import android.content.Intent
+import android.os.Looper
+import android.view.View
+import android.widget.TextView
+import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+
+@RunWith(RobolectricTestRunner::class)
+class DecodeActivityTest {
+	private var showRecreation = false
+
+	@Before
+	fun openImmediately() {
+		prefs.openImmediately = true
+		// Recreating the barcode needs the native library.
+		showRecreation = prefs.showRecreation
+		prefs.showRecreation = false
+	}
+
+	@After
+	fun reset() {
+		prefs.openImmediately = false
+		prefs.showRecreation = showRecreation
+	}
+
+	private fun launch(text: String, block: (DecodeActivity) -> Unit) {
+		val intent = DecodeActivity.newIntent(
+			RuntimeEnvironment.getApplication(),
+			Scan(text, null, BarcodeFormat.QRCode)
+		)
+		Robolectric.buildActivity(DecodeActivity::class.java, intent).setup().use {
+			shadowOf(Looper.getMainLooper()).idle()
+			block(it.get())
+		}
+	}
+
+	@Test
+	fun warnsAboutDeceptiveLinkAndDoesNotOpenIt() {
+		launch("https://bank.example.com@xn--pple-43d.com/login") { activity ->
+			val warning = activity.findViewById<TextView>(R.id.url_warning)
+			assertEquals(View.VISIBLE, warning.visibility)
+			assertTrue(warning.text.contains("xn--pple-43d.com"))
+			assertNull(shadowOf(activity).nextStartedActivity)
+		}
+	}
+
+	@Test
+	fun opensHarmlessLinkImmediately() {
+		launch("https://example.com/") { activity ->
+			val warning = activity.findViewById<TextView>(R.id.url_warning)
+			assertEquals(View.GONE, warning.visibility)
+			val started = shadowOf(activity).nextStartedActivity
+			assertEquals(Intent.ACTION_VIEW, started.action)
+			assertEquals("https://example.com/", started.dataString)
+		}
+	}
+
+	@Test
+	fun opensInsecureLinkImmediatelyButShowsWarning() {
+		launch("http://example.com/") { activity ->
+			val warning = activity.findViewById<TextView>(R.id.url_warning)
+			assertEquals(View.VISIBLE, warning.visibility)
+			assertEquals(
+				Intent.ACTION_VIEW,
+				shadowOf(activity).nextStartedActivity.action
+			)
+		}
+	}
+}

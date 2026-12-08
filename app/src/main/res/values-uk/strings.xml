@@ -498,4 +498,10 @@
 	<string name="error_invalid_value">Недійсне значення</string>
 	<string name="error_end_before_start">Кінець раніше за початок</string>
 	<string name="error_epc_reference_and_text">Введіть або посилання, або текст</string>
+	<string name="url_warning_title">Перевірте це посилання перед відкриттям</string>
+	<string name="url_warning_international_domain">Домен містить міжнародні символи, які можуть імітувати інший домен: %1$s</string>
+	<string name="url_warning_user_info">Частина перед @ не є доменом. Справжній домен: %1$s</string>
+	<string name="url_warning_ip_address">Посилання вказує на IP-адресу замість домену: %1$s</string>
+	<string name="url_warning_shortener">Сервіс скорочення посилань приховує справжню адресу</string>
+	<string name="url_warning_insecure">З\'єднання не зашифроване</string>
 </resources>

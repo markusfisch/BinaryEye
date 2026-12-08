@@ -489,4 +489,10 @@
 	<string name="error_invalid_value">Valeur non valide</string>
 	<string name="error_end_before_start">La fin est avant le début</string>
 	<string name="error_epc_reference_and_text">Saisissez soit une référence, soit un texte</string>
+	<string name="url_warning_title">Vérifiez ce lien avant de l\'ouvrir</string>
+	<string name="url_warning_international_domain">Le domaine contient des caractères internationaux qui peuvent imiter un autre domaine : %1$s</string>
+	<string name="url_warning_user_info">La partie avant le @ n\'est pas le domaine. Le vrai domaine est : %1$s</string>
+	<string name="url_warning_ip_address">Le lien pointe vers une adresse IP au lieu d\'un domaine : %1$s</string>
+	<string name="url_warning_shortener">Un raccourcisseur d\'URL masque la vraie destination</string>
+	<string name="url_warning_insecure">La connexion n\'est pas chiffrée</string>
 </resources>

@@ -486,4 +486,10 @@
 	<string name="error_invalid_value">無效的值</string>
 	<string name="error_end_before_start">結束時間早於開始時間</string>
 	<string name="error_epc_reference_and_text">請輸入參考號碼或文字，不能同時輸入</string>
+	<string name="url_warning_title">開啟前請檢查此連結</string>
+	<string name="url_warning_international_domain">網域包含可能仿冒其他網域的國際字元：%1$s</string>
+	<string name="url_warning_user_info">@ 前面的部分不是網域。真正的網域是：%1$s</string>
+	<string name="url_warning_ip_address">連結指向 IP 位址而不是網域：%1$s</string>
+	<string name="url_warning_shortener">短網址服務隱藏了真正的目的地</string>
+	<string name="url_warning_insecure">連線未加密</string>
 </resources>

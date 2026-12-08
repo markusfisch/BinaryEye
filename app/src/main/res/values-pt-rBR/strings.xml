@@ -488,4 +488,10 @@
 	<string name="error_invalid_value">Valor inválido</string>
 	<string name="error_end_before_start">O fim é antes do início</string>
 	<string name="error_epc_reference_and_text">Insira uma referência ou um texto, não ambos</string>
+	<string name="url_warning_title">Verifique este link antes de abri-lo</string>
+	<string name="url_warning_international_domain">O domínio contém caracteres internacionais que podem imitar outro domínio: %1$s</string>
+	<string name="url_warning_user_info">A parte antes do @ não é o domínio. O domínio real é: %1$s</string>
+	<string name="url_warning_ip_address">O link aponta para um endereço IP em vez de um domínio: %1$s</string>
+	<string name="url_warning_shortener">Um encurtador de URL esconde o destino real</string>
+	<string name="url_warning_insecure">A conexão não é criptografada</string>
 </resources>

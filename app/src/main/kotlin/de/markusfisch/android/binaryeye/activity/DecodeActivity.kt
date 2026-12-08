@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -13,7 +14,9 @@ import android.provider.Settings
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.TextWatcher
+import android.text.style.StyleSpan
 import android.text.style.TypefaceSpan
 import android.view.Menu
 import android.view.MenuInflater
@@ -40,6 +43,9 @@ import de.markusfisch.android.binaryeye.app.hasWritePermission
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentBarcode
 import de.markusfisch.android.binaryeye.content.ParsedContentType
+import de.markusfisch.android.binaryeye.content.UrlCheck
+import de.markusfisch.android.binaryeye.content.UrlWarning
+import de.markusfisch.android.binaryeye.content.checkUrl
 import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.openUrl
 import de.markusfisch.android.binaryeye.content.parseData
@@ -85,6 +91,7 @@ class DecodeActivity : AbstractBaseActivity() {
 	private lateinit var recreationView: ImageView
 	private lateinit var labelView: EditText
 	private lateinit var fab: FloatingActionButton
+	private lateinit var urlWarningView: TextView
 	private lateinit var scan: Scan
 	private lateinit var format: String
 
@@ -173,6 +180,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		recreationView = findViewById(R.id.recreation)
 		labelView = findViewById(R.id.label)
 		fab = findViewById(R.id.open)
+		urlWarningView = findViewById(R.id.url_warning)
 
 		contentHeadlineView.setText(
 			if (isBinary) {
@@ -272,7 +280,11 @@ class DecodeActivity : AbstractBaseActivity() {
 			fab.setOnClickListener {
 				executeAction(content)
 			}
-			if (justScanned && prefs.openImmediately) {
+			if (justScanned && prefs.openImmediately &&
+				checkUrl(content)?.warnings?.any {
+					it.blocksOpeningImmediately
+				} != true
+			) {
 				closeAutomatically = true
 				executeAction(content)
 			}
@@ -310,6 +322,7 @@ class DecodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun updateViews(text: String, bytes: ByteArray) {
+		updateUrlWarning(text)
 		dataView.fillDataView(text, bytes, text != scan.text)
 		characterCountView.text = resources.getQuantityString(
 			R.plurals.character_count,
@@ -367,6 +380,48 @@ class DecodeActivity : AbstractBaseActivity() {
 		if (!prefs.showHexDump) {
 			hexHeadlineView.visibility = View.GONE
 		}
+	}
+
+	private fun updateUrlWarning(text: String) {
+		val check = if (isBinary) null else checkUrl(text)
+		if (check == null || check.warnings.isEmpty()) {
+			urlWarningView.visibility = View.GONE
+			return
+		}
+		val title = getString(R.string.url_warning_title)
+		urlWarningView.text = SpannableStringBuilder(title).apply {
+			setSpan(
+				StyleSpan(Typeface.BOLD),
+				0,
+				title.length,
+				Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+			)
+			for (warning in check.warnings) {
+				append("\n• ")
+				append(warning.describe(check))
+			}
+		}
+		urlWarningView.visibility = View.VISIBLE
+	}
+
+	private fun UrlWarning.describe(check: UrlCheck): String = when (this) {
+		UrlWarning.INTERNATIONAL_DOMAIN -> getString(
+			R.string.url_warning_international_domain,
+			check.host
+		)
+
+		UrlWarning.USER_INFO -> getString(
+			R.string.url_warning_user_info,
+			check.host
+		)
+
+		UrlWarning.IP_ADDRESS -> getString(
+			R.string.url_warning_ip_address,
+			check.host
+		)
+
+		UrlWarning.SHORTENER -> getString(R.string.url_warning_shortener)
+		UrlWarning.INSECURE -> getString(R.string.url_warning_insecure)
 	}
 
 	private fun clearRecreation() {

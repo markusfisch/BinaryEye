@@ -488,4 +488,10 @@
 	<string name="error_invalid_value">Невалидна стойност</string>
 	<string name="error_end_before_start">Краят е преди началото</string>
 	<string name="error_epc_reference_and_text">Въведете или референция, или текст</string>
+	<string name="url_warning_title">Проверете тази връзка, преди да я отворите</string>
+	<string name="url_warning_international_domain">Домейнът съдържа международни знаци, които могат да имитират друг домейн: %1$s</string>
+	<string name="url_warning_user_info">Частта преди @ не е домейнът. Истинският домейн е: %1$s</string>
+	<string name="url_warning_ip_address">Връзката сочи към IP адрес вместо към домейн: %1$s</string>
+	<string name="url_warning_shortener">Услуга за съкращаване на URL адреси скрива истинската цел</string>
+	<string name="url_warning_insecure">Връзката не е шифрована</string>
 </resources>

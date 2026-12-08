@@ -488,4 +488,10 @@
 	<string name="error_invalid_value">არასწორი მნიშვნელობა</string>
 	<string name="error_end_before_start">დასასრული დასაწყისამდეა</string>
 	<string name="error_epc_reference_and_text">შეიყვანეთ ან მითითება, ან ტექსტი</string>
+	<string name="url_warning_title">გახსნამდე შეამოწმეთ ეს ბმული</string>
+	<string name="url_warning_international_domain">დომენი შეიცავს საერთაშორისო სიმბოლოებს, რომლებსაც შეუძლიათ სხვა დომენის იმიტაცია: %1$s</string>
+	<string name="url_warning_user_info">@-მდე ნაწილი არ არის დომენი. ნამდვილი დომენია: %1$s</string>
+	<string name="url_warning_ip_address">ბმული დომენის ნაცვლად IP მისამართზე მიუთითებს: %1$s</string>
+	<string name="url_warning_shortener">URL-ის შემამოკლებელი მალავს ნამდვილ დანიშნულებას</string>
+	<string name="url_warning_insecure">კავშირი დაშიფრული არ არის</string>
 </resources>

@@ -486,4 +486,10 @@
 	<string name="error_invalid_value">Nilai tidak valid</string>
 	<string name="error_end_before_start">Selesai sebelum mulai</string>
 	<string name="error_epc_reference_and_text">Masukkan referensi atau teks, bukan keduanya</string>
+	<string name="url_warning_title">Periksa tautan ini sebelum membukanya</string>
+	<string name="url_warning_international_domain">Domain berisi karakter internasional yang dapat meniru domain lain: %1$s</string>
+	<string name="url_warning_user_info">Bagian sebelum @ bukan domain. Domain sebenarnya adalah: %1$s</string>
+	<string name="url_warning_ip_address">Tautan mengarah ke alamat IP, bukan domain: %1$s</string>
+	<string name="url_warning_shortener">Penyingkat URL menyembunyikan tujuan sebenarnya</string>
+	<string name="url_warning_insecure">Koneksi tidak terenkripsi</string>
 </resources>

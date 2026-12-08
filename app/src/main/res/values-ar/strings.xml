@@ -508,4 +508,10 @@
 	<string name="error_invalid_value">قيمة غير صالحة</string>
 	<string name="error_end_before_start">النهاية قبل البداية</string>
 	<string name="error_epc_reference_and_text">أدخل مرجعًا أو نصًا، وليس كليهما</string>
+	<string name="url_warning_title">تحقق من هذا الرابط قبل فتحه</string>
+	<string name="url_warning_international_domain">يحتوي النطاق على أحرف دولية قد تحاكي نطاقًا آخر: %1$s</string>
+	<string name="url_warning_user_info">الجزء الذي يسبق @ ليس النطاق. النطاق الحقيقي هو: %1$s</string>
+	<string name="url_warning_ip_address">يشير الرابط إلى عنوان IP بدلًا من نطاق: %1$s</string>
+	<string name="url_warning_shortener">خدمة تقصير الروابط تخفي الوجهة الحقيقية</string>
+	<string name="url_warning_insecure">الاتصال غير مشفر</string>
 </resources>

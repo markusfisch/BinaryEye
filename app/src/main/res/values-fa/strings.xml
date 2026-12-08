@@ -488,4 +488,10 @@
 	<string name="error_invalid_value">مقدار نامعتبر</string>
 	<string name="error_end_before_start">پایان قبل از شروع است</string>
 	<string name="error_epc_reference_and_text">یا یک مرجع یا یک متن وارد کنید</string>
+	<string name="url_warning_title">پیش از باز کردن، این پیوند را بررسی کنید</string>
+	<string name="url_warning_international_domain">دامنه شامل نویسه‌های بین‌المللی است که می‌توانند دامنهٔ دیگری را تقلید کنند: %1$s</string>
+	<string name="url_warning_user_info">بخش پیش از @ دامنه نیست. دامنهٔ واقعی: %1$s</string>
+	<string name="url_warning_ip_address">پیوند به جای دامنه به یک نشانی IP اشاره می‌کند: %1$s</string>
+	<string name="url_warning_shortener">یک کوتاه‌کنندهٔ نشانی، مقصد واقعی را پنهان می‌کند</string>
+	<string name="url_warning_insecure">اتصال رمزگذاری نشده است</string>
 </resources>

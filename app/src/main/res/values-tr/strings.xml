@@ -488,4 +488,10 @@
 	<string name="error_invalid_value">Geçersiz değer</string>
 	<string name="error_end_before_start">Bitiş, başlangıçtan önce</string>
 	<string name="error_epc_reference_and_text">Bir referans ya da bir metin girin</string>
+	<string name="url_warning_title">Açmadan önce bu bağlantıyı kontrol edin</string>
+	<string name="url_warning_international_domain">Alan adı, başka bir alan adını taklit edebilecek uluslararası karakterler içeriyor: %1$s</string>
+	<string name="url_warning_user_info">@ işaretinden önceki kısım alan adı değil. Gerçek alan adı: %1$s</string>
+	<string name="url_warning_ip_address">Bağlantı bir alan adı yerine bir IP adresini gösteriyor: %1$s</string>
+	<string name="url_warning_shortener">Bir URL kısaltıcı gerçek hedefi gizliyor</string>
+	<string name="url_warning_insecure">Bağlantı şifreli değil</string>
 </resources>

@@ -498,4 +498,10 @@
 	<string name="error_invalid_value">Недопустимое значение</string>
 	<string name="error_end_before_start">Конец раньше начала</string>
 	<string name="error_epc_reference_and_text">Введите либо ссылку, либо текст</string>
+	<string name="url_warning_title">Проверьте эту ссылку перед открытием</string>
+	<string name="url_warning_international_domain">Домен содержит международные символы, которые могут имитировать другой домен: %1$s</string>
+	<string name="url_warning_user_info">Часть перед @ не является доменом. Настоящий домен: %1$s</string>
+	<string name="url_warning_ip_address">Ссылка указывает на IP-адрес вместо домена: %1$s</string>
+	<string name="url_warning_shortener">Сервис сокращения ссылок скрывает настоящий адрес</string>
+	<string name="url_warning_insecure">Соединение не зашифровано</string>
 </resources>

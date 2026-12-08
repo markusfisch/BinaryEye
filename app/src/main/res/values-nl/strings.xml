@@ -488,4 +488,10 @@
 	<string name="error_invalid_value">Ongeldige waarde</string>
 	<string name="error_end_before_start">Einde ligt voor het begin</string>
 	<string name="error_epc_reference_and_text">Voer een referentie of een tekst in, niet beide</string>
+	<string name="url_warning_title">Controleer deze link voordat je hem opent</string>
+	<string name="url_warning_international_domain">Het domein bevat internationale tekens die een ander domein kunnen nabootsen: %1$s</string>
+	<string name="url_warning_user_info">Het deel voor de @ is niet het domein. Het echte domein is: %1$s</string>
+	<string name="url_warning_ip_address">De link verwijst naar een IP-adres in plaats van een domein: %1$s</string>
+	<string name="url_warning_shortener">Een URL-verkorter verbergt de echte bestemming</string>
+	<string name="url_warning_insecure">De verbinding is niet versleuteld</string>
 </resources>

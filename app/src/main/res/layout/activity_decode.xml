@@ -15,6 +15,16 @@
 			android:paddingRight="16dp"
 			android:paddingBottom="@dimen/fab_clearance">
 			<TextView
+				android:id="@+id/url_warning"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="16dp"
+				android:background="?attr/colorErrorContainer"
+				android:padding="12dp"
+				android:textColor="?attr/colorOnErrorContainer"
+				android:textIsSelectable="true"
+				android:visibility="gone"/>
+			<TextView
 				style="@style/SecondaryText"
 				android:id="@+id/label_headline"
 				android:layout_width="match_parent"

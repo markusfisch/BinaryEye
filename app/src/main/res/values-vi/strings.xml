@@ -486,4 +486,10 @@
 	<string name="error_invalid_value">Giá trị không hợp lệ</string>
 	<string name="error_end_before_start">Kết thúc trước khi bắt đầu</string>
 	<string name="error_epc_reference_and_text">Nhập tham chiếu hoặc văn bản, không phải cả hai</string>
+	<string name="url_warning_title">Hãy kiểm tra liên kết này trước khi mở</string>
+	<string name="url_warning_international_domain">Tên miền chứa ký tự quốc tế có thể giả mạo một tên miền khác: %1$s</string>
+	<string name="url_warning_user_info">Phần trước @ không phải là tên miền. Tên miền thật là: %1$s</string>
+	<string name="url_warning_ip_address">Liên kết trỏ đến địa chỉ IP thay vì tên miền: %1$s</string>
+	<string name="url_warning_shortener">Dịch vụ rút gọn URL che giấu đích đến thật</string>
+	<string name="url_warning_insecure">Kết nối không được mã hóa</string>
 </resources>
