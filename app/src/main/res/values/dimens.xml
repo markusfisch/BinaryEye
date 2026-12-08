@@ -1,3 +1,5 @@
 <resources>
 	<dimen name="button_padding">8dp</dimen>
+	<!-- FAB size (56dp) plus its margin (20dp) and some room to breathe. -->
+	<dimen name="fab_clearance">88dp</dimen>
 </resources>
