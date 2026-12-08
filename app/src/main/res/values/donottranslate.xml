@@ -10,4 +10,6 @@
 	<string name="sha256">SHA256</string>
 	<string name="scan_meta_data">%1$s • %2$s</string>
 	<string name="parsed_type_deutsche_post">Deutsche Post Tracking Link</string>
+	<string name="wifi_security_wpa">WPA/WPA2/WPA3</string>
+	<string name="wifi_security_wep">WEP</string>
 </resources>

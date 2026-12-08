@@ -15,24 +15,45 @@
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:layout_marginBottom="8dp"
-				android:text="@string/content"/>
-			<EditText
-				tools:targetApi="o"
-				android:id="@+id/content"
+				android:text="@string/parsed_type"/>
+			<Spinner
+				style="@style/Spinner"
+				android:id="@+id/template"
+				android:layout_marginBottom="16dp"/>
+			<LinearLayout
+				android:id="@+id/template_form"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:gravity="start|top"
-				android:hint="@string/input_content_here"
-				android:imeOptions="flagNoExtractUi"
-				android:importantForAutofill="no"
-				android:inputType="textMultiLine"
-				android:typeface="monospace"/>
-			<CheckBox
-				android:id="@+id/unescape"
+				android:orientation="vertical"
+				android:visibility="gone"/>
+			<LinearLayout
+				android:id="@+id/text_input"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:layout_marginBottom="16dp"
-				android:text="@string/unescape"/>
+				android:orientation="vertical">
+				<TextView
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginBottom="8dp"
+					android:text="@string/content"/>
+				<EditText
+					tools:targetApi="o"
+					android:id="@+id/content"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:gravity="start|top"
+					android:hint="@string/input_content_here"
+					android:imeOptions="flagNoExtractUi"
+					android:importantForAutofill="no"
+					android:inputType="textMultiLine"
+					android:typeface="monospace"/>
+				<CheckBox
+					android:id="@+id/unescape"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginBottom="16dp"
+					android:text="@string/unescape"/>
+			</LinearLayout>
 			<TextView
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"

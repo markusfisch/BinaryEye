@@ -12,6 +12,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.appcompat.widget.SwitchCompat
@@ -22,10 +23,13 @@ import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.adapter.toFormatDescriptionResId
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.content.ContentTemplate
+import de.markusfisch.android.binaryeye.content.TemplateResult
 import de.markusfisch.android.binaryeye.net.isEncodeDeeplink
 import de.markusfisch.android.binaryeye.text.unescape
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.widget.TemplateForm
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +40,9 @@ import java.io.IOException
 import java.io.InputStream
 
 class EncodeActivity : AbstractBaseActivity() {
+	private lateinit var templateView: Spinner
+	private lateinit var templateFormView: LinearLayout
+	private lateinit var textInputView: View
 	private lateinit var formatView: Spinner
 	private lateinit var formatDescriptionView: TextView
 	private lateinit var ecLabel: TextView
@@ -74,10 +81,20 @@ class EncodeActivity : AbstractBaseActivity() {
 		BarcodeFormat.UPCA,
 		BarcodeFormat.UPCE,
 	)
+	private val templateFormats = setOf(
+		BarcodeFormat.Aztec,
+		BarcodeFormat.DataMatrix,
+		BarcodeFormat.PDF417,
+		BarcodeFormat.QRCode,
+		BarcodeFormat.RMQRCode,
+	)
 
 	private var bytes: ByteArray? = null
 	private var bytesFromFile = false
 	private var fileImport: Job? = null
+	private var templateForm: TemplateForm? = null
+	private val template: ContentTemplate
+		get() = templateForm?.template ?: ContentTemplate.TEXT
 
 	override fun onActivityResult(
 		requestCode: Int,
@@ -122,6 +139,31 @@ class EncodeActivity : AbstractBaseActivity() {
 		super.onCreate(state)
 		setScreenContentView(R.layout.activity_encode)
 		setTitle(R.string.compose_barcode)
+
+		templateView = findViewById(R.id.template)
+		templateFormView = findViewById(R.id.template_form)
+		textInputView = findViewById(R.id.text_input)
+		templateView.adapter = ArrayAdapter(
+			this,
+			android.R.layout.simple_spinner_item,
+			ContentTemplate.entries.map { getString(it.titleResId) }
+		).apply {
+			setDropDownViewResource(
+				android.R.layout.simple_spinner_dropdown_item
+			)
+		}
+		templateView.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+			override fun onItemSelected(
+				parentView: AdapterView<*>?,
+				selectedItemView: View?,
+				position: Int,
+				id: Long
+			) {
+				setTemplate(ContentTemplate.entries[position])
+			}
+
+			override fun onNothingSelected(parentView: AdapterView<*>?) {}
+		}
 
 		formatView = findViewById(R.id.format)
 		formatDescriptionView = findViewById(R.id.format_description)
@@ -207,6 +249,12 @@ class EncodeActivity : AbstractBaseActivity() {
 		unescapeCheckBox = findViewById(R.id.unescape)
 		unescapeCheckBox.isChecked = prefs.expandEscapeSequences
 
+		state?.getInt(TEMPLATE)?.let {
+			ContentTemplate.entries.getOrNull(it)
+		}?.let {
+			setTemplate(it, state.getBundle(TEMPLATE_VALUES))
+		}
+
 		val imported = state?.getByteArray(IMPORTED_BYTES)
 		if (imported == null) {
 			applyIntent(state == null)
@@ -256,6 +304,10 @@ class EncodeActivity : AbstractBaseActivity() {
 		if (bytesFromFile) {
 			outState.putByteArray(IMPORTED_BYTES, bytes)
 		}
+		outState.putInt(TEMPLATE, template.ordinal)
+		templateForm?.let { form ->
+			outState.putBundle(TEMPLATE_VALUES, Bundle().also { form.saveTo(it) })
+		}
 	}
 
 	override fun onPause() {
@@ -276,6 +328,7 @@ class EncodeActivity : AbstractBaseActivity() {
 				contentView.text?.isNotEmpty() == true
 
 		if (hasTextContent || hasRawContent) {
+			setTemplate(ContentTemplate.TEXT)
 			fileImport?.cancel()
 			bytes = null
 			bytesFromFile = false
@@ -330,6 +383,39 @@ class EncodeActivity : AbstractBaseActivity() {
 		}
 	}
 
+	private fun setTemplate(
+		newTemplate: ContentTemplate,
+		savedValues: Bundle? = null
+	) {
+		if (newTemplate == template && savedValues == null) {
+			return
+		}
+		if (templateView.selectedItemPosition != newTemplate.ordinal) {
+			templateView.setSelection(newTemplate.ordinal)
+		}
+		if (newTemplate == ContentTemplate.TEXT) {
+			templateForm = null
+			templateFormView.removeAllViews()
+			templateFormView.visibility = View.GONE
+			textInputView.visibility = View.VISIBLE
+			return
+		}
+		hideSoftKeyboard(contentView)
+		templateForm = TemplateForm(templateFormView, newTemplate, savedValues)
+		templateFormView.visibility = View.VISIBLE
+		textInputView.visibility = View.GONE
+		// Structured content needs a format that can hold any text,
+		// and EPC QR codes must be QR Codes.
+		val format = writeableFormats[formatView.selectedItemPosition]
+		if (newTemplate == ContentTemplate.EPC ||
+			format !in templateFormats
+		) {
+			formatView.setSelection(
+				writeableFormats.indexOf(BarcodeFormat.QRCode)
+			)
+		}
+	}
+
 	private fun newBarcodeIntent(content: Any): Intent {
 		val format = writeableFormats[formatView.selectedItemPosition]
 		return BarcodeActivity.newIntent(
@@ -345,6 +431,15 @@ class EncodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun Context.getContent(): Any? {
+		templateForm?.let { form ->
+			return when (val result = form.build()) {
+				is TemplateResult.Content -> result.text
+				is TemplateResult.Invalid -> {
+					form.showError(result)
+					null
+				}
+			}
+		}
 		if (bytes != null) {
 			return bytes
 		}
@@ -377,6 +472,7 @@ class EncodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun setEncodeByteArray(content: ByteArray, fromFile: Boolean = false) {
+		setTemplate(ContentTemplate.TEXT)
 		bytes = content
 		bytesFromFile = fromFile
 		contentView.text = null
@@ -422,6 +518,8 @@ class EncodeActivity : AbstractBaseActivity() {
 		private const val CONTENT_TEXT = "content_text"
 		private const val CONTENT_RAW = "content_raw"
 		private const val IMPORTED_BYTES = "imported_bytes"
+		private const val TEMPLATE = "template"
+		private const val TEMPLATE_VALUES = "template_values"
 		private const val FORMAT = "format"
 		private const val EXECUTE = "execute"
 		private const val PICK_FILE_RESULT_CODE = 1

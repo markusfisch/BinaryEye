@@ -38,6 +38,9 @@ object VEventAction : IntentAction() {
 				putExtra(CalendarContract.Events.EVENT_LOCATION, location.value)
 			}
 			info["DTSTART"]?.singleOrNull()?.also { eventStart ->
+				if (eventStart.info.any { it.equals("VALUE=DATE", true) }) {
+					putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
+				}
 				dateFormats.simpleFindParse(eventStart.value)?.also {
 					putExtra(
 						CalendarContract.EXTRA_EVENT_BEGIN_TIME,
