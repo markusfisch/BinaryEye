@@ -178,6 +178,7 @@ object WifiConnector {
 			data: SimpleDataAccessor
 		): WifiNetworkSuggestion.Builder {
 			setSsid(data.ssid)
+			setIsHiddenSsid(data.hidden)
 			return this
 		}
 
