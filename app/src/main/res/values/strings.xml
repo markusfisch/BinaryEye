@@ -506,4 +506,5 @@
 	<string name="product_lookup_show">Look up product</string>
 	<string name="count_duplicates">Count duplicates</string>
 	<string name="quantity">Quantity</string>
+	<string name="edit_as_text">Edit as text</string>
 </resources>

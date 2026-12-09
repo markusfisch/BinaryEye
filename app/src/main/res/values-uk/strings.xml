@@ -517,4 +517,5 @@
 	<string name="product_lookup_show">Знайти товар</string>
 	<string name="count_duplicates">Рахувати дублікати</string>
 	<string name="quantity">Кількість</string>
+	<string name="edit_as_text">Редагувати як текст</string>
 </resources>

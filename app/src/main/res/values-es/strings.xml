@@ -508,4 +508,5 @@
 	<string name="product_lookup_show">Buscar producto</string>
 	<string name="count_duplicates">Contar duplicados</string>
 	<string name="quantity">Cantidad</string>
+	<string name="edit_as_text">Editar como texto</string>
 </resources>

@@ -505,4 +505,5 @@
 	<string name="product_lookup_show">제품 조회</string>
 	<string name="count_duplicates">중복 개수 세기</string>
 	<string name="quantity">수량</string>
+	<string name="edit_as_text">텍스트로 편집</string>
 </resources>

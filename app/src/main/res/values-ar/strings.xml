@@ -527,4 +527,5 @@
 	<string name="product_lookup_show">البحث عن المنتج</string>
 	<string name="count_duplicates">عدّ التكرارات</string>
 	<string name="quantity">الكمية</string>
+	<string name="edit_as_text">تحرير كنص</string>
 </resources>

@@ -278,10 +278,17 @@ class EncodeActivity : AbstractBaseActivity() {
 
 	override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
 		inflater.inflate(R.menu.fragment_encode, menu)
+		menu.findItem(R.id.edit_as_text).isVisible =
+			template != ContentTemplate.TEXT
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		return when (item.itemId) {
+			R.id.edit_as_text -> {
+				editAsText()
+				true
+			}
+
 			R.id.pick_file -> {
 				startActivityForResult(
 					Intent.createChooser(
@@ -329,12 +336,7 @@ class EncodeActivity : AbstractBaseActivity() {
 
 		if (hasTextContent || hasRawContent) {
 			setTemplate(ContentTemplate.TEXT)
-			fileImport?.cancel()
-			bytes = null
-			bytesFromFile = false
-			contentView.isEnabled = true
-			contentView.hint = null
-			unescapeCheckBox.isEnabled = true
+			clearBytes()
 		}
 
 		if (hasTextContent) {
@@ -383,6 +385,33 @@ class EncodeActivity : AbstractBaseActivity() {
 		}
 	}
 
+	private fun clearBytes() {
+		fileImport?.cancel()
+		bytes = null
+		bytesFromFile = false
+		contentView.isEnabled = true
+		contentView.hint = null
+		unescapeCheckBox.isEnabled = true
+	}
+
+	// Turn the form into text to make changes the form doesn't offer.
+	private fun editAsText() {
+		val form = templateForm ?: return
+		when (val result = form.build()) {
+			is TemplateResult.Invalid -> form.showError(result)
+			is TemplateResult.Content -> {
+				setTemplate(ContentTemplate.TEXT)
+				clearBytes()
+				// Keep escapes like the "\n" in a vCard as they are.
+				if (result.text.contains('\\')) {
+					unescapeCheckBox.isChecked = false
+				}
+				contentView.setText(result.text)
+				contentView.requestFocus()
+			}
+		}
+	}
+
 	private fun setTemplate(
 		newTemplate: ContentTemplate,
 		savedValues: Bundle? = null
@@ -390,6 +419,7 @@ class EncodeActivity : AbstractBaseActivity() {
 		if (newTemplate == template && savedValues == null) {
 			return
 		}
+		invalidateOptionsMenu()
 		if (templateView.selectedItemPosition != newTemplate.ordinal) {
 			templateView.setSelection(newTemplate.ordinal)
 		}

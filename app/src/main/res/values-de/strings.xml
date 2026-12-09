@@ -507,4 +507,5 @@
 	<string name="product_lookup_show">Produkt nachschlagen</string>
 	<string name="count_duplicates">Duplikate zählen</string>
 	<string name="quantity">Menge</string>
+	<string name="edit_as_text">Als Text bearbeiten</string>
 </resources>

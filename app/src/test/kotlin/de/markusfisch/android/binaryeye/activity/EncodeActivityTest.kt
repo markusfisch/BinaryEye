@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
@@ -115,6 +116,32 @@ class EncodeActivityTest {
 			val phone = activity.findViewById<LinearLayout>(R.id.template_form).editTexts()[0]
 			assertEquals(activity.getString(R.string.error_required_field), phone.error)
 			assertEquals(null, shadowOf(activity).nextStartedActivity)
+		}
+	}
+
+	@Test
+	fun turnsFormIntoEditableText() {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+			val main = shadowOf(Looper.getMainLooper())
+			val activity = controller.get()
+			val templateView = activity.findViewById<Spinner>(R.id.template)
+			templateView.setSelection(ContentTemplate.CONTACT.ordinal)
+			main.idle()
+			val form = activity.findViewById<LinearLayout>(R.id.template_form)
+			form.editTexts()[0].setText("Jane")
+			form.editTexts()[2].setText("ACME, Inc.")
+
+			activity.onOptionsItemSelected(RoboMenuItem(R.id.edit_as_text))
+			main.idle()
+
+			assertEquals(ContentTemplate.TEXT.ordinal, templateView.selectedItemPosition)
+			val content = activity.findViewById<EditText>(R.id.content).text.toString()
+			assertEquals(
+				"BEGIN:VCARD\nVERSION:3.0\nN:;Jane;;;\nFN:Jane\nORG:ACME\\, Inc.\nEND:VCARD",
+				content
+			)
+			// The escaped comma must survive encoding.
+			assertFalse(activity.findViewById<CheckBox>(R.id.unescape).isChecked)
 		}
 	}
 }

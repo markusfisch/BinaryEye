@@ -507,4 +507,5 @@
 	<string name="product_lookup_show">Slå produkt op</string>
 	<string name="count_duplicates">Tæl dubletter</string>
 	<string name="quantity">Antal</string>
+	<string name="edit_as_text">Rediger som tekst</string>
 </resources>

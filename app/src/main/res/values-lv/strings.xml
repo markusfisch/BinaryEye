@@ -512,4 +512,5 @@
 	<string name="product_lookup_show">Meklēt produktu</string>
 	<string name="count_duplicates">Skaitīt dublikātus</string>
 	<string name="quantity">Daudzums</string>
+	<string name="edit_as_text">Rediģēt kā tekstu</string>
 </resources>

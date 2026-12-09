@@ -517,4 +517,5 @@
 	<string name="product_lookup_show">Vyhledat produkt</string>
 	<string name="count_duplicates">Počítat duplicity</string>
 	<string name="quantity">Množství</string>
+	<string name="edit_as_text">Upravit jako text</string>
 </resources>
