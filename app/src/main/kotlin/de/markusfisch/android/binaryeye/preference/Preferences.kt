@@ -812,6 +812,7 @@ class Preferences {
 	fun ignoreDuplicates() = when (ignoreDuplicatesName) {
 		"ignore_consecutive_duplicates" -> IgnoreDuplicates.Consecutive
 		"ignore_any_duplicates" -> IgnoreDuplicates.Any
+		"count_duplicates" -> IgnoreDuplicates.Count
 		else -> IgnoreDuplicates.Never
 	}
 
@@ -980,7 +981,11 @@ class Preferences {
 
 	companion object {
 		enum class IgnoreDuplicates {
-			Consecutive, Any, Never
+			Consecutive, Any, Count, Never;
+
+			// Counting needs to see the same code again.
+			val skipsRepeatedScans: Boolean
+				get() = this == Consecutive || this == Any
 		}
 
 		private const val PROFILE_EXPORT_TYPE = "binaryeye_profile"

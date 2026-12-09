@@ -127,7 +127,8 @@ private fun Cursor.toImportedScan(): Scan? {
 		),
 		dateTime = dateTime,
 		label = getStringOrNull(Database.SCANS_NAME),
-		pinned = getIntOrDefault(Database.SCANS_PINNED, 0) != 0
+		pinned = getIntOrDefault(Database.SCANS_PINNED, 0) != 0,
+		quantity = getIntOrDefault(Database.SCANS_QUANTITY, 1).coerceAtLeast(1)
 	)
 }
 

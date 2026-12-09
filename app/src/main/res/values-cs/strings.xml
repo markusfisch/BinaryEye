@@ -515,4 +515,6 @@
 	<string name="product_lookup">Vyhledávat produkty v</string>
 	<string name="product_lookup_like_unknown">Jako neznámá data</string>
 	<string name="product_lookup_show">Vyhledat produkt</string>
+	<string name="count_duplicates">Počítat duplicity</string>
+	<string name="quantity">Množství</string>
 </resources>

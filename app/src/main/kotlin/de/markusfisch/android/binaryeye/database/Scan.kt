@@ -30,7 +30,8 @@ data class Scan(
 	var id: Long = 0L,
 	val label: String? = null,
 	val pinned: Boolean = false,
-	val contentType: ParsedContentType = ParsedContentType.UNKNOWN
+	val contentType: ParsedContentType = ParsedContentType.UNKNOWN,
+	val quantity: Int = 1
 ) {
 	// Needs to be overwritten manually, as ByteArray is an array and
 	// this isn't handled well by Kotlin.
@@ -63,7 +64,8 @@ data class Scan(
 				issueNumber == other.issueNumber &&
 				label == other.label &&
 				pinned == other.pinned &&
-				contentType == other.contentType
+				contentType == other.contentType &&
+				quantity == other.quantity
 	}
 
 	// Needs to be overwritten manually, as ByteArray is an array and
@@ -87,6 +89,7 @@ data class Scan(
 		result = 31 * result + (label?.hashCode() ?: 0)
 		result = 31 * result + pinned.hashCode()
 		result = 31 * result + contentType.hashCode()
+		result = 31 * result + quantity
 		return result
 	}
 
@@ -153,6 +156,7 @@ fun Scan.toBundle() = Bundle().apply {
 	putLong(SCAN_ID, id)
 	putString(SCAN_LABEL, label)
 	putBoolean(SCAN_PINNED, pinned)
+	putInt(SCAN_QUANTITY, quantity)
 	putString(SCAN_CONTENT_TYPE, contentType.name)
 }
 
@@ -181,7 +185,8 @@ fun Bundle.toScan(): Scan? {
 			id = getLong(SCAN_ID, 0L),
 			label = getString(SCAN_LABEL),
 			pinned = getBoolean(SCAN_PINNED, false),
-			contentType = parsedContentTypeFromName(getString(SCAN_CONTENT_TYPE))
+			contentType = parsedContentTypeFromName(getString(SCAN_CONTENT_TYPE)),
+			quantity = getInt(SCAN_QUANTITY, 1)
 		)
 	} catch (_: IllegalArgumentException) {
 		null
@@ -229,4 +234,5 @@ private const val SCAN_DATE_TIME = "date_time"
 private const val SCAN_ID = "id"
 private const val SCAN_LABEL = "label"
 private const val SCAN_PINNED = "pinned"
+private const val SCAN_QUANTITY = "quantity"
 private const val SCAN_CONTENT_TYPE = "content_type"

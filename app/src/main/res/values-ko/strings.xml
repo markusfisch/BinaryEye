@@ -503,4 +503,6 @@
 	<string name="product_lookup">제품 조회 위치</string>
 	<string name="product_lookup_like_unknown">알 수 없는 데이터와 동일</string>
 	<string name="product_lookup_show">제품 조회</string>
+	<string name="count_duplicates">중복 개수 세기</string>
+	<string name="quantity">수량</string>
 </resources>

@@ -503,4 +503,6 @@
 	<string name="product_lookup">Cari produk di</string>
 	<string name="product_lookup_like_unknown">Seperti data tak dikenal</string>
 	<string name="product_lookup_show">Cari produk</string>
+	<string name="count_duplicates">Hitung duplikat</string>
+	<string name="quantity">Jumlah</string>
 </resources>

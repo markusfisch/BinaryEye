@@ -505,4 +505,6 @@
 	<string name="product_lookup">جستجوی محصولات در</string>
 	<string name="product_lookup_like_unknown">مانند داده‌های ناشناخته</string>
 	<string name="product_lookup_show">جستجوی محصول</string>
+	<string name="count_duplicates">شمارش موارد تکراری</string>
+	<string name="quantity">تعداد</string>
 </resources>

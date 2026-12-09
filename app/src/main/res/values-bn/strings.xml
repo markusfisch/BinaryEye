@@ -505,4 +505,6 @@
 	<string name="product_lookup">পণ্য খুঁজুন এখানে</string>
 	<string name="product_lookup_like_unknown">অজানা ডেটার মতো</string>
 	<string name="product_lookup_show">পণ্য খুঁজুন</string>
+	<string name="count_duplicates">ডুপ্লিকেট গণনা করুন</string>
+	<string name="quantity">পরিমাণ</string>
 </resources>

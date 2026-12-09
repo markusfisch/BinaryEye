@@ -505,4 +505,6 @@
 	<string name="product_lookup">Ürünleri şurada ara</string>
 	<string name="product_lookup_like_unknown">Bilinmeyen veriler gibi</string>
 	<string name="product_lookup_show">Ürünü ara</string>
+	<string name="count_duplicates">Yinelenenleri say</string>
+	<string name="quantity">Miktar</string>
 </resources>

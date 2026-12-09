@@ -505,4 +505,6 @@
 	<string name="product_lookup">პროდუქტების ძიება</string>
 	<string name="product_lookup_like_unknown">როგორც უცნობი მონაცემები</string>
 	<string name="product_lookup_show">პროდუქტის ძიება</string>
+	<string name="count_duplicates">დუბლიკატების დათვლა</string>
+	<string name="quantity">რაოდენობა</string>
 </resources>

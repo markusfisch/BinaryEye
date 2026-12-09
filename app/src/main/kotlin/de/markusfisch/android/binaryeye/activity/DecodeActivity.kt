@@ -532,6 +532,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 	private fun TableLayout.fillMetaView(scan: Scan) {
 		val items = mutableListOf(
+			Field(R.string.quantity, scan.quantity.takeIf { it > 1 }?.toString()),
 			Field(R.string.error_correction_level, scan.errorCorrectionLevel),
 			Field(R.string.sequence_size, scan.sequenceSize.positiveToString()),
 			Field(R.string.sequence_index, scan.sequenceIndex.positiveToString()),

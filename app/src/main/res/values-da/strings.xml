@@ -505,4 +505,6 @@
 	<string name="product_lookup">Slå produkter op i</string>
 	<string name="product_lookup_like_unknown">Som ukendte data</string>
 	<string name="product_lookup_show">Slå produkt op</string>
+	<string name="count_duplicates">Tæl dubletter</string>
+	<string name="quantity">Antal</string>
 </resources>

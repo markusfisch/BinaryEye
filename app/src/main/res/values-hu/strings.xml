@@ -505,4 +505,6 @@
 	<string name="product_lookup">Termékek keresése itt</string>
 	<string name="product_lookup_like_unknown">Mint az ismeretlen adatok</string>
 	<string name="product_lookup_show">Termék keresése</string>
+	<string name="count_duplicates">Ismétlődések számlálása</string>
+	<string name="quantity">Mennyiség</string>
 </resources>

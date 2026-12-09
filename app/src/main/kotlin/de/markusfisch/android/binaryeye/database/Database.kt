@@ -52,6 +52,7 @@ class Database {
 		"""SELECT
 			$SCANS_ID,
 			$SCANS_PINNED,
+			$SCANS_QUANTITY,
 			$SCANS_DATETIME,
 			$SCANS_NAME,
 			$SCANS_TEXT,
@@ -68,6 +69,7 @@ class Database {
 		"""SELECT
 			$SCANS_ID,
 			$SCANS_PINNED,
+			$SCANS_QUANTITY,
 			$SCANS_DATETIME,
 			$SCANS_NAME,
 			$SCANS_TEXT,
@@ -113,6 +115,7 @@ class Database {
 		"""SELECT
 			$SCANS_ID,
 			$SCANS_PINNED,
+			$SCANS_QUANTITY,
 			$SCANS_DATETIME,
 			$SCANS_NAME,
 			$SCANS_TEXT,
@@ -138,6 +141,7 @@ class Database {
 		"""SELECT
 			$SCANS_ID,
 			$SCANS_PINNED,
+			$SCANS_QUANTITY,
 			$SCANS_DATETIME,
 			$SCANS_NAME,
 			$SCANS_TEXT,
@@ -187,7 +191,8 @@ class Database {
 				it.getLong(SCANS_ID),
 				it.getString(SCANS_NAME),
 				it.getInt(SCANS_PINNED) != 0,
-				parsedContentTypeFromName(it.getString(SCANS_CONTENT_TYPE))
+				parsedContentTypeFromName(it.getString(SCANS_CONTENT_TYPE)),
+				it.getInt(SCANS_QUANTITY)
 			)
 		} else {
 			null
@@ -210,6 +215,17 @@ class Database {
 			Preferences.Companion.IgnoreDuplicates.Any -> {
 				val id = getIdOfScanByContent(scan.text, scan.raw, scan.format)
 				if (id > 0L) {
+					return id
+				}
+			}
+
+			Preferences.Companion.IgnoreDuplicates.Count -> {
+				val id = getIdOfScanByContent(scan.text, scan.raw, scan.format)
+				if (id > 0L) {
+					db.execSQL(
+						"UPDATE $SCANS SET $SCANS_QUANTITY = $SCANS_QUANTITY + 1 WHERE $SCANS_ID = ?",
+						arrayOf(id)
+					)
 					return id
 				}
 			}
@@ -299,6 +315,7 @@ class Database {
 		issueNumber?.let { put(SCANS_GTIN_ISSUE_NUMBER, it) }
 		label?.let { put(SCANS_NAME, it) }
 		put(SCANS_PINNED, if (pinned) 1 else 0)
+		put(SCANS_QUANTITY, quantity)
 		put(
 			SCANS_CONTENT_TYPE,
 			getContentType(text, raw, format.name).name
@@ -430,7 +447,7 @@ class Database {
 	).type
 
 	private class OpenHelper(context: Context) :
-		SQLiteOpenHelper(context, FILE_NAME, null, 12) {
+		SQLiteOpenHelper(context, FILE_NAME, null, 13) {
 		override fun onCreate(db: SQLiteDatabase) {
 			db.createScans()
 			db.createScanDateIndex()
@@ -474,6 +491,9 @@ class Database {
 			if (oldVersion < 12) {
 				db.createScanDateIndex()
 			}
+			if (oldVersion < 13) {
+				db.addQuantityColumn()
+			}
 		}
 	}
 
@@ -509,6 +529,7 @@ class Database {
 		const val SCANS_GTIN_ISSUE_NUMBER = "gtin_issue_number"
 		const val SCANS_PINNED = "pinned"
 		const val SCANS_CONTENT_TYPE = "content_type"
+		const val SCANS_QUANTITY = "quantity"
 
 		private fun SQLiteDatabase.createScans() {
 			execSQL("DROP TABLE IF EXISTS $SCANS".trimMargin())
@@ -534,7 +555,8 @@ class Database {
 					$SCANS_GTIN_PRICE TEXT,
 					$SCANS_GTIN_ISSUE_NUMBER TEXT,
 					$SCANS_PINNED INTEGER NOT NULL DEFAULT 0,
-					$SCANS_CONTENT_TYPE TEXT NOT NULL DEFAULT '${ParsedContentType.UNKNOWN.name}'
+					$SCANS_CONTENT_TYPE TEXT NOT NULL DEFAULT '${ParsedContentType.UNKNOWN.name}',
+					$SCANS_QUANTITY INTEGER NOT NULL DEFAULT 1
 				)""".trimMargin()
 			)
 		}
@@ -612,6 +634,12 @@ class Database {
 
 		private fun SQLiteDatabase.addContentTypeColumn() {
 			execSQL("ALTER TABLE $SCANS ADD COLUMN $SCANS_CONTENT_TYPE TEXT")
+		}
+
+		private fun SQLiteDatabase.addQuantityColumn() {
+			execSQL(
+				"ALTER TABLE $SCANS ADD COLUMN $SCANS_QUANTITY INTEGER NOT NULL DEFAULT 1"
+			)
 		}
 	}
 }

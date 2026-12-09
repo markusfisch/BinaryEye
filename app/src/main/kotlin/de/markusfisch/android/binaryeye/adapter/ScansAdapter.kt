@@ -30,6 +30,7 @@ class ScansAdapter(
 	CursorAdapter(context, cursor, false) {
 	private val idIndex = cursor.getColumnIndex(Database.SCANS_ID)
 	private val pinnedIndex = cursor.getColumnIndex(Database.SCANS_PINNED)
+	private val quantityIndex = cursor.getColumnIndex(Database.SCANS_QUANTITY)
 	private val timeIndex = cursor.getColumnIndex(Database.SCANS_DATETIME)
 	private val nameIndex = cursor.getColumnIndex(Database.SCANS_NAME)
 	private val textIndex = cursor.getColumnIndex(Database.SCANS_TEXT)
@@ -120,7 +121,13 @@ class ScansAdapter(
 			storedContentType
 		}
 		getViewHolder(view).apply {
-			metaView.text = formatDateTime(cursor.getString(timeIndex))
+			val dateTime = formatDateTime(cursor.getString(timeIndex))
+			val quantity = if (quantityIndex > -1) cursor.getInt(quantityIndex) else 1
+			metaView.text = if (quantity > 1) {
+				context.getString(R.string.scan_quantity, dateTime, quantity)
+			} else {
+				dateTime
+			}
 			formatView.text = format.prettifyFormatName().withContentType(
 				context,
 				contentType

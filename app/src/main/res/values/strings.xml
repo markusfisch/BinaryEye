@@ -504,4 +504,6 @@
 	<string name="product_lookup">Look up products in</string>
 	<string name="product_lookup_like_unknown">Like unknown data</string>
 	<string name="product_lookup_show">Look up product</string>
+	<string name="count_duplicates">Count duplicates</string>
+	<string name="quantity">Quantity</string>
 </resources>

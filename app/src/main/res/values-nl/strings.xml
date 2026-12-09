@@ -505,4 +505,6 @@
 	<string name="product_lookup">Producten opzoeken in</string>
 	<string name="product_lookup_like_unknown">Zoals onbekende gegevens</string>
 	<string name="product_lookup_show">Product opzoeken</string>
+	<string name="count_duplicates">Duplicaten tellen</string>
+	<string name="quantity">Aantal</string>
 </resources>

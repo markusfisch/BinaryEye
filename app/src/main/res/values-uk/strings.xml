@@ -515,4 +515,6 @@
 	<string name="product_lookup">Шукати товари в</string>
 	<string name="product_lookup_like_unknown">Як невідомі дані</string>
 	<string name="product_lookup_show">Знайти товар</string>
+	<string name="count_duplicates">Рахувати дублікати</string>
+	<string name="quantity">Кількість</string>
 </resources>

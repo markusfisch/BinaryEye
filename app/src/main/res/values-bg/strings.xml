@@ -505,4 +505,6 @@
 	<string name="product_lookup">Търсене на продукти в</string>
 	<string name="product_lookup_like_unknown">Като непознати данни</string>
 	<string name="product_lookup_show">Търсене на продукта</string>
+	<string name="count_duplicates">Броене на дубликатите</string>
+	<string name="quantity">Количество</string>
 </resources>

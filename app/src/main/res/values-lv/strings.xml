@@ -510,4 +510,6 @@
 	<string name="product_lookup">Meklēt produktus</string>
 	<string name="product_lookup_like_unknown">Kā nezināmus datus</string>
 	<string name="product_lookup_show">Meklēt produktu</string>
+	<string name="count_duplicates">Skaitīt dublikātus</string>
+	<string name="quantity">Daudzums</string>
 </resources>

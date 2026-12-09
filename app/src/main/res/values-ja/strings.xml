@@ -503,4 +503,6 @@
 	<string name="product_lookup">商品の検索先</string>
 	<string name="product_lookup_like_unknown">不明なデータと同じ</string>
 	<string name="product_lookup_show">商品を検索</string>
+	<string name="count_duplicates">重複を数える</string>
+	<string name="quantity">数量</string>
 </resources>

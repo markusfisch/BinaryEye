@@ -505,4 +505,6 @@
 	<string name="product_lookup">Consultar produtos em</string>
 	<string name="product_lookup_like_unknown">Como dados desconhecidos</string>
 	<string name="product_lookup_show">Consultar produto</string>
+	<string name="count_duplicates">Contar duplicados</string>
+	<string name="quantity">Quantidade</string>
 </resources>

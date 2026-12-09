@@ -481,7 +481,7 @@ class CameraActivity : AppCompatActivity() {
 			}
 
 			ContinuousScanSession.State.READY -> {
-				if (prefs.ignoreDuplicates() != Preferences.Companion.IgnoreDuplicates.Never) {
+				if (prefs.ignoreDuplicates().skipsRepeatedScans) {
 					ignoreNext = callbackSession.lastScan
 				}
 				callbackDelay = true
@@ -985,7 +985,7 @@ class CameraActivity : AppCompatActivity() {
 				this.preview = preview
 				this.imageAnalysis = imageAnalysis
 				ignoreNext = if (callbackUrl != null &&
-					prefs.ignoreDuplicates() != Preferences.Companion.IgnoreDuplicates.Never
+					prefs.ignoreDuplicates().skipsRepeatedScans
 				) {
 					callbackSession.lastScan
 				} else {
