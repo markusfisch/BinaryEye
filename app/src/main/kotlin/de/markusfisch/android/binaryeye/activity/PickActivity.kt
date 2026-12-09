@@ -4,17 +4,22 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.RectF
 import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.applyLocale
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
@@ -29,6 +34,7 @@ import de.markusfisch.android.binaryeye.view.scanFeedback
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.CropImageView
 import de.markusfisch.android.binaryeye.widget.DetectorView
+import de.markusfisch.android.binaryeye.widget.ResultMarkersView
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.zxingcpp.ZxingCpp
 import de.markusfisch.android.zxingcpp.ZxingCpp.Binarizer
@@ -57,8 +63,12 @@ class PickActivity : AppCompatActivity() {
 	private var cropImageView: CropImageView? = null
 	private var detectorView: DetectorView? = null
 	private var detailProgress: View? = null
+	private var markersView: ResultMarkersView? = null
 	private var freeRotationItem: MenuItem? = null
-	private var result: Pair<Crop, Result>? = null
+	private var found: Found? = null
+	private val tapDown = PointF()
+	private var tapDownTime = 0L
+	private var tapCandidate = false
 
 	override fun attachBaseContext(base: Context?) {
 		base?.applyLocale(prefs.customLocale)
@@ -83,6 +93,7 @@ class PickActivity : AppCompatActivity() {
 			cropHandleName = "picker_crop_handle"
 		}
 		detailProgress = findViewById(R.id.detail_progress)
+		markersView = findViewById(R.id.result_markers)
 
 		val uri = getImageUri()
 		lifecycleScope.launch(Dispatchers.IO) {
@@ -109,6 +120,9 @@ class PickActivity : AppCompatActivity() {
 			onScan = {
 				scanWithinBounds()
 			}
+			onMove = {
+				markersView?.clear()
+			}
 			runAfterLayout = {
 				minWidth = min(
 					minWidth / 2f,
@@ -119,6 +133,9 @@ class PickActivity : AppCompatActivity() {
 			requestLayout()
 		}
 
+		detectorView?.onRoiChange = {
+			markersView?.clear()
+		}
 		detectorView?.onRoiChanged = {
 			scanWithinBounds()
 		}
@@ -139,6 +156,80 @@ class PickActivity : AppCompatActivity() {
 
 			Intent.ACTION_VIEW -> intent.data
 			else -> null
+		}
+	}
+
+	// The barcodes found in a crop, with their corners in view
+	// coordinates for the markers.
+	private class Found(
+		val crop: Crop,
+		val results: List<Result>,
+		val markers: List<FloatArray>,
+		var selected: Int
+	)
+
+	// Detect taps without getting in the way of panning, zooming and
+	// moving the crop handle.
+	override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+		when (event.actionMasked) {
+			MotionEvent.ACTION_DOWN -> {
+				tapDown.set(event.x, event.y)
+				tapDownTime = event.eventTime
+				tapCandidate = true
+			}
+
+			MotionEvent.ACTION_POINTER_DOWN,
+			MotionEvent.ACTION_CANCEL -> tapCandidate = false
+
+			MotionEvent.ACTION_MOVE -> if (tapCandidate) {
+				val slop = ViewConfiguration.get(this).scaledTouchSlop
+				val dx = event.x - tapDown.x
+				val dy = event.y - tapDown.y
+				if (dx * dx + dy * dy > slop * slop) {
+					tapCandidate = false
+				}
+			}
+
+			MotionEvent.ACTION_UP -> if (tapCandidate &&
+				event.eventTime - tapDownTime < ViewConfiguration.getLongPressTimeout()
+			) {
+				tapCandidate = false
+				val handled = super.dispatchTouchEvent(event)
+				selectMarkerAt(event.x, event.y)
+				return handled
+			}
+		}
+		return super.dispatchTouchEvent(event)
+	}
+
+	private fun selectMarkerAt(windowX: Float, windowY: Float) {
+		val mv = markersView ?: return
+		val f = found ?: return
+		if (f.markers.size < 2 || isOverControls(windowX, windowY)) {
+			return
+		}
+		val location = IntArray(2)
+		mv.getLocationInWindow(location)
+		val index = mv.indexAt(windowX - location[0], windowY - location[1])
+		if (index > -1) {
+			f.selected = index
+			mv.selected = index
+		}
+	}
+
+	private fun isOverControls(windowX: Float, windowY: Float): Boolean {
+		val rect = Rect()
+		val location = IntArray(2)
+		return listOf(R.id.toolbar, R.id.scan).any { id ->
+			val view = findViewById<View>(id) ?: return@any false
+			view.getLocationInWindow(location)
+			rect.set(
+				location[0],
+				location[1],
+				location[0] + view.width,
+				location[1] + view.height
+			)
+			view.isShown && rect.contains(windowX.toInt(), windowY.toInt())
 		}
 	}
 
@@ -191,8 +282,11 @@ class PickActivity : AppCompatActivity() {
 		detailCrop = if (detail) crop else null
 		detailScanItem?.isEnabled = !detail
 		detailProgress?.visibility = if (detail) View.VISIBLE else View.GONE
-		val previousResult = result?.takeIf { detail && it.first == crop }
-		result = previousResult
+		val previous = found?.takeIf { detail && it.crop == crop }
+		found = previous
+		if (previous == null) {
+			markersView?.clear()
+		}
 		scanJob = lifecycleScope.launch {
 			var loadFailed = false
 			try {
@@ -211,8 +305,10 @@ class PickActivity : AppCompatActivity() {
 						}
 						try {
 							ensureActive()
-							bitmap.decode { ensureActive() }?.firstOrNull()?.let { scan ->
-								scan to resultMatrix(crop, bitmap.width, bitmap.height)
+							bitmap.decode { ensureActive() }?.takeIf {
+								it.isNotEmpty()
+							}?.let { results ->
+								results to resultMatrix(crop, bitmap.width, bitmap.height)
 							}
 						} catch (_: OutOfMemoryError) {
 							loadFailed = detail
@@ -223,14 +319,24 @@ class PickActivity : AppCompatActivity() {
 					}
 				}
 				if (isFinishing || crop != dv.currentCrop()) return@launch
-				if (decoded != null) {
-					val (scan, matrix) = decoded
-					result = crop to scan
+				if (decoded != null &&
+					// Keep the preview's results if it found more.
+					decoded.first.size >= (previous?.results?.size ?: 0)
+				) {
+					val (results, matrix) = decoded
+					val markers = results.map { result ->
+						// Corners of linear barcodes may coincide.
+						val corners = FloatArray(8)
+						corners.copyOf(matrix.mapPosition(result.position, corners))
+					}
+					// A single barcode needs no choice.
+					val selected = if (results.size == 1) 0 else -1
+					found = Found(crop, results, markers, selected)
+					markersView?.setMarkers(markers, selected)
 					scanFeedback()
-					dv.update(matrix.mapPosition(scan.position, dv.coordinates))
 				} else if (loadFailed) {
 					applicationContext.toast(R.string.error_loading_detail)
-				} else if (detail && previousResult == null) {
+				} else if (detail && previous == null) {
 					// Keep quiet if the preview already found a barcode here.
 					applicationContext.toast(R.string.no_barcode_found)
 				}
@@ -265,13 +371,13 @@ class PickActivity : AppCompatActivity() {
 			tryRotate = true,
 			tryInvert = true,
 			tryDownscale = true,
-			maxNumberOfSymbols = 1,
+			maxNumberOfSymbols = MAX_SYMBOLS,
 			formats = formats
 		)
 		ZxingCpp.readBitmap(
 			this, 0, 0, width, height, 0,
 			options.apply { binarizer = Binarizer.LOCAL_AVERAGE }
-		) ?: run {
+		)?.takeIf { it.isNotEmpty() } ?: run {
 			checkCancelled()
 			ZxingCpp.readBitmap(
 				this, 0, 0, width, height, 0,
@@ -337,10 +443,33 @@ class PickActivity : AppCompatActivity() {
 	}
 
 	private fun showResult() {
-		val r = result?.takeIf { (crop, _) -> crop == detectorView?.currentCrop() }?.second
+		val f = found?.takeIf { it.crop == detectorView?.currentCrop() }
+		when {
+			f == null -> applicationContext.toast(R.string.no_barcode_found)
+			f.selected in f.results.indices -> openResult(f.results[f.selected])
+			else -> pickResult(f)
+		}
+	}
+
+	private fun pickResult(f: Found) {
+		MaterialAlertDialogBuilder(this)
+			.setTitle(R.string.pick_code_to_scan)
+			.setItems(
+				f.results.map {
+					"${it.format.name.prettifyFormatName()}: ${it.text.take(64)}"
+				}.toTypedArray()
+			) { _, which ->
+				f.selected = which
+				markersView?.selected = which
+				openResult(f.results[which])
+			}
+			.show()
+	}
+
+	private fun openResult(r: Result) {
 		// Keep this activity alive while permission is requested, so the
 		// pending scan can be forwarded before finishing.
-		if (r != null && prefs.sendScanActive &&
+		if (prefs.sendScanActive &&
 			prefs.sendScanUrl.isNotEmpty() && prefs.sendScanType != "4"
 		) {
 			withLocalNetworkPermission {
@@ -349,14 +478,12 @@ class PickActivity : AppCompatActivity() {
 			}
 			return
 		}
-		if (r != null) {
-			showResult(r)
-			finish()
-		} else {
-			applicationContext.toast(R.string.no_barcode_found)
-		}
+		showResult(r)
+		finish()
 	}
 }
+
+private const val MAX_SYMBOLS = 32
 
 private fun getNormalizedRoi(imageRect: RectF, roi: Rect): RectF {
 	val w = imageRect.width()

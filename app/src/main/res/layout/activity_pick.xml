@@ -8,6 +8,10 @@
 		android:id="@+id/detector_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"/>
+	<de.markusfisch.android.binaryeye.widget.ResultMarkersView
+		android:id="@+id/result_markers"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"/>
 	<ProgressBar
 		android:id="@+id/detail_progress"
 		style="?android:attr/progressBarStyleLarge"

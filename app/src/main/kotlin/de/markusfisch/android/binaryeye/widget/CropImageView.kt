@@ -10,6 +10,8 @@ import kotlin.math.roundToInt
 class CropImageView(context: Context, attr: AttributeSet) :
 	ConfinedScalingImageView(context, attr) {
 	var onScan: (() -> Unit)? = null
+	// Invoked right away when the image moves, before onScan.
+	var onMove: (() -> Unit)? = null
 
 	private val lastMappedRect = RectF()
 	private var lastRotation = Float.NaN
@@ -33,6 +35,7 @@ class CropImageView(context: Context, attr: AttributeSet) :
 		if (mr != lastMappedRect || rotation != lastRotation ||
 			x != lastPivotX || y != lastPivotY
 		) {
+			onMove?.invoke()
 			removeCallbacks(onScanRunnable)
 			postDelayed(onScanRunnable, 300)
 			lastMappedRect.set(mr)
