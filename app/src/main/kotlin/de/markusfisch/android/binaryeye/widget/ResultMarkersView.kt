@@ -33,13 +33,21 @@ class ResultMarkersView(context: Context, attrs: AttributeSet) :
 		this.color = this@ResultMarkersView.color
 		style = Paint.Style.STROKE
 		strokeJoin = Paint.Join.ROUND
-		strokeWidth = 2f * dp
+		strokeWidth = 3f * dp
 	}
-	private val selectedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+	// A dark outline keeps markers visible on light backgrounds.
+	private val contourPaint = Paint(strokePaint).apply {
+		this.color = 0xcc000000.toInt()
+	}
+	private val selectedFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 		this.color = ColorUtils.setAlphaComponent(
 			this@ResultMarkersView.color,
-			0x66
+			0xaa
 		)
+		style = Paint.Style.FILL
+	}
+	private val dimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+		this.color = 0x88000000.toInt()
 		style = Paint.Style.FILL
 	}
 	private val minTouchSize = 48f * dp
@@ -81,10 +89,19 @@ class ResultMarkersView(context: Context, attrs: AttributeSet) :
 	}
 
 	override fun onDraw(canvas: Canvas) {
+		val thin = 3f * dp
+		val thick = 6f * dp
 		paths.forEachIndexed { index, path ->
-			if (index == selected) {
-				canvas.drawPath(path, selectedPaint)
+			val isSelected = index == selected
+			when {
+				isSelected -> canvas.drawPath(path, selectedFillPaint)
+				// Dim the others once there is a selection.
+				selected > -1 -> canvas.drawPath(path, dimPaint)
 			}
+			val width = if (isSelected) thick else thin
+			contourPaint.strokeWidth = width + 2f * dp
+			strokePaint.strokeWidth = width
+			canvas.drawPath(path, contourPaint)
 			canvas.drawPath(path, strokePaint)
 		}
 	}
