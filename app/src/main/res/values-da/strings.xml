@@ -496,4 +496,6 @@
 	<string name="url_warning_ip_address">Linket peger på en IP-adresse i stedet for et domæne: %1$s</string>
 	<string name="url_warning_shortener">En URL-forkorter skjuler den rigtige destination</string>
 	<string name="url_warning_insecure">Forbindelsen er ikke krypteret</string>
+	<string name="geo_show">Vis på kort</string>
+	<string name="geo_error">Kunne ikke vise placering</string>
 </resources>

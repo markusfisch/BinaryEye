@@ -494,4 +494,6 @@
 	<string name="url_warning_ip_address">Liên kết trỏ đến địa chỉ IP thay vì tên miền: %1$s</string>
 	<string name="url_warning_shortener">Dịch vụ rút gọn URL che giấu đích đến thật</string>
 	<string name="url_warning_insecure">Kết nối không được mã hóa</string>
+	<string name="geo_show">Hiển thị trên bản đồ</string>
+	<string name="geo_error">Không thể hiển thị vị trí</string>
 </resources>

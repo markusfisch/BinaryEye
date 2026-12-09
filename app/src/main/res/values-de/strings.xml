@@ -496,4 +496,6 @@
 	<string name="url_warning_ip_address">Der Link verweist auf eine IP-Adresse statt auf eine Domain: %1$s</string>
 	<string name="url_warning_shortener">Ein URL-Kürzer verbirgt das tatsächliche Ziel</string>
 	<string name="url_warning_insecure">Die Verbindung ist nicht verschlüsselt</string>
+	<string name="geo_show">Auf Karte zeigen</string>
+	<string name="geo_error">Ort konnte nicht angezeigt werden</string>
 </resources>

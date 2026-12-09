@@ -496,4 +496,6 @@
 	<string name="url_warning_ip_address">Връзката сочи към IP адрес вместо към домейн: %1$s</string>
 	<string name="url_warning_shortener">Услуга за съкращаване на URL адреси скрива истинската цел</string>
 	<string name="url_warning_insecure">Връзката не е шифрована</string>
+	<string name="geo_show">Показване на картата</string>
+	<string name="geo_error">Местоположението не може да бъде показано</string>
 </resources>

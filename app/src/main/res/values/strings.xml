@@ -495,4 +495,6 @@
 	<string name="url_warning_ip_address">The link points to an IP address instead of a domain: %1$s</string>
 	<string name="url_warning_shortener">A URL shortener hides the real destination</string>
 	<string name="url_warning_insecure">The connection is not encrypted</string>
+	<string name="geo_show">Show on map</string>
+	<string name="geo_error">Could not show location</string>
 </resources>

@@ -496,4 +496,6 @@
 	<string name="url_warning_ip_address">O link aponta para um endereço IP em vez de um domínio: %1$s</string>
 	<string name="url_warning_shortener">Um encurtador de URL esconde o destino real</string>
 	<string name="url_warning_insecure">A conexão não é criptografada</string>
+	<string name="geo_show">Mostrar no mapa</string>
+	<string name="geo_error">Não foi possível mostrar o local</string>
 </resources>

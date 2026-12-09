@@ -506,4 +506,6 @@
 	<string name="url_warning_ip_address">Odkaz vede na IP adresu místo na doménu: %1$s</string>
 	<string name="url_warning_shortener">Zkracovač URL skrývá skutečný cíl</string>
 	<string name="url_warning_insecure">Spojení není šifrované</string>
+	<string name="geo_show">Zobrazit na mapě</string>
+	<string name="geo_error">Místo nelze zobrazit</string>
 </resources>

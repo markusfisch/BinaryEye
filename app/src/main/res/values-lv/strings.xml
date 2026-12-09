@@ -501,4 +501,6 @@
 	<string name="url_warning_ip_address">Saite norāda uz IP adresi, nevis domēnu: %1$s</string>
 	<string name="url_warning_shortener">URL saīsinātājs slēpj īsto galamērķi</string>
 	<string name="url_warning_insecure">Savienojums nav šifrēts</string>
+	<string name="geo_show">Rādīt kartē</string>
+	<string name="geo_error">Neizdevās parādīt atrašanās vietu</string>
 </resources>

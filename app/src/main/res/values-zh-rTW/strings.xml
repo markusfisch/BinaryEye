@@ -494,4 +494,6 @@
 	<string name="url_warning_ip_address">連結指向 IP 位址而不是網域：%1$s</string>
 	<string name="url_warning_shortener">短網址服務隱藏了真正的目的地</string>
 	<string name="url_warning_insecure">連線未加密</string>
+	<string name="geo_show">在地圖上顯示</string>
+	<string name="geo_error">無法顯示位置</string>
 </resources>

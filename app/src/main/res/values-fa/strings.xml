@@ -496,4 +496,6 @@
 	<string name="url_warning_ip_address">پیوند به جای دامنه به یک نشانی IP اشاره می‌کند: %1$s</string>
 	<string name="url_warning_shortener">یک کوتاه‌کنندهٔ نشانی، مقصد واقعی را پنهان می‌کند</string>
 	<string name="url_warning_insecure">اتصال رمزگذاری نشده است</string>
+	<string name="geo_show">نمایش روی نقشه</string>
+	<string name="geo_error">نمایش مکان ممکن نشد</string>
 </resources>

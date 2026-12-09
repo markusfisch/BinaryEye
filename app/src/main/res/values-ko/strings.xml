@@ -494,4 +494,6 @@
 	<string name="url_warning_ip_address">링크가 도메인 대신 IP 주소를 가리킵니다: %1$s</string>
 	<string name="url_warning_shortener">URL 단축 서비스가 실제 목적지를 숨깁니다</string>
 	<string name="url_warning_insecure">연결이 암호화되지 않았습니다</string>
+	<string name="geo_show">지도에서 보기</string>
+	<string name="geo_error">위치를 표시할 수 없습니다</string>
 </resources>
