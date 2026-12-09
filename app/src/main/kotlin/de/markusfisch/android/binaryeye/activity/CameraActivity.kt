@@ -1264,7 +1264,7 @@ class CameraActivity : AppCompatActivity() {
 		if (continuousScan && callbackUrl != null) {
 			showResult(scan, text, true)
 			if (prefs.showToastInBulkMode) {
-				toast(text)
+				toast(bulkToastText(scan, text))
 			}
 			callbackSession.submit(scan)
 			return
@@ -1315,11 +1315,26 @@ class CameraActivity : AppCompatActivity() {
 				}
 			}
 			if (prefs.showToastInBulkMode) {
-				toast(text)
+				toast(bulkToastText(scan, text))
 			}
 			detectorView.postDelayed({
 				decoding = true
 			}, prefs.bulkModeDelay.toLong())
+		}
+	}
+
+	// Show how often a code was counted so far.
+	private fun bulkToastText(scan: Scan, text: String): String {
+		if (scan.id < 1 ||
+			prefs.ignoreDuplicates() != Preferences.Companion.IgnoreDuplicates.Count
+		) {
+			return text
+		}
+		val quantity = db.getQuantity(scan.id)
+		return if (quantity > 1) {
+			getString(R.string.bulk_toast_quantity, text, quantity)
+		} else {
+			text
 		}
 	}
 

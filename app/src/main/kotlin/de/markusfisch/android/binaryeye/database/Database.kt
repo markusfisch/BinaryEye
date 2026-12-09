@@ -382,6 +382,13 @@ class Database {
 		}
 	}
 
+	fun getQuantity(id: Long): Int = db.rawQuery(
+		"SELECT $SCANS_QUANTITY FROM $SCANS WHERE $SCANS_ID = ?",
+		arrayOf("$id")
+	).use {
+		if (it.moveToFirst()) it.getInt(0) else 0
+	}
+
 	fun removeScan(id: Long) {
 		db.delete(SCANS, "$SCANS_ID = ?", arrayOf("$id"))
 	}

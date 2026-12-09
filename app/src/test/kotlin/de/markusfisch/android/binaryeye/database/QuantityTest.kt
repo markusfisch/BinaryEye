@@ -37,6 +37,7 @@ class QuantityTest {
 		assertEquals(first, db.insertScan(scan("4006381333931")))
 		assertNotEquals(first, other)
 		assertEquals(3, db.getScan(first)?.quantity)
+		assertEquals(3, db.getQuantity(first))
 		assertEquals(1, db.getScan(other)?.quantity)
 		db.getScans().use { assertEquals(2, it.count) }
 	}
