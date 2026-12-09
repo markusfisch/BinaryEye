@@ -511,4 +511,5 @@
 	<string name="edit_as_form">Editar como formulário</string>
 	<string name="scan_detail">Leitura detalhada</string>
 	<string name="error_loading_detail">Não foi possível carregar a resolução completa</string>
+	<string name="open">Abrir</string>
 </resources>

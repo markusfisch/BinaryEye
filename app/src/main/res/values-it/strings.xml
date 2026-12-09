@@ -510,4 +510,5 @@
 	<string name="edit_as_form">Modifica come modulo</string>
 	<string name="scan_detail">Scansione dettagliata</string>
 	<string name="error_loading_detail">Impossibile caricare la risoluzione completa</string>
+	<string name="open">Apri</string>
 </resources>

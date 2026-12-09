@@ -516,4 +516,5 @@
 	<string name="edit_as_form">Rediģēt kā veidlapu</string>
 	<string name="scan_detail">Detalizēta skenēšana</string>
 	<string name="error_loading_detail">Neizdevās ielādēt pilno izšķirtspēju</string>
+	<string name="open">Atvērt</string>
 </resources>

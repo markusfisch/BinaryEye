@@ -521,4 +521,5 @@
 	<string name="edit_as_form">Edytuj jako formularz</string>
 	<string name="scan_detail">Skan szczegółowy</string>
 	<string name="error_loading_detail">Nie można wczytać pełnej rozdzielczości</string>
+	<string name="open">Otwórz</string>
 </resources>

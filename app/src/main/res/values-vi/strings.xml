@@ -509,4 +509,5 @@
 	<string name="edit_as_form">Chỉnh sửa dạng biểu mẫu</string>
 	<string name="scan_detail">Quét chi tiết</string>
 	<string name="error_loading_detail">Không thể tải độ phân giải đầy đủ</string>
+	<string name="open">Mở</string>
 </resources>

@@ -510,4 +510,5 @@
 	<string name="edit_as_form">Edit as form</string>
 	<string name="scan_detail">Detail scan</string>
 	<string name="error_loading_detail">Could not load full resolution</string>
+	<string name="open">Open</string>
 </resources>

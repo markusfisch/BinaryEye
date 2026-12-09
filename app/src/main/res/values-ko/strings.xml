@@ -509,4 +509,5 @@
 	<string name="edit_as_form">양식으로 편집</string>
 	<string name="scan_detail">정밀 스캔</string>
 	<string name="error_loading_detail">전체 해상도를 불러올 수 없습니다</string>
+	<string name="open">열기</string>
 </resources>

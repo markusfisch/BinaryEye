@@ -511,4 +511,5 @@
 	<string name="edit_as_form">Редактиране като формуляр</string>
 	<string name="scan_detail">Детайлно сканиране</string>
 	<string name="error_loading_detail">Пълната резолюция не може да се зареди</string>
+	<string name="open">Отваряне</string>
 </resources>

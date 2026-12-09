@@ -521,4 +521,5 @@
 	<string name="edit_as_form">Редагувати як форму</string>
 	<string name="scan_detail">Детальне сканування</string>
 	<string name="error_loading_detail">Не вдалося завантажити повну роздільну здатність</string>
+	<string name="open">Відкрити</string>
 </resources>

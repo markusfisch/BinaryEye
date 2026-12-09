@@ -509,4 +509,5 @@
 	<string name="edit_as_form">Edit sebagai formulir</string>
 	<string name="scan_detail">Pindai detail</string>
 	<string name="error_loading_detail">Tidak dapat memuat resolusi penuh</string>
+	<string name="open">Buka</string>
 </resources>

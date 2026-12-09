@@ -511,4 +511,5 @@
 	<string name="edit_as_form">Bewerken als formulier</string>
 	<string name="scan_detail">Detailscan</string>
 	<string name="error_loading_detail">Volledige resolutie kon niet worden geladen</string>
+	<string name="open">Openen</string>
 </resources>

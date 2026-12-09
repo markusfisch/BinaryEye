@@ -521,4 +521,5 @@
 	<string name="edit_as_form">Upravit jako formulář</string>
 	<string name="scan_detail">Podrobný sken</string>
 	<string name="error_loading_detail">Plné rozlišení nelze načíst</string>
+	<string name="open">Otevřít</string>
 </resources>

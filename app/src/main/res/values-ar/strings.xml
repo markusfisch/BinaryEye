@@ -531,4 +531,5 @@
 	<string name="edit_as_form">تحرير كنموذج</string>
 	<string name="scan_detail">مسح دقيق</string>
 	<string name="error_loading_detail">تعذر تحميل الدقة الكاملة</string>
+	<string name="open">فتح</string>
 </resources>

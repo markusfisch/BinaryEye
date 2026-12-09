@@ -18,10 +18,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.applyLocale
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.content.ParsedContentType
+import de.markusfisch.android.binaryeye.content.checkUrl
+import de.markusfisch.android.binaryeye.content.getContentPreview
+import de.markusfisch.android.binaryeye.content.parseData
+import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.binaryeye.database.toScan
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
 import de.markusfisch.android.binaryeye.graphics.ImportedImage
 import de.markusfisch.android.binaryeye.graphics.crop
@@ -66,6 +73,7 @@ class PickActivity : AppCompatActivity() {
 	private var markersView: ResultMarkersView? = null
 	private var freeRotationItem: MenuItem? = null
 	private var found: Found? = null
+	private var snackbar: Snackbar? = null
 	private val tapDown = PointF()
 	private var tapDownTime = 0L
 	private var tapCandidate = false
@@ -121,7 +129,7 @@ class PickActivity : AppCompatActivity() {
 				scanWithinBounds()
 			}
 			onMove = {
-				markersView?.clear()
+				clearMarkers()
 			}
 			runAfterLayout = {
 				minWidth = min(
@@ -134,7 +142,7 @@ class PickActivity : AppCompatActivity() {
 		}
 
 		detectorView?.onRoiChange = {
-			markersView?.clear()
+			clearMarkers()
 		}
 		detectorView?.onRoiChanged = {
 			scanWithinBounds()
@@ -205,7 +213,7 @@ class PickActivity : AppCompatActivity() {
 	private fun selectMarkerAt(windowX: Float, windowY: Float) {
 		val mv = markersView ?: return
 		val f = found ?: return
-		if (f.markers.size < 2 || isOverControls(windowX, windowY)) {
+		if (f.markers.isEmpty() || isOverControls(windowX, windowY)) {
 			return
 		}
 		val location = IntArray(2)
@@ -214,7 +222,26 @@ class PickActivity : AppCompatActivity() {
 		if (index > -1) {
 			f.selected = index
 			mv.selected = index
+			showSummary(f.results[index])
 		}
+	}
+
+	// Tell what's in the tapped barcode and offer to open it.
+	private fun showSummary(r: Result) {
+		snackbar?.dismiss()
+		snackbar = Snackbar.make(
+			findViewById(R.id.main),
+			scanSummary(this, r.toScan()),
+			Snackbar.LENGTH_INDEFINITE
+		).setAction(R.string.open) {
+			openResult(r)
+		}.setAnchorView(R.id.scan).setTextMaxLines(4).also { it.show() }
+	}
+
+	private fun clearMarkers() {
+		markersView?.clear()
+		snackbar?.dismiss()
+		snackbar = null
 	}
 
 	private fun isOverControls(windowX: Float, windowY: Float): Boolean {
@@ -261,7 +288,7 @@ class PickActivity : AppCompatActivity() {
 	private fun canScanDetail(crop: Crop): Boolean {
 		val bounds = cropImageView?.getBoundsRect() ?: return false
 		val zoomed = crop.image.width() > bounds.width() + 1f ||
-			crop.image.height() > bounds.height() + 1f
+				crop.image.height() > bounds.height() + 1f
 		return zoomed && importedImage?.hasMoreDetail(
 			getNormalizedRoi(crop.image, crop.roi), crop.rotation
 		) == true
@@ -285,7 +312,7 @@ class PickActivity : AppCompatActivity() {
 		val previous = found?.takeIf { detail && it.crop == crop }
 		found = previous
 		if (previous == null) {
-			markersView?.clear()
+			clearMarkers()
 		}
 		scanJob = lifecycleScope.launch {
 			var loadFailed = false
@@ -332,6 +359,7 @@ class PickActivity : AppCompatActivity() {
 					// A single barcode needs no choice.
 					val selected = if (results.size == 1) 0 else -1
 					found = Found(crop, results, markers, selected)
+					snackbar?.dismiss()
 					markersView?.setMarkers(markers, selected)
 					scanFeedback()
 				} else if (loadFailed) {
@@ -484,6 +512,29 @@ class PickActivity : AppCompatActivity() {
 }
 
 private const val MAX_SYMBOLS = 32
+
+// Format and content type, a short preview of the content and a
+// warning for deceptive links.
+internal fun scanSummary(context: Context, scan: Scan): String {
+	val bytes = scan.raw ?: scan.text.toByteArray()
+	val format = scan.format.name
+	val type = parseData(context, scan.text, bytes, format).type
+	val title = format.prettifyFormatName().let {
+		if (type == ParsedContentType.UNKNOWN) {
+			it
+		} else {
+			context.getString(R.string.scan_meta_data, it, context.getString(type.resId))
+		}
+	}
+	val lines = mutableListOf<CharSequence>(
+		title,
+		getContentPreview(context, scan.text, bytes, format)
+	)
+	if (checkUrl(scan.text)?.warnings?.any { it.blocksOpeningImmediately } == true) {
+		lines.add("⚠ " + context.getString(R.string.url_warning_title))
+	}
+	return lines.joinToString("\n")
+}
 
 private fun getNormalizedRoi(imageRect: RectF, roi: Rect): RectF {
 	val w = imageRect.width()

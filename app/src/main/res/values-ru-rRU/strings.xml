@@ -521,4 +521,5 @@
 	<string name="edit_as_form">Редактировать как форму</string>
 	<string name="scan_detail">Детальное сканирование</string>
 	<string name="error_loading_detail">Не удалось загрузить полное разрешение</string>
+	<string name="open">Открыть</string>
 </resources>

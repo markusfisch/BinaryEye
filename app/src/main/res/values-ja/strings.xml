@@ -509,4 +509,5 @@
 	<string name="edit_as_form">フォームとして編集</string>
 	<string name="scan_detail">詳細スキャン</string>
 	<string name="error_loading_detail">フル解像度を読み込めませんでした</string>
+	<string name="open">開く</string>
 </resources>

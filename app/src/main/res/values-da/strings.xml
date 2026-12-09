@@ -511,4 +511,5 @@
 	<string name="edit_as_form">Rediger som formular</string>
 	<string name="scan_detail">Detaljescanning</string>
 	<string name="error_loading_detail">Kunne ikke indlæse fuld opløsning</string>
+	<string name="open">Åbn</string>
 </resources>
