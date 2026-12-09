@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">%1$s ile tara</string>
 	<string name="profile_shortcut_disabled">Bu profil artık mevcut değil</string>
 	<string name="profile_shortcut_failed">Ana ekrana eklenemedi</string>
+	<string name="product_lookup">Ürünleri şurada ara</string>
+	<string name="product_lookup_like_unknown">Bilinmeyen veriler gibi</string>
+	<string name="product_lookup_show">Ürünü ara</string>
 </resources>

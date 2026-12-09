@@ -185,6 +185,12 @@
 			android:entries="@array/search_engines_names"
 			android:entryValues="@array/search_engines_values"
 			android:defaultValue=""/>
+		<ListPreference
+			android:key="product_lookup_url"
+			android:title="@string/product_lookup"
+			android:entries="@array/product_lookup_names"
+			android:entryValues="@array/product_lookup_values"
+			android:defaultValue=""/>
 		<de.markusfisch.android.binaryeye.preference.UrlPreference
 			android:key="open_with_url"
 			android:title="@string/open_with_url"/>

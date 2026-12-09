@@ -507,4 +507,7 @@
 	<string name="profile_scan_with">Skenēt ar %1$s</string>
 	<string name="profile_shortcut_disabled">Šis profils vairs nepastāv</string>
 	<string name="profile_shortcut_failed">Neizdevās pievienot sākuma ekrānam</string>
+	<string name="product_lookup">Meklēt produktus</string>
+	<string name="product_lookup_like_unknown">Kā nezināmus datus</string>
+	<string name="product_lookup_show">Meklēt produktu</string>
 </resources>

@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">اسکن با %1$s</string>
 	<string name="profile_shortcut_disabled">این نمایه دیگر وجود ندارد</string>
 	<string name="profile_shortcut_failed">افزودن به صفحهٔ اصلی ممکن نشد</string>
+	<string name="product_lookup">جستجوی محصولات در</string>
+	<string name="product_lookup_like_unknown">مانند داده‌های ناشناخته</string>
+	<string name="product_lookup_show">جستجوی محصول</string>
 </resources>

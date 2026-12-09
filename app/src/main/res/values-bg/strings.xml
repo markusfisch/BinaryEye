@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">Сканиране с %1$s</string>
 	<string name="profile_shortcut_disabled">Този профил вече не съществува</string>
 	<string name="profile_shortcut_failed">Неуспешно добавяне към началния екран</string>
+	<string name="product_lookup">Търсене на продукти в</string>
+	<string name="product_lookup_like_unknown">Като непознати данни</string>
+	<string name="product_lookup_show">Търсене на продукта</string>
 </resources>

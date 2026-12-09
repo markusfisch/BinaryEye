@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">სკანირება: %1$s</string>
 	<string name="profile_shortcut_disabled">ეს პროფილი აღარ არსებობს</string>
 	<string name="profile_shortcut_failed">მთავარ ეკრანზე დამატება ვერ მოხერხდა</string>
+	<string name="product_lookup">პროდუქტების ძიება</string>
+	<string name="product_lookup_like_unknown">როგორც უცნობი მონაცემები</string>
+	<string name="product_lookup_show">პროდუქტის ძიება</string>
 </resources>

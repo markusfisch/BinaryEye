@@ -500,4 +500,7 @@
 	<string name="profile_scan_with">Pindai dengan %1$s</string>
 	<string name="profile_shortcut_disabled">Profil ini sudah tidak ada</string>
 	<string name="profile_shortcut_failed">Tidak dapat menambahkan ke layar utama</string>
+	<string name="product_lookup">Cari produk di</string>
+	<string name="product_lookup_like_unknown">Seperti data tak dikenal</string>
+	<string name="product_lookup_show">Cari produk</string>
 </resources>

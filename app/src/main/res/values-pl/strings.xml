@@ -512,4 +512,7 @@
 	<string name="profile_scan_with">Skanuj z profilem %1$s</string>
 	<string name="profile_shortcut_disabled">Ten profil już nie istnieje</string>
 	<string name="profile_shortcut_failed">Nie można dodać do ekranu głównego</string>
+	<string name="product_lookup">Wyszukuj produkty w</string>
+	<string name="product_lookup_like_unknown">Jak nieznane dane</string>
+	<string name="product_lookup_show">Wyszukaj produkt</string>
 </resources>

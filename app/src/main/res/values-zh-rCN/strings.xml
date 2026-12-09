@@ -500,4 +500,7 @@
 	<string name="profile_scan_with">使用 %1$s 扫描</string>
 	<string name="profile_shortcut_disabled">此配置文件已不存在</string>
 	<string name="profile_shortcut_failed">无法添加到主屏幕</string>
+	<string name="product_lookup">在以下位置查询商品</string>
+	<string name="product_lookup_like_unknown">与未知数据相同</string>
+	<string name="product_lookup_show">查询商品</string>
 </resources>

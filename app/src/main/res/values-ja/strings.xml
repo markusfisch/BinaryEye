@@ -500,4 +500,7 @@
 	<string name="profile_scan_with">%1$s でスキャン</string>
 	<string name="profile_shortcut_disabled">このプロファイルはもう存在しません</string>
 	<string name="profile_shortcut_failed">ホーム画面に追加できませんでした</string>
+	<string name="product_lookup">商品の検索先</string>
+	<string name="product_lookup_like_unknown">不明なデータと同じ</string>
+	<string name="product_lookup_show">商品を検索</string>
 </resources>

@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">Scan med %1$s</string>
 	<string name="profile_shortcut_disabled">Denne profil findes ikke længere</string>
 	<string name="profile_shortcut_failed">Kunne ikke føje til startskærm</string>
+	<string name="product_lookup">Slå produkter op i</string>
+	<string name="product_lookup_like_unknown">Som ukendte data</string>
+	<string name="product_lookup_show">Slå produkt op</string>
 </resources>

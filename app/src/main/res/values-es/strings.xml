@@ -503,4 +503,7 @@
 	<string name="profile_scan_with">Escanear con %1$s</string>
 	<string name="profile_shortcut_disabled">Este perfil ya no existe</string>
 	<string name="profile_shortcut_failed">No se pudo añadir a la pantalla de inicio</string>
+	<string name="product_lookup">Buscar productos en</string>
+	<string name="product_lookup_like_unknown">Como datos desconocidos</string>
+	<string name="product_lookup_show">Buscar producto</string>
 </resources>

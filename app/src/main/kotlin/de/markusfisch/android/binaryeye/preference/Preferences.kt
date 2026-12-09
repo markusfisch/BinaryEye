@@ -198,6 +198,11 @@ class Preferences {
 			apply(DEFAULT_SEARCH_URL, value)
 			field = value
 		}
+	var productLookupUrl = ""
+		set(value) {
+			apply(PRODUCT_LOOKUP_URL, value)
+			field = value
+		}
 	var openWithUrl: String = ""
 		set(value) {
 			apply(OPEN_WITH_URL, value)
@@ -417,6 +422,7 @@ class Preferences {
 		json.put(SHOW_RECREATION, p, defaults.showRecreation)
 		json.put(CLOSE_AUTOMATICALLY, p, defaults.closeAutomatically)
 		json.put(DEFAULT_SEARCH_URL, p, defaults.defaultSearchUrl)
+		json.put(PRODUCT_LOOKUP_URL, p, defaults.productLookupUrl)
 		json.put(OPEN_WITH_URL, p, defaults.openWithUrl)
 		json.put(SEND_SCAN_ACTIVE, p, defaults.sendScanActive)
 		json.put(SEND_SCAN_URL, p, defaults.sendScanUrl)
@@ -553,6 +559,14 @@ class Preferences {
 				putBoolean(SHOW_RECREATION, json)
 				putBoolean(CLOSE_AUTOMATICALLY, json)
 				putString(DEFAULT_SEARCH_URL, profile.defaultSearchUrl)
+				// Only accept the predefined product databases.
+				json.optString(PRODUCT_LOOKUP_URL).takeIf {
+					it in context.resources.getStringArray(
+						R.array.product_lookup_values
+					)
+				}?.let {
+					putString(PRODUCT_LOOKUP_URL, it)
+				}
 				putString(OPEN_WITH_URL, profile.openWithUrl)
 				profile.forwardingUrl?.takeIf { allowUrlForwarding }?.let {
 					putBoolean(SEND_SCAN_ACTIVE, true)
@@ -687,6 +701,9 @@ class Preferences {
 		)
 		preferences.getString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)?.also {
 			defaultSearchUrl = it
+		}
+		preferences.getString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)?.also {
+			productLookupUrl = it
 		}
 		preferences.getString(OPEN_WITH_URL, defaults.openWithUrl)?.also {
 			openWithUrl = it
@@ -886,6 +903,7 @@ class Preferences {
 		putBoolean(SHOW_RECREATION, defaults.showRecreation)
 		putBoolean(CLOSE_AUTOMATICALLY, defaults.closeAutomatically)
 		putString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)
+		putString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)
 		putString(OPEN_WITH_URL, defaults.openWithUrl)
 		putBoolean(SEND_SCAN_ACTIVE, defaults.sendScanActive)
 		putString(SEND_SCAN_URL, defaults.sendScanUrl)
@@ -999,6 +1017,7 @@ class Preferences {
 		private const val SHOW_RECREATION = "show_recreation"
 		private const val CLOSE_AUTOMATICALLY = "close_automatically"
 		private const val DEFAULT_SEARCH_URL = "default_search_url"
+		private const val PRODUCT_LOOKUP_URL = "product_lookup_url"
 		private const val OPEN_WITH_URL = "open_with_url"
 		private const val SEND_SCAN_ACTIVE = "send_scan_active"
 		private const val SEND_SCAN_URL = "send_scan_url"

@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">%1$s দিয়ে স্ক্যান করুন</string>
 	<string name="profile_shortcut_disabled">এই প্রোফাইলটি আর নেই</string>
 	<string name="profile_shortcut_failed">হোম স্ক্রিনে যোগ করা যায়নি</string>
+	<string name="product_lookup">পণ্য খুঁজুন এখানে</string>
+	<string name="product_lookup_like_unknown">অজানা ডেটার মতো</string>
+	<string name="product_lookup_show">পণ্য খুঁজুন</string>
 </resources>

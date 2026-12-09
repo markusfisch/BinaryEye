@@ -500,4 +500,7 @@
 	<string name="profile_scan_with">Quét với %1$s</string>
 	<string name="profile_shortcut_disabled">Hồ sơ này không còn tồn tại</string>
 	<string name="profile_shortcut_failed">Không thể thêm vào màn hình chính</string>
+	<string name="product_lookup">Tra cứu sản phẩm trong</string>
+	<string name="product_lookup_like_unknown">Như dữ liệu không xác định</string>
+	<string name="product_lookup_show">Tra cứu sản phẩm</string>
 </resources>

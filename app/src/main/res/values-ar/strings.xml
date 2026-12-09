@@ -522,4 +522,7 @@
 	<string name="profile_scan_with">المسح باستخدام %1$s</string>
 	<string name="profile_shortcut_disabled">لم يعد هذا الملف الشخصي موجودًا</string>
 	<string name="profile_shortcut_failed">تعذرت الإضافة إلى الشاشة الرئيسية</string>
+	<string name="product_lookup">البحث عن المنتجات في</string>
+	<string name="product_lookup_like_unknown">مثل البيانات غير المعروفة</string>
+	<string name="product_lookup_show">البحث عن المنتج</string>
 </resources>

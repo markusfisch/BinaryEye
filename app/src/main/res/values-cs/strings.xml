@@ -512,4 +512,7 @@
 	<string name="profile_scan_with">Skenovat s %1$s</string>
 	<string name="profile_shortcut_disabled">Tento profil už neexistuje</string>
 	<string name="profile_shortcut_failed">Nelze přidat na plochu</string>
+	<string name="product_lookup">Vyhledávat produkty v</string>
+	<string name="product_lookup_like_unknown">Jako neznámá data</string>
+	<string name="product_lookup_show">Vyhledat produkt</string>
 </resources>

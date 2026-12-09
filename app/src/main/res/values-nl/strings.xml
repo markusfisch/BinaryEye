@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">Scannen met %1$s</string>
 	<string name="profile_shortcut_disabled">Dit profiel bestaat niet meer</string>
 	<string name="profile_shortcut_failed">Kan niet toevoegen aan startscherm</string>
+	<string name="product_lookup">Producten opzoeken in</string>
+	<string name="product_lookup_like_unknown">Zoals onbekende gegevens</string>
+	<string name="product_lookup_show">Product opzoeken</string>
 </resources>

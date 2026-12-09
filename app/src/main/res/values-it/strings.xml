@@ -501,4 +501,7 @@
 	<string name="profile_scan_with">Scansiona con %1$s</string>
 	<string name="profile_shortcut_disabled">Questo profilo non esiste più</string>
 	<string name="profile_shortcut_failed">Impossibile aggiungere alla schermata Home</string>
+	<string name="product_lookup">Cerca i prodotti in</string>
+	<string name="product_lookup_like_unknown">Come i dati sconosciuti</string>
+	<string name="product_lookup_show">Cerca prodotto</string>
 </resources>

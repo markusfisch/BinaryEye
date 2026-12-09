@@ -512,4 +512,7 @@
 	<string name="profile_scan_with">Сканировать с %1$s</string>
 	<string name="profile_shortcut_disabled">Этот профиль больше не существует</string>
 	<string name="profile_shortcut_failed">Не удалось добавить на главный экран</string>
+	<string name="product_lookup">Искать товары в</string>
+	<string name="product_lookup_like_unknown">Как неизвестные данные</string>
+	<string name="product_lookup_show">Найти товар</string>
 </resources>

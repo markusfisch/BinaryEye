@@ -500,4 +500,7 @@
 	<string name="profile_scan_with">使用 %1$s 掃描</string>
 	<string name="profile_shortcut_disabled">此設定檔已不存在</string>
 	<string name="profile_shortcut_failed">無法新增至主畫面</string>
+	<string name="product_lookup">在以下位置查詢商品</string>
+	<string name="product_lookup_like_unknown">與未知資料相同</string>
+	<string name="product_lookup_show">查詢商品</string>
 </resources>

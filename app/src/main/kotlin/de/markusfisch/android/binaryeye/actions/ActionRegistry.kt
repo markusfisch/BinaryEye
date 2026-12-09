@@ -5,6 +5,7 @@ import de.markusfisch.android.binaryeye.actions.geo.GeoAction
 import de.markusfisch.android.binaryeye.actions.mail.MailAction
 import de.markusfisch.android.binaryeye.actions.mail.MatMsgAction
 import de.markusfisch.android.binaryeye.actions.otpauth.OtpauthAction
+import de.markusfisch.android.binaryeye.actions.product.ProductAction
 import de.markusfisch.android.binaryeye.actions.search.OpenOrSearchAction
 import de.markusfisch.android.binaryeye.actions.sms.SmsAction
 import de.markusfisch.android.binaryeye.actions.tel.TelAction
@@ -22,6 +23,7 @@ object ActionRegistry {
 		FidoAction,
 		GeoAction,
 		OtpauthAction,
+		ProductAction,
 		SmsAction,
 		TelAction,
 		VCardAction,

@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">Beolvasás ezzel: %1$s</string>
 	<string name="profile_shortcut_disabled">Ez a profil már nem létezik</string>
 	<string name="profile_shortcut_failed">Nem sikerült hozzáadni a kezdőképernyőhöz</string>
+	<string name="product_lookup">Termékek keresése itt</string>
+	<string name="product_lookup_like_unknown">Mint az ismeretlen adatok</string>
+	<string name="product_lookup_show">Termék keresése</string>
 </resources>

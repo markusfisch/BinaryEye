@@ -502,4 +502,7 @@
 	<string name="profile_scan_with">Mit %1$s scannen</string>
 	<string name="profile_shortcut_disabled">Dieses Profil existiert nicht mehr</string>
 	<string name="profile_shortcut_failed">Konnte nicht zum Startbildschirm hinzugefügt werden</string>
+	<string name="product_lookup">Produkte nachschlagen in</string>
+	<string name="product_lookup_like_unknown">Wie unbekannte Daten</string>
+	<string name="product_lookup_show">Produkt nachschlagen</string>
 </resources>
