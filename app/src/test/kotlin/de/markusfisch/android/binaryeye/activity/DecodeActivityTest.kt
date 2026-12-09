@@ -38,10 +38,14 @@ class DecodeActivityTest {
 		prefs.showRecreation = showRecreation
 	}
 
-	private fun launch(text: String, block: (DecodeActivity) -> Unit) {
+	private fun launch(
+		text: String,
+		format: BarcodeFormat = BarcodeFormat.QRCode,
+		block: (DecodeActivity) -> Unit
+	) {
 		val intent = DecodeActivity.newIntent(
 			RuntimeEnvironment.getApplication(),
-			Scan(text, null, BarcodeFormat.QRCode)
+			Scan(text, null, format)
 		)
 		Robolectric.buildActivity(DecodeActivity::class.java, intent).setup().use {
 			shadowOf(Looper.getMainLooper()).idle()
@@ -79,6 +83,21 @@ class DecodeActivityTest {
 				Intent.ACTION_VIEW,
 				shadowOf(activity).nextStartedActivity.action
 			)
+		}
+	}
+
+	@Test
+	fun opensProductPageForGtin() {
+		prefs.productLookupUrl = "https://world.openfoodfacts.org/product/"
+		try {
+			launch("4006381333931", BarcodeFormat.EAN13) { activity ->
+				assertEquals(
+					"https://world.openfoodfacts.org/product/4006381333931",
+					shadowOf(activity).nextStartedActivity.dataString
+				)
+			}
+		} finally {
+			prefs.productLookupUrl = ""
 		}
 	}
 }
