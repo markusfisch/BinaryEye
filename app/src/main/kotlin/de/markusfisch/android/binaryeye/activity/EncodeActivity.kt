@@ -25,6 +25,7 @@ import de.markusfisch.android.binaryeye.adapter.toFormatDescriptionResId
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.content.TemplateResult
+import de.markusfisch.android.binaryeye.content.readVCardForForm
 import de.markusfisch.android.binaryeye.net.isEncodeDeeplink
 import de.markusfisch.android.binaryeye.text.unescape
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
@@ -244,7 +245,10 @@ class EncodeActivity : AbstractBaseActivity() {
 		addQuietZoneSwitch.isChecked = prefs.addQuietZone
 
 		contentView = findViewById<EditText>(R.id.content).apply {
-			doAfterTextChanged { fileImport?.cancel() }
+			doAfterTextChanged {
+				fileImport?.cancel()
+				invalidateOptionsMenu()
+			}
 		}
 		unescapeCheckBox = findViewById(R.id.unescape)
 		unescapeCheckBox.isChecked = prefs.expandEscapeSequences
@@ -280,12 +284,20 @@ class EncodeActivity : AbstractBaseActivity() {
 		inflater.inflate(R.menu.fragment_encode, menu)
 		menu.findItem(R.id.edit_as_text).isVisible =
 			template != ContentTemplate.TEXT
+		menu.findItem(R.id.edit_as_form).isVisible =
+			template == ContentTemplate.TEXT && bytes == null &&
+					contentView.text.trimStart().startsWith("BEGIN:VCARD", true)
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		return when (item.itemId) {
 			R.id.edit_as_text -> {
 				editAsText()
+				true
+			}
+
+			R.id.edit_as_form -> {
+				editAsForm()
 				true
 			}
 
@@ -410,6 +422,25 @@ class EncodeActivity : AbstractBaseActivity() {
 				contentView.requestFocus()
 			}
 		}
+	}
+
+	// Put a shared contact into the form, which drops photos and
+	// other fields that don't fit into a barcode anyway.
+	private fun editAsForm() {
+		val values = readVCardForForm(contentView.text.toString())
+		if (values == null) {
+			toast(R.string.error_no_content)
+			return
+		}
+		hideSoftKeyboard(contentView)
+		setTemplate(
+			ContentTemplate.CONTACT,
+			Bundle().apply {
+				for ((key, value) in values) {
+					putString(key, value)
+				}
+			}
+		)
 	}
 
 	private fun setTemplate(

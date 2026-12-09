@@ -507,4 +507,5 @@
 	<string name="count_duplicates">Conta i duplicati</string>
 	<string name="quantity">Quantità</string>
 	<string name="edit_as_text">Modifica come testo</string>
+	<string name="edit_as_form">Modifica come modulo</string>
 </resources>

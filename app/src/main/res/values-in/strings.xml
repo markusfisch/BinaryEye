@@ -506,4 +506,5 @@
 	<string name="count_duplicates">Hitung duplikat</string>
 	<string name="quantity">Jumlah</string>
 	<string name="edit_as_text">Edit sebagai teks</string>
+	<string name="edit_as_form">Edit sebagai formulir</string>
 </resources>

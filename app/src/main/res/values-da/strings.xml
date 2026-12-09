@@ -508,4 +508,5 @@
 	<string name="count_duplicates">Tæl dubletter</string>
 	<string name="quantity">Antal</string>
 	<string name="edit_as_text">Rediger som tekst</string>
+	<string name="edit_as_form">Rediger som formular</string>
 </resources>

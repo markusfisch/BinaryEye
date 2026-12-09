@@ -509,4 +509,5 @@
 	<string name="count_duplicates">Compter les doublons</string>
 	<string name="quantity">Quantité</string>
 	<string name="edit_as_text">Modifier comme texte</string>
+	<string name="edit_as_form">Modifier comme formulaire</string>
 </resources>

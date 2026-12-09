@@ -506,4 +506,5 @@
 	<string name="count_duplicates">Đếm mục trùng lặp</string>
 	<string name="quantity">Số lượng</string>
 	<string name="edit_as_text">Chỉnh sửa dạng văn bản</string>
+	<string name="edit_as_form">Chỉnh sửa dạng biểu mẫu</string>
 </resources>

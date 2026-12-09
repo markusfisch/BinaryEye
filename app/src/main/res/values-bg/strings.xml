@@ -508,4 +508,5 @@
 	<string name="count_duplicates">Броене на дубликатите</string>
 	<string name="quantity">Количество</string>
 	<string name="edit_as_text">Редактиране като текст</string>
+	<string name="edit_as_form">Редактиране като формуляр</string>
 </resources>

@@ -508,4 +508,5 @@
 	<string name="count_duplicates">Ismétlődések számlálása</string>
 	<string name="quantity">Mennyiség</string>
 	<string name="edit_as_text">Szerkesztés szövegként</string>
+	<string name="edit_as_form">Szerkesztés űrlapként</string>
 </resources>

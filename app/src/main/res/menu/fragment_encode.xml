@@ -8,6 +8,12 @@
 		android:visible="false"
 		material:showAsAction="ifRoom"/>
 	<item
+		android:id="@+id/edit_as_form"
+		android:title="@string/edit_as_form"
+		android:icon="@drawable/ic_action_vcard"
+		android:visible="false"
+		material:showAsAction="ifRoom"/>
+	<item
 		android:id="@+id/pick_file"
 		android:title="@string/pick_file"
 		android:icon="@drawable/ic_action_pick_file"

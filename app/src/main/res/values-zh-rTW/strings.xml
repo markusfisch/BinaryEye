@@ -506,4 +506,5 @@
 	<string name="count_duplicates">計算重複項目</string>
 	<string name="quantity">數量</string>
 	<string name="edit_as_text">以文字形式編輯</string>
+	<string name="edit_as_form">以表單形式編輯</string>
 </resources>

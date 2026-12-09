@@ -508,4 +508,5 @@
 	<string name="count_duplicates">Contar duplicados</string>
 	<string name="quantity">Quantidade</string>
 	<string name="edit_as_text">Editar como texto</string>
+	<string name="edit_as_form">Editar como formulário</string>
 </resources>

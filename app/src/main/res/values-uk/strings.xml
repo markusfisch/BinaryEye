@@ -518,4 +518,5 @@
 	<string name="count_duplicates">Рахувати дублікати</string>
 	<string name="quantity">Кількість</string>
 	<string name="edit_as_text">Редагувати як текст</string>
+	<string name="edit_as_form">Редагувати як форму</string>
 </resources>

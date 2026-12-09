@@ -528,4 +528,5 @@
 	<string name="count_duplicates">عدّ التكرارات</string>
 	<string name="quantity">الكمية</string>
 	<string name="edit_as_text">تحرير كنص</string>
+	<string name="edit_as_form">تحرير كنموذج</string>
 </resources>

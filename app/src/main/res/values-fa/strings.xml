@@ -508,4 +508,5 @@
 	<string name="count_duplicates">شمارش موارد تکراری</string>
 	<string name="quantity">تعداد</string>
 	<string name="edit_as_text">ویرایش به‌صورت متن</string>
+	<string name="edit_as_form">ویرایش به‌صورت فرم</string>
 </resources>

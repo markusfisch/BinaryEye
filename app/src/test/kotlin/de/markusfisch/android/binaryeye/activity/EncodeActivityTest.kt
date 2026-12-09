@@ -20,6 +20,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.fakes.RoboMenuItem
 import java.io.File
@@ -142,6 +143,27 @@ class EncodeActivityTest {
 			)
 			// The escaped comma must survive encoding.
 			assertFalse(activity.findViewById<CheckBox>(R.id.unescape).isChecked)
+		}
+	}
+
+	@Test
+	fun turnsSharedVCardIntoForm() {
+		val vcard = "BEGIN:VCARD\nVERSION:3.0\nN:Doe;Jane;;;\nPHOTO;ENCODING=b:AAAA\nEND:VCARD"
+		val intent = EncodeActivity.newIntent(RuntimeEnvironment.getApplication(), vcard)
+		Robolectric.buildActivity(EncodeActivity::class.java, intent).setup().use { controller ->
+			val main = shadowOf(Looper.getMainLooper())
+			val activity = controller.get()
+			main.idle()
+			activity.onOptionsItemSelected(RoboMenuItem(R.id.edit_as_form))
+			main.idle()
+
+			assertEquals(
+				ContentTemplate.CONTACT.ordinal,
+				activity.findViewById<Spinner>(R.id.template).selectedItemPosition
+			)
+			val fields = activity.findViewById<LinearLayout>(R.id.template_form).editTexts()
+			assertEquals("Jane", fields[0].text.toString())
+			assertEquals("Doe", fields[1].text.toString())
 		}
 	}
 }

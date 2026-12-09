@@ -508,4 +508,5 @@
 	<string name="count_duplicates">დუბლიკატების დათვლა</string>
 	<string name="quantity">რაოდენობა</string>
 	<string name="edit_as_text">ტექსტად რედაქტირება</string>
+	<string name="edit_as_form">ფორმად რედაქტირება</string>
 </resources>

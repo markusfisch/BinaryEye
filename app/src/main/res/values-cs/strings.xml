@@ -518,4 +518,5 @@
 	<string name="count_duplicates">Počítat duplicity</string>
 	<string name="quantity">Množství</string>
 	<string name="edit_as_text">Upravit jako text</string>
+	<string name="edit_as_form">Upravit jako formulář</string>
 </resources>

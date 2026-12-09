@@ -506,4 +506,5 @@
 	<string name="count_duplicates">重複を数える</string>
 	<string name="quantity">数量</string>
 	<string name="edit_as_text">テキストとして編集</string>
+	<string name="edit_as_form">フォームとして編集</string>
 </resources>

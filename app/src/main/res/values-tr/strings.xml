@@ -508,4 +508,5 @@
 	<string name="count_duplicates">Yinelenenleri say</string>
 	<string name="quantity">Miktar</string>
 	<string name="edit_as_text">Metin olarak düzenle</string>
+	<string name="edit_as_form">Form olarak düzenle</string>
 </resources>
