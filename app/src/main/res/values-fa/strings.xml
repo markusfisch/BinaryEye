@@ -509,4 +509,6 @@
 	<string name="quantity">تعداد</string>
 	<string name="edit_as_text">ویرایش به‌صورت متن</string>
 	<string name="edit_as_form">ویرایش به‌صورت فرم</string>
+	<string name="scan_detail">اسکن دقیق</string>
+	<string name="error_loading_detail">بارگیری وضوح کامل ممکن نشد</string>
 </resources>

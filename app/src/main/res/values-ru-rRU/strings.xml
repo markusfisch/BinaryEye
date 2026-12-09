@@ -519,4 +519,6 @@
 	<string name="quantity">Количество</string>
 	<string name="edit_as_text">Редактировать как текст</string>
 	<string name="edit_as_form">Редактировать как форму</string>
+	<string name="scan_detail">Детальное сканирование</string>
+	<string name="error_loading_detail">Не удалось загрузить полное разрешение</string>
 </resources>

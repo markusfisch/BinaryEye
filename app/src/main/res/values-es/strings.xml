@@ -510,4 +510,6 @@
 	<string name="quantity">Cantidad</string>
 	<string name="edit_as_text">Editar como texto</string>
 	<string name="edit_as_form">Editar como formulario</string>
+	<string name="scan_detail">Escaneo detallado</string>
+	<string name="error_loading_detail">No se pudo cargar la resolución completa</string>
 </resources>

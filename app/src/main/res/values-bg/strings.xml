@@ -509,4 +509,6 @@
 	<string name="quantity">Количество</string>
 	<string name="edit_as_text">Редактиране като текст</string>
 	<string name="edit_as_form">Редактиране като формуляр</string>
+	<string name="scan_detail">Детайлно сканиране</string>
+	<string name="error_loading_detail">Пълната резолюция не може да се зареди</string>
 </resources>

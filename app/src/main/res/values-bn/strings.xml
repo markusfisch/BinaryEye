@@ -509,4 +509,6 @@
 	<string name="quantity">পরিমাণ</string>
 	<string name="edit_as_text">টেক্সট হিসেবে সম্পাদনা করুন</string>
 	<string name="edit_as_form">ফর্ম হিসেবে সম্পাদনা করুন</string>
+	<string name="scan_detail">বিশদ স্ক্যান</string>
+	<string name="error_loading_detail">পূর্ণ রেজোলিউশন লোড করা যায়নি</string>
 </resources>

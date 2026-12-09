@@ -509,4 +509,6 @@
 	<string name="quantity">Mennyiség</string>
 	<string name="edit_as_text">Szerkesztés szövegként</string>
 	<string name="edit_as_form">Szerkesztés űrlapként</string>
+	<string name="scan_detail">Részletes beolvasás</string>
+	<string name="error_loading_detail">A teljes felbontás nem tölthető be</string>
 </resources>

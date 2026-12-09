@@ -519,4 +519,6 @@
 	<string name="quantity">Množství</string>
 	<string name="edit_as_text">Upravit jako text</string>
 	<string name="edit_as_form">Upravit jako formulář</string>
+	<string name="scan_detail">Podrobný sken</string>
+	<string name="error_loading_detail">Plné rozlišení nelze načíst</string>
 </resources>

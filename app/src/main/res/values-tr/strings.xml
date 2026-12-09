@@ -509,4 +509,6 @@
 	<string name="quantity">Miktar</string>
 	<string name="edit_as_text">Metin olarak düzenle</string>
 	<string name="edit_as_form">Form olarak düzenle</string>
+	<string name="scan_detail">Ayrıntılı tarama</string>
+	<string name="error_loading_detail">Tam çözünürlük yüklenemedi</string>
 </resources>

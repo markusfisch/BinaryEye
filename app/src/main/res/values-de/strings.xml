@@ -509,4 +509,6 @@
 	<string name="quantity">Menge</string>
 	<string name="edit_as_text">Als Text bearbeiten</string>
 	<string name="edit_as_form">Als Formular bearbeiten</string>
+	<string name="scan_detail">Detailscan</string>
+	<string name="error_loading_detail">Originalauflösung konnte nicht geladen werden</string>
 </resources>

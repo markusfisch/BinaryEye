@@ -507,4 +507,6 @@
 	<string name="quantity">数量</string>
 	<string name="edit_as_text">テキストとして編集</string>
 	<string name="edit_as_form">フォームとして編集</string>
+	<string name="scan_detail">詳細スキャン</string>
+	<string name="error_loading_detail">フル解像度を読み込めませんでした</string>
 </resources>

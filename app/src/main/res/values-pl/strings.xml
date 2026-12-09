@@ -519,4 +519,6 @@
 	<string name="quantity">Ilość</string>
 	<string name="edit_as_text">Edytuj jako tekst</string>
 	<string name="edit_as_form">Edytuj jako formularz</string>
+	<string name="scan_detail">Skan szczegółowy</string>
+	<string name="error_loading_detail">Nie można wczytać pełnej rozdzielczości</string>
 </resources>

@@ -507,4 +507,6 @@
 	<string name="quantity">數量</string>
 	<string name="edit_as_text">以文字形式編輯</string>
 	<string name="edit_as_form">以表單形式編輯</string>
+	<string name="scan_detail">精細掃描</string>
+	<string name="error_loading_detail">無法載入完整解析度</string>
 </resources>

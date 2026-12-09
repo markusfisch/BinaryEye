@@ -508,4 +508,6 @@
 	<string name="quantity">Quantità</string>
 	<string name="edit_as_text">Modifica come testo</string>
 	<string name="edit_as_form">Modifica come modulo</string>
+	<string name="scan_detail">Scansione dettagliata</string>
+	<string name="error_loading_detail">Impossibile caricare la risoluzione completa</string>
 </resources>

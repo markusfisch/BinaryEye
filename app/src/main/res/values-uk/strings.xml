@@ -519,4 +519,6 @@
 	<string name="quantity">Кількість</string>
 	<string name="edit_as_text">Редагувати як текст</string>
 	<string name="edit_as_form">Редагувати як форму</string>
+	<string name="scan_detail">Детальне сканування</string>
+	<string name="error_loading_detail">Не вдалося завантажити повну роздільну здатність</string>
 </resources>

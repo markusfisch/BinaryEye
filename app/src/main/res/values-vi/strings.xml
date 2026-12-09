@@ -507,4 +507,6 @@
 	<string name="quantity">Số lượng</string>
 	<string name="edit_as_text">Chỉnh sửa dạng văn bản</string>
 	<string name="edit_as_form">Chỉnh sửa dạng biểu mẫu</string>
+	<string name="scan_detail">Quét chi tiết</string>
+	<string name="error_loading_detail">Không thể tải độ phân giải đầy đủ</string>
 </resources>

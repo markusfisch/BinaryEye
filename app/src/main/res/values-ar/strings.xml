@@ -529,4 +529,6 @@
 	<string name="quantity">الكمية</string>
 	<string name="edit_as_text">تحرير كنص</string>
 	<string name="edit_as_form">تحرير كنموذج</string>
+	<string name="scan_detail">مسح دقيق</string>
+	<string name="error_loading_detail">تعذر تحميل الدقة الكاملة</string>
 </resources>

@@ -2,6 +2,12 @@
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:material="http://schemas.android.com/apk/res-auto">
 	<item
+		android:id="@+id/scan_detail"
+		android:title="@string/scan_detail"
+		android:icon="@drawable/ic_action_hd"
+		android:visible="false"
+		material:showAsAction="always"/>
+	<item
 		android:id="@+id/toggle_free"
 		android:title="@string/toggle_free_rotation"
 		android:icon="@drawable/ic_action_rotation_unlocked"

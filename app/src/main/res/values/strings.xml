@@ -508,4 +508,6 @@
 	<string name="quantity">Quantity</string>
 	<string name="edit_as_text">Edit as text</string>
 	<string name="edit_as_form">Edit as form</string>
+	<string name="scan_detail">Detail scan</string>
+	<string name="error_loading_detail">Could not load full resolution</string>
 </resources>
