@@ -74,7 +74,11 @@ enum class ContentTemplate(
 			TemplateField(KEY_FIRST_NAME, R.string.contact_first_name, inputType = NAME_INPUT),
 			TemplateField(KEY_LAST_NAME, R.string.contact_last_name, inputType = NAME_INPUT),
 			TemplateField(KEY_ORGANIZATION, R.string.contact_organization),
-			TemplateField(KEY_PHONE, R.string.template_phone, inputType = InputType.TYPE_CLASS_PHONE),
+			TemplateField(
+				KEY_PHONE,
+				R.string.template_phone,
+				inputType = InputType.TYPE_CLASS_PHONE
+			),
 			TemplateField(KEY_EMAIL, R.string.parsed_type_email, inputType = EMAIL_INPUT),
 			TemplateField(KEY_WEBSITE, R.string.contact_website, inputType = URI_INPUT),
 			TemplateField(KEY_STREET, R.string.contact_street, inputType = ADDRESS_INPUT),
@@ -138,8 +142,18 @@ enum class ContentTemplate(
 	},
 	LOCATION(
 		R.string.template_location, listOf(
-			TemplateField(KEY_LATITUDE, R.string.geo_latitude, required = true, inputType = COORDINATE_INPUT),
-			TemplateField(KEY_LONGITUDE, R.string.geo_longitude, required = true, inputType = COORDINATE_INPUT)
+			TemplateField(
+				KEY_LATITUDE,
+				R.string.geo_latitude,
+				required = true,
+				inputType = COORDINATE_INPUT
+			),
+			TemplateField(
+				KEY_LONGITUDE,
+				R.string.geo_longitude,
+				required = true,
+				inputType = COORDINATE_INPUT
+			)
 		)
 	) {
 		override fun build(
@@ -149,7 +163,12 @@ enum class ContentTemplate(
 	},
 	PHONE(
 		R.string.template_phone, listOf(
-			TemplateField(KEY_PHONE, R.string.template_phone, required = true, inputType = InputType.TYPE_CLASS_PHONE)
+			TemplateField(
+				KEY_PHONE,
+				R.string.template_phone,
+				required = true,
+				inputType = InputType.TYPE_CLASS_PHONE
+			)
 		)
 	) {
 		override fun build(
@@ -164,7 +183,12 @@ enum class ContentTemplate(
 	},
 	SMS(
 		R.string.template_sms, listOf(
-			TemplateField(KEY_PHONE, R.string.template_phone, required = true, inputType = InputType.TYPE_CLASS_PHONE),
+			TemplateField(
+				KEY_PHONE,
+				R.string.template_phone,
+				required = true,
+				inputType = InputType.TYPE_CLASS_PHONE
+			),
 			TemplateField(KEY_MESSAGE, R.string.sms_message, FieldKind.MULTILINE)
 		)
 	) {

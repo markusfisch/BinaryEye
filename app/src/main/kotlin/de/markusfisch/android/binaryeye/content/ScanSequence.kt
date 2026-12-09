@@ -3,7 +3,6 @@ package de.markusfisch.android.binaryeye.content
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import java.nio.ByteBuffer
-import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
 
 // Collects the symbols of a Structured Append sequence (QR Code,

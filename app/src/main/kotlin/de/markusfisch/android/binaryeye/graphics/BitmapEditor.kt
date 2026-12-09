@@ -22,6 +22,7 @@ import kotlin.math.roundToInt
 
 private const val IMAGE_TARGET_SIZE = 1024
 private const val MAX_IMAGE_FILE_SIZE = 64 * 1024 * 1024
+
 // Formats BitmapRegionDecoder supports. HEIF needs API 28, like decoding it at all.
 private val REGION_IMAGE_TYPES = setOf("image/jpeg", "image/png", "image/webp", "image/heif")
 
@@ -209,7 +210,10 @@ internal class ImportedImage(
 			)
 			postConcat(region.rotation)
 			postTranslate(-region.selection.left, -region.selection.top)
-			postScale(region.width / region.selection.width(), region.height / region.selection.height())
+			postScale(
+				region.width / region.selection.width(),
+				region.height / region.selection.height()
+			)
 		}
 		val output = createBitmap(region.width, region.height)
 		var result: Bitmap? = null
