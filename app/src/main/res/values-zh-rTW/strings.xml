@@ -496,4 +496,8 @@
 	<string name="url_warning_insecure">連線未加密</string>
 	<string name="geo_show">在地圖上顯示</string>
 	<string name="geo_error">無法顯示位置</string>
+	<string name="profile_add_to_home_screen">新增至主畫面</string>
+	<string name="profile_scan_with">使用 %1$s 掃描</string>
+	<string name="profile_shortcut_disabled">此設定檔已不存在</string>
+	<string name="profile_shortcut_failed">無法新增至主畫面</string>
 </resources>

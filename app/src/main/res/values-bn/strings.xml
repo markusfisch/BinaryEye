@@ -498,4 +498,8 @@
 	<string name="url_warning_insecure">সংযোগটি এনক্রিপ্ট করা নয়</string>
 	<string name="geo_show">মানচিত্রে দেখান</string>
 	<string name="geo_error">অবস্থান দেখানো যায়নি</string>
+	<string name="profile_add_to_home_screen">হোম স্ক্রিনে যোগ করুন</string>
+	<string name="profile_scan_with">%1$s দিয়ে স্ক্যান করুন</string>
+	<string name="profile_shortcut_disabled">এই প্রোফাইলটি আর নেই</string>
+	<string name="profile_shortcut_failed">হোম স্ক্রিনে যোগ করা যায়নি</string>
 </resources>

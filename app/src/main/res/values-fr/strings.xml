@@ -499,4 +499,8 @@
 	<string name="url_warning_insecure">La connexion n\'est pas chiffrée</string>
 	<string name="geo_show">Afficher sur la carte</string>
 	<string name="geo_error">Impossible d\'afficher le lieu</string>
+	<string name="profile_add_to_home_screen">Ajouter à l\'écran d\'accueil</string>
+	<string name="profile_scan_with">Scanner avec %1$s</string>
+	<string name="profile_shortcut_disabled">Ce profil n\'existe plus</string>
+	<string name="profile_shortcut_failed">Impossible d\'ajouter à l\'écran d\'accueil</string>
 </resources>

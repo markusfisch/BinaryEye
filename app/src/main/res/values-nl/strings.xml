@@ -498,4 +498,8 @@
 	<string name="url_warning_insecure">De verbinding is niet versleuteld</string>
 	<string name="geo_show">Tonen op kaart</string>
 	<string name="geo_error">Kan locatie niet tonen</string>
+	<string name="profile_add_to_home_screen">Toevoegen aan startscherm</string>
+	<string name="profile_scan_with">Scannen met %1$s</string>
+	<string name="profile_shortcut_disabled">Dit profiel bestaat niet meer</string>
+	<string name="profile_shortcut_failed">Kan niet toevoegen aan startscherm</string>
 </resources>

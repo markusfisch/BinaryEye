@@ -503,4 +503,8 @@
 	<string name="url_warning_insecure">Savienojums nav šifrēts</string>
 	<string name="geo_show">Rādīt kartē</string>
 	<string name="geo_error">Neizdevās parādīt atrašanās vietu</string>
+	<string name="profile_add_to_home_screen">Pievienot sākuma ekrānam</string>
+	<string name="profile_scan_with">Skenēt ar %1$s</string>
+	<string name="profile_shortcut_disabled">Šis profils vairs nepastāv</string>
+	<string name="profile_shortcut_failed">Neizdevās pievienot sākuma ekrānam</string>
 </resources>

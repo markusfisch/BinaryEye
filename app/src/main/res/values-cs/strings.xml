@@ -508,4 +508,8 @@
 	<string name="url_warning_insecure">Spojení není šifrované</string>
 	<string name="geo_show">Zobrazit na mapě</string>
 	<string name="geo_error">Místo nelze zobrazit</string>
+	<string name="profile_add_to_home_screen">Přidat na plochu</string>
+	<string name="profile_scan_with">Skenovat s %1$s</string>
+	<string name="profile_shortcut_disabled">Tento profil už neexistuje</string>
+	<string name="profile_shortcut_failed">Nelze přidat na plochu</string>
 </resources>

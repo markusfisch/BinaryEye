@@ -498,4 +498,8 @@
 	<string name="url_warning_insecure">Die Verbindung ist nicht verschlüsselt</string>
 	<string name="geo_show">Auf Karte zeigen</string>
 	<string name="geo_error">Ort konnte nicht angezeigt werden</string>
+	<string name="profile_add_to_home_screen">Zum Startbildschirm hinzufügen</string>
+	<string name="profile_scan_with">Mit %1$s scannen</string>
+	<string name="profile_shortcut_disabled">Dieses Profil existiert nicht mehr</string>
+	<string name="profile_shortcut_failed">Konnte nicht zum Startbildschirm hinzugefügt werden</string>
 </resources>

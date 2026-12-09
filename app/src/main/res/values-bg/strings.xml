@@ -498,4 +498,8 @@
 	<string name="url_warning_insecure">Връзката не е шифрована</string>
 	<string name="geo_show">Показване на картата</string>
 	<string name="geo_error">Местоположението не може да бъде показано</string>
+	<string name="profile_add_to_home_screen">Добавяне към началния екран</string>
+	<string name="profile_scan_with">Сканиране с %1$s</string>
+	<string name="profile_shortcut_disabled">Този профил вече не съществува</string>
+	<string name="profile_shortcut_failed">Неуспешно добавяне към началния екран</string>
 </resources>

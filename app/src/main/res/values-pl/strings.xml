@@ -508,4 +508,8 @@
 	<string name="url_warning_insecure">Połączenie nie jest szyfrowane</string>
 	<string name="geo_show">Pokaż na mapie</string>
 	<string name="geo_error">Nie można pokazać lokalizacji</string>
+	<string name="profile_add_to_home_screen">Dodaj do ekranu głównego</string>
+	<string name="profile_scan_with">Skanuj z profilem %1$s</string>
+	<string name="profile_shortcut_disabled">Ten profil już nie istnieje</string>
+	<string name="profile_shortcut_failed">Nie można dodać do ekranu głównego</string>
 </resources>

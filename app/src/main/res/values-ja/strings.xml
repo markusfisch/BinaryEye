@@ -496,4 +496,8 @@
 	<string name="url_warning_insecure">接続は暗号化されていません</string>
 	<string name="geo_show">地図に表示</string>
 	<string name="geo_error">場所を表示できませんでした</string>
+	<string name="profile_add_to_home_screen">ホーム画面に追加</string>
+	<string name="profile_scan_with">%1$s でスキャン</string>
+	<string name="profile_shortcut_disabled">このプロファイルはもう存在しません</string>
+	<string name="profile_shortcut_failed">ホーム画面に追加できませんでした</string>
 </resources>

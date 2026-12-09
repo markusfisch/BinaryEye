@@ -10,6 +10,9 @@ import android.widget.ListView
 import android.widget.TextView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.app.canPinProfileShortcuts
+import de.markusfisch.android.binaryeye.app.disableProfileShortcut
+import de.markusfisch.android.binaryeye.app.pinProfileShortcut
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
@@ -102,6 +105,7 @@ class ProfilesActivity : AbstractBaseActivity() {
 			.setMessage(R.string.profile_remove_confirm)
 			.setPositiveButton(android.R.string.ok) { _, _ ->
 				prefs.removeProfile(this, profileName)
+				disableProfileShortcut(profileName)
 				refreshProfiles()
 			}
 			.setNegativeButton(android.R.string.cancel) { _, _ -> }
@@ -145,7 +149,19 @@ class ProfilesActivity : AbstractBaseActivity() {
 			view.findViewById(R.id.title),
 			view.findViewById(R.id.subtitle),
 			view.findViewById(R.id.share_qr),
+			view.findViewById(R.id.pin_shortcut),
 		).also { holder ->
+			holder.pinShortcut.visibility = if (context.canPinProfileShortcuts()) {
+				View.VISIBLE
+			} else {
+				View.GONE
+			}
+			holder.pinShortcut.setOnClickListener {
+				val item = holder.current ?: return@setOnClickListener
+				if (!context.pinProfileShortcut(item.name)) {
+					context.toast(R.string.profile_shortcut_failed)
+				}
+			}
 			holder.shareQr.setOnClickListener {
 				val item = holder.current ?: return@setOnClickListener
 				context.startActivity(
@@ -164,6 +180,7 @@ class ProfilesActivity : AbstractBaseActivity() {
 			val title: TextView,
 			val subtitle: TextView,
 			val shareQr: View,
+			val pinShortcut: View,
 		) {
 			var current: ProfileItem? = null
 		}

@@ -498,4 +498,8 @@
 	<string name="url_warning_insecure">კავშირი დაშიფრული არ არის</string>
 	<string name="geo_show">რუკაზე ჩვენება</string>
 	<string name="geo_error">მდებარეობის ჩვენება ვერ მოხერხდა</string>
+	<string name="profile_add_to_home_screen">მთავარ ეკრანზე დამატება</string>
+	<string name="profile_scan_with">სკანირება: %1$s</string>
+	<string name="profile_shortcut_disabled">ეს პროფილი აღარ არსებობს</string>
+	<string name="profile_shortcut_failed">მთავარ ეკრანზე დამატება ვერ მოხერხდა</string>
 </resources>

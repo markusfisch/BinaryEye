@@ -49,6 +49,7 @@ import de.markusfisch.android.binaryeye.app.db
 import de.markusfisch.android.binaryeye.app.hasBluetoothPermission
 import de.markusfisch.android.binaryeye.app.hasCameraPermission
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.app.shortcutProfile
 import de.markusfisch.android.binaryeye.automation.runAutomatedActions
 import de.markusfisch.android.binaryeye.bluetooth.sendBluetoothAsync
 import de.markusfisch.android.binaryeye.camera.availableDefaultCameras
@@ -262,6 +263,14 @@ class CameraActivity : AppCompatActivity() {
 		callbackSession.state.observe(this) { updateCallbackState() }
 
 		handleSendText(intent)
+		if (state == null) {
+			// onResume() recreates the activity if the profile changed.
+			intent?.shortcutProfile()?.let { name ->
+				if (isKnownProfile(name)) {
+					prefs.load(this, name)
+				}
+			}
+		}
 	}
 
 	override fun onNewIntent(intent: Intent) {
@@ -275,7 +284,15 @@ class CameraActivity : AppCompatActivity() {
 		setReturnTarget(intent)
 		callbackSession.configure(callbackUrl)
 		handleSendText(intent)
+		intent.shortcutProfile()?.let { name ->
+			if (isKnownProfile(name) && name != (currentProfile ?: "")) {
+				switchProfile(name)
+			}
+		}
 	}
+
+	private fun isKnownProfile(name: String) = name.isEmpty() ||
+			name in prefs.profiles
 
 	override fun onDestroy() {
 		super.onDestroy()

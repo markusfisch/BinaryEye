@@ -96,6 +96,11 @@
 			</intent-filter>
 		</activity>
 		<activity-alias
+			android:name=".activity.ProfileScanActivity"
+			android:targetActivity=".activity.CameraActivity"
+			android:exported="false"
+			android:label="@string/scan_code"/>
+		<activity-alias
 			android:name=".activity.CameraIntentActivity"
 			android:targetActivity=".activity.CameraActivity"
 			android:enabled="false"
