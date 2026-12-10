@@ -160,7 +160,7 @@ class CameraActivity : AppCompatActivity() {
 
 	private var activeSequence: ScanSequence? = null
 
-	// Ignore further parts of a sequence that was just completed.
+	// Suppress repeated parts until a different scan is accepted.
 	private var completedSequence: ScanSequence? = null
 
 	@Volatile
@@ -1103,6 +1103,7 @@ class CameraActivity : AppCompatActivity() {
 		if (activeSequence != null || result.isSequencePart()) {
 			return addSequencePart(result.toScan(), result, frameMapping)
 		}
+		completedSequence = null
 		decoding = false
 		detectorView.update(
 			frameMapping.matrix.mapPosition(result.position, detectorView.coordinates)
@@ -1117,7 +1118,7 @@ class CameraActivity : AppCompatActivity() {
 		result: Result,
 		frameMapping: CameraFrameMapping
 	): Boolean {
-		if (completedSequence?.matches(scan) == true) {
+		if (completedSequence?.containsPart(scan) == true) {
 			return false
 		}
 		val current = activeSequence
@@ -1129,6 +1130,7 @@ class CameraActivity : AppCompatActivity() {
 			}
 			current
 		}
+		completedSequence = null
 		detectorView.update(
 			frameMapping.matrix.mapPosition(
 				result.position,

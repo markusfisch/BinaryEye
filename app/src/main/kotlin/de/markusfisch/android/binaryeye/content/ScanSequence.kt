@@ -28,6 +28,14 @@ class ScanSequence private constructor(
 			size == scan.sequenceSize &&
 			id == scan.sequenceId
 
+	fun containsPart(scan: Scan): Boolean {
+		if (!matches(scan)) {
+			return false
+		}
+		val part = parts[scan.sequenceIndex] ?: return false
+		return part.text == scan.text && part.raw.contentEquals(scan.raw)
+	}
+
 	// Returns true if the scan was a new part of this sequence.
 	fun add(scan: Scan): Boolean {
 		if (!matches(scan) ||

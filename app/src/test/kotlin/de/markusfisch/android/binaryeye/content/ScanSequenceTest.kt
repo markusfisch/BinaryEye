@@ -66,6 +66,20 @@ class ScanSequenceTest {
 	}
 
 	@Test
+	fun identifiesRepeatedPartsByIndexAndPayload() {
+		val first = part("a", 0, size = 2)
+		val second = part("b", 1, size = 2)
+		val sequence = ScanSequence.startWith(first)!!
+		assertTrue(sequence.add(second))
+
+		assertTrue(sequence.containsPart(first.copy(raw = byteArrayOf(97))))
+		assertFalse(sequence.containsPart(first.copy(raw = byteArrayOf(98))))
+		assertFalse(sequence.containsPart(first.copy(text = "c")))
+		assertFalse(sequence.containsPart(first.copy(sequenceIndex = 1)))
+		assertFalse(sequence.containsPart(first.copy(sequenceId = "other")))
+	}
+
+	@Test
 	fun joinsUtf8CharactersSplitBetweenSymbols() {
 		val bytes = "Grüße".toByteArray()
 		// Split in the middle of the two bytes of "ü".
