@@ -4,6 +4,7 @@ import android.net.wifi.WifiNetworkSuggestion
 import android.os.Build
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,6 +23,21 @@ class WifiNetworkSuggestionTest {
 
 		assertTrue(hidden.build().isHiddenSsid)
 		assertFalse(visible.build().isHiddenSsid)
+	}
+
+	@Test
+	fun rejectsUnsupportedSecurityTypes() {
+		for (type in listOf("WEP", "unknown")) {
+			assertNull(WifiConnector.parse("WIFI:S:example;T:$type;P:secret123;;"))
+		}
+	}
+
+	@Test
+	fun rejectsMissingCredentialsForSecuredNetworks() {
+		for (type in listOf("WPA", "WPA2", "WPA3", "SAE", "WPA2-EAP", "WPA3-EAP")) {
+			assertNull(WifiConnector.parse("WIFI:S:example;T:$type;;"))
+			assertNull(WifiConnector.parse("WIFI:S:example;T:$type;P:;;"))
+		}
 	}
 
 	@Test

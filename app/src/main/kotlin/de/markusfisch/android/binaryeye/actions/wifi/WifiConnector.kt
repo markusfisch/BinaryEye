@@ -187,39 +187,35 @@ object WifiConnector {
 		fun WifiNetworkSuggestion.Builder.applySecurity(
 			data: SimpleDataAccessor
 		): WifiNetworkSuggestion.Builder? {
-			try {
-				when (data.securityType.uppercase()) {
-					"WPA", "WPA2" -> {
-						data.password?.let { setWpa2Passphrase(it) }
-					}
+			when (data.securityType.uppercase()) {
+				"", "NOPASS" -> Unit
+				"WPA", "WPA2" -> {
+					setWpa2Passphrase(data.password?.takeIf { it.isNotEmpty() } ?: return null)
+				}
 
-					"WPA2-EAP" -> {
-						setWpa2EnterpriseConfig(WifiEnterpriseConfig().apply {
-							identity = data.identity
-							anonymousIdentity = data.anonymousIdentity
-							password = data.password
-							data.eapMethod?.let { eapMethod = it }
-							data.phase2Method?.let { phase2Method = it }
-						})
-					}
+				"WPA3", "SAE" -> {
+					setWpa3Passphrase(data.password?.takeIf { it.isNotEmpty() } ?: return null)
+				}
 
-					"WPA3", "SAE" -> {
-						data.password?.let { setWpa3Passphrase(it) }
+				"WPA2-EAP", "WPA3-EAP" -> {
+					val method = data.eapMethod?.takeUnless { it == WifiEnterpriseConfig.Eap.NONE }
+						?: return null
+					val phase2 = data.phase2Method ?: return null
+					val config = WifiEnterpriseConfig().apply {
+						identity = data.identity
+						anonymousIdentity = data.anonymousIdentity
+						password = data.password
+						eapMethod = method
+						phase2Method = phase2
 					}
-
-					"WPA3-EAP" -> {
-						setWpa3EnterpriseConfig(WifiEnterpriseConfig().apply {
-							identity = data.identity
-							anonymousIdentity = data.anonymousIdentity
-							password = data.password
-							data.eapMethod?.let { eapMethod = it }
-							data.phase2Method?.let { phase2Method = it }
-						})
+					if (data.securityType.equals("WPA2-EAP", ignoreCase = true)) {
+						setWpa2EnterpriseConfig(config)
+					} else {
+						setWpa3EnterpriseConfig(config)
 					}
 				}
-			} catch (_: IllegalArgumentException) {
-				// Don't accept passphrases that aren't ASCII encodeable.
-				return null
+
+				else -> return null
 			}
 			return this
 		}
@@ -233,7 +229,7 @@ object WifiConnector {
 		data: SimpleDataAccessor
 	): WifiConfiguration? {
 		val ssidWithQuotes = data.ssid.quote
-		val passwordWithQuotes = data.password?.quoteUnlessHex
+		val passwordWithQuotes = data.password?.takeIf { it.isNotEmpty() }?.quoteUnlessHex
 
 		fun WifiConfiguration.applyCommon(
 			data: SimpleDataAccessor
@@ -269,7 +265,7 @@ object WifiConnector {
 
 				// WifiConfiguration can't do SAE before Android Q, so try
 				// WPA2 in case the network runs in WPA3 transition mode.
-				"WPA", "WPA3", "SAE" -> {
+				"WPA", "WPA2", "WPA3", "SAE" -> {
 					passwordWithQuotes?.let {
 						preSharedKey = it
 					} ?: return null
@@ -307,6 +303,8 @@ object WifiConnector {
 					enterpriseConfig.phase2Method =
 						data.phase2Method ?: return null // non valid phase2Method
 				}
+
+				else -> return null
 			}
 			return this
 		}
