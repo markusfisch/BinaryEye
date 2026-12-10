@@ -28,7 +28,6 @@ import android.widget.LinearLayout
 import android.widget.TableLayout
 import android.widget.TableRow
 import android.widget.TextView
-import androidx.core.content.IntentCompat
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -44,6 +43,7 @@ import de.markusfisch.android.binaryeye.app.hasWritePermission
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentBarcode
 import de.markusfisch.android.binaryeye.content.ParsedContentType
+import de.markusfisch.android.binaryeye.content.ReplayScans
 import de.markusfisch.android.binaryeye.content.UrlCheck
 import de.markusfisch.android.binaryeye.content.UrlWarning
 import de.markusfisch.android.binaryeye.content.checkUrl
@@ -175,7 +175,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 		scan = intent?.extras?.getBundle(SCAN_BUNDLE)?.toScan()
 			?: throw IllegalArgumentException("DecodeActivity needs a Scan")
-		replayScans = intent.getSequenceScans()
+		replayScans = ReplayScans.get(intent?.getStringExtra(SEQUENCE_SCANS))
 
 		isBinary = scan.text.isEmpty()
 		originalBytes = scan.raw ?: scan.text.toByteArray()
@@ -276,6 +276,10 @@ class DecodeActivity : AbstractBaseActivity() {
 	override fun onDestroy() {
 		super.onDestroy()
 		parentJob.cancel()
+		// Keep the parts while the screen is only recreated.
+		if (isFinishing) {
+			ReplayScans.remove(intent?.getStringExtra(SEQUENCE_SCANS))
+		}
 	}
 
 	private fun initContentAndFab(justScanned: Boolean) {
@@ -966,10 +970,7 @@ class DecodeActivity : AbstractBaseActivity() {
 				putExtra(DECODED_SCAN, true)
 				putExtra(SHOW_WHEN_LOCKED, showWhenLocked)
 				if (replayScans.isNotEmpty()) {
-					putParcelableArrayListExtra(
-						SEQUENCE_SCANS,
-						ArrayList(replayScans.map { it.toBundle() })
-					)
+					putExtra(SEQUENCE_SCANS, ReplayScans.put(replayScans))
 				}
 				putExtras(args)
 			}
@@ -983,17 +984,6 @@ private fun MutableList<Field>.addField(
 	link: String? = null
 ) {
 	add(Field(key, value, link))
-}
-
-private fun Intent?.getSequenceScans(): List<Scan> {
-	val bundles = this?.let {
-		IntentCompat.getParcelableArrayListExtra(
-			it,
-			DecodeActivity.SEQUENCE_SCANS,
-			Bundle::class.java
-		)
-	} ?: return emptyList()
-	return bundles.mapNotNull(Bundle::toScan)
 }
 
 private inline fun <T : View> T.showIf(
