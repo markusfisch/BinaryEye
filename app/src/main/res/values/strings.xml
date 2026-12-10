@@ -51,6 +51,7 @@
 	<string name="toggle_flash">Toggle flash</string>
 	<string name="share">Share</string>
 	<string name="share_file">Share as file</string>
+	<string name="history_text_too_large_to_share">This history export is too large to share as text. Share it as a file?</string>
 	<string name="share_as">Share as?</string>
 	<string name="copy_to_clipboard">Copy to clipboard</string>
 	<string name="copy_as_deeplink">Copy as deeplink</string>

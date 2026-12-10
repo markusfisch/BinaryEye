@@ -43,6 +43,7 @@
 	<string name="toggle_flash">روشن/خاموش کردن چراغ</string>
 	<string name="share">هم‌رسانی</string>
 	<string name="share_file">اشتراک گذاری به عنوان فایل</string>
+	<string name="history_text_too_large_to_share">این خروجی تاریخچه برای اشتراک‌گذاری به‌صورت متن بیش از حد بزرگ است. به‌صورت فایل به اشتراک گذاشته شود؟</string>
 	<string name="share_as">هم‌رسانی به عنوان؟</string>
 	<string name="copy_to_clipboard">رونوشت به تخه‌گیره</string>
 	<string name="copy_as_deeplink">کپی به صورت پیوند عمیق</string>

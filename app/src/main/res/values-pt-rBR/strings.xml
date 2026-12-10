@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Ligar lanterna</string>
 	<string name="share">Compartilhar</string>
 	<string name="share_file">Compartilhar como arquivo</string>
+	<string name="history_text_too_large_to_share">Esta exportação do histórico é grande demais para ser compartilhada como texto. Compartilhar como arquivo?</string>
 	<string name="share_as">Compartilhar como?</string>
 	<string name="copy_to_clipboard">Copiar para a área de transferência</string>
 	<string name="copy_as_deeplink">Copiar como link direto</string>

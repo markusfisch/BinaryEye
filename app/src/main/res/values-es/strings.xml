@@ -44,6 +44,7 @@
 	<string name="toggle_flash">Activar el flash</string>
 	<string name="share">Compartir</string>
 	<string name="share_file">Compartir como archivo</string>
+	<string name="history_text_too_large_to_share">La exportación del historial es demasiado grande para compartirla como texto. ¿Quieres compartirla como archivo?</string>
 	<string name="share_as">¿Compartir como?</string>
 	<string name="copy_to_clipboard">Copiar al portapapeles</string>
 	<string name="copy_as_deeplink">Copiar como deeplink</string>

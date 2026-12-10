@@ -71,6 +71,7 @@
 	<string name="colors_white_on_transparent">Balts uz caurspīdīga fona</string>
 	<string name="qr_version_and_modules" tools:ignore="PluralsCandidate">%1$s (%2$d moduļi)</string>
 	<string name="share_file">Kopīgot kā datni</string>
+	<string name="history_text_too_large_to_share">Šis vēstures eksports ir pārāk liels, lai to kopīgotu kā tekstu. Vai kopīgot kā failu?</string>
 	<string name="copy_to_clipboard">Kopēt uz starpliktuvi</string>
 	<string name="copy_as_deeplink">Kopēt kā padziļināto saiti</string>
 	<string name="copied_to_clipboard">Kopēts starpliktuvē</string>

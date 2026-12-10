@@ -42,6 +42,7 @@
 	<string name="toggle_flash">Bật/tắt đèn</string>
 	<string name="share">Chia sẻ</string>
 	<string name="share_file">Chia sẻ dưới dạng tập tin</string>
+	<string name="history_text_too_large_to_share">Bản xuất lịch sử này quá lớn để chia sẻ dưới dạng văn bản. Bạn có muốn chia sẻ dưới dạng tệp không?</string>
 	<string name="share_as">Chia sẻ dưới định dạng?</string>
 	<string name="copy_to_clipboard">Sao chép</string>
 	<string name="copy_as_deeplink">Sao chép dưới dạng liên kết sâu</string>

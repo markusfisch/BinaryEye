@@ -42,6 +42,7 @@
 	<string name="toggle_flash">플래시 전환</string>
 	<string name="share">공유</string>
 	<string name="share_file">파일로 공유</string>
+	<string name="history_text_too_large_to_share">이 기록 내보내기의 크기가 너무 커서 텍스트로 공유할 수 없습니다. 파일로 공유할까요?</string>
 	<string name="share_as">공유할까요?</string>
 	<string name="copy_to_clipboard">클립보드에 복사</string>
 	<string name="copy_as_deeplink">딥링크로 복사</string>

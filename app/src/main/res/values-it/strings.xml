@@ -51,6 +51,7 @@
 	<string name="toggle_flash">Attiva/disattiva flash</string>
 	<string name="share">Condividi</string>
 	<string name="share_file">Condividi come file</string>
+	<string name="history_text_too_large_to_share">Questo export della cronologia è troppo grande per essere condiviso come testo. Condividerlo come file?</string>
 	<string name="share_as">Condividi come?</string>
 	<string name="copy_to_clipboard">Copia negli Appunti</string>
 	<string name="copy_as_deeplink">Copia come deeplink</string>

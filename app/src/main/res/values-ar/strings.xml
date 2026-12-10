@@ -47,6 +47,7 @@
 	<string name="toggle_flash">تشغيل/إيقاف الوميض</string>
 	<string name="share">مشاركة</string>
 	<string name="share_file">مشاركة كملف</string>
+	<string name="history_text_too_large_to_share">ملف تصدير السجل هذا كبير جدًا بحيث لا يمكن مشاركته كنص. هل تريد مشاركته كملف؟</string>
 	<string name="share_as">مشاركة كـ؟</string>
 	<string name="copy_to_clipboard">نسخ إلى الحافظة</string>
 	<string name="copy_as_deeplink">نسخ كرابط عميق</string>

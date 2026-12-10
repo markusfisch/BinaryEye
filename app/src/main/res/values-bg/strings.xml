@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Превключване на светкавицата</string>
 	<string name="share">Сподели</string>
 	<string name="share_file">Споделяне като файл</string>
+	<string name="history_text_too_large_to_share">Този експортиран журнал е твърде голям за споделяне като текст. Да се сподели ли като файл?</string>
 	<string name="share_as">Сподели като?</string>
 	<string name="copy_to_clipboard">Копиране в клипборда</string>
 	<string name="copy_as_deeplink">Копиране като дийп линк</string>

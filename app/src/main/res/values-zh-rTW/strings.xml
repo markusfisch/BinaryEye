@@ -42,6 +42,7 @@
 	<string name="toggle_flash">控制閃光燈</string>
 	<string name="share">分享</string>
 	<string name="share_file">分享檔案</string>
+	<string name="history_text_too_large_to_share">此歷史記錄匯出內容過大，無法以文字分享。要以檔案分享嗎？</string>
 	<string name="share_as">您要以何種方式分享？</string>
 	<string name="copy_to_clipboard">複製到剪貼簿</string>
 	<string name="copy_as_deeplink">複製為深層連結</string>

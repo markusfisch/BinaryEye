@@ -42,6 +42,7 @@
 	<string name="toggle_flash">Nyala/matikan blitz</string>
 	<string name="share">Bagikan</string>
 	<string name="share_file">Dijeli kao datoteku</string>
+	<string name="history_text_too_large_to_share">Ekspor riwayat ini terlalu besar untuk dibagikan sebagai teks. Bagikan sebagai file?</string>
 	<string name="share_as">Bagikan sebagai?</string>
 	<string name="copy_to_clipboard">Salin ke clipboard</string>
 	<string name="copy_as_deeplink">Salin sebagai tautan langsung</string>

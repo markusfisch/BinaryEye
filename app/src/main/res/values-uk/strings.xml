@@ -45,6 +45,7 @@
 	<string name="toggle_flash">Увімкнути спалах</string>
 	<string name="share">Поділитися</string>
 	<string name="share_file">Поділитися файлом</string>
+	<string name="history_text_too_large_to_share">Цей експорт історії завеликий, щоб поділитися ним як текстом. Поділитися ним як файлом?</string>
 	<string name="share_as">Поділитися як?</string>
 	<string name="copy_to_clipboard">Копіювати у буфер обміну</string>
 	<string name="copy_as_deeplink">Копіювати як пряме посилання</string>

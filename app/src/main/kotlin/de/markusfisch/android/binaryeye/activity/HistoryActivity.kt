@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Parcelable
+import android.os.TransactionTooLargeException
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
@@ -578,19 +579,46 @@ class HistoryActivity : AbstractBaseActivity() {
 					else -> Pair(cursor.exportJson(), "json")
 				}
 			}.let { (text, ext) ->
-				if (text != null) {
-					if (asFile) {
-						shareAsFile(text, "scans.$ext")
-					} else {
-						withContext(Dispatchers.Main) {
-							shareText(text)
-						}
-					}
+				if (text == null) {
+					return@let
+				}
+				if (asFile || (!tryShareHistoryText(text) && confirmShareAsFile())) {
+					shareAsFile(text, "scans.$ext")
 				}
 			}
 		}
 	}
+
+	private suspend fun tryShareHistoryText(text: String): Boolean {
+		if (text.length > MAX_SHARED_HISTORY_TEXT_LENGTH) {
+			return false
+		}
+		return withContext(Dispatchers.Main) {
+			try {
+				shareText(text)
+				true
+			} catch (_: TransactionTooLargeException) {
+				false
+			} catch (e: RuntimeException) {
+				if (e.cause !is TransactionTooLargeException) {
+					throw e
+				}
+				false
+			}
+		}
+	}
+
+	private suspend fun confirmShareAsFile(): Boolean = alertDialog<Boolean>(this) { resume ->
+		setMessage(R.string.history_text_too_large_to_share)
+		setPositiveButton(R.string.share_file) { _, _ -> resume(true) }
+		setNegativeButton(android.R.string.cancel) { _, _ -> resume(false) }
+	} == true
 }
+
+// Intent strings use UTF-16, so this is about 200 KB. Leave room for
+// intent overhead and other Binder calls, and for the chooser passing
+// the intent on, which fails in another process we can't catch.
+private const val MAX_SHARED_HISTORY_TEXT_LENGTH = 100 * 1024
 
 private fun Cursor.exportText(separator: String): String {
 	val sb = StringBuilder()

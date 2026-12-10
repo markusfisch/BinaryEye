@@ -45,6 +45,7 @@
 	<string name="toggle_flash">Включить вспышку</string>
 	<string name="share">Поделиться</string>
 	<string name="share_file">Поделиться файлом</string>
+	<string name="history_text_too_large_to_share">Этот экспорт истории слишком велик для отправки в виде текста. Отправить его файлом?</string>
 	<string name="share_as">Поделиться как?</string>
 	<string name="copy_to_clipboard">Скопировать в буфер обмена</string>
 	<string name="copy_as_deeplink">Копировать как прямую ссылку</string>

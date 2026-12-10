@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Vaku be- vagy kikapcsolása</string>
 	<string name="share">Megosztás</string>
 	<string name="share_file">Fájlként megosztás</string>
+	<string name="history_text_too_large_to_share">Az exportált előzmények túl nagyok a szövegként való megosztáshoz. Megosztja fájlként?</string>
 	<string name="share_as">Megosztja másként?</string>
 	<string name="copy_to_clipboard">Másolás a vágólapra</string>
 	<string name="copy_as_deeplink">Másolás mélyhivatkozásként</string>

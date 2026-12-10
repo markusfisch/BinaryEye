@@ -42,6 +42,7 @@
 	<string name="toggle_flash">开关闪光灯</string>
 	<string name="share">分享</string>
 	<string name="share_file">以文件形式分享</string>
+	<string name="history_text_too_large_to_share">此历史记录导出内容过大，无法以文本形式分享。要以文件形式分享吗？</string>
 	<string name="share_as">以何种方式分享？</string>
 	<string name="copy_to_clipboard">复制到剪贴板</string>
 	<string name="copy_as_deeplink">复制为深层链接</string>

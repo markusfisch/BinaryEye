@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Zaklamp aan/uit</string>
 	<string name="share">Delen</string>
 	<string name="share_file">Delen als bestand</string>
+	<string name="history_text_too_large_to_share">Deze geschiedenisexport is te groot om als tekst te delen. Wil je deze als bestand delen?</string>
 	<string name="share_as">Delen als?</string>
 	<string name="copy_to_clipboard">Naar klembord kopiëren</string>
 	<string name="copy_as_deeplink">Kopieer als deeplink</string>

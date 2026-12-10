@@ -18,6 +18,7 @@
 	<string name="shortcut_preferences">Ustawienia</string>
 	<string name="share">Udostępnij</string>
 	<string name="share_file">Udostępnij jako plik</string>
+	<string name="history_text_too_large_to_share">Ten eksport historii jest za duży, aby udostępnić go jako tekst. Udostępnić go jako plik?</string>
 	<string name="share_as">Udostępnij jako?</string>
 	<string name="error_saving_file">Nie można zapisać pliku</string>
 	<string name="clear_history">Wyczyść historię</string>

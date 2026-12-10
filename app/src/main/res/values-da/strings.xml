@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Slå blitz til/fra</string>
 	<string name="share">Del</string>
 	<string name="share_file">Del som fil</string>
+	<string name="history_text_too_large_to_share">Denne eksport af historikken er for stor til at dele som tekst. Vil du dele den som en fil?</string>
 	<string name="share_as">Del som?</string>
 	<string name="copy_to_clipboard">Kopier til udklipsholder</string>
 	<string name="copy_as_deeplink">Kopiér som deeplink</string>

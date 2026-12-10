@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Flaşı aç</string>
 	<string name="share">Paylaş</string>
 	<string name="share_file">Dosya olarak paylaş</string>
+	<string name="history_text_too_large_to_share">Dışa aktarılan geçmiş metin olarak paylaşılamayacak kadar büyük. Dosya olarak paylaşılsın mı?</string>
 	<string name="share_as">Şöyle paylaş:</string>
 	<string name="copy_to_clipboard">Panoya kopyala</string>
 	<string name="copy_as_deeplink">Derin bağlantı olarak kopyala</string>

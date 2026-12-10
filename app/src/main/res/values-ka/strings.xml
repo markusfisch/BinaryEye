@@ -43,6 +43,7 @@
 	<string name="toggle_flash">განათების ჩართვა</string>
 	<string name="share">გაზიარება</string>
 	<string name="share_file">გაზიარეთ ფაილის სახით</string>
+	<string name="history_text_too_large_to_share">ისტორიის ეს ექსპორტი ძალიან დიდია ტექსტად გასაზიარებლად. გსურთ მისი ფაილად გაზიარება?</string>
 	<string name="share_as">გაზიარე როგორ?</string>
 	<string name="copy_to_clipboard">გაცვლის ბუფერში კოპირება</string>
 	<string name="copy_as_deeplink">კოპირება deeplink-ის სახით</string>

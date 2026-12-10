@@ -43,6 +43,7 @@
 	<string name="toggle_flash">Licht an/ausschalten</string>
 	<string name="share">Teilen</string>
 	<string name="share_file">Als Datei teilen</string>
+	<string name="history_text_too_large_to_share">Dieser Verlaufsexport ist zu groß, um ihn als Text zu teilen. Als Datei teilen?</string>
 	<string name="share_as">Teilen als?</string>
 	<string name="copy_to_clipboard">In die Zwischenablage kopieren</string>
 	<string name="copy_as_deeplink">Als Deeplink kopieren</string>

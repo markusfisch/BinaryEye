@@ -42,6 +42,7 @@
 	<string name="toggle_flash">フラッシュの切り替え</string>
 	<string name="share">共有</string>
 	<string name="share_file">ファイルとして共有</string>
+	<string name="history_text_too_large_to_share">履歴のエクスポートが大きすぎるため、テキストとして共有できません。ファイルとして共有しますか？</string>
 	<string name="share_as">画像形式を選択</string>
 	<string name="copy_to_clipboard">クリップボードにコピー</string>
 	<string name="copy_as_deeplink">ディープリンクとしてコピー</string>
