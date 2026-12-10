@@ -512,4 +512,7 @@
 	<string name="settings_open">Отваряне на резултатите</string>
 	<string name="settings_forwarding">Препращане и автоматизация</string>
 	<string name="settings_general">Общи</string>
+	<string name="copy_hex">Копиране като hex</string>
+	<string name="error_incomplete_byte">Непълен байт</string>
+	<string name="section_hex_dump_editable">Шестнадесетичен изглед (редактируем)</string>
 </resources>

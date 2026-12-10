@@ -513,4 +513,7 @@
 	<string name="settings_open">Ouverture des résultats</string>
 	<string name="settings_forwarding">Transfert et automatisation</string>
 	<string name="settings_general">Général</string>
+	<string name="copy_hex">Copier en hexadécimal</string>
+	<string name="error_incomplete_byte">Octet incomplet</string>
+	<string name="section_hex_dump_editable">Vidage hexadécimal (modifiable)</string>
 </resources>

@@ -532,4 +532,7 @@
 	<string name="settings_open">فتح النتائج</string>
 	<string name="settings_forwarding">إعادة التوجيه والأتمتة</string>
 	<string name="settings_general">عام</string>
+	<string name="copy_hex">نسخ الست عشري</string>
+	<string name="error_incomplete_byte">بايت غير مكتمل</string>
+	<string name="section_hex_dump_editable">التفريغ الست عشري (قابل للتحرير)</string>
 </resources>

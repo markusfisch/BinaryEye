@@ -512,4 +512,7 @@
 	<string name="settings_open">Åbning af resultater</string>
 	<string name="settings_forwarding">Videresendelse og automatisering</string>
 	<string name="settings_general">Generelt</string>
+	<string name="copy_hex">Kopiér hex</string>
+	<string name="error_incomplete_byte">Ufuldstændig byte</string>
+	<string name="section_hex_dump_editable">Hexdump (kan redigeres)</string>
 </resources>

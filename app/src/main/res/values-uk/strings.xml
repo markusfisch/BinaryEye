@@ -522,4 +522,7 @@
 	<string name="settings_open">Відкриття результатів</string>
 	<string name="settings_forwarding">Пересилання та автоматизація</string>
 	<string name="settings_general">Загальні</string>
+	<string name="copy_hex">Копіювати hex</string>
+	<string name="error_incomplete_byte">Неповний байт</string>
+	<string name="section_hex_dump_editable">Шістнадцятковий дамп (редагований)</string>
 </resources>

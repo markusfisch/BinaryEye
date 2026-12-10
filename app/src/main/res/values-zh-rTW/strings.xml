@@ -510,4 +510,7 @@
 	<string name="settings_open">開啟結果</string>
 	<string name="settings_forwarding">轉送與自動化</string>
 	<string name="settings_general">一般</string>
+	<string name="copy_hex">複製十六進位</string>
+	<string name="error_incomplete_byte">位元組不完整</string>
+	<string name="section_hex_dump_editable">十六進位傾印（可編輯）</string>
 </resources>

@@ -512,4 +512,7 @@
 	<string name="settings_open">Ergebnis öffnen</string>
 	<string name="settings_forwarding">Weiterleitung &amp; Automatisierung</string>
 	<string name="settings_general">Allgemein</string>
+	<string name="copy_hex">Hex kopieren</string>
+	<string name="error_incomplete_byte">Unvollständiges Byte</string>
+	<string name="section_hex_dump_editable">Hexdump (bearbeitbar)</string>
 </resources>

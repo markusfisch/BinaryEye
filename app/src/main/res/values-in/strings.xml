@@ -510,4 +510,7 @@
 	<string name="settings_open">Membuka hasil</string>
 	<string name="settings_forwarding">Penerusan &amp; otomatisasi</string>
 	<string name="settings_general">Umum</string>
+	<string name="copy_hex">Salin hex</string>
+	<string name="error_incomplete_byte">Byte tidak lengkap</string>
+	<string name="section_hex_dump_editable">Dump hex (dapat diedit)</string>
 </resources>

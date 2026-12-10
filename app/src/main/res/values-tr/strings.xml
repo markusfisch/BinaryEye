@@ -512,4 +512,7 @@
 	<string name="settings_open">Sonuçları açma</string>
 	<string name="settings_forwarding">Yönlendirme ve otomasyon</string>
 	<string name="settings_general">Genel</string>
+	<string name="copy_hex">Hex kopyala</string>
+	<string name="error_incomplete_byte">Eksik bayt</string>
+	<string name="section_hex_dump_editable">Hex dökümü (düzenlenebilir)</string>
 </resources>

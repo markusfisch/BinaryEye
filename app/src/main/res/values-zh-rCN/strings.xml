@@ -510,4 +510,7 @@
 	<string name="settings_open">打开结果</string>
 	<string name="settings_forwarding">转发和自动化</string>
 	<string name="settings_general">常规</string>
+	<string name="copy_hex">复制十六进制</string>
+	<string name="error_incomplete_byte">字节不完整</string>
+	<string name="section_hex_dump_editable">十六进制转储（可编辑）</string>
 </resources>

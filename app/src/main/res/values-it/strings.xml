@@ -511,4 +511,7 @@
 	<string name="settings_open">Apertura dei risultati</string>
 	<string name="settings_forwarding">Inoltro e automazione</string>
 	<string name="settings_general">Generali</string>
+	<string name="copy_hex">Copia hex</string>
+	<string name="error_incomplete_byte">Byte incompleto</string>
+	<string name="section_hex_dump_editable">Dump esadecimale (modificabile)</string>
 </resources>

@@ -64,6 +64,9 @@ import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.widget.HexEditorView
+import de.markusfisch.android.binaryeye.widget.formatHexDigits
+import de.markusfisch.android.binaryeye.widget.toHexDigits
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.zxingcpp.ZxingCpp
 import kotlinx.coroutines.CoroutineScope
@@ -73,6 +76,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
 import kotlin.math.roundToInt
 import de.markusfisch.android.binaryeye.content.ParsedField as Field
@@ -88,7 +94,8 @@ class DecodeActivity : AbstractBaseActivity() {
 	private lateinit var metaHeadlineView: TextView
 	private lateinit var metaView: TableLayout
 	private lateinit var hexHeadlineView: TextView
-	private lateinit var hexView: TextView
+	private lateinit var hexView: HexEditorView
+	private lateinit var hexScrollView: View
 	private lateinit var formatDescriptionView: TextView
 	private lateinit var recreationView: ImageView
 	private lateinit var labelView: EditText
@@ -113,6 +120,12 @@ class DecodeActivity : AbstractBaseActivity() {
 	private var action = ActionRegistry.DEFAULT_ACTION
 	private var isBinary = false
 	private var originalBytes: ByteArray = ByteArray(0)
+
+	// The bytes as they are now, after editing the text or hex dump.
+	private var currentBytes: ByteArray = ByteArray(0)
+
+	// Set while one view updates the other.
+	private var syncing = false
 	private var lastParsedDataItems: List<Field> = emptyList()
 	private var showingDimmed = false
 	private var label: String? = null
@@ -168,6 +181,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 		isBinary = scan.text.isEmpty()
 		originalBytes = scan.raw ?: scan.text.toByteArray()
+		currentBytes = originalBytes
 		format = scan.format.name
 		recreationSize = (200f * dp).roundToInt()
 
@@ -182,19 +196,14 @@ class DecodeActivity : AbstractBaseActivity() {
 		metaView = findViewById(R.id.meta)
 		hexHeadlineView = findViewById(R.id.hex_headline)
 		hexView = findViewById(R.id.hex)
+		hexScrollView = findViewById(R.id.hex_scroll)
 		formatDescriptionView = findViewById(R.id.format_description)
 		recreationView = findViewById(R.id.recreation)
 		labelView = findViewById(R.id.label)
 		fab = findViewById(R.id.open)
 		urlWarningView = findViewById(R.id.url_warning)
 
-		contentHeadlineView.setText(
-			if (isBinary) {
-				R.string.section_raw_barcode_content
-			} else {
-				R.string.section_raw_barcode_content_editable
-			}
-		)
+		updateContentHeadline()
 
 		if (prefs.showMetaData) {
 			val descResId = format.toFormatDescriptionResId()
@@ -240,7 +249,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		if (replayJob == null &&
 			replayScans.size > 1 &&
 			prefs.showRecreation &&
-			(isBinary || content == scan.text)
+			isUnmodified()
 		) {
 			showReplay(recreationView)
 		}
@@ -268,19 +277,23 @@ class DecodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun initContentAndFab(justScanned: Boolean) {
-		if (isBinary) {
-			contentView.setText(String(originalBytes).foldNonAlNum())
-			contentView.isEnabled = false
-			fab.setImageResource(R.drawable.ic_action_save)
-			fab.setOnClickListener {
-				askForFileNameAndSave(originalBytes)
+		hexView.onBytesChanged = { bytes -> onHexChanged(bytes) }
+		fab.setOnClickListener {
+			if (isBinary) {
+				askForFileNameAndSave(currentBytes)
+			} else {
+				executeAction(content)
 			}
-		} else {
-			contentView.setText(scan.text)
-			contentView.addTextChangedListener(object : TextWatcher {
-				override fun afterTextChanged(s: Editable?) {
-					updateViewsAndFab(s?.toString() ?: "")
+		}
+		contentView.addTextChangedListener(object : TextWatcher {
+			override fun afterTextChanged(s: Editable?) {
+				if (syncing || isBinary) {
+					return
 				}
+				val text = s?.toString() ?: ""
+				currentBytes = text.toByteArray()
+				updateViewsAndFab(text, currentBytes)
+			}
 
 				override fun beforeTextChanged(
 					s: CharSequence?,
@@ -289,16 +302,23 @@ class DecodeActivity : AbstractBaseActivity() {
 					after: Int
 				) = Unit
 
-				override fun onTextChanged(
-					s: CharSequence?,
-					start: Int,
-					before: Int,
-					count: Int
-				) = Unit
-			})
-			fab.setOnClickListener {
-				executeAction(content)
-			}
+			override fun onTextChanged(
+				s: CharSequence?,
+				start: Int,
+				before: Int,
+				count: Int
+			) = Unit
+		})
+		syncing = true
+		if (isBinary) {
+			contentView.setText(String(originalBytes).foldNonAlNum())
+			contentView.isEnabled = false
+			fab.setImageResource(R.drawable.ic_action_save)
+		} else {
+			contentView.setText(scan.text)
+		}
+		syncing = false
+		if (!isBinary) {
 			if (justScanned && prefs.openImmediately &&
 				checkUrl(content)?.warnings?.any {
 					it.blocksOpeningImmediately
@@ -308,6 +328,45 @@ class DecodeActivity : AbstractBaseActivity() {
 				executeAction(content)
 			}
 		}
+	}
+
+	// Bytes from the hex editor may or may not be text.
+	private fun onHexChanged(bytes: ByteArray) {
+		currentBytes = bytes
+		val text = bytes.toTextOrNull()
+		setBinary(text == null)
+		syncing = true
+		contentView.setText(text ?: String(bytes).foldNonAlNum())
+		syncing = false
+		updateViewsAndFab(text ?: "", bytes)
+	}
+
+	private fun setBinary(binary: Boolean) {
+		if (binary == isBinary) {
+			return
+		}
+		isBinary = binary
+		contentView.isEnabled = !binary
+		updateContentHeadline()
+		fab.setImageResource(
+			if (binary) R.drawable.ic_action_save else action.iconResId
+		)
+	}
+
+	private fun updateContentHeadline() {
+		contentHeadlineView.setText(
+			if (isBinary) {
+				R.string.section_raw_barcode_content
+			} else {
+				R.string.section_raw_barcode_content_editable
+			}
+		)
+	}
+
+	private fun isUnmodified() = if (isBinary) {
+		currentBytes.contentEquals(originalBytes)
+	} else {
+		content == scan.text
 	}
 
 	private fun updateViewsAndFab(text: String, bytes: ByteArray? = null) {
@@ -397,12 +456,9 @@ class DecodeActivity : AbstractBaseActivity() {
 		if (!prefs.showRecreation) {
 			stopReplay()
 		}
-		hexView.showIf(prefs.showHexDump) { v ->
+		hexScrollView.showIf(prefs.showHexDump) {
 			hexHeadlineView.visibility = View.VISIBLE
-			v.text = hexDump(bytes)
-			v.setOnClickListener {
-				copyToClipboard(bytes.toHexString())
-			}
+			hexView.setBytes(bytes)
 		}
 		if (!prefs.showHexDump) {
 			hexHeadlineView.visibility = View.GONE
@@ -716,6 +772,12 @@ class DecodeActivity : AbstractBaseActivity() {
 				true
 			}
 
+			R.id.copy_hex -> {
+				copyToClipboard(formatHexDigits(currentBytes.toHexDigits()).replace('\n', ' '))
+				maybeBackOrFinish()
+				true
+			}
+
 			R.id.copy_as_deeplink -> {
 				copyToClipboard(deeplinkToCopy())
 				maybeBackOrFinish()
@@ -730,7 +792,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 			R.id.share_file -> {
 				val (data, name) = if (isBinary) {
-					Pair(originalBytes, "barcode_content.bin")
+					Pair(currentBytes, "barcode_content.bin")
 				} else {
 					Pair(content, "barcode_content.txt")
 				}
@@ -743,7 +805,7 @@ class DecodeActivity : AbstractBaseActivity() {
 				startActivity(
 					EncodeActivity.newIntent(
 						this,
-						if (isBinary) originalBytes else content,
+						if (isBinary) currentBytes else content,
 						format
 					)
 				)
@@ -772,13 +834,13 @@ class DecodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun textOrHex() = if (isBinary) {
-		originalBytes.toHexString()
+		currentBytes.toHexString()
 	} else {
 		content
 	}
 
 	private fun deeplinkToCopy() = if (isBinary) {
-		createEncodeDeeplink(format, originalBytes)
+		createEncodeDeeplink(format, currentBytes)
 	} else {
 		createEncodeDeeplink(format, content)
 	}
@@ -947,43 +1009,21 @@ private val multipleDots = "…+".toRegex()
 private fun String.foldNonAlNum() = replace(nonAlNum, "…")
 	.replace(multipleDots, "…")
 
-private fun hexDump(bytes: ByteArray, charsPerLine: Int = 33): String {
-	if (charsPerLine < 4 || bytes.isEmpty()) {
-		return ""
+// Returns the bytes as text if they are valid UTF-8 without control
+// characters other than tabs and line breaks.
+private fun ByteArray.toTextOrNull(): String? {
+	val text = try {
+		Charsets.UTF_8.newDecoder()
+			.onMalformedInput(CodingErrorAction.REPORT)
+			.onUnmappableCharacter(CodingErrorAction.REPORT)
+			.decode(ByteBuffer.wrap(this))
+			.toString()
+	} catch (_: CharacterCodingException) {
+		return null
 	}
-	val dump = StringBuilder()
-	val hex = StringBuilder()
-	val ascii = StringBuilder()
-	val itemsPerLine = (charsPerLine - 1) / 4
-	val len = bytes.size
-	var i = 0
-	while (true) {
-		val ord = bytes[i]
-		hex.append(String.format("%02X ", ord))
-		ascii.append(if (ord > 31) ord.toInt().toChar() else " ")
-		++i
-		val posInLine = i % itemsPerLine
-		val atEnd = i >= len
-		var atLineEnd = posInLine == 0
-		if (atEnd && !atLineEnd) {
-			for (j in posInLine until itemsPerLine) {
-				hex.append("   ")
-			}
-			atLineEnd = true
-		}
-		if (atLineEnd) {
-			dump.append(hex.toString())
-			dump.append(" ")
-			dump.append(ascii.toString())
-			dump.append("\n")
-			hex.setLength(0)
-			ascii.setLength(0)
-		}
-		if (atEnd) {
-			break
-		}
+	return text.takeIf { t ->
+		t.none { it.code < 32 && it !in "\t\n\r" }
 	}
-	return dump.toString()
 }
 
 private fun Int.positiveToString() = if (this > -1) this.toString() else ""

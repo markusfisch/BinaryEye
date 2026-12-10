@@ -512,4 +512,7 @@
 	<string name="settings_open">Resultaten openen</string>
 	<string name="settings_forwarding">Doorsturen en automatisering</string>
 	<string name="settings_general">Algemeen</string>
+	<string name="copy_hex">Hex kopiëren</string>
+	<string name="error_incomplete_byte">Onvolledige byte</string>
+	<string name="section_hex_dump_editable">Hexdump (bewerkbaar)</string>
 </resources>

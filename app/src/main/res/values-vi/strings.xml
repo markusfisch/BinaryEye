@@ -510,4 +510,7 @@
 	<string name="settings_open">Mở kết quả</string>
 	<string name="settings_forwarding">Chuyển tiếp &amp; tự động hóa</string>
 	<string name="settings_general">Chung</string>
+	<string name="copy_hex">Sao chép hex</string>
+	<string name="error_incomplete_byte">Byte chưa đầy đủ</string>
+	<string name="section_hex_dump_editable">Hex dump (có thể sửa)</string>
 </resources>

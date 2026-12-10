@@ -512,4 +512,7 @@
 	<string name="settings_open">შედეგების გახსნა</string>
 	<string name="settings_forwarding">გადაგზავნა და ავტომატიზაცია</string>
 	<string name="settings_general">ზოგადი</string>
+	<string name="copy_hex">თექვსმეტობითის კოპირება</string>
+	<string name="error_incomplete_byte">არასრული ბაიტი</string>
+	<string name="section_hex_dump_editable">თექვსმეტობითი ჩვენება (რედაქტირებადი)</string>
 </resources>

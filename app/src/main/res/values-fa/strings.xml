@@ -512,4 +512,7 @@
 	<string name="settings_open">باز کردن نتایج</string>
 	<string name="settings_forwarding">هدایت و خودکارسازی</string>
 	<string name="settings_general">عمومی</string>
+	<string name="copy_hex">کپی هگز</string>
+	<string name="error_incomplete_byte">بایت ناقص</string>
+	<string name="section_hex_dump_editable">نمایش هگز (قابل ویرایش)</string>
 </resources>

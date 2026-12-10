@@ -513,4 +513,7 @@
 	<string name="settings_open">Abrir resultados</string>
 	<string name="settings_forwarding">Reenvío y automatización</string>
 	<string name="settings_general">General</string>
+	<string name="copy_hex">Copiar hex</string>
+	<string name="error_incomplete_byte">Byte incompleto</string>
+	<string name="section_hex_dump_editable">Volcado hexadecimal (editable)</string>
 </resources>

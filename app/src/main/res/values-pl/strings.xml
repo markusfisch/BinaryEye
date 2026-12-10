@@ -522,4 +522,7 @@
 	<string name="settings_open">Otwieranie wyników</string>
 	<string name="settings_forwarding">Przekazywanie i automatyzacja</string>
 	<string name="settings_general">Ogólne</string>
+	<string name="copy_hex">Kopiuj hex</string>
+	<string name="error_incomplete_byte">Niepełny bajt</string>
+	<string name="section_hex_dump_editable">Zrzut szesnastkowy (edytowalny)</string>
 </resources>

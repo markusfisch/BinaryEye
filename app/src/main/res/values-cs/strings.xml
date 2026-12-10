@@ -522,4 +522,7 @@
 	<string name="settings_open">Otevírání výsledků</string>
 	<string name="settings_forwarding">Přeposílání a automatizace</string>
 	<string name="settings_general">Obecné</string>
+	<string name="copy_hex">Kopírovat hex</string>
+	<string name="error_incomplete_byte">Neúplný bajt</string>
+	<string name="section_hex_dump_editable">Hex výpis (upravitelný)</string>
 </resources>

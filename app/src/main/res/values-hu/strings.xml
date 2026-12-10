@@ -512,4 +512,7 @@
 	<string name="settings_open">Eredmények megnyitása</string>
 	<string name="settings_forwarding">Továbbítás és automatizálás</string>
 	<string name="settings_general">Általános</string>
+	<string name="copy_hex">Hex másolása</string>
+	<string name="error_incomplete_byte">Hiányos bájt</string>
+	<string name="section_hex_dump_editable">Hexa nézet (szerkeszthető)</string>
 </resources>

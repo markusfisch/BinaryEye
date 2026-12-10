@@ -510,4 +510,7 @@
 	<string name="settings_open">결과 열기</string>
 	<string name="settings_forwarding">전달 및 자동화</string>
 	<string name="settings_general">일반</string>
+	<string name="copy_hex">16진수 복사</string>
+	<string name="error_incomplete_byte">불완전한 바이트</string>
+	<string name="section_hex_dump_editable">16진수 덤프(편집 가능)</string>
 </resources>

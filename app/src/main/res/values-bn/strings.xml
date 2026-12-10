@@ -512,4 +512,7 @@
 	<string name="settings_open">ফলাফল খোলা</string>
 	<string name="settings_forwarding">ফরোয়ার্ডিং ও অটোমেশন</string>
 	<string name="settings_general">সাধারণ</string>
+	<string name="copy_hex">হেক্স কপি করুন</string>
+	<string name="error_incomplete_byte">অসম্পূর্ণ বাইট</string>
+	<string name="section_hex_dump_editable">হেক্স ডাম্প (সম্পাদনাযোগ্য)</string>
 </resources>
