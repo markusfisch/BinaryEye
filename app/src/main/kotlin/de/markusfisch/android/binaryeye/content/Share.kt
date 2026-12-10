@@ -11,6 +11,8 @@ import de.markusfisch.android.binaryeye.BuildConfig
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.widget.toast
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -73,45 +75,52 @@ fun Context.shareText(text: String, mimeType: String = "text/plain") {
 	})
 }
 
-fun <T> Context.shareAsFile(content: T, fileName: String) {
-	val (bytes, mimeType) = when (content) {
-		is ByteArray -> Pair(
-			content,
-			"application/octet-stream"
-		)
+suspend fun <T> Context.shareAsFile(content: T, fileName: String) {
+	val attachment = withContext(Dispatchers.IO) {
+		val (bytes, mimeType) = when (content) {
+			is ByteArray -> Pair(
+				content,
+				"application/octet-stream"
+			)
 
-		is String -> Pair(
-			content.toByteArray(),
-			"text/plain"
-		)
+			is String -> Pair(
+				content.toByteArray(),
+				"text/plain"
+			)
 
-		else -> throw IllegalArgumentException(
-			"Unsupported content text for shareAsFile()"
-		)
-	}
-	val shares = File(cacheDir, "shared-files")
-	val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
-	shares.listFiles()?.forEach { directory ->
-		if (directory.lastModified() < cutoff) {
+			else -> throw IllegalArgumentException(
+				"Unsupported content text for shareAsFile()"
+			)
+		}
+		val shares = File(cacheDir, "shared-files")
+		val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
+		shares.listFiles()?.forEach { directory ->
+			if (directory.lastModified() < cutoff) {
+				directory.deleteRecursively()
+			}
+		}
+		val directory = File(shares, UUID.randomUUID().toString())
+		val file = File(directory, fileName)
+		try {
+			if (!directory.mkdirs()) {
+				throw IOException()
+			}
+			file.writeBytes(bytes)
+		} catch (_: IOException) {
 			directory.deleteRecursively()
+			return@withContext null
+		}
+		FileProvider.getUriForFile(
+			this@shareAsFile, BuildConfig.APPLICATION_ID + ".provider", file
+		) to mimeType
+	}
+	withContext(Dispatchers.Main.immediate) {
+		if (attachment == null) {
+			toast(R.string.error_saving_file)
+		} else {
+			shareUri(attachment.first, attachment.second)
 		}
 	}
-	val directory = File(shares, UUID.randomUUID().toString())
-	val file = File(directory, fileName)
-	try {
-		if (!directory.mkdirs()) {
-			throw IOException()
-		}
-		file.writeBytes(bytes)
-	} catch (_: IOException) {
-		directory.deleteRecursively()
-		toast(R.string.error_saving_file)
-		return
-	}
-	val uri = FileProvider.getUriForFile(
-		this, BuildConfig.APPLICATION_ID + ".provider", file
-	)
-	shareUri(uri, mimeType)
 }
 
 fun Context.shareFile(file: File, mimeType: String) {

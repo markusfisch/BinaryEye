@@ -578,15 +578,12 @@ class HistoryActivity : AbstractBaseActivity() {
 					else -> Pair(cursor.exportJson(), "json")
 				}
 			}.let { (text, ext) ->
-				text?.let {
-					withContext(Dispatchers.Main) {
-						if (asFile) {
-							this@HistoryActivity.shareAsFile(
-								it,
-								String.format("scans.%s", ext)
-							)
-						} else {
-							this@HistoryActivity.shareText(it)
+				if (text != null) {
+					if (asFile) {
+						shareAsFile(text, "scans.$ext")
+					} else {
+						withContext(Dispatchers.Main) {
+							shareText(text)
 						}
 					}
 				}

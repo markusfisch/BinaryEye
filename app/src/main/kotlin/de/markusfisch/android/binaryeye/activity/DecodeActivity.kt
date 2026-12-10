@@ -798,8 +798,10 @@ class DecodeActivity : AbstractBaseActivity() {
 				} else {
 					Pair(content, "barcode_content.txt")
 				}
-				shareAsFile(data, name)
-				maybeBackOrFinish()
+				scope.launch {
+					shareAsFile(data, name)
+					maybeBackOrFinish()
+				}
 				true
 			}
 
