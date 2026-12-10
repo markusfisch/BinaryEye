@@ -72,6 +72,18 @@ class UrlCheckTest {
 			listOf(UrlWarning.IP_ADDRESS),
 			warnings("https://3232235777/")
 		)
+		for (url in listOf(
+			"https://127.1/",
+			"https://10.0.1/",
+			"https://0x7f.0.0.1/",
+			"https://0xC0.0xA8.1.1/login",
+			"https://0300.0250.1.1/",
+		)) {
+			assertEquals(url, listOf(UrlWarning.IP_ADDRESS), warnings(url))
+		}
+		// Domains with digits aren't addresses.
+		assertEquals(emptyList<UrlWarning>(), warnings("https://1.example.com/"))
+		assertEquals(emptyList<UrlWarning>(), warnings("https://0xabc.de/"))
 	}
 
 	@Test

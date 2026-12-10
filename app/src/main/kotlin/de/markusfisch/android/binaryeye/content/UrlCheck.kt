@@ -34,8 +34,10 @@ data class UrlCheck(
 
 private val schemeRegex = "^([a-z][a-z0-9+.-]*):(//)?".toRegex(RegexOption.IGNORE_CASE)
 private val colloquialRegex = "^[^\\s/?#@:]+\\.[^\\s/?#@:]{2,}([:/?#].*)?$".toRegex()
-private val ipv4Regex = "^\\d{1,3}(\\.\\d{1,3}){3}$".toRegex()
-private val numericHostRegex = "^(0x[0-9a-f]+|\\d+)$".toRegex()
+// Browsers read one to four decimal or hex parts as an IPv4 address,
+// like 127.1 or 0x7f.0.0.1.
+private val ipv4Regex =
+	"^(0x[0-9a-f]*|\\d+)(\\.(0x[0-9a-f]*|\\d+)){0,3}$".toRegex()
 
 // Well-known public URL shorteners and QR code redirect services.
 private val shorteners = setOf(
@@ -98,7 +100,7 @@ fun checkUrl(content: String): UrlCheck? {
 	) {
 		warnings.add(UrlWarning.INTERNATIONAL_DOMAIN)
 	}
-	if (asciiHost.matches(ipv4Regex) || asciiHost.matches(numericHostRegex)) {
+	if (asciiHost.matches(ipv4Regex)) {
 		warnings.add(UrlWarning.IP_ADDRESS)
 	}
 	if (asciiHost.removePrefix("www.") in shorteners) {
