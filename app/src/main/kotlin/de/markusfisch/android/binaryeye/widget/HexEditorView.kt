@@ -59,6 +59,8 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 					InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
 			setHorizontallyScrolling(true)
 			filters = arrayOf(hexInputFilter)
+			// Without an underline, an empty field would be invisible.
+			hint = context.getString(R.string.hex_hint)
 			contentDescription = context.getString(R.string.section_hex_dump)
 			addTextChangedListener(object : TextWatcher {
 				override fun afterTextChanged(s: Editable?) {
@@ -89,6 +91,7 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 		addView(asciiView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
 			marginStart = gap
 		})
+		updateColumns("")
 	}
 
 	// Show the given bytes without notifying onBytesChanged.

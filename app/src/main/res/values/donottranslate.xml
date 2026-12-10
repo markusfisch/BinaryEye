@@ -15,4 +15,5 @@
 	<string name="wifi_security_wpa">WPA/WPA2</string>
 	<string name="wifi_security_sae">WPA3</string>
 	<string name="wifi_security_wep">WEP</string>
+	<string name="hex_hint">00 00 00 00 00 00 00 00</string>
 </resources>

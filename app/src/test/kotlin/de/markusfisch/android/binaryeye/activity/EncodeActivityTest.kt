@@ -12,10 +12,12 @@ import android.widget.LinearLayout
 import android.widget.Spinner
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.content.ContentTemplate
+import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -164,6 +166,63 @@ class EncodeActivityTest {
 			val fields = activity.findViewById<LinearLayout>(R.id.template_form).editTexts()
 			assertEquals("Jane", fields[0].text.toString())
 			assertEquals("Doe", fields[1].text.toString())
+		}
+	}
+
+	@Test
+	fun showsTextAsHex() {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+			val activity = controller.get()
+			val hex = activity.findViewById<HexEditorView>(R.id.hex).hexView
+			val unescape = activity.findViewById<CheckBox>(R.id.unescape)
+			val content = activity.findViewById<EditText>(R.id.content)
+			unescape.isChecked = false
+			content.setText("a\\nb")
+			assertEquals("61 5C 6E 62", hex.text.toString())
+			// The hex dump shows what will be encoded.
+			unescape.isChecked = true
+			assertEquals("61 0A 62", hex.text.toString())
+		}
+	}
+
+	@Test
+	fun encodesBytesFromHexEditor() {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+			val main = shadowOf(Looper.getMainLooper())
+			val activity = controller.get()
+			val hex = activity.findViewById<HexEditorView>(R.id.hex).hexView
+			val content = activity.findViewById<EditText>(R.id.content)
+
+			hex.setText("00 FF")
+			assertFalse(content.isEnabled)
+			activity.findViewById<View>(R.id.encode).performClick()
+			main.idle()
+			assertArrayEquals(
+				byteArrayOf(0, -1),
+				shadowOf(activity).nextStartedActivity.getByteArrayExtra("content_raw")
+			)
+
+			hex.setText("48 69")
+			assertTrue(content.isEnabled)
+			assertEquals("Hi", content.text.toString())
+			activity.findViewById<View>(R.id.encode).performClick()
+			main.idle()
+			assertEquals(
+				"Hi",
+				shadowOf(activity).nextStartedActivity.getStringExtra("content_text")
+			)
+		}
+	}
+
+	@Test
+	fun keepsBackslashesFromHexEditor() {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+			val activity = controller.get()
+			val unescape = activity.findViewById<CheckBox>(R.id.unescape)
+			unescape.isChecked = true
+			activity.findViewById<HexEditorView>(R.id.hex).hexView.setText("5C 6E")
+			assertEquals("\\n", activity.findViewById<EditText>(R.id.content).text.toString())
+			assertFalse(unescape.isChecked)
 		}
 	}
 }

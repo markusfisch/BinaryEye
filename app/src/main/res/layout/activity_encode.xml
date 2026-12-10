@@ -56,6 +56,23 @@
 					android:layout_height="wrap_content"
 					android:layout_marginBottom="16dp"
 					android:text="@string/unescape"/>
+				<TextView
+					android:id="@+id/hex_label"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginBottom="8dp"
+					android:text="@string/section_hex_dump_editable"/>
+				<HorizontalScrollView
+					android:id="@+id/hex_scroll"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginBottom="16dp"
+					android:scrollbars="none">
+					<de.markusfisch.android.binaryeye.widget.HexEditorView
+						android:id="@+id/hex"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"/>
+				</HorizontalScrollView>
 			</LinearLayout>
 			<TextView
 				android:layout_width="match_parent"

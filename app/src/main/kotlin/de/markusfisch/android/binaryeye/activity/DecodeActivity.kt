@@ -62,6 +62,7 @@ import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.io.writeExternalFile
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
 import de.markusfisch.android.binaryeye.os.showWhenLocked
+import de.markusfisch.android.binaryeye.text.toTextOrNull
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.HexEditorView
@@ -76,9 +77,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.nio.ByteBuffer
-import java.nio.charset.CharacterCodingException
-import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
 import kotlin.math.roundToInt
 import de.markusfisch.android.binaryeye.content.ParsedField as Field
@@ -1012,23 +1010,6 @@ private val nonAlNum = "[^a-zA-Z0-9]".toRegex()
 private val multipleDots = "…+".toRegex()
 private fun String.foldNonAlNum() = replace(nonAlNum, "…")
 	.replace(multipleDots, "…")
-
-// Returns the bytes as text if they are valid UTF-8 without control
-// characters other than tabs and line breaks.
-private fun ByteArray.toTextOrNull(): String? {
-	val text = try {
-		Charsets.UTF_8.newDecoder()
-			.onMalformedInput(CodingErrorAction.REPORT)
-			.onUnmappableCharacter(CodingErrorAction.REPORT)
-			.decode(ByteBuffer.wrap(this))
-			.toString()
-	} catch (_: CharacterCodingException) {
-		return null
-	}
-	return text.takeIf { t ->
-		t.none { it.code < 32 && it !in "\t\n\r" }
-	}
-}
 
 private fun Int.positiveToString() = if (this > -1) this.toString() else ""
 

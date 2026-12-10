@@ -27,9 +27,11 @@ import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.content.TemplateResult
 import de.markusfisch.android.binaryeye.content.readVCardForForm
 import de.markusfisch.android.binaryeye.net.isEncodeDeeplink
+import de.markusfisch.android.binaryeye.text.toTextOrNull
 import de.markusfisch.android.binaryeye.text.unescape
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.widget.TemplateForm
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
@@ -53,6 +55,10 @@ class EncodeActivity : AbstractBaseActivity() {
 	private lateinit var addQuietZoneSwitch: SwitchCompat
 	private lateinit var contentView: EditText
 	private lateinit var unescapeCheckBox: CheckBox
+	private lateinit var hexView: HexEditorView
+
+	// Set while one view updates the other.
+	private var syncing = false
 
 	private val writeableFormats = arrayListOf(
 		BarcodeFormat.Aztec,
@@ -248,10 +254,24 @@ class EncodeActivity : AbstractBaseActivity() {
 			doAfterTextChanged {
 				fileImport?.cancel()
 				invalidateOptionsMenu()
+				if (!syncing) {
+					updateHexFromText()
+				}
 			}
 		}
 		unescapeCheckBox = findViewById(R.id.unescape)
 		unescapeCheckBox.isChecked = prefs.expandEscapeSequences
+		unescapeCheckBox.setOnCheckedChangeListener { _, _ ->
+			if (!syncing) {
+				updateHexFromText()
+			}
+		}
+		hexView = findViewById(R.id.hex)
+		hexView.onBytesChanged = { onHexChanged(it) }
+		if (!prefs.showHexDump) {
+			findViewById<View>(R.id.hex_label).visibility = View.GONE
+			findViewById<View>(R.id.hex_scroll).visibility = View.GONE
+		}
 
 		state?.getInt(TEMPLATE)?.let {
 			ContentTemplate.entries.getOrNull(it)
@@ -504,32 +524,74 @@ class EncodeActivity : AbstractBaseActivity() {
 		if (bytes != null) {
 			return bytes
 		}
-		var text = contentView.text.toString()
+		val text = contentView.text.toString()
 		if (text.isEmpty()) {
 			toast(R.string.error_no_content)
 			return null
 		}
+		return try {
+			contentOfText(text)
+		} catch (e: IllegalArgumentException) {
+			toast(e.message ?: "Invalid escape sequence")
+			null
+		}
+	}
+
+	// Returns what to encode for the given text, a String or a
+	// ByteArray, or throws an IllegalArgumentException.
+	private fun contentOfText(text: String): Any {
 		if (!unescapeCheckBox.isChecked) {
 			return text
 		}
-		try {
-			text = text.unescape()
-		} catch (e: IllegalArgumentException) {
-			toast(e.message ?: "Invalid escape sequence")
-			return null
-		}
+		val expanded = text.unescape()
 		// Return a ByteArray if there were escape sequences for
 		// non-printable characters.
-		return if (text.any { it.code < 32 && it.code !in setOf(9, 10, 13) }) {
+		return if (expanded.any { it.code < 32 && it.code !in setOf(9, 10, 13) }) {
 			// Do not expand UTF-8 sequences in binary data.
-			if (text.any { it.code > 0xff }) {
-				toast(R.string.error_encoding_barcode)
-				return null
+			if (expanded.any { it.code > 0xff }) {
+				throw IllegalArgumentException(getString(R.string.error_encoding_barcode))
 			}
-			text.toByteArray(Charsets.ISO_8859_1)
+			expanded.toByteArray(Charsets.ISO_8859_1)
 		} else {
-			text
+			expanded
 		}
+	}
+
+	// Show the bytes the text would be encoded to.
+	private fun updateHexFromText() {
+		val content = bytes ?: try {
+			contentOfText(contentView.text.toString())
+		} catch (_: IllegalArgumentException) {
+			// Keep the last valid bytes while an escape is incomplete.
+			return
+		}
+		hexView.setBytes(
+			when (content) {
+				is ByteArray -> content
+				else -> content.toString().toByteArray()
+			}
+		)
+	}
+
+	// Bytes from the hex editor become text if they are text, or
+	// binary content otherwise.
+	private fun onHexChanged(newBytes: ByteArray) {
+		val text = newBytes.toTextOrNull()
+		syncing = true
+		if (text != null) {
+			if (bytes != null) {
+				clearBytes()
+			}
+			// Keep backslashes as they are.
+			if (unescapeCheckBox.isChecked && text.contains('\\')) {
+				unescapeCheckBox.isChecked = false
+			}
+			contentView.setText(text)
+		} else {
+			// Like an imported file, so the bytes survive recreation.
+			setEncodeByteArray(newBytes, fromFile = true)
+		}
+		syncing = false
 	}
 
 	private fun setEncodeByteArray(content: ByteArray, fromFile: Boolean = false) {
@@ -540,6 +602,7 @@ class EncodeActivity : AbstractBaseActivity() {
 		contentView.hint = getString(R.string.binary_data)
 		contentView.isEnabled = false
 		unescapeCheckBox.isEnabled = false
+		hexView.setBytes(content)
 	}
 
 	private fun getExtrasFromDeeplink(): Bundle? {
