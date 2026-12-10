@@ -241,6 +241,10 @@ class DecodeActivity : AbstractBaseActivity() {
 
 		initContentAndFab(justScanned)
 		updateViewsAndFab(scan.text, originalBytes)
+		// The icon only changes with the action, so set the first one.
+		if (!isBinary) {
+			fab.setImageResource(action.iconResId)
+		}
 	}
 
 	override fun onResume() {
