@@ -10,6 +10,7 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.inputmethod.BaseInputConnection
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -49,7 +50,10 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 		hexView.apply {
 			// No underline to keep the lines aligned with the columns.
 			background = null
+			// A visible password keeps keyboards from suggesting and
+			// composing words, which would fight with the formatting.
 			inputType = InputType.TYPE_CLASS_TEXT or
+					InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
 					InputType.TYPE_TEXT_FLAG_MULTI_LINE or
 					InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
 					InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
@@ -117,7 +121,9 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 		}
 		lastDigits = digits
 		val formatted = formatHexDigits(digits)
-		if (formatted != text.toString()) {
+		// Don't replace the text while a keyboard is still composing.
+		val composing = BaseInputConnection.getComposingSpanStart(text) > -1
+		if (!composing && formatted != text.toString()) {
 			updating = true
 			hexView.setText(formatted)
 			hexView.setSelection(
