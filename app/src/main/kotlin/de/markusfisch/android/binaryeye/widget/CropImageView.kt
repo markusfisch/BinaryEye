@@ -10,6 +10,7 @@ import kotlin.math.roundToInt
 class CropImageView(context: Context, attr: AttributeSet) :
 	ConfinedScalingImageView(context, attr) {
 	var onScan: (() -> Unit)? = null
+
 	// Invoked right away when the image moves, before onScan.
 	var onMove: (() -> Unit)? = null
 

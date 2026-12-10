@@ -35,6 +35,7 @@ class ResultMarkersView(context: Context, attrs: AttributeSet) :
 		strokeJoin = Paint.Join.ROUND
 		strokeWidth = 3f * dp
 	}
+
 	// A dark outline keeps markers visible on light backgrounds.
 	private val contourPaint = Paint(strokePaint).apply {
 		this.color = 0xcc000000.toInt()

@@ -60,7 +60,9 @@ internal fun gtinOf(content: String, format: String? = null): String? {
 	}
 	return when (code.length) {
 		8 -> when {
-			format == BarcodeFormat.UPCE.name -> code.expandUpcE()?.takeIf { it.hasValidCheckDigit() }
+			format == BarcodeFormat.UPCE.name -> code.expandUpcE()
+				?.takeIf { it.hasValidCheckDigit() }
+
 			format == BarcodeFormat.EAN8.name || code.hasValidCheckDigit() ->
 				code.takeIf { it.hasValidCheckDigit() }
 

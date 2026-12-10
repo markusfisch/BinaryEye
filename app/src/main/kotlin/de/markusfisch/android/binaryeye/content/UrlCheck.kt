@@ -34,6 +34,7 @@ data class UrlCheck(
 
 private val schemeRegex = "^([a-z][a-z0-9+.-]*):(//)?".toRegex(RegexOption.IGNORE_CASE)
 private val colloquialRegex = "^[^\\s/?#@:]+\\.[^\\s/?#@:]{2,}([:/?#].*)?$".toRegex()
+
 // Browsers read one to four decimal or hex parts as an IPv4 address,
 // like 127.1 or 0x7f.0.0.1.
 private val ipv4Regex =

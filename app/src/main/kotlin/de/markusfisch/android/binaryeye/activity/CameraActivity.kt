@@ -130,6 +130,7 @@ class CameraActivity : AppCompatActivity() {
 	private var currentProfile = prefs.profile
 	private var shouldStoreSettings = true
 	private var formatsToRead = setOf<BarcodeFormat>()
+
 	@Volatile
 	private var decoding = true
 	private val framePending = AtomicBoolean()

@@ -301,12 +301,12 @@ class DecodeActivity : AbstractBaseActivity() {
 				updateViewsAndFab(text, currentBytes)
 			}
 
-				override fun beforeTextChanged(
-					s: CharSequence?,
-					start: Int,
-					count: Int,
-					after: Int
-				) = Unit
+			override fun beforeTextChanged(
+				s: CharSequence?,
+				start: Int,
+				count: Int,
+				after: Int
+			) = Unit
 
 			override fun onTextChanged(
 				s: CharSequence?,

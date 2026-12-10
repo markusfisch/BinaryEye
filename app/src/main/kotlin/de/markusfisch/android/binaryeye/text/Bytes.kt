@@ -1,7 +1,6 @@
 package de.markusfisch.android.binaryeye.text
 
 import java.nio.ByteBuffer
-import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
 
 // Returns the bytes as text if they are valid UTF-8 without control

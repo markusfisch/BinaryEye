@@ -84,13 +84,17 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 				) = Unit
 			})
 		}
-		addView(offsetView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-			marginEnd = gap
-		})
+		addView(
+			offsetView,
+			LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+				marginEnd = gap
+			})
 		addView(hexView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
-		addView(asciiView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-			marginStart = gap
-		})
+		addView(
+			asciiView,
+			LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+				marginStart = gap
+			})
 		updateColumns("")
 	}
 
