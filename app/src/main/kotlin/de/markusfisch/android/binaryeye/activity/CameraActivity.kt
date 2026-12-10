@@ -1072,7 +1072,11 @@ class CameraActivity : AppCompatActivity() {
 		val term = searchTerm
 		var mismatch: Result? = null
 		for (result in results) {
-			if (term != null && !result.text.matches(term) && !result.text.contains(term)) {
+			// Parts of a sequence only hold a piece of the text, so the
+			// search term is checked once the sequence is complete.
+			if (term != null && !result.isSequencePart() &&
+				!result.text.matchesSearchTerm(term)
+			) {
 				mismatch = mismatch ?: result
 			} else if (handleDecodeResult(result, frameMapping)) {
 				return
@@ -1141,9 +1145,16 @@ class CameraActivity : AppCompatActivity() {
 		if (sequence.isComplete) {
 			completedSequence = sequence
 			resetActiveSequence()
+			val merged = sequence.merge()
+			val term = searchTerm
+			if (term != null && !merged.text.matchesSearchTerm(term)) {
+				errorFeedback()
+				toast(R.string.does_not_match_search_term)
+				return true
+			}
 			decoding = false
 			deliverScan(
-				sequence.merge(),
+				merged,
 				orientation = result.orientation,
 				replayScans = sequence.orderedParts()
 			)
@@ -1536,6 +1547,8 @@ fun FragmentActivity.showResult(
 private fun Result.scanContent() = ScanContent(scanText, format.name, rawBytes)
 
 private fun Scan.scanContent() = ScanContent(text, format.name, raw)
+
+private fun String.matchesSearchTerm(term: Regex) = matches(term) || contains(term)
 
 private fun Result.isSequencePart() = sequenceSize > 1 &&
 		sequenceIndex in 0 until sequenceSize
