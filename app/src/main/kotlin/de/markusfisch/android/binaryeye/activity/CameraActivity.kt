@@ -98,6 +98,7 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -129,7 +130,9 @@ class CameraActivity : AppCompatActivity() {
 	private var currentProfile = prefs.profile
 	private var shouldStoreSettings = true
 	private var formatsToRead = setOf<BarcodeFormat>()
+	@Volatile
 	private var decoding = true
+	private val framePending = AtomicBoolean()
 	private var returnResult = false
 	private var returnUrlTemplate: String? = null
 	private var continuousScan = false
@@ -155,8 +158,6 @@ class CameraActivity : AppCompatActivity() {
 	private var requestCameraPermission = true
 	private var useLocalAverage = false
 
-	// Written on the main thread, read by the analyzer.
-	@Volatile
 	private var activeSequence: ScanSequence? = null
 
 	// Ignore further parts of a sequence that was just completed.
@@ -958,7 +959,7 @@ class CameraActivity : AppCompatActivity() {
 				.build()
 
 			imageAnalysis.setAnalyzer(analyzerExecutor) { image ->
-				analyzeImage(image)
+				analyzeImage(image, imageAnalysis)
 			}
 
 			var cameraSelector = cameraSelector(selectedCamera)
@@ -1004,9 +1005,9 @@ class CameraActivity : AppCompatActivity() {
 		}, ContextCompat.getMainExecutor(this))
 	}
 
-	private fun analyzeImage(image: ImageProxy) {
+	private fun analyzeImage(image: ImageProxy, analysis: ImageAnalysis) {
 		try {
-			if (!decoding || callbackSession.blocked || callbackDelay) {
+			if (!decoding || callbackSession.blocked || callbackDelay || framePending.get()) {
 				return
 			}
 			val frameMetrics = FrameMetrics(
@@ -1017,7 +1018,7 @@ class CameraActivity : AppCompatActivity() {
 			val frameMapping = getFrameMapping(frameMetrics) ?: return
 			useLocalAverage = useLocalAverage xor true
 			val yPlane = image.planes[0]
-			ZxingCpp.readYBuffer(
+			val results = ZxingCpp.readYBuffer(
 				yPlane.buffer,
 				yPlane.rowStride,
 				frameMapping.frameRoi,
@@ -1031,67 +1032,102 @@ class CameraActivity : AppCompatActivity() {
 					formats = formatsToRead
 					tryHarder = prefs.tryHarder
 					tryRotate = prefs.autoRotate
+					// Stopping at the first code is faster, so only ask
+					// for more if the first one may be rejected.
+					maxNumberOfSymbols = if (mayRejectResults()) {
+						MAX_SYMBOLS_PER_FRAME
+					} else {
+						1
+					}
 				}
-			)?.firstOrNull()?.let { result ->
-				handleDecodeResult(result, frameMapping)
+			).orEmpty()
+			if (results.isNotEmpty()) {
+				framePending.set(true)
+				ContextCompat.getMainExecutor(this).execute {
+					try {
+						if (analysis === imageAnalysis && decoding && !isFinishing &&
+							!isDestroyed && !callbackSession.blocked && !callbackDelay
+						) {
+							handleFrameResults(results.asIterable(), frameMapping)
+						}
+					} finally {
+						framePending.set(false)
+					}
+				}
 			}
 		} finally {
 			image.close()
 		}
 	}
 
-	private fun handleDecodeResult(
-		result: Result,
-		frameMapping: CameraFrameMapping
-	) {
-		if (ignoreNext?.matches(result.scanText, result.format.name, result.rawBytes) == true) {
-			return
-		}
-		val text = result.text
+	// Read from the analyzer thread without synchronization, which at
+	// worst reads one frame with a different number of symbols.
+	private fun mayRejectResults() = ignoreNext != null ||
+			searchTerm != null ||
+			prefs.showCrosshairs ||
+			activeSequence != null ||
+			completedSequence != null
+
+	private fun handleFrameResults(results: Iterable<Result>, frameMapping: CameraFrameMapping) {
 		val term = searchTerm
-		if (term != null &&
-			!text.matches(term) &&
-			!text.contains(term)
-		) {
-			ignoreNext = result.scanContent()
-			cameraView.post {
+		var mismatch: Result? = null
+		for (result in results) {
+			if (term != null && !result.text.matches(term) && !result.text.contains(term)) {
+				mismatch = mismatch ?: result
+			} else if (handleDecodeResult(result, frameMapping)) {
+				return
+			}
+		}
+		mismatch?.let { result ->
+			if (ignoreNext?.matches(result.scanText, result.format.name, result.rawBytes) != true) {
+				ignoreNext = result.scanContent()
 				errorFeedback()
 				toast(R.string.does_not_match_search_term)
 			}
-			return
 		}
+	}
+
+	private fun handleDecodeResult(
+		result: Result,
+		frameMapping: CameraFrameMapping
+	): Boolean {
+		if (ignoreNext?.matches(result.scanText, result.format.name, result.rawBytes) == true) {
+			return false
+		}
+		val text = result.text
 		if (prefs.showCrosshairs &&
 			!resultTouchesHorizontalCrosshair(result, frameMapping)
 		) {
-			return
+			return false
 		}
 		if (activeSequence != null || result.isSequencePart()) {
-			val scan = result.toScan()
-			cameraView.post {
-				addSequencePart(scan, result, frameMapping)
-			}
-			return
+			return addSequencePart(result.toScan(), result, frameMapping)
 		}
 		decoding = false
-		postResult(result, frameMapping)
+		detectorView.update(
+			frameMapping.matrix.mapPosition(result.position, detectorView.coordinates)
+		)
+		scanFeedback()
+		deliverScan(result.toScan(), text, result.orientation)
+		return true
 	}
 
 	private fun addSequencePart(
 		scan: Scan,
 		result: Result,
 		frameMapping: CameraFrameMapping
-	) {
-		if (isFinishing || isDestroyed || !decoding ||
-			completedSequence?.matches(scan) == true
-		) {
-			return
+	): Boolean {
+		if (completedSequence?.matches(scan) == true) {
+			return false
 		}
-		val sequence = activeSequence ?: ScanSequence.startWith(scan)?.also {
-			activeSequence = it
-		} ?: return
-		// startWith() already added the first part.
-		if (sequence.lastPart !== scan && !sequence.add(scan)) {
-			return
+		val current = activeSequence
+		val sequence = if (current == null) {
+			ScanSequence.startWith(scan)?.also { activeSequence = it } ?: return false
+		} else {
+			if (!current.add(scan)) {
+				return false
+			}
+			current
 		}
 		detectorView.update(
 			frameMapping.matrix.mapPosition(
@@ -1112,6 +1148,7 @@ class CameraActivity : AppCompatActivity() {
 		} else {
 			updateSequenceUi()
 		}
+		return true
 	}
 
 	private fun cancelActiveSequence() {
@@ -1230,29 +1267,6 @@ class CameraActivity : AppCompatActivity() {
 		camera?.cameraControl?.enableTorch(
 			currentState != TorchState.ON
 		)
-	}
-
-	private fun postResult(
-		result: Result,
-		frameMapping: CameraFrameMapping
-	) {
-		cameraView.post {
-			if (isFinishing || isDestroyed) {
-				return@post
-			}
-			detectorView.update(
-				frameMapping.matrix.mapPosition(
-					result.position,
-					detectorView.coordinates
-				)
-			)
-			scanFeedback()
-			deliverScan(
-				result.toScan(),
-				result.text,
-				result.orientation
-			)
-		}
 	}
 
 	private fun deliverScan(
@@ -1426,6 +1440,7 @@ class CameraActivity : AppCompatActivity() {
 		private const val CALLBACK_STATE = "callback_state"
 		private const val PICK_FILE_RESULT_CODE = 1
 		private const val INITIAL_ZOOM = 0
+		private const val MAX_SYMBOLS_PER_FRAME = 32
 		private const val ZOOM_LEVEL = "zoom"
 		private const val SELECTED_CAMERA = "selected_camera"
 		private const val BULK_MODE = "bulk_mode"
