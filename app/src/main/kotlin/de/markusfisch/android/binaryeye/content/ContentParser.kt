@@ -54,7 +54,7 @@ fun parseData(
 	text: String,
 	bytes: ByteArray,
 	format: String,
-	action: Action = ActionRegistry.getAction(bytes)
+	action: Action = ActionRegistry.getAction(bytes, format)
 ): ParsedData {
 	val fields = mutableListOf<ParsedField>()
 
@@ -206,7 +206,7 @@ fun getContentPreview(
 	text: String,
 	bytes: ByteArray,
 	format: String,
-	action: Action = ActionRegistry.getAction(bytes)
+	action: Action = ActionRegistry.getAction(bytes, format)
 ): CharSequence {
 	val parsedData = parseData(context, text, bytes, format, action)
 	return parsedData.getContentPreview(text, bytes)

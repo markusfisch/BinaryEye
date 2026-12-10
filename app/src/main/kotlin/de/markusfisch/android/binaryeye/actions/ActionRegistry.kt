@@ -34,7 +34,7 @@ object ActionRegistry {
 		WebAction
 	)
 
-	fun getAction(data: ByteArray): Action = REGISTRY.find {
-		it.canExecuteOn(data)
+	fun getAction(data: ByteArray, format: String? = null): Action = REGISTRY.find {
+		it.canExecuteOn(data, format)
 	} ?: DEFAULT_ACTION
 }

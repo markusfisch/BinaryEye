@@ -386,8 +386,8 @@ class DecodeActivity : AbstractBaseActivity() {
 			getString(R.string.save_as_file_name)
 		} else {
 			val prevAction = action
-			if (!prevAction.canExecuteOn(bytes)) {
-				action = ActionRegistry.getAction(bytes)
+			if (!prevAction.canExecuteOn(bytes, format)) {
+				action = ActionRegistry.getAction(bytes, format)
 			}
 			if (prevAction !== action) {
 				fab.setImageResource(action.iconResId)
@@ -891,7 +891,7 @@ class DecodeActivity : AbstractBaseActivity() {
 			return
 		}
 		scope.launch {
-			action.execute(this@DecodeActivity, str.toByteArray())
+			action.execute(this@DecodeActivity, str.toByteArray(), format)
 		}
 	}
 

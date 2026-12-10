@@ -14,6 +14,14 @@ abstract class Action {
 
 	abstract fun canExecuteOn(data: ByteArray): Boolean
 	abstract suspend fun execute(context: Context, data: ByteArray)
+
+	// For actions that depend on the barcode format, which isn't
+	// always known.
+	open fun canExecuteOn(data: ByteArray, format: String?): Boolean =
+		canExecuteOn(data)
+
+	open suspend fun execute(context: Context, data: ByteArray, format: String?) =
+		execute(context, data)
 }
 
 abstract class IntentAction : Action() {

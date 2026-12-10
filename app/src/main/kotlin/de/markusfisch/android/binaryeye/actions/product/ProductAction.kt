@@ -6,6 +6,7 @@ import de.markusfisch.android.binaryeye.actions.Action
 import de.markusfisch.android.binaryeye.app.alertDialog
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.openUrl
+import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 
 const val PRODUCT_LOOKUP_ASK = "ask"
 
@@ -14,10 +15,16 @@ object ProductAction : Action() {
 	override val titleResId: Int = R.string.product_lookup_show
 
 	override fun canExecuteOn(data: ByteArray): Boolean =
-		prefs.productLookupUrl.isNotEmpty() && gtinOf(String(data)) != null
+		canExecuteOn(data, null)
 
-	override suspend fun execute(context: Context, data: ByteArray) {
-		val gtin = gtinOf(String(data)) ?: return
+	override fun canExecuteOn(data: ByteArray, format: String?): Boolean =
+		prefs.productLookupUrl.isNotEmpty() && gtinOf(String(data), format) != null
+
+	override suspend fun execute(context: Context, data: ByteArray) =
+		execute(context, data, null)
+
+	override suspend fun execute(context: Context, data: ByteArray, format: String?) {
+		val gtin = gtinOf(String(data), format) ?: return
 		val url = when (val lookupUrl = prefs.productLookupUrl) {
 			PRODUCT_LOOKUP_ASK -> pickProductDatabase(context)
 			else -> lookupUrl
@@ -44,15 +51,19 @@ private suspend fun pickProductDatabase(context: Context): String? {
 
 // Returns the GTIN to look up if the content is a GTIN-8, -12, -13 or
 // -14 with a valid check digit, or a UPC-E code, which is expanded to
-// its UPC-A form.
-internal fun gtinOf(content: String): String? {
+// its UPC-A form. Eight digits can be either, so the format decides
+// if it's known.
+internal fun gtinOf(content: String, format: String? = null): String? {
 	val code = content.trim()
 	if (!code.all { it in '0'..'9' }) {
 		return null
 	}
 	return when (code.length) {
 		8 -> when {
-			code.hasValidCheckDigit() -> code
+			format == BarcodeFormat.UPCE.name -> code.expandUpcE()?.takeIf { it.hasValidCheckDigit() }
+			format == BarcodeFormat.EAN8.name || code.hasValidCheckDigit() ->
+				code.takeIf { it.hasValidCheckDigit() }
+
 			else -> code.expandUpcE()?.takeIf { it.hasValidCheckDigit() }
 		}
 
