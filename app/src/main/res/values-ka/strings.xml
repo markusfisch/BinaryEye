@@ -91,10 +91,6 @@
 		<item quantity="other">%d სკანირება</item>
 	</plurals>
 	<string name="preferences">პარამეტრები</string>
-	<string name="scan_category">სკანირება</string>
-	<string name="content_category">კონტენტი</string>
-	<string name="locale_category">ენა</string>
-	<string name="profile_category">პროფილი</string>
 	<string name="profile">პროფილი</string>
 	<string name="profile_default">ნაგულისხმევი</string>
 	<string name="profile_add">ახალი პროფილის დამატება</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">ნამდვილად ამოიღოს ყველა ქსელი?</string>
 	<string name="clear_network_suggestions_success">ქსელის შეთავაზებები წაიშალა</string>
 	<string name="clear_network_suggestions_nothing_to_remove">არაფერი წასაშლელი არ არის</string>
-	<string name="send_category">გადაგზავნა</string>
 	<string name="send_scan_active">სკანების გადაგზავნა</string>
 	<string name="send_scan_active_summary">Enable to forward scans to a the given URL</string>
 	<string name="send_scan_url">ყოველი სკანირებული შტრიხ-კოდის ბმულის საშუალებით გახსნა</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">თანამედროვე</string>
 	<string name="brighten_screen">ეკრანის განანახლება</string>
 	<string name="brighten_screen_summary">დააყენეთ სიკანის სკრინის სკანირების გაუმარტივებისთვის სიკანის სიმაღლე მაქსიმალურ დონეზე.</string>
 	<string name="really_remove_scan">ნამდვილად გსურთ სკანირების წაშლა?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">სერიული ნომერი</string>
 	<string name="gs1_national_id">ეროვნული იდენტიფიკატორი</string>
 	<string name="formatted_json">დაფორმატებული JSON</string>
-	<string name="appearance_category">გარეგნობა</string>
 	<string name="dynamic_colors">დინამიური ფერები</string>
 	<string name="dynamic_colors_summary">გამოიყენეთ სისტემის ფერები აპლიკაციის თემისთვის. საჭიროა Android 12 ან უფრო ახალი.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">დეტალური სკანირება</string>
 	<string name="error_loading_detail">სრული გარჩევადობის ჩატვირთვა ვერ მოხერხდა</string>
 	<string name="open">გახსნა</string>
+	<string name="settings_camera">კამერა და ამოცნობა</string>
+	<string name="settings_bulk">უწყვეტი სკანირება</string>
+	<string name="settings_feedback">უკუკავშირი</string>
+	<string name="settings_display">შედეგების ჩვენება</string>
+	<string name="settings_open">შედეგების გახსნა</string>
+	<string name="settings_forwarding">გადაგზავნა და ავტომატიზაცია</string>
+	<string name="settings_general">ზოგადი</string>
 </resources>

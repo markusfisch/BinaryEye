@@ -17,10 +17,6 @@
 		<item quantity="other">%d skenējumi</item>
 	</plurals>
 	<string name="preferences">Iestatījumi</string>
-	<string name="scan_category">Skenēt</string>
-	<string name="content_category">Saturs</string>
-	<string name="locale_category">Valoda</string>
-	<string name="profile_category">Profils</string>
 	<string name="profile">Profils</string>
 	<string name="profile_enter_name_hint">Nosaukums</string>
 	<string name="shortcut_history">Vēsture</string>
@@ -258,7 +254,6 @@
 	<string name="really_remove_all_networks">Vai tiešām noņemt visus tīklus?</string>
 	<string name="clear_network_suggestions_success">Tīkla ieteikumi notīrīti</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nav ko noņemt</string>
-	<string name="send_category">Pārsūtīšana</string>
 	<string name="send_scan_active">Pārsūtīt skenējumus</string>
 	<string name="send_scan_active_summary">Iespējojiet, lai pārsūtītu skenējumus uz noteiktu URL.</string>
 	<string name="send_scan_url">URL pārsūtīšanai</string>
@@ -279,7 +274,6 @@
 	<string name="bluetooth_connect_fail">Neizdevās izveidot savienojumu ar Bluetooth ierīci.</string>
 	<string name="bluetooth_send_fail">Neizdevās nosūtīt uz Bluetooth ierīci.</string>
 	<string name="bluetooth_send_success">Nosūtīšana ar Bluetooth izdevās.</string>
-	<string name="generation_category">Ģenerēšana</string>
 	<string name="brighten_screen">Padarīt ekrānu gaišāku</string>
 	<string name="brighten_screen_summary">Iestatīt maksimālu spilgtumu, lai uzlabotu svītrkoda skenēšanu no ekrāna.</string>
 	<string name="really_remove_scan">Vai tiešām noņemt skenējumu?</string>
@@ -462,7 +456,6 @@
 	<string name="vds_issuing_country">Izdevējvalsts</string>
 	<string name="vds_signing_date">Parakstīšanas datums</string>
 	<string name="formatted_json">Formatēts JSON</string>
-	<string name="appearance_category">Izskats</string>
 	<string name="dynamic_colors">Dinamiskas krāsas</string>
 	<string name="dynamic_colors_summary">Izmantot sistēmas krāsas lietotnes motīvam. Nepieciešams Android 12 vai jaunāks.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -517,4 +510,11 @@
 	<string name="scan_detail">Detalizēta skenēšana</string>
 	<string name="error_loading_detail">Neizdevās ielādēt pilno izšķirtspēju</string>
 	<string name="open">Atvērt</string>
+	<string name="settings_camera">Kamera un atpazīšana</string>
+	<string name="settings_bulk">Nepārtraukta skenēšana</string>
+	<string name="settings_feedback">Atgriezeniskā saite</string>
+	<string name="settings_display">Rezultātu rādīšana</string>
+	<string name="settings_open">Rezultātu atvēršana</string>
+	<string name="settings_forwarding">Pārsūtīšana un automatizācija</string>
+	<string name="settings_general">Vispārīgi</string>
 </resources>

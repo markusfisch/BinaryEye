@@ -91,10 +91,6 @@
 		<item quantity="other">%dটি স্ক্যান</item>
 	</plurals>
 	<string name="preferences">পছন্দসমূহ</string>
-	<string name="scan_category">খুঁজো</string>
-	<string name="content_category">তথ্য</string>
-	<string name="locale_category">ভাষা</string>
-	<string name="profile_category">প্রোফাইল</string>
 	<string name="profile">প্রোফাইল</string>
 	<string name="profile_default">ডিফল্ট</string>
 	<string name="profile_add">নতুন প্রোফাইল যোগ করো</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">সব নেটওয়ার্ক সত্যিই সরান?</string>
 	<string name="clear_network_suggestions_success">নেটওয়ার্ক পরামর্শ মোছা হয়েছে</string>
 	<string name="clear_network_suggestions_nothing_to_remove">মুছতে কিছু নেই</string>
-	<string name="send_category">অন্যকে পাঠাও</string>
 	<string name="send_scan_active">পুনরায় স্ক্যান পাঠান</string>
 	<string name="send_scan_active_summary">Enable to forward scans to a the given URL</string>
 	<string name="send_scan_url">প্রতিটি পাঠোদ্ধার ইউআরএল-এ পাঠাও</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">প্রজন্ম</string>
 	<string name="brighten_screen">স্ক্রিন উজ্জ্বল করুন</string>
 	<string name="brighten_screen_summary">স্ক্রিন থেকে বারকোড স্ক্যান করার জন্য উজ্জ্বলতা সর্বোচ্চ করুন।</string>
 	<string name="really_remove_scan">আসলেই এটা মুছবে?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">ক্রমিক নম্বর</string>
 	<string name="gs1_national_id">জাতীয় শনাক্তকারী</string>
 	<string name="formatted_json">ফরম্যাট করা JSON</string>
-	<string name="appearance_category">চেহারা</string>
 	<string name="dynamic_colors">ডাইনামিক রং</string>
 	<string name="dynamic_colors_summary">অ্যাপের থিমের জন্য সিস্টেম রং ব্যবহার করুন। Android 12 বা তার পরবর্তী সংস্করণ প্রয়োজন।</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">বিশদ স্ক্যান</string>
 	<string name="error_loading_detail">পূর্ণ রেজোলিউশন লোড করা যায়নি</string>
 	<string name="open">খুলুন</string>
+	<string name="settings_camera">ক্যামেরা ও শনাক্তকরণ</string>
+	<string name="settings_bulk">ধারাবাহিক স্ক্যানিং</string>
+	<string name="settings_feedback">প্রতিক্রিয়া</string>
+	<string name="settings_display">ফলাফল দেখানো</string>
+	<string name="settings_open">ফলাফল খোলা</string>
+	<string name="settings_forwarding">ফরোয়ার্ডিং ও অটোমেশন</string>
+	<string name="settings_general">সাধারণ</string>
 </resources>

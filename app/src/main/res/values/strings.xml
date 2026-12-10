@@ -99,10 +99,6 @@
 		<item quantity="other">%d scans</item>
 	</plurals>
 	<string name="preferences">Settings</string>
-	<string name="scan_category">Scan</string>
-	<string name="content_category">Content</string>
-	<string name="locale_category">Language</string>
-	<string name="profile_category">Profile</string>
 	<string name="profile">Profile</string>
 	<string name="profile_default">Default</string>
 	<string name="profile_add">Add new profile</string>
@@ -224,7 +220,6 @@
 	<string name="really_remove_all_networks">Really remove all networks?</string>
 	<string name="clear_network_suggestions_success">Network suggestions cleared</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nothing to remove</string>
-	<string name="send_category">Forwarding</string>
 	<string name="send_scan_active">Forward scans</string>
 	<string name="send_scan_active_summary">Enable to forward scans to a given URL.</string>
 	<string name="send_scan_url">URL to forward to</string>
@@ -245,7 +240,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to Bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to Bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful Bluetooth send.</string>
-	<string name="generation_category">Generation</string>
 	<string name="brighten_screen">Brighten screen</string>
 	<string name="brighten_screen_summary">Set brightness to maximum to enhance scanning a barcode from the screen.</string>
 	<string name="really_remove_scan">Really remove scan?</string>
@@ -456,7 +450,6 @@
 	<string name="vds_issuing_country">Issuing Country</string>
 	<string name="vds_signing_date">Signing Date</string>
 	<string name="formatted_json">Formatted JSON</string>
-	<string name="appearance_category">Appearance</string>
 	<string name="dynamic_colors">Dynamic colors</string>
 	<string name="dynamic_colors_summary">Use system colors for the app theme. Requires Android 12 or later.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -511,4 +504,11 @@
 	<string name="scan_detail">Detail scan</string>
 	<string name="error_loading_detail">Could not load full resolution</string>
 	<string name="open">Open</string>
+	<string name="settings_camera">Camera &amp; detection</string>
+	<string name="settings_bulk">Continuous scanning</string>
+	<string name="settings_feedback">Feedback</string>
+	<string name="settings_display">Showing results</string>
+	<string name="settings_open">Opening results</string>
+	<string name="settings_forwarding">Forwarding &amp; automation</string>
+	<string name="settings_general">General</string>
 </resources>

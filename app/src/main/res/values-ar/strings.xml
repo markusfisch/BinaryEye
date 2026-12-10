@@ -99,10 +99,6 @@
 		<item quantity="other">%d عملية مسح</item>
 	</plurals>
 	<string name="preferences">الإعدادات</string>
-	<string name="scan_category">المسح</string>
-	<string name="content_category">المحتوى</string>
-	<string name="locale_category">اللغة</string>
-	<string name="profile_category">الملف الشخصي</string>
 	<string name="profile">الملف الشخصي</string>
 	<string name="profile_default">افتراضي</string>
 	<string name="profile_add">إضافة ملف شخصي جديد</string>
@@ -225,7 +221,6 @@
 	<string name="really_remove_all_networks">هل تريد حقًا إزالة جميع الشبكات؟</string>
 	<string name="clear_network_suggestions_success">تم إزالة الشبكات المقترحة</string>
 	<string name="clear_network_suggestions_nothing_to_remove">لا يوجد أي شبكات المقترحة</string>
-	<string name="send_category">إعادة التوجيه</string>
 	<string name="send_scan_active">إعادة توجيه عمليات المسح</string>
 	<string name="send_scan_active_summary">قم بالتمكين لإعادة توجيه عمليات المسح إلى رابط معين.</string>
 	<string name="send_scan_url">الرابط المراد إعادة التوجيه إليه</string>
@@ -246,7 +241,6 @@
 	<string name="bluetooth_connect_fail">تعذر الاتصال بجهاز بلوتوث.</string>
 	<string name="bluetooth_send_fail">تعذر الإرسال إلى جهاز بلوتوث.</string>
 	<string name="bluetooth_send_success">نجح الإرسال إلى جهاز بلوتوث.</string>
-	<string name="generation_category">التوليد</string>
 	<string name="brighten_screen">شاشة ساطعة</string>
 	<string name="brighten_screen_summary">تعيين مستوى السطوع إلى الحد الأقصى لتحسين مسح الرمز من الشاشة.</string>
 	<string name="really_remove_scan">هل تريد حقًا إزالة المسح؟</string>
@@ -477,7 +471,6 @@
 	<string name="gs1_serial">الرقم التسلسلي</string>
 	<string name="gs1_national_id">المعرّف الوطني</string>
 	<string name="formatted_json">JSON منسق</string>
-	<string name="appearance_category">المظهر</string>
 	<string name="dynamic_colors">الألوان الديناميكية</string>
 	<string name="dynamic_colors_summary">استخدام ألوان النظام لسمة التطبيق. يتطلب Android 12 أو أحدث.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -532,4 +525,11 @@
 	<string name="scan_detail">مسح دقيق</string>
 	<string name="error_loading_detail">تعذر تحميل الدقة الكاملة</string>
 	<string name="open">فتح</string>
+	<string name="settings_camera">الكاميرا والتعرّف</string>
+	<string name="settings_bulk">المسح المتواصل</string>
+	<string name="settings_feedback">التنبيهات</string>
+	<string name="settings_display">عرض النتائج</string>
+	<string name="settings_open">فتح النتائج</string>
+	<string name="settings_forwarding">إعادة التوجيه والأتمتة</string>
+	<string name="settings_general">عام</string>
 </resources>

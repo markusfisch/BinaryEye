@@ -15,6 +15,7 @@ import android.os.Bundle
 import android.provider.OpenableColumns
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
@@ -22,6 +23,7 @@ import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
@@ -45,6 +47,7 @@ import de.markusfisch.android.binaryeye.widget.toast
 
 class PreferencesFragment : PreferenceFragmentCompat() {
 	private var lastProfile: String? = null
+	private var rootKey: String? = null
 	private val pickBeepTone = registerForActivityResult(
 		ActivityResultContracts.OpenDocument()
 	) { uri ->
@@ -85,10 +88,11 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 	}
 
 	override fun onCreatePreferences(state: Bundle?, rootKey: String?) {
-		loadPreferences(rootKey)
+		this.rootKey = rootKey
+		loadPreferences()
 	}
 
-	private fun loadPreferences(rootKey: String? = null) {
+	private fun loadPreferences() {
 		preferenceScreen?.sharedPreferences
 			?.unregisterOnSharedPreferenceChangeListener(changeListener)
 
@@ -114,7 +118,11 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setBluetoothResources()
 		wireClearNetworkPreferences()
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-			findPreference<PreferenceGroup>("appearance_category")?.isVisible = false
+			findPreference<Preference>(DYNAMIC_COLORS)?.isVisible = false
+		}
+		// Android 13+ offers a language per app in the system settings.
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			findPreference<Preference>(CUSTOM_LOCALE)?.isVisible = false
 		}
 	}
 
@@ -279,7 +287,19 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		if (lastProfile != prefs.profile) {
 			loadPreferences()
 		}
-		activity?.setTitle(R.string.preferences)
+		// onPause() unregisters the listener.
+		preferenceScreen.sharedPreferences
+			?.registerOnSharedPreferenceChangeListener(changeListener)
+		activity?.title = preferenceScreen.title ?: getString(R.string.preferences)
+		// Settings apply to the current profile only.
+		(activity as? AppCompatActivity)?.supportActionBar?.subtitle = if (rootKey != null) {
+			prefs.profileLabel(requireContext(), prefs.profile)
+		} else {
+			null
+		}
+		if (rootKey == null) {
+			setSummaries(preferenceScreen)
+		}
 		findPreference<Preference>(AUTOMATED_ACTIONS)?.let {
 			updateAutomatedActionsSummary(it)
 		}
@@ -341,8 +361,38 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 			is MultiSelectListPreference -> preference.summary =
 				getSortedSummary(preference)
 
+			is PreferenceScreen -> setScreenSummary(preference)
 			is PreferenceGroup -> setSummaries(preference)
 		}
+	}
+
+	// Sum up a topic by its first settings, and warn about settings
+	// that may open or send scans without asking.
+	private fun setScreenSummary(screen: PreferenceScreen) {
+		val warnings = when (screen.key) {
+			SCREEN_OPEN -> listOfNotNull(
+				OPEN_IMMEDIATELY.takeIf { prefs.openImmediately }
+			)
+
+			SCREEN_FORWARDING -> listOfNotNull(
+				SEND_SCAN_ACTIVE.takeIf {
+					prefs.sendScanActive && prefs.sendScanUrl.isNotEmpty()
+				},
+				SEND_SCAN_BLUETOOTH.takeIf { prefs.sendScanBluetooth },
+				SEND_SCAN_KDE_CONNECT.takeIf { prefs.sendScanKdeConnect }
+			)
+
+			else -> emptyList()
+		}.mapNotNull { key ->
+			findPreference<Preference>(key)?.title?.let { "⚠ $it" }
+		}
+		val titles = (0 until screen.preferenceCount)
+			.map { screen.getPreference(it) }
+			.filter { it.isVisible }
+			.mapNotNull { it.title }
+			.take(3)
+			.joinToString(", ")
+		screen.summary = (warnings + titles).joinToString(" • ")
 	}
 
 	private fun setBeepToneSummary(preference: Preference) {
@@ -380,6 +430,14 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 
 	private fun setIcons() {
 		setIcon(PROFILE, R.drawable.ic_action_profile)
+		setIcon(SCREEN_CAMERA, R.drawable.ic_action_scan)
+		setIcon(SCREEN_BULK, R.drawable.ic_action_bulk_mode)
+		setIcon(SCREEN_FEEDBACK, R.drawable.ic_action_vibrate)
+		setIcon(SCREEN_HISTORY, R.drawable.ic_action_history)
+		setIcon(SCREEN_DISPLAY, R.drawable.ic_action_info)
+		setIcon(SCREEN_OPEN, R.drawable.ic_action_open)
+		setIcon(SCREEN_FORWARDING, R.drawable.ic_action_forward)
+		setIcon(SCREEN_GENERAL, R.drawable.ic_action_preferences)
 		setIcon("formats", R.drawable.ic_action_scan)
 		setIcon("show_crop_handle", R.drawable.ic_action_crop)
 		setIcon("show_crosshairs", R.drawable.ic_action_search)
@@ -414,6 +472,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setIcon("show_recreation", R.drawable.ic_action_scan)
 		setIcon("close_automatically", R.drawable.ic_action_back)
 		setIcon("default_search_url", R.drawable.ic_action_search)
+		setIcon("product_lookup_url", R.drawable.ic_action_product)
 		setIcon("open_with_url", R.drawable.ic_action_link)
 		setIcon(AUTOMATED_ACTIONS, R.drawable.ic_action_create)
 		setIcon(CLEAR_NETWORK_SUGGESTIONS, R.drawable.ic_action_wifi)
@@ -525,6 +584,16 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 	}
 
 	companion object {
+		private const val SCREEN_CAMERA = "screen_camera"
+		private const val SCREEN_BULK = "screen_bulk"
+		private const val SCREEN_FEEDBACK = "screen_feedback"
+		private const val SCREEN_HISTORY = "screen_history"
+		private const val SCREEN_DISPLAY = "screen_display"
+		private const val SCREEN_OPEN = "screen_open"
+		private const val SCREEN_FORWARDING = "screen_forwarding"
+		private const val SCREEN_GENERAL = "screen_general"
+		private const val OPEN_IMMEDIATELY = "open_immediately"
+		private const val SEND_SCAN_ACTIVE = "send_scan_active"
 		private const val PROFILE = "profile"
 		private const val AUTOMATED_ACTIONS = "automated_actions"
 		private const val BEEP_TONE_NAME = "beep_tone_name"
@@ -538,6 +607,12 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		private const val SEND_SCAN_BLUETOOTH = "send_scan_bluetooth"
 		private const val SEND_SCAN_BLUETOOTH_HOST = "send_scan_bluetooth_host"
 		private const val SEND_SCAN_KDE_CONNECT = "send_scan_kde_connect"
+
+		fun newInstance(rootKey: String) = PreferencesFragment().apply {
+			arguments = Bundle().apply {
+				putString(ARG_PREFERENCE_ROOT, rootKey)
+			}
+		}
 	}
 }
 

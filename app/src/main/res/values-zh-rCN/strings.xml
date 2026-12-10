@@ -90,10 +90,6 @@
 		<item quantity="other">%d 次扫描</item>
 	</plurals>
 	<string name="preferences">首选项</string>
-	<string name="scan_category">扫描</string>
-	<string name="content_category">内容</string>
-	<string name="locale_category">语言</string>
-	<string name="profile_category">配置文件</string>
 	<string name="profile">配置文件</string>
 	<string name="profile_default">默认</string>
 	<string name="profile_add">添加新配置文件</string>
@@ -207,7 +203,6 @@
 	<string name="really_remove_all_networks">确定清除所有网络建议？</string>
 	<string name="clear_network_suggestions_success">网络建议已清除</string>
 	<string name="clear_network_suggestions_nothing_to_remove">无内容可清除</string>
-	<string name="send_category">转发</string>
 	<string name="send_scan_active">转发扫描结果</string>
 	<string name="send_scan_active_summary">启用以转发扫描结果至指定的 URL。</string>
 	<string name="send_scan_url">转发 URL</string>
@@ -228,7 +223,6 @@
 	<string name="bluetooth_connect_fail">无法连接蓝牙设备。</string>
 	<string name="bluetooth_send_fail">无法将结果发送至蓝牙设备。</string>
 	<string name="bluetooth_send_success">已通过蓝牙发送。</string>
-	<string name="generation_category">生成</string>
 	<string name="brighten_screen">点亮屏幕</string>
 	<string name="brighten_screen_summary">将屏幕亮度设为最大，以增强从屏幕扫描的效果。</string>
 	<string name="really_remove_scan">确定删除记录？</string>
@@ -455,7 +449,6 @@
 	<string name="gs1_serial">序列号</string>
 	<string name="gs1_national_id">国家标识符</string>
 	<string name="formatted_json">格式化的 JSON</string>
-	<string name="appearance_category">外观</string>
 	<string name="dynamic_colors">动态颜色</string>
 	<string name="dynamic_colors_summary">使用系统颜色作为应用主题。需要 Android 12 或更高版本。</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -510,4 +503,11 @@
 	<string name="scan_detail">精细扫描</string>
 	<string name="error_loading_detail">无法加载完整分辨率</string>
 	<string name="open">打开</string>
+	<string name="settings_camera">相机和识别</string>
+	<string name="settings_bulk">连续扫描</string>
+	<string name="settings_feedback">反馈</string>
+	<string name="settings_display">显示结果</string>
+	<string name="settings_open">打开结果</string>
+	<string name="settings_forwarding">转发和自动化</string>
+	<string name="settings_general">常规</string>
 </resources>

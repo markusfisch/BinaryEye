@@ -91,10 +91,6 @@
 		<item quantity="other">%d leituras</item>
 	</plurals>
 	<string name="preferences">Configurações</string>
-	<string name="scan_category">Digitalização</string>
-	<string name="content_category">Conteúdo</string>
-	<string name="locale_category">Idioma</string>
-	<string name="profile_category">Perfil</string>
 	<string name="profile">Perfil</string>
 	<string name="profile_default">Padrão</string>
 	<string name="profile_add">Adicionar novo perfil</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">Deseja excluir todas as redes?</string>
 	<string name="clear_network_suggestions_success">Sugestões de rede foram excluídas</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nada para excluir</string>
-	<string name="send_category">Encaminhamento</string>
 	<string name="send_scan_active">Encaminhar digitalizações</string>
 	<string name="send_scan_active_summary">Ative para encaminhar conteúdo digitalizado à URL definida.</string>
 	<string name="send_scan_url">Defina a URL para qual encaminhar</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Não foi possível conectar com o dispositivo Bluetooth.</string>
 	<string name="bluetooth_send_fail">Não foi possível enviar para o dispositivo Bluetooth.</string>
 	<string name="bluetooth_send_success">Envio Bluetooth com sucesso.</string>
-	<string name="generation_category">Geração</string>
 	<string name="brighten_screen">Clarear tela</string>
 	<string name="brighten_screen_summary">Aumente o brilho do monitor para melhorar a leitura do código de barras.</string>
 	<string name="really_remove_scan">Deseja excluir esta digitalização?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">Número de série</string>
 	<string name="gs1_national_id">Identificador nacional</string>
 	<string name="formatted_json">JSON formatado</string>
-	<string name="appearance_category">Aparência</string>
 	<string name="dynamic_colors">Cores dinâmicas</string>
 	<string name="dynamic_colors_summary">Usar as cores do sistema para o tema do aplicativo. Requer Android 12 ou posterior.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">Leitura detalhada</string>
 	<string name="error_loading_detail">Não foi possível carregar a resolução completa</string>
 	<string name="open">Abrir</string>
+	<string name="settings_camera">Câmera e detecção</string>
+	<string name="settings_bulk">Leitura contínua</string>
+	<string name="settings_feedback">Retorno</string>
+	<string name="settings_display">Exibição de resultados</string>
+	<string name="settings_open">Abertura de resultados</string>
+	<string name="settings_forwarding">Encaminhamento e automação</string>
+	<string name="settings_general">Geral</string>
 </resources>

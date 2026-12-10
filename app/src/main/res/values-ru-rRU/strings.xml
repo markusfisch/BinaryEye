@@ -95,10 +95,6 @@
 		<item quantity="other">%d сканирования</item>
 	</plurals>
 	<string name="preferences">Настройки</string>
-	<string name="scan_category">Сканирование</string>
-	<string name="content_category">Содержимое</string>
-	<string name="locale_category">Язык</string>
-	<string name="profile_category">Профиль</string>
 	<string name="profile">Профиль</string>
 	<string name="profile_default">По умолчанию</string>
 	<string name="profile_add">Добавить новый профиль</string>
@@ -217,7 +213,6 @@
 	<string name="really_remove_all_networks">Удалить все сетевые предложения?</string>
 	<string name="clear_network_suggestions_success">Сетевые предложения удалены</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Нечего удалять</string>
-	<string name="send_category">Отправка</string>
 	<string name="send_scan_active">Отправлять сканирования</string>
 	<string name="send_scan_active_summary">Пересылать сканированные данные на указанный URL.</string>
 	<string name="send_scan_url">URL для отправки</string>
@@ -238,7 +233,6 @@
 	<string name="bluetooth_connect_fail">Невозможно подключиться к bluetooth-устройству.</string>
 	<string name="bluetooth_send_fail">Невозможно отправить на bluetooth-устройство.</string>
 	<string name="bluetooth_send_success">Успешно отправлено по bluetooth.</string>
-	<string name="generation_category">Создание</string>
 	<string name="brighten_screen">Яркий экран</string>
 	<string name="brighten_screen_summary">Устанавливать максимальную яркость, чтобы улучшить сканирование штрих-кода с экрана.</string>
 	<string name="really_remove_scan">Удалить сканирование?</string>
@@ -467,7 +461,6 @@
 	<string name="gs1_serial">Серийный номер</string>
 	<string name="gs1_national_id">Национальный идентификатор</string>
 	<string name="formatted_json">Отформатированный JSON</string>
-	<string name="appearance_category">Внешний вид</string>
 	<string name="dynamic_colors">Динамические цвета</string>
 	<string name="dynamic_colors_summary">Использовать системные цвета для темы приложения. Требуется Android 12 или новее.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -522,4 +515,11 @@
 	<string name="scan_detail">Детальное сканирование</string>
 	<string name="error_loading_detail">Не удалось загрузить полное разрешение</string>
 	<string name="open">Открыть</string>
+	<string name="settings_camera">Камера и распознавание</string>
+	<string name="settings_bulk">Непрерывное сканирование</string>
+	<string name="settings_feedback">Отклик</string>
+	<string name="settings_display">Показ результатов</string>
+	<string name="settings_open">Открытие результатов</string>
+	<string name="settings_forwarding">Пересылка и автоматизация</string>
+	<string name="settings_general">Общие</string>
 </resources>

@@ -91,10 +91,6 @@
 		<item quantity="other">%d сканирания</item>
 	</plurals>
 	<string name="preferences">Настройки</string>
-	<string name="scan_category">Сканиране</string>
-	<string name="content_category">Съдържание</string>
-	<string name="locale_category">Език</string>
-	<string name="profile_category">Профил</string>
 	<string name="profile">Профил</string>
 	<string name="profile_default">По подразбиране</string>
 	<string name="profile_add">Добавяне на нов профил</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">Наистина ли искате да премахнете всички мрежи?</string>
 	<string name="clear_network_suggestions_success">Предложенията за интернет мрежи са изчистени</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Нищо за премахване</string>
-	<string name="send_category">Препращане</string>
 	<string name="send_scan_active">Препращане на сканиранията</string>
 	<string name="send_scan_active_summary">Включване на препращането на сканиранията към даден URL адрес.</string>
 	<string name="send_scan_url">URL(Линк) за препращане</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Неуспешно свързване с Bluetooth устройство.</string>
 	<string name="bluetooth_send_fail">Неуспешно изпращане до Bluetooth устройство.</string>
 	<string name="bluetooth_send_success">Успешно Bluetooth изпращане.</string>
-	<string name="generation_category">Поколение</string>
 	<string name="brighten_screen">Подсвети екрана</string>
 	<string name="brighten_screen_summary">Задайте яркостта на максимум, за да подобрите сканирането на баркод от екрана.</string>
 	<string name="really_remove_scan">Наистина ли искате да премахнете това сканиране?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">Сериен номер</string>
 	<string name="gs1_national_id">Национален идентификатор</string>
 	<string name="formatted_json">Форматиран JSON</string>
-	<string name="appearance_category">Външен вид</string>
 	<string name="dynamic_colors">Динамични цветове</string>
 	<string name="dynamic_colors_summary">Използване на системните цветове за темата на приложението. Изисква Android 12 или по-нова версия.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">Детайлно сканиране</string>
 	<string name="error_loading_detail">Пълната резолюция не може да се зареди</string>
 	<string name="open">Отваряне</string>
+	<string name="settings_camera">Камера и разпознаване</string>
+	<string name="settings_bulk">Непрекъснато сканиране</string>
+	<string name="settings_feedback">Обратна връзка</string>
+	<string name="settings_display">Показване на резултатите</string>
+	<string name="settings_open">Отваряне на резултатите</string>
+	<string name="settings_forwarding">Препращане и автоматизация</string>
+	<string name="settings_general">Общи</string>
 </resources>

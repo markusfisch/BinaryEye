@@ -95,10 +95,6 @@
 		<item quantity="other">%d skenů</item>
 	</plurals>
 	<string name="preferences">Nastavení</string>
-	<string name="scan_category">Skenování</string>
-	<string name="content_category">Obsah</string>
-	<string name="locale_category">Jazyk</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Výchozí</string>
 	<string name="profile_add">Přidat nový profil</string>
@@ -217,7 +213,6 @@
 	<string name="really_remove_all_networks">Opravdu smazat všechny sítě?</string>
 	<string name="clear_network_suggestions_success">Navrhované sítě smazány</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nic ke smazání</string>
-	<string name="send_category">Předávání</string>
 	<string name="send_scan_active">Předávat skeny</string>
 	<string name="send_scan_active_summary">Zapnout předávání skenů na danou URL.</string>
 	<string name="send_scan_url">Posílat každý sken na URL</string>
@@ -238,7 +233,6 @@
 	<string name="bluetooth_connect_fail">Nelze se připojit k zařízení Bluetooth.</string>
 	<string name="bluetooth_send_fail">Nelze odesílat na zařízení Bluetooth.</string>
 	<string name="bluetooth_send_success">Odesílání přes Bluetooth se zdařilo.</string>
-	<string name="generation_category">Generace</string>
 	<string name="brighten_screen">Zvýšit jas obrazovky</string>
 	<string name="brighten_screen_summary">Nastavte jas na maximum pro zlepšení skenování čárového kódu ze obrazovky.</string>
 	<string name="really_remove_scan">Opravdu odstranit sken?</string>
@@ -467,7 +461,6 @@
 	<string name="gs1_serial">Sériové číslo</string>
 	<string name="gs1_national_id">Národní identifikátor</string>
 	<string name="formatted_json">Formátovaný JSON</string>
-	<string name="appearance_category">Vzhled</string>
 	<string name="dynamic_colors">Dynamické barvy</string>
 	<string name="dynamic_colors_summary">Používat systémové barvy pro motiv aplikace. Vyžaduje Android 12 nebo novější.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -522,4 +515,11 @@
 	<string name="scan_detail">Podrobný sken</string>
 	<string name="error_loading_detail">Plné rozlišení nelze načíst</string>
 	<string name="open">Otevřít</string>
+	<string name="settings_camera">Fotoaparát a rozpoznávání</string>
+	<string name="settings_bulk">Průběžné skenování</string>
+	<string name="settings_feedback">Odezva</string>
+	<string name="settings_display">Zobrazení výsledků</string>
+	<string name="settings_open">Otevírání výsledků</string>
+	<string name="settings_forwarding">Přeposílání a automatizace</string>
+	<string name="settings_general">Obecné</string>
 </resources>

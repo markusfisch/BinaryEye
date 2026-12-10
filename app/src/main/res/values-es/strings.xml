@@ -92,10 +92,6 @@
 		<item quantity="other">%d escaneos</item>
 	</plurals>
 	<string name="preferences">Configuración</string>
-	<string name="scan_category">Escanear</string>
-	<string name="content_category">Contenido</string>
-	<string name="locale_category">Idioma</string>
-	<string name="profile_category">Perfil</string>
 	<string name="profile">Perfil</string>
 	<string name="profile_default">Predeterminado</string>
 	<string name="profile_add">Añadir nuevo perfil</string>
@@ -210,7 +206,6 @@
 	<string name="really_remove_all_networks">¿Realmente eliminar todas las redes?</string>
 	<string name="clear_network_suggestions_success">Sugerencias de red eliminadas</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nada que eliminar</string>
-	<string name="send_category">Reenvío</string>
 	<string name="send_scan_active">Enviar escaneos</string>
 	<string name="send_scan_active_summary">Habilita el envío de escaneos a una URL</string>
 	<string name="send_scan_url">Enviar todo escaneo a la URL</string>
@@ -231,7 +226,6 @@
 	<string name="bluetooth_connect_fail">No se pudo conectar a un dispositivo bluetooth.</string>
 	<string name="bluetooth_send_fail">No se pudo enviar a un dispositivo bluetooth.</string>
 	<string name="bluetooth_send_success">Envío bluetooth completado.</string>
-	<string name="generation_category">Generación</string>
 	<string name="brighten_screen">Aumentar el brillo de la pantalla</string>
 	<string name="brighten_screen_summary">Suba el brillo al máximo para mejorar la lectura del código de barras desde la pantalla.</string>
 	<string name="really_remove_scan">¿Eliminar el escaneo seleccionado?</string>
@@ -458,7 +452,6 @@
 	<string name="gs1_serial">Número de serie</string>
 	<string name="gs1_national_id">Identificador nacional</string>
 	<string name="formatted_json">JSON formateado</string>
-	<string name="appearance_category">Apariencia</string>
 	<string name="dynamic_colors">Colores dinámicos</string>
 	<string name="dynamic_colors_summary">Usar los colores del sistema para el tema de la aplicación. Requiere Android 12 o posterior.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -513,4 +506,11 @@
 	<string name="scan_detail">Escaneo detallado</string>
 	<string name="error_loading_detail">No se pudo cargar la resolución completa</string>
 	<string name="open">Abrir</string>
+	<string name="settings_camera">Cámara y detección</string>
+	<string name="settings_bulk">Escaneo continuo</string>
+	<string name="settings_feedback">Respuesta</string>
+	<string name="settings_display">Mostrar resultados</string>
+	<string name="settings_open">Abrir resultados</string>
+	<string name="settings_forwarding">Reenvío y automatización</string>
+	<string name="settings_general">General</string>
 </resources>

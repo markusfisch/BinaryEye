@@ -91,10 +91,6 @@
 		<item quantity="other">%d beolvasás</item>
 	</plurals>
 	<string name="preferences">Beállítások</string>
-	<string name="scan_category">Beolvasás</string>
-	<string name="content_category">Tartalom</string>
-	<string name="locale_category">Nyelv</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Alapértelmezett</string>
 	<string name="profile_add">Új profil hozzáadása</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">Valóban eltávolítja az összes hálózatot?</string>
 	<string name="clear_network_suggestions_success">Hálózati javaslatok törölve</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nincs mit eltávolítani</string>
-	<string name="send_category">Továbbítás</string>
 	<string name="send_scan_active">Beolvasások továbbítása</string>
 	<string name="send_scan_active_summary">A beolvasásoknak az adott URL-re történő továbbításának engedélyezése</string>
 	<string name="send_scan_url">Összes beolvasás küldése egy URL-re</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">Generáció</string>
 	<string name="brighten_screen">Képernyő világosítása</string>
 	<string name="brighten_screen_summary">Állítsa a fényerőt maximumra a vonalkód olvasásának érdekében a képernyőről.</string>
 	<string name="really_remove_scan">Valóban eltávolítja a beolvasást?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">Sorozatszám</string>
 	<string name="gs1_national_id">Nemzeti azonosító</string>
 	<string name="formatted_json">Formázott JSON</string>
-	<string name="appearance_category">Megjelenés</string>
 	<string name="dynamic_colors">Dinamikus színek</string>
 	<string name="dynamic_colors_summary">Rendszerszínek használata az alkalmazás témájához. Android 12 vagy újabb szükséges.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">Részletes beolvasás</string>
 	<string name="error_loading_detail">A teljes felbontás nem tölthető be</string>
 	<string name="open">Megnyitás</string>
+	<string name="settings_camera">Kamera és felismerés</string>
+	<string name="settings_bulk">Folyamatos beolvasás</string>
+	<string name="settings_feedback">Visszajelzés</string>
+	<string name="settings_display">Eredmények megjelenítése</string>
+	<string name="settings_open">Eredmények megnyitása</string>
+	<string name="settings_forwarding">Továbbítás és automatizálás</string>
+	<string name="settings_general">Általános</string>
 </resources>

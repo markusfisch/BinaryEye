@@ -90,10 +90,6 @@
 		<item quantity="other">%d 件のスキャン</item>
 	</plurals>
 	<string name="preferences">設定</string>
-	<string name="scan_category">スキャン</string>
-	<string name="content_category">コンテンツ</string>
-	<string name="locale_category">言語</string>
-	<string name="profile_category">プロファイル</string>
 	<string name="profile">プロファイル</string>
 	<string name="profile_default">デフォルト</string>
 	<string name="profile_add">新しいプロファイルを追加</string>
@@ -207,7 +203,6 @@
 	<string name="really_remove_all_networks">ネットワークの提案を消去してもよろしいですか？</string>
 	<string name="clear_network_suggestions_success">ネットワークの提案は消去されました</string>
 	<string name="clear_network_suggestions_nothing_to_remove">消去するものがありませんでした</string>
-	<string name="send_category">転送</string>
 	<string name="send_scan_active">スキャンしたデータを転送</string>
 	<string name="send_scan_active_summary">指定されたURLにスキャンしたデータを転送します</string>
 	<string name="send_scan_url">スキャンしたデータを次のURLから開く</string>
@@ -228,7 +223,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">作成</string>
 	<string name="brighten_screen">画面を明るくする</string>
 	<string name="brighten_screen_summary">画面からバーコードをスキャンするために、明るさを最大に設定します。</string>
 	<string name="really_remove_scan">このスキャン履歴を削除しても宜しいですか？</string>
@@ -455,7 +449,6 @@
 	<string name="gs1_serial">シリアル番号</string>
 	<string name="gs1_national_id">国内識別子</string>
 	<string name="formatted_json">整形済み JSON</string>
-	<string name="appearance_category">外観</string>
 	<string name="dynamic_colors">ダイナミックカラー</string>
 	<string name="dynamic_colors_summary">アプリのテーマにシステムカラーを使用します。Android 12以降が必要です。</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -510,4 +503,11 @@
 	<string name="scan_detail">詳細スキャン</string>
 	<string name="error_loading_detail">フル解像度を読み込めませんでした</string>
 	<string name="open">開く</string>
+	<string name="settings_camera">カメラと検出</string>
+	<string name="settings_bulk">連続スキャン</string>
+	<string name="settings_feedback">フィードバック</string>
+	<string name="settings_display">結果の表示</string>
+	<string name="settings_open">結果を開く</string>
+	<string name="settings_forwarding">転送と自動化</string>
+	<string name="settings_general">全般</string>
 </resources>

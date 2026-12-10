@@ -90,10 +90,6 @@
 		<item quantity="other">%d pemindaian</item>
 	</plurals>
 	<string name="preferences">Preferensi</string>
-	<string name="scan_category">Pemindaian</string>
-	<string name="content_category">Konten</string>
-	<string name="locale_category">Bahasa</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Bawaan</string>
 	<string name="profile_add">Tambah profil baru</string>
@@ -207,7 +203,6 @@
 	<string name="really_remove_all_networks">Yakin menghapus semua jaringan?</string>
 	<string name="clear_network_suggestions_success">Saran jaringan dihapus</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Tidak ada yang perlu dihapus</string>
-	<string name="send_category">Penerusan</string>
 	<string name="send_scan_active">Teruskan pemindaian</string>
 	<string name="send_scan_active_summary">Aktifkan penerusan pemindaian ke URL berikut</string>
 	<string name="send_scan_url">Kirim setiap pindaian ke URL</string>
@@ -228,7 +223,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">Generasi</string>
 	<string name="brighten_screen">明るさを強調する</string>
 	<string name="brighten_screen_summary">Atur kecerahan ke maksimum untuk meningkatkan pemindaian kode batang dari layar.</string>
 	<string name="really_remove_scan">Yakin menghapus pindaian?</string>
@@ -455,7 +449,6 @@
 	<string name="gs1_serial">Nomor seri</string>
 	<string name="gs1_national_id">Pengenal nasional</string>
 	<string name="formatted_json">JSON terformat</string>
-	<string name="appearance_category">Tampilan</string>
 	<string name="dynamic_colors">Warna dinamis</string>
 	<string name="dynamic_colors_summary">Gunakan warna sistem untuk tema aplikasi. Memerlukan Android 12 atau lebih tinggi.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -510,4 +503,11 @@
 	<string name="scan_detail">Pindai detail</string>
 	<string name="error_loading_detail">Tidak dapat memuat resolusi penuh</string>
 	<string name="open">Buka</string>
+	<string name="settings_camera">Kamera &amp; deteksi</string>
+	<string name="settings_bulk">Pemindaian berkelanjutan</string>
+	<string name="settings_feedback">Umpan balik</string>
+	<string name="settings_display">Menampilkan hasil</string>
+	<string name="settings_open">Membuka hasil</string>
+	<string name="settings_forwarding">Penerusan &amp; otomatisasi</string>
+	<string name="settings_general">Umum</string>
 </resources>

@@ -227,7 +227,6 @@
 	<string name="really_remove_all_networks">Naprawdę usunąć wszystkie sieci?</string>
 	<string name="clear_network_suggestions_success">Sugestie dotyczące sieci zostały usunięte</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nie ma nic do usunięcia</string>
-	<string name="send_category">Przekazywanie</string>
 	<string name="send_scan_active">Przekazuj skany</string>
 	<string name="send_scan_active_summary">Umożliwia przekazywanie skanów na podany adres URL.</string>
 	<string name="send_scan_url">Wyślij każdy skan na adres URL</string>
@@ -248,16 +247,11 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">Pokolenie</string>
 	<string name="brighten_screen">Rozjaśnić ekran</string>
 	<string name="brighten_screen_summary">Ustaw jasność na maksimum, aby ułatwić skanowanie kodu kreskowego z ekranu.</string>
 	<string name="copy_password">Skopiuj hasło do schowka</string>
 	<string name="gtin_price">Sugerowana cena</string>
 	<string name="preferences">Ustawienia</string>
-	<string name="scan_category">Skanowanie</string>
-	<string name="content_category">Zawarość</string>
-	<string name="locale_category">Język</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Domyślny</string>
 	<string name="profile_add">Dodaj nowy profil</string>
@@ -467,7 +461,6 @@
 	<string name="gs1_serial">Numer seryjny</string>
 	<string name="gs1_national_id">Krajowy numer identyfikacyjny</string>
 	<string name="formatted_json">Sformatowany JSON</string>
-	<string name="appearance_category">Wygląd</string>
 	<string name="dynamic_colors">Dynamiczne kolory</string>
 	<string name="dynamic_colors_summary">Używaj kolorów systemu dla motywu aplikacji. Wymaga systemu Android 12 lub nowszego.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -522,4 +515,11 @@
 	<string name="scan_detail">Skan szczegółowy</string>
 	<string name="error_loading_detail">Nie można wczytać pełnej rozdzielczości</string>
 	<string name="open">Otwórz</string>
+	<string name="settings_camera">Aparat i rozpoznawanie</string>
+	<string name="settings_bulk">Skanowanie ciągłe</string>
+	<string name="settings_feedback">Informacja zwrotna</string>
+	<string name="settings_display">Wyświetlanie wyników</string>
+	<string name="settings_open">Otwieranie wyników</string>
+	<string name="settings_forwarding">Przekazywanie i automatyzacja</string>
+	<string name="settings_general">Ogólne</string>
 </resources>

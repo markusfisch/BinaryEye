@@ -95,10 +95,6 @@
 		<item quantity="other">%d сканування</item>
 	</plurals>
 	<string name="preferences">Налаштування</string>
-	<string name="scan_category">Сканування</string>
-	<string name="content_category">Вміст</string>
-	<string name="locale_category">Мова</string>
-	<string name="profile_category">Профіль</string>
 	<string name="profile">Профіль</string>
 	<string name="profile_default">За замовчуванням</string>
 	<string name="profile_add">Додати новий профіль</string>
@@ -217,7 +213,6 @@
 	<string name="really_remove_all_networks">Ви впевнені, що хочете видалити всі мережі?</string>
 	<string name="clear_network_suggestions_success">Мережеві пропозиції очищено</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Нічого видаляти</string>
-	<string name="send_category">Пересилання</string>
 	<string name="send_scan_active">Пересилати сканування</string>
 	<string name="send_scan_active_summary">Увімкнути пересилання сканування до даного URL.</string>
 	<string name="send_scan_url">Надсилати кожне сканування на URL</string>
@@ -238,7 +233,6 @@
 	<string name="bluetooth_connect_fail">Неможливо підключитися до пристрою Bluetooth.</string>
 	<string name="bluetooth_send_fail">Неможливо надіслати на пристрій Bluetooth.</string>
 	<string name="bluetooth_send_success">Успішно надіслано через Bluetooth.</string>
-	<string name="generation_category">Генерація</string>
 	<string name="brighten_screen">Збільшити яскравість екрана</string>
 	<string name="brighten_screen_summary">Встановіть яскравість на максимум, щоб покращити сканування штрих-коду з екрана.</string>
 	<string name="really_remove_scan">Дійсно видалити сканування?</string>
@@ -467,7 +461,6 @@
 	<string name="gs1_serial">Серійний номер</string>
 	<string name="gs1_national_id">Національний ідентифікатор</string>
 	<string name="formatted_json">Відформатований JSON</string>
-	<string name="appearance_category">Зовнішній вигляд</string>
 	<string name="dynamic_colors">Динамічні кольори</string>
 	<string name="dynamic_colors_summary">Використовувати системні кольори для теми додатку. Потрібен Android 12 або новіший.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -522,4 +515,11 @@
 	<string name="scan_detail">Детальне сканування</string>
 	<string name="error_loading_detail">Не вдалося завантажити повну роздільну здатність</string>
 	<string name="open">Відкрити</string>
+	<string name="settings_camera">Камера та розпізнавання</string>
+	<string name="settings_bulk">Безперервне сканування</string>
+	<string name="settings_feedback">Відгук</string>
+	<string name="settings_display">Показ результатів</string>
+	<string name="settings_open">Відкриття результатів</string>
+	<string name="settings_forwarding">Пересилання та автоматизація</string>
+	<string name="settings_general">Загальні</string>
 </resources>

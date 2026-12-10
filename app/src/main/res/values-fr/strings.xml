@@ -92,10 +92,6 @@
 		<item quantity="other">%d scans</item>
 	</plurals>
 	<string name="preferences">Préférences</string>
-	<string name="scan_category">Numériser</string>
-	<string name="content_category">Contenu</string>
-	<string name="locale_category">Langue</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Par défaut</string>
 	<string name="profile_add">Ajouter un nouveau profil</string>
@@ -210,7 +206,6 @@
 	<string name="really_remove_all_networks">Vraiment supprimer tous les réseaux ?</string>
 	<string name="clear_network_suggestions_success">Suggestion(s) de réseau(x) supprimée(s)</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Rien à supprimer</string>
-	<string name="send_category">Transfert</string>
 	<string name="send_scan_active">Transférer les scans</string>
 	<string name="send_scan_active_summary">Transférer les scans vers une URL donnée.</string>
 	<string name="send_scan_url">URL de transfert</string>
@@ -231,7 +226,6 @@
 	<string name="bluetooth_connect_fail">Impossible de se connecter à l\'appareil Bluetooth.</string>
 	<string name="bluetooth_send_fail">Impossible d\'envoyer à l\'appareil Bluetooth.</string>
 	<string name="bluetooth_send_success">Envoi Bluetooth réussi.</string>
-	<string name="generation_category">Génération</string>
 	<string name="brighten_screen">Augmenter la luminosité de l\'écran</string>
 	<string name="brighten_screen_summary">Régler la luminosité au maximum pour améliorer la lecture d\'un code-barres à l\'écran.</string>
 	<string name="really_remove_scan">Supprimer le scan ?</string>
@@ -458,7 +452,6 @@
 	<string name="gs1_serial">Numéro de série</string>
 	<string name="gs1_national_id">Identifiant national</string>
 	<string name="formatted_json">JSON formaté</string>
-	<string name="appearance_category">Apparence</string>
 	<string name="dynamic_colors">Couleurs dynamiques</string>
 	<string name="dynamic_colors_summary">Utiliser les couleurs du système pour le thème de l\'application. Nécessite Android 12 ou version ultérieure.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -513,4 +506,11 @@
 	<string name="scan_detail">Scan détaillé</string>
 	<string name="error_loading_detail">Impossible de charger la pleine résolution</string>
 	<string name="open">Ouvrir</string>
+	<string name="settings_camera">Caméra et détection</string>
+	<string name="settings_bulk">Scan continu</string>
+	<string name="settings_feedback">Retour</string>
+	<string name="settings_display">Affichage des résultats</string>
+	<string name="settings_open">Ouverture des résultats</string>
+	<string name="settings_forwarding">Transfert et automatisation</string>
+	<string name="settings_general">Général</string>
 </resources>

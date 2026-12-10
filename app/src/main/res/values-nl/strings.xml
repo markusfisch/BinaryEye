@@ -91,10 +91,6 @@
 		<item quantity="other">%d scans</item>
 	</plurals>
 	<string name="preferences">Voorkeuren</string>
-	<string name="scan_category">Scannen</string>
-	<string name="content_category">Inhoud</string>
-	<string name="locale_category">Taal</string>
-	<string name="profile_category">Profiel</string>
 	<string name="profile">Profiel</string>
 	<string name="profile_default">Standaard</string>
 	<string name="profile_add">Nieuw profiel toevoegen</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">Echt alle netwerken verwijderen?</string>
 	<string name="clear_network_suggestions_success">Netwerksuggesties gewist</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Niets te wissen</string>
-	<string name="send_category">Doorsturen</string>
 	<string name="send_scan_active">Stuur scans door</string>
 	<string name="send_scan_active_summary">Enable to forward scans to a the given URL</string>
 	<string name="send_scan_url">Stuur elke scan naar URL</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">Generatie</string>
 	<string name="brighten_screen">Helderheid scherm verhogen</string>
 	<string name="brighten_screen_summary">Stel de helderheid in op maximaal om het scannen van een streepjescode van het scherm te verbeteren.</string>
 	<string name="really_remove_scan">Scan echt verwijderen?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">Serienummer</string>
 	<string name="gs1_national_id">Nationale identificatie</string>
 	<string name="formatted_json">Opgemaakte JSON</string>
-	<string name="appearance_category">Uiterlijk</string>
 	<string name="dynamic_colors">Dynamische kleuren</string>
 	<string name="dynamic_colors_summary">Systeemkleuren gebruiken voor het app-thema. Vereist Android 12 of hoger.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">Detailscan</string>
 	<string name="error_loading_detail">Volledige resolutie kon niet worden geladen</string>
 	<string name="open">Openen</string>
+	<string name="settings_camera">Camera en herkenning</string>
+	<string name="settings_bulk">Doorlopend scannen</string>
+	<string name="settings_feedback">Feedback</string>
+	<string name="settings_display">Resultaten tonen</string>
+	<string name="settings_open">Resultaten openen</string>
+	<string name="settings_forwarding">Doorsturen en automatisering</string>
+	<string name="settings_general">Algemeen</string>
 </resources>

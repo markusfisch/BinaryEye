@@ -91,10 +91,6 @@
 		<item quantity="other">%d اسکن</item>
 	</plurals>
 	<string name="preferences">ترجیحات</string>
-	<string name="scan_category">پویش</string>
-	<string name="content_category">محتویات</string>
-	<string name="locale_category">زبان</string>
-	<string name="profile_category">نمایه</string>
 	<string name="profile">نمایه</string>
 	<string name="profile_default">پیش‌فرض</string>
 	<string name="profile_add">افزودن نمایهٔ جدید</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">واقعاً همه شبکه‌ها را حذف می‌کنید؟</string>
 	<string name="clear_network_suggestions_success">پیشنهادات شبکه پاک شد</string>
 	<string name="clear_network_suggestions_nothing_to_remove">چیزی برای حذف نیست</string>
-	<string name="send_category">هدایت کردن</string>
 	<string name="send_scan_active">هدایت پویش‌ها</string>
 	<string name="send_scan_active_summary">برای هدایت پویش‌ها به نشانی مشخص شده، آن را به کار بیاندازید.</string>
 	<string name="send_scan_url">نشانی برای هدایت به آن</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">اتصال به دستگاه Bluetooth ممکن نشد.</string>
 	<string name="bluetooth_send_fail">ارسال به دستگاه Bluetooth ممکن نشد.</string>
 	<string name="bluetooth_send_success">ارسال Bluetooth موفق بود.</string>
-	<string name="generation_category">نسل</string>
 	<string name="brighten_screen">روشن کردن صفحه نمایش</string>
 	<string name="brighten_screen_summary">تنظیم روشنایی به حداکثر برای افزایش اسکن کردن بارکد از صفحه نمایش.</string>
 	<string name="really_remove_scan">برای برداشتن پویش مطمئنید؟</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">شماره سریال</string>
 	<string name="gs1_national_id">شناسه ملی</string>
 	<string name="formatted_json">JSON قالب‌بندی‌شده</string>
-	<string name="appearance_category">ظاهر</string>
 	<string name="dynamic_colors">رنگ‌های پویا</string>
 	<string name="dynamic_colors_summary">استفاده از رنگ‌های سیستم برای پوسته برنامه. نیاز به Android 12 یا بالاتر دارد.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">اسکن دقیق</string>
 	<string name="error_loading_detail">بارگیری وضوح کامل ممکن نشد</string>
 	<string name="open">باز کردن</string>
+	<string name="settings_camera">دوربین و تشخیص</string>
+	<string name="settings_bulk">اسکن پیوسته</string>
+	<string name="settings_feedback">بازخورد</string>
+	<string name="settings_display">نمایش نتایج</string>
+	<string name="settings_open">باز کردن نتایج</string>
+	<string name="settings_forwarding">هدایت و خودکارسازی</string>
+	<string name="settings_general">عمومی</string>
 </resources>

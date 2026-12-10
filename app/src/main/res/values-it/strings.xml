@@ -99,10 +99,6 @@
 		<item quantity="other">%d scansioni</item>
 	</plurals>
 	<string name="preferences">Impostazioni</string>
-	<string name="scan_category">Scansione</string>
-	<string name="content_category">Contenuto</string>
-	<string name="locale_category">Lingua</string>
-	<string name="profile_category">Profilo</string>
 	<string name="profile">Profilo</string>
 	<string name="profile_default">Predefinito</string>
 	<string name="profile_add">Aggiungi un nuovo profilo</string>
@@ -224,7 +220,6 @@
 	<string name="really_remove_all_networks">Vuoi rimuovere tutte le reti?</string>
 	<string name="clear_network_suggestions_success">Suggerimenti di rete cancellati</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Niente da rimuovere</string>
-	<string name="send_category">Inoltro</string>
 	<string name="send_scan_active">Inoltra le scansioni</string>
 	<string name="send_scan_active_summary">Abilita per inoltrare le scansioni a un URL specificato</string>
 	<string name="send_scan_url">URL a cui inoltrare</string>
@@ -245,7 +240,6 @@
 	<string name="bluetooth_connect_fail">Impossibile connettersi al dispositivo Bluetooth.</string>
 	<string name="bluetooth_send_fail">Impossibile inviare al dispositivo Bluetooth.</string>
 	<string name="bluetooth_send_success">Invio via Bluetooth completato.</string>
-	<string name="generation_category">Generazione</string>
 	<string name="brighten_screen">Schiarisci schermo</string>
 	<string name="brighten_screen_summary">Imposta luminosità al massimo per migliorare la scansione di un codice a barre dallo schermo.</string>
 	<string name="really_remove_scan">Vuoi rimuovere la scansione?</string>
@@ -456,7 +450,6 @@
 	<string name="vds_issuing_country">Paese emittente</string>
 	<string name="vds_signing_date">Data firma</string>
 	<string name="formatted_json">JSON formattato</string>
-	<string name="appearance_category">Aspetto</string>
 	<string name="dynamic_colors">Colori dinamici</string>
 	<string name="dynamic_colors_summary">Usa colori di sistema per il tema dell\'app. Richiede Android 12 o versioni successive.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -511,4 +504,11 @@
 	<string name="scan_detail">Scansione dettagliata</string>
 	<string name="error_loading_detail">Impossibile caricare la risoluzione completa</string>
 	<string name="open">Apri</string>
+	<string name="settings_camera">Fotocamera e rilevamento</string>
+	<string name="settings_bulk">Scansione continua</string>
+	<string name="settings_feedback">Riscontro</string>
+	<string name="settings_display">Visualizzazione dei risultati</string>
+	<string name="settings_open">Apertura dei risultati</string>
+	<string name="settings_forwarding">Inoltro e automazione</string>
+	<string name="settings_general">Generali</string>
 </resources>

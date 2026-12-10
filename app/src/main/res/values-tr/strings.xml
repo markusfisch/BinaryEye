@@ -91,10 +91,6 @@
 		<item quantity="other">%d tarama</item>
 	</plurals>
 	<string name="preferences">Tercihler</string>
-	<string name="scan_category">Tarama</string>
-	<string name="content_category">İçerik</string>
-	<string name="locale_category">Dil</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Varsayılan</string>
 	<string name="profile_add">Yeni profil ekle</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">Tüm ağlar gerçekten kaldırılsın mı?</string>
 	<string name="clear_network_suggestions_success">Ağ önerileri temizlendi</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Kaldırılacak bir şey yok</string>
-	<string name="send_category">Yönlendirme</string>
 	<string name="send_scan_active">Taramaları gönder</string>
 	<string name="send_scan_active_summary">Taramaları belirtilen URL\'ye göndermeyi etkinleştir</string>
 	<string name="send_scan_url">Her taramayı URL\'ye gönder</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Bluetooth aygıtına bağlanılamadı.</string>
 	<string name="bluetooth_send_fail">Bluetooth aygıtına gönderilemedi.</string>
 	<string name="bluetooth_send_success">Bluetooth aygıtına gönderildi.</string>
-	<string name="generation_category">Nesil</string>
 	<string name="brighten_screen">Ekranı parlaklaştır</string>
 	<string name="brighten_screen_summary">Ekran parlaklığını maksimuma ayarlayarak ekrandan barkod okumayı iyileştirin.</string>
 	<string name="really_remove_scan">Tarama gerçekten silinsin mi?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">Seri numarası</string>
 	<string name="gs1_national_id">Ulusal tanımlayıcı</string>
 	<string name="formatted_json">Biçimlendirilmiş JSON</string>
-	<string name="appearance_category">Görünüm</string>
 	<string name="dynamic_colors">Dinamik renkler</string>
 	<string name="dynamic_colors_summary">Uygulama teması için sistem renklerini kullan. Android 12 veya daha yeni gerektirir.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">Ayrıntılı tarama</string>
 	<string name="error_loading_detail">Tam çözünürlük yüklenemedi</string>
 	<string name="open">Aç</string>
+	<string name="settings_camera">Kamera ve algılama</string>
+	<string name="settings_bulk">Sürekli tarama</string>
+	<string name="settings_feedback">Geri bildirim</string>
+	<string name="settings_display">Sonuçları gösterme</string>
+	<string name="settings_open">Sonuçları açma</string>
+	<string name="settings_forwarding">Yönlendirme ve otomasyon</string>
+	<string name="settings_general">Genel</string>
 </resources>

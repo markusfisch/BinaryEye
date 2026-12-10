@@ -91,10 +91,6 @@
 		<item quantity="other">%d Scans</item>
 	</plurals>
 	<string name="preferences">Einstellungen</string>
-	<string name="scan_category">Scannen</string>
-	<string name="content_category">Inhalt</string>
-	<string name="locale_category">Sprache</string>
-	<string name="profile_category">Profil</string>
 	<string name="profile">Profil</string>
 	<string name="profile_default">Standard</string>
 	<string name="profile_add">Neues Profil hinzufügen</string>
@@ -209,7 +205,6 @@
 	<string name="really_remove_all_networks">Alle Netzwerkvorschläge entfernen?</string>
 	<string name="clear_network_suggestions_success">Netzwerkvorschläge entfernt</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Nichts zu entfernen</string>
-	<string name="send_category">Weiterleitung</string>
 	<string name="send_scan_active">Scans weiterleiten</string>
 	<string name="send_scan_active_summary">Aktivieren Sie diese Option, um Scans an die angegebene URL weiterzuleiten.</string>
 	<string name="send_scan_url">URL, an die weitergeleitet werden soll</string>
@@ -230,7 +225,6 @@
 	<string name="bluetooth_connect_fail">Es kann leider keine Verbindung zum Bluetooth-Gerät hergestellt werden</string>
 	<string name="bluetooth_send_fail">Senden zum Bluetooth-Gerät fehlgeschlagen</string>
 	<string name="bluetooth_send_success">Erfolgreich zum Bluetooth-Gerät gesendet</string>
-	<string name="generation_category">Erstellung</string>
 	<string name="brighten_screen">Bildschirm aufhellen</string>
 	<string name="brighten_screen_summary">Helligkeit auf Maximum stellen um das Scannen eines Barcodes vom Bildschirm zu verbessern.</string>
 	<string name="really_remove_scan">Code wirklich entfernen?</string>
@@ -457,7 +451,6 @@
 	<string name="gs1_serial">Seriennummer</string>
 	<string name="gs1_national_id">Nationale Kennung</string>
 	<string name="formatted_json">Formatiertes JSON</string>
-	<string name="appearance_category">Erscheinungsbild</string>
 	<string name="dynamic_colors">Dynamische Farben</string>
 	<string name="dynamic_colors_summary">Systemfarben für das App-Design verwenden. Erfordert Android 12 oder höher.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -512,4 +505,11 @@
 	<string name="scan_detail">Detailscan</string>
 	<string name="error_loading_detail">Originalauflösung konnte nicht geladen werden</string>
 	<string name="open">Öffnen</string>
+	<string name="settings_camera">Kamera &amp; Erkennung</string>
+	<string name="settings_bulk">Serienscan</string>
+	<string name="settings_feedback">Rückmeldung</string>
+	<string name="settings_display">Ergebnis anzeigen</string>
+	<string name="settings_open">Ergebnis öffnen</string>
+	<string name="settings_forwarding">Weiterleitung &amp; Automatisierung</string>
+	<string name="settings_general">Allgemein</string>
 </resources>

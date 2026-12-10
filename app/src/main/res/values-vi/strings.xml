@@ -90,10 +90,6 @@
 		<item quantity="other">%d lần quét</item>
 	</plurals>
 	<string name="preferences">Tuỳ chọn</string>
-	<string name="scan_category">Quét</string>
-	<string name="content_category">Nội dung</string>
-	<string name="locale_category">Ngôn ngữ</string>
-	<string name="profile_category">Hồ sơ</string>
 	<string name="profile">Hồ sơ</string>
 	<string name="profile_default">Mặc định</string>
 	<string name="profile_add">Thêm hồ sơ mới</string>
@@ -207,7 +203,6 @@
 	<string name="really_remove_all_networks">Thật sự xoá tất cả trang mạng?</string>
 	<string name="clear_network_suggestions_success">Gợi ý mạng đã xoá</string>
 	<string name="clear_network_suggestions_nothing_to_remove">Không còn gì để xoá</string>
-	<string name="send_category">Chuyển tới</string>
 	<string name="send_scan_active">Chuyển tiếp quét</string>
 	<string name="send_scan_active_summary">Enable to forward scans to a the given URL</string>
 	<string name="send_scan_url">Gửi tất cả mã quét được đến URL</string>
@@ -228,7 +223,6 @@
 	<string name="bluetooth_connect_fail">Could not connect to bluetooth device.</string>
 	<string name="bluetooth_send_fail">Could not send to bluetooth device.</string>
 	<string name="bluetooth_send_success">Successful bluetooth send.</string>
-	<string name="generation_category">Thế hệ</string>
 	<string name="brighten_screen">Tăng độ sáng màn hình</string>
 	<string name="brighten_screen_summary">Đặt độ sáng tối đa để tăng cường quét mã vạch từ màn hình.</string>
 	<string name="really_remove_scan">Thật sự xoá lần quét này?</string>
@@ -455,7 +449,6 @@
 	<string name="gs1_serial">Số sê-ri</string>
 	<string name="gs1_national_id">Mã định danh quốc gia</string>
 	<string name="formatted_json">JSON đã định dạng</string>
-	<string name="appearance_category">Giao diện</string>
 	<string name="dynamic_colors">Màu động</string>
 	<string name="dynamic_colors_summary">Sử dụng màu hệ thống cho giao diện ứng dụng. Yêu cầu Android 12 trở lên.</string>
 	<string name="automated_action_list_format">%1$s (%2$s)</string>
@@ -510,4 +503,11 @@
 	<string name="scan_detail">Quét chi tiết</string>
 	<string name="error_loading_detail">Không thể tải độ phân giải đầy đủ</string>
 	<string name="open">Mở</string>
+	<string name="settings_camera">Máy ảnh &amp; nhận dạng</string>
+	<string name="settings_bulk">Quét liên tục</string>
+	<string name="settings_feedback">Phản hồi</string>
+	<string name="settings_display">Hiển thị kết quả</string>
+	<string name="settings_open">Mở kết quả</string>
+	<string name="settings_forwarding">Chuyển tiếp &amp; tự động hóa</string>
+	<string name="settings_general">Chung</string>
 </resources>
