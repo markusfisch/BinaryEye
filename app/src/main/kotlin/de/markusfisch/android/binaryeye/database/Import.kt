@@ -84,7 +84,7 @@ internal class HistoryImport(private val file: File) : Closeable {
 }
 
 // Columns missing from older database versions fall back to defaults.
-private fun Cursor.toImportedScan(): Scan? {
+internal fun Cursor.toImportedScan(): Scan? {
 	val text = getString(Database.SCANS_TEXT)
 	val raw = getBlob(Database.SCANS_RAW)
 	val format = getString(Database.SCANS_FORMAT).toBarcodeFormat()

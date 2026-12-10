@@ -245,7 +245,7 @@ class Database {
 	// Input is ordered by timestamp, so only one timestamp's keys are needed.
 	internal fun previewImport(scans: Sequence<Scan?>): HistoryImport.Preview {
 		val rows = BitSet()
-		val seen = HashSet<List<String>>()
+		val seen = HashSet<ImportKey>()
 		var dateTime: String? = null
 		var skipped = 0
 		scans.forEachIndexed { index, scan ->
@@ -262,31 +262,48 @@ class Database {
 		return HistoryImport.Preview(rows, skipped)
 	}
 
-	private fun Scan.importKey() = listOf(
-		dateTime,
-		format.name,
-		text,
-		if (text.isEmpty()) raw?.toHexString().orEmpty() else ""
+	private data class ImportKey(
+		val scan: Scan,
+		val symbolWidth: Int?,
+		val symbolHeight: Int?,
+		val symbolData: String?
 	)
 
-	// Binary scans have no text, so they are compared by their bytes.
+	// Only compare what was scanned, not what users changed later, so
+	// importing an older backup doesn't duplicate renamed, pinned or
+	// counted scans.
+	private fun Scan.importKey() = ImportKey(
+		copy(
+			id = 0L,
+			contentType = ParsedContentType.UNKNOWN,
+			symbol = null,
+			label = null,
+			pinned = false,
+			quantity = 1
+		),
+		symbol?.width,
+		symbol?.height,
+		symbol?.data?.toHexString()
+	)
+
 	private fun hasScan(scan: Scan): Boolean {
-		val rawHex = if (scan.text.isEmpty()) {
-			scan.raw?.toHexString()?.uppercase() ?: return false
-		} else {
-			""
-		}
+		val key = scan.importKey()
 		return db.rawQuery(
-			"""SELECT 1
+			"""SELECT *
 				FROM $SCANS
 				WHERE $SCANS_DATETIME = ?
 					AND $SCANS_FORMAT = ?
 					AND $SCANS_TEXT = ?
-					AND ($SCANS_TEXT != '' OR hex($SCANS_RAW) = ?)
-				LIMIT 1
 			""".trimMargin(),
-			arrayOf(scan.dateTime, scan.format.name, scan.text, rawHex)
-		).use { it.moveToFirst() }
+			arrayOf(scan.dateTime, scan.format.name, scan.text)
+		).use { cursor ->
+			while (cursor.moveToNext()) {
+				if (cursor.toImportedScan()?.importKey() == key) {
+					return@use true
+				}
+			}
+			false
+		}
 	}
 
 	private fun Scan.toContentValues() = ContentValues().apply {

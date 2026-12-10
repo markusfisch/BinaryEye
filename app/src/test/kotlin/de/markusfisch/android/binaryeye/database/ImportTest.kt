@@ -107,6 +107,46 @@ class ImportTest {
 	}
 
 	@Test
+	fun preservesDistinctRowsWithTheSameTimestampAndText() {
+		val scan = textScans.first().copy(raw = byteArrayOf(1))
+		val scans = listOf(
+			scan,
+			scan.copy(raw = byteArrayOf(2)),
+			scan.copy(errorCorrectionLevel = "H")
+		)
+		assertEquals(3, db.importScans(scans))
+		val snapshot = snapshot()
+		db.removeScans()
+
+		assertEquals(3, import(snapshot)?.imported)
+		assertEquals(3, import(snapshot)?.skipped)
+		assertEquals(
+			scans.keys().sortedBy { it.toString() },
+			storedScans().keys().sortedBy { it.toString() }
+		)
+	}
+
+	@Test
+	fun skipsScansThatUsersChangedSinceTheBackup() {
+		val scan = textScans.first()
+		assertEquals(1, db.importScans(listOf(scan)))
+		val backup = snapshot()
+		db.removeScans()
+		assertEquals(
+			1,
+			db.importScans(
+				listOf(scan.copy(label = "Renamed", pinned = !scan.pinned, quantity = 3))
+			)
+		)
+
+		val result = import(backup)
+
+		assertEquals(0, result?.imported)
+		assertEquals(1, result?.skipped)
+		assertEquals("Renamed", storedScans().single().label)
+	}
+
+	@Test
 	fun skipsScansAlreadyInHistory() {
 		val binary = Scan(
 			text = "",
@@ -294,7 +334,7 @@ class ImportTest {
 	private fun List<Scan>.keys() = map {
 		listOf(
 			it.dateTime, it.text, it.raw?.toHexString(), it.format,
-			it.label.orEmpty(), it.pinned, it.errorCorrectionLevel.orEmpty(),
+			it.label.orEmpty(), it.pinned, it.quantity, it.errorCorrectionLevel.orEmpty(),
 			it.version.orEmpty(), it.sequenceSize, it.sequenceIndex,
 			it.sequenceId, it.country.orEmpty(), it.addOn.orEmpty(),
 			it.price.orEmpty(), it.issueNumber.orEmpty()
