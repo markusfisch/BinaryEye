@@ -268,8 +268,12 @@ bulk scanning. Scans from imported images and assembled barcode sequences
 are sent with the same request type but without an image, and so are the
 rare cases where no frame was kept for the scan. Deep-link callbacks keep
 their existing payload. If JPEG encoding fails, Binary Eye reports the
-error and skips the webhook request for that scan. Use the final endpoint
-URL because requests with an image do not follow redirects.
+error and skips the webhook request for that scan.
+
+Images are uploaded one after another. If the forwarding URL is slow or
+unreachable and eight uploads are already waiting, Binary Eye signals an
+error and doesn't send the next scan, so the app can't run out of memory.
+The scan is still saved in the history if you use it.
 
 ## Forwarding scans via Bluetooth
 
