@@ -217,6 +217,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Abrir en el navegador</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data con imagen de la cámara</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data con imagen reducida de la cámara</string>
 	<string name="test_url">URL de prueba</string>
 	<string name="send_scan_bluetooth">Enviar escaneos con Bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Habilita el envío de escaneos a un host Bluetooth.</string>
@@ -517,4 +519,6 @@
 	<string name="copy_hex">Copiar hex</string>
 	<string name="error_incomplete_byte">Byte incompleto</string>
 	<string name="section_hex_dump_editable">Volcado hexadecimal (editable)</string>
+	<string name="send_scan_image_failed">No se pudo codificar la imagen de la cámara. El escaneo no se reenvió.</string>
+	<string name="profile_import_forward_images">Con cada escaneo de la cámara también se envía una imagen de la cámara.</string>
 </resources>

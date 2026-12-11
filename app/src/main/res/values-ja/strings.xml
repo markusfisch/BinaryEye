@@ -214,6 +214,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">外部ブラウザで開く</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data カメラ画像付き</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data 縮小したカメラ画像付き</string>
 	<string name="test_url">URLをテスト</string>
 	<string name="send_scan_bluetooth">Bluetooth でスキャンを転送</string>
 	<string name="send_scan_bluetooth_summary">Enable to forwards scans to a given Bluetooth host.</string>
@@ -514,4 +516,6 @@
 	<string name="copy_hex">16進数をコピー</string>
 	<string name="error_incomplete_byte">不完全なバイト</string>
 	<string name="section_hex_dump_editable">16進ダンプ（編集可能）</string>
+	<string name="send_scan_image_failed">カメラ画像をエンコードできませんでした。スキャンは転送されませんでした。</string>
+	<string name="profile_import_forward_images">カメラでスキャンするたびに、カメラ画像も送信されます。</string>
 </resources>

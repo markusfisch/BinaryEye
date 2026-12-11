@@ -216,6 +216,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Harici tarayıcıda aç</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data kamera görüntüsüyle</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data küçültülmüş kamera görüntüsüyle</string>
 	<string name="test_url">URL\'yi sına</string>
 	<string name="send_scan_bluetooth">Taramaları Bluetooth ile ilet</string>
 	<string name="send_scan_bluetooth_summary">Taramaları belirtilen bir Bluetooth aygıtına iletmeyi etkinleştirin</string>
@@ -516,4 +518,6 @@
 	<string name="copy_hex">Hex kopyala</string>
 	<string name="error_incomplete_byte">Eksik bayt</string>
 	<string name="section_hex_dump_editable">Hex dökümü (düzenlenebilir)</string>
+	<string name="send_scan_image_failed">Kamera görüntüsü kodlanamadı. Tarama iletilmedi.</string>
+	<string name="profile_import_forward_images">Her kamera taramasıyla birlikte bir kamera görüntüsü de gönderilir.</string>
 </resources>

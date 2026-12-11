@@ -34,6 +34,8 @@ Required to read a barcode from the camera image.
 ### [INTERNET][INTERNET]
 
 Required to send a scanned code to a custom URL you can specify in settings.
+If you choose a request type with a camera image, the camera frame used to
+read the code is also sent to that URL.
 
 ### [VIBRATE][VIBRATE]
 

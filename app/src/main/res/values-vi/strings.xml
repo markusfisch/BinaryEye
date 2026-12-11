@@ -214,6 +214,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Mở trong trình duyệt bên ngoài</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data kèm ảnh từ máy ảnh</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data kèm ảnh thu nhỏ từ máy ảnh</string>
 	<string name="test_url">URL thử</string>
 	<string name="send_scan_bluetooth">Chuyển tiếp quét với Bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Enable to forwards scans to a given Bluetooth host.</string>
@@ -514,4 +516,6 @@
 	<string name="copy_hex">Sao chép hex</string>
 	<string name="error_incomplete_byte">Byte chưa đầy đủ</string>
 	<string name="section_hex_dump_editable">Hex dump (có thể sửa)</string>
+	<string name="send_scan_image_failed">Không thể mã hóa ảnh từ máy ảnh. Lần quét chưa được chuyển tiếp.</string>
+	<string name="profile_import_forward_images">Mỗi lần quét bằng máy ảnh cũng gửi kèm một ảnh từ máy ảnh.</string>
 </resources>

@@ -216,6 +216,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded ارسال</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">گشودن در مرورگر خارجی</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data همراه با تصویر دوربین</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data همراه با تصویر کوچک‌شده دوربین</string>
 	<string name="test_url">آزمودن نشانی</string>
 	<string name="send_scan_bluetooth">انتقال اسکن ها با بلوتوث</string>
 	<string name="send_scan_bluetooth_summary">برای ارسال اسکن‌ها به میزبان Bluetooth مشخص فعال کنید.</string>
@@ -516,4 +518,6 @@
 	<string name="copy_hex">کپی هگز</string>
 	<string name="error_incomplete_byte">بایت ناقص</string>
 	<string name="section_hex_dump_editable">نمایش هگز (قابل ویرایش)</string>
+	<string name="send_scan_image_failed">تصویر دوربین کدگذاری نشد. اسکن ارسال نشد.</string>
+	<string name="profile_import_forward_images">با هر اسکن دوربین، یک تصویر دوربین نیز ارسال می‌شود.</string>
 </resources>

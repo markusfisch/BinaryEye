@@ -214,6 +214,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">在外部浏览器中打开</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data 附带相机图像</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data 附带缩小的相机图像</string>
 	<string name="test_url">测试 URL</string>
 	<string name="send_scan_bluetooth">使用蓝牙转发扫描结果</string>
 	<string name="send_scan_bluetooth_summary">启用以转发扫描结果至指定的蓝牙服务设备。</string>
@@ -514,4 +516,6 @@
 	<string name="copy_hex">复制十六进制</string>
 	<string name="error_incomplete_byte">字节不完整</string>
 	<string name="section_hex_dump_editable">十六进制转储（可编辑）</string>
+	<string name="send_scan_image_failed">无法编码相机图像。扫描结果未被转发。</string>
+	<string name="profile_import_forward_images">每次相机扫描时也会发送一张相机图像。</string>
 </resources>

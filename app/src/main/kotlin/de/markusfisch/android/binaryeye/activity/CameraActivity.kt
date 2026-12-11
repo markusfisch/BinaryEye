@@ -54,6 +54,7 @@ import de.markusfisch.android.binaryeye.automation.runAutomatedActions
 import de.markusfisch.android.binaryeye.bluetooth.sendBluetoothAsync
 import de.markusfisch.android.binaryeye.camera.availableDefaultCameras
 import de.markusfisch.android.binaryeye.camera.cameraSelector
+import de.markusfisch.android.binaryeye.camera.encodeScanImage
 import de.markusfisch.android.binaryeye.content.ScanSequence
 import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.startIntentOrToast
@@ -74,7 +75,9 @@ import de.markusfisch.android.binaryeye.net.ContinuousScanSession
 import de.markusfisch.android.binaryeye.net.isContinuousScanDeeplink
 import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.net.isScanDeeplink
+import de.markusfisch.android.binaryeye.net.scanImageMaxSize
 import de.markusfisch.android.binaryeye.net.sendAsync
+import de.markusfisch.android.binaryeye.net.shouldSendScanImage
 import de.markusfisch.android.binaryeye.net.urlEncode
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.preference.Preferences
@@ -1049,13 +1052,25 @@ class CameraActivity : AppCompatActivity() {
 				}
 			).orEmpty()
 			if (results.isNotEmpty()) {
+				val term = searchTerm
+				val scanImage = if (shouldSendScanImage() && activeSequence == null &&
+					results.any { result ->
+						!result.isSequencePart() &&
+								(term == null || result.text.matchesSearchTerm(term)) &&
+								passesScanFilters(result, frameMapping)
+					}
+				) {
+					image.encodeScanImage(scanImageMaxSize())
+				} else {
+					null
+				}
 				framePending.set(true)
 				ContextCompat.getMainExecutor(this).execute {
 					try {
 						if (analysis === imageAnalysis && decoding && !isFinishing &&
 							!isDestroyed && !callbackSession.blocked && !callbackDelay
 						) {
-							handleFrameResults(results.asIterable(), frameMapping)
+							handleFrameResults(results.asIterable(), frameMapping, scanImage)
 						}
 					} finally {
 						framePending.set(false)
@@ -1075,7 +1090,11 @@ class CameraActivity : AppCompatActivity() {
 			activeSequence != null ||
 			completedSequence != null
 
-	private fun handleFrameResults(results: Iterable<Result>, frameMapping: CameraFrameMapping) {
+	private fun handleFrameResults(
+		results: Iterable<Result>,
+		frameMapping: CameraFrameMapping,
+		scanImage: kotlin.Result<ByteArray>?
+	) {
 		val term = searchTerm
 		var mismatch: Result? = null
 		for (result in results) {
@@ -1085,7 +1104,7 @@ class CameraActivity : AppCompatActivity() {
 				!result.text.matchesSearchTerm(term)
 			) {
 				mismatch = mismatch ?: result
-			} else if (handleDecodeResult(result, frameMapping)) {
+			} else if (handleDecodeResult(result, frameMapping, scanImage)) {
 				return
 			}
 		}
@@ -1098,17 +1117,16 @@ class CameraActivity : AppCompatActivity() {
 		}
 	}
 
+	private fun passesScanFilters(result: Result, frameMapping: CameraFrameMapping) =
+		ignoreNext?.matches(result.scanText, result.format.name, result.rawBytes) != true &&
+				(!prefs.showCrosshairs || resultTouchesHorizontalCrosshair(result, frameMapping))
+
 	private fun handleDecodeResult(
 		result: Result,
-		frameMapping: CameraFrameMapping
+		frameMapping: CameraFrameMapping,
+		scanImage: kotlin.Result<ByteArray>?
 	): Boolean {
-		if (ignoreNext?.matches(result.scanText, result.format.name, result.rawBytes) == true) {
-			return false
-		}
-		val text = result.text
-		if (prefs.showCrosshairs &&
-			!resultTouchesHorizontalCrosshair(result, frameMapping)
-		) {
+		if (!passesScanFilters(result, frameMapping)) {
 			return false
 		}
 		if (activeSequence != null || result.isSequencePart()) {
@@ -1120,7 +1138,9 @@ class CameraActivity : AppCompatActivity() {
 			frameMapping.matrix.mapPosition(result.position, detectorView.coordinates)
 		)
 		scanFeedback()
-		deliverScan(result.toScan(), text, result.orientation)
+		// The filters can change between analysis and delivery, so there
+		// may be no image for this scan. Forward it without one then.
+		deliverScan(result.toScan(), result.text, result.orientation, scanImage = scanImage)
 		return true
 	}
 
@@ -1293,10 +1313,11 @@ class CameraActivity : AppCompatActivity() {
 		scan: Scan,
 		text: String = scan.text,
 		orientation: Int,
-		replayScans: List<Scan> = emptyList()
+		replayScans: List<Scan> = emptyList(),
+		scanImage: kotlin.Result<ByteArray>? = null
 	) {
 		if (continuousScan && callbackUrl != null) {
-			showResult(scan, text, true)
+			showResult(scan, text, true, scanImage = scanImage)
 			if (prefs.showToastInBulkMode) {
 				toast(bulkToastText(scan, text))
 			}
@@ -1329,7 +1350,7 @@ class CameraActivity : AppCompatActivity() {
 				if (importProfile(text)) {
 					return
 				}
-				showResult(scan, text, bulkMode, replayScans)
+				showResult(scan, text, bulkMode, replayScans, scanImage)
 				// If this app was invoked via a deep link but without
 				// a return URI, we probably don't want to return to
 				// the camera screen after scanning, but to the caller.
@@ -1422,9 +1443,13 @@ class CameraActivity : AppCompatActivity() {
 					if (url == null) {
 						confirmBluetooth(false)
 					} else {
+						var message = getString(R.string.profile_import_forward_url, url)
+						if (profile.sendsCameraImages) {
+							message += "\n\n" + getString(R.string.profile_import_forward_images)
+						}
 						confirmImportedForwarding(
 							getString(R.string.send_scan_active),
-							getString(R.string.profile_import_forward_url, url)
+							message
 						) { allowUrl -> confirmBluetooth(allowUrl) }
 					}
 				}
@@ -1478,11 +1503,12 @@ fun FragmentActivity.showResult(
 	bulkMode: Boolean = false,
 ) = showResult(result.toScan(), result.text, bulkMode)
 
-fun FragmentActivity.showResult(
+internal fun FragmentActivity.showResult(
 	scan: Scan,
 	text: String,
 	bulkMode: Boolean = false,
 	replayScans: List<Scan> = emptyList(),
+	scanImage: kotlin.Result<ByteArray>? = null,
 ) {
 	if (prefs.copyImmediately) {
 		copyToClipboard(text)
@@ -1492,8 +1518,12 @@ fun FragmentActivity.showResult(
 	) {
 		scan.id = db.insertScan(scan)
 	}
-	if (prefs.sendScanActive && prefs.sendScanUrl.isNotEmpty()) {
-		sendAsync(scan) { code, body ->
+	val image = scanImage.takeIf { shouldSendScanImage() }
+	if (image?.isFailure == true) {
+		errorFeedback()
+		toast(R.string.send_scan_image_failed)
+	} else if (prefs.sendScanActive && prefs.sendScanUrl.isNotEmpty()) {
+		sendAsync(scan, image = image?.getOrNull()) { code, body ->
 			if (code == null || code < 200 || code > 299) {
 				errorFeedback()
 			}

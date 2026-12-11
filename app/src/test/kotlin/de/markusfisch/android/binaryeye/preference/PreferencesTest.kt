@@ -85,6 +85,39 @@ class PreferencesTest {
 	}
 
 	@Test
+	fun importAnnouncesCameraImagesOnlyForImageTypes() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		assertTrue(prefs.addProfile(context, "images"))
+		prefs.load(context, "images")
+		prefs.sendScanActive = true
+		prefs.sendScanUrl = "https://example.com/"
+		prefs.sendScanType = "6"
+		val exported = prefs.toJson(context, "images")
+
+		fun parse(name: String, type: String) = checkNotNull(prefs.parseProfileImport(
+			exported.replace("\"images\"", "\"$name\"")
+				.replace("\"send_scan_type\":\"6\"", "\"send_scan_type\":\"$type\"")
+		))
+
+		val declined = parse("declined", "6")
+		assertTrue(declined.sendsCameraImages)
+		assertTrue(prefs.importProfile(context, declined))
+		prefs.load(context, declined.name)
+		assertFalse(prefs.sendScanActive)
+		assertEquals("0", prefs.sendScanType)
+
+		val allowed = parse("allowed", "5")
+		assertTrue(allowed.sendsCameraImages)
+		assertTrue(prefs.importProfile(context, allowed, allowUrlForwarding = true))
+		prefs.load(context, allowed.name)
+		assertTrue(prefs.sendScanActive)
+		assertEquals("5", prefs.sendScanType)
+
+		assertFalse(parse("form", "2").sendsCameraImages)
+	}
+
+	@Test
 	fun profilePreviewRejectsInvalidForwardingTargets() {
 		val context = RuntimeEnvironment.getApplication()
 		val prefs = Preferences().apply { init(context) }

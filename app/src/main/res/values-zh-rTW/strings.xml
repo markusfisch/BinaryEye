@@ -214,6 +214,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">以外部瀏覽器開啟</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data 附帶相機影像</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data 附帶縮小的相機影像</string>
 	<string name="test_url">測試 URL</string>
 	<string name="send_scan_bluetooth">透過藍牙轉發掃描</string>
 	<string name="send_scan_bluetooth_summary">啟用以將掃描轉發到指定藍牙裝置</string>
@@ -514,4 +516,6 @@
 	<string name="copy_hex">複製十六進位</string>
 	<string name="error_incomplete_byte">位元組不完整</string>
 	<string name="section_hex_dump_editable">十六進位傾印（可編輯）</string>
+	<string name="send_scan_image_failed">無法編碼相機影像。掃描結果未被轉送。</string>
+	<string name="profile_import_forward_images">每次相機掃描時也會傳送一張相機影像。</string>
 </resources>

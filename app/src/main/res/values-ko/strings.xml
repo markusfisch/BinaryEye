@@ -214,6 +214,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">외부 브라우저에서 열기</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data 카메라 이미지 포함</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data 축소된 카메라 이미지 포함</string>
 	<string name="test_url">테스트 URL</string>
 	<string name="send_scan_bluetooth">블루투스로 스캔 전송</string>
 	<string name="send_scan_bluetooth_summary">스캔을 지정한 Bluetooth 호스트로 전달합니다.</string>
@@ -514,4 +516,6 @@
 	<string name="copy_hex">16진수 복사</string>
 	<string name="error_incomplete_byte">불완전한 바이트</string>
 	<string name="section_hex_dump_editable">16진수 덤프(편집 가능)</string>
+	<string name="send_scan_image_failed">카메라 이미지를 인코딩할 수 없습니다. 스캔이 전달되지 않았습니다.</string>
+	<string name="profile_import_forward_images">카메라로 스캔할 때마다 카메라 이미지도 함께 전송됩니다.</string>
 </resources>

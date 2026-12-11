@@ -2,6 +2,7 @@ package de.markusfisch.android.binaryeye.net
 
 import androidx.fragment.app.FragmentActivity
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.camera.SMALL_SCAN_IMAGE_SIZE
 import de.markusfisch.android.binaryeye.content.openUrl
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
@@ -10,11 +11,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.UUID
 
 private const val READ_TIMEOUT_MS = 10_000
 private const val RESPONSE_PREVIEW_LENGTH = 240
@@ -24,11 +27,25 @@ private const val SEND_TYPE_GET_QUERY_STRING = "1"
 private const val SEND_TYPE_POST_FORM = "2"
 private const val SEND_TYPE_POST_JSON = "3"
 private const val SEND_TYPE_EXTERNAL_BROWSER = "4"
+private const val SEND_TYPE_POST_MULTIPART_IMAGE = "5"
+private const val SEND_TYPE_POST_MULTIPART_SMALL_IMAGE = "6"
 
-fun FragmentActivity.sendAsync(
+internal fun isImageSendType(type: String) =
+	type == SEND_TYPE_POST_MULTIPART_IMAGE ||
+			type == SEND_TYPE_POST_MULTIPART_SMALL_IMAGE
+
+internal fun shouldSendScanImage() = prefs.sendScanActive &&
+		prefs.sendScanUrl.isNotEmpty() && isImageSendType(prefs.sendScanType)
+
+/** Longest side of the camera image to send, or null for the full frame. */
+internal fun scanImageMaxSize(type: String = prefs.sendScanType) =
+	if (type == SEND_TYPE_POST_MULTIPART_SMALL_IMAGE) SMALL_SCAN_IMAGE_SIZE else null
+
+internal fun FragmentActivity.sendAsync(
 	scan: Scan,
 	url: String = prefs.sendScanUrl,
 	type: String = prefs.sendScanType,
+	image: ByteArray? = null,
 	callback: (Int?, String?) -> Unit
 ) {
 	val extras = mapOf(
@@ -41,7 +58,7 @@ fun FragmentActivity.sendAsync(
 	withLocalNetworkPermission {
 		// Public destinations remain accessible if permission is denied.
 		CoroutineScope(Dispatchers.IO).launch(Dispatchers.IO) {
-			val response = scan.send(url, type, extras) ?: return@launch
+			val response = scan.send(url, type, extras, image) ?: return@launch
 			withContext(Dispatchers.Main) {
 				callback(response.code, response.body)
 			}
@@ -52,7 +69,8 @@ fun FragmentActivity.sendAsync(
 private fun Scan.send(
 	url: String,
 	type: String,
-	extras: Map<String, String>
+	extras: Map<String, String>,
+	image: ByteArray?
 ): Response? = when (type) {
 	SEND_TYPE_GET_ADD_CONTENT -> request(
 		url + text.urlEncode()
@@ -83,6 +101,23 @@ private fun Scan.send(
 		}
 	}
 
+	SEND_TYPE_POST_MULTIPART_IMAGE,
+	SEND_TYPE_POST_MULTIPART_SMALL_IMAGE -> request(
+		url,
+		// A redirect would need the whole body to be sent again.
+		followRedirects = image == null
+	) { con ->
+		val boundary = "BinaryEye-${UUID.randomUUID()}"
+		val payload = multipartBody(getMap(extras), image, boundary)
+		con.requestMethod = "POST"
+		con.setRequestProperty(
+			"Content-Type",
+			"multipart/form-data; boundary=$boundary"
+		)
+		con.setFixedLengthStreamingMode(payload.size)
+		con.outputStream.use { it.write(payload) }
+	}
+
 	else -> null
 }
 
@@ -110,6 +145,31 @@ internal fun Scan.asJson(
 ) = JSONObject().apply {
 	getMap(extras).forEach { (k, v) -> put(k, v) }
 }
+
+internal fun multipartBody(
+	fields: Map<String, String>,
+	jpeg: ByteArray?,
+	boundary: String
+): ByteArray = ByteArrayOutputStream().apply {
+	fun writeLine(line: String = "") = write("$line\r\n".toByteArray())
+	fields.forEach { (name, value) ->
+		writeLine("--$boundary")
+		writeLine("Content-Disposition: form-data; name=\"$name\"")
+		writeLine()
+		writeLine(value)
+	}
+	if (jpeg != null) {
+		writeLine("--$boundary")
+		writeLine(
+			"Content-Disposition: form-data; name=\"image\"; filename=\"scan.jpg\""
+		)
+		writeLine("Content-Type: image/jpeg")
+		writeLine()
+		write(jpeg)
+		writeLine()
+	}
+	writeLine("--$boundary--")
+}.toByteArray()
 
 private fun Scan.getMap(extras: Map<String, String>): Map<String, String> = (mapOf(
 	"content" to text,

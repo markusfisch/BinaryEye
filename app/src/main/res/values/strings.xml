@@ -225,12 +225,15 @@
 	<string name="send_scan_active_summary">Enable to forward scans to a given URL.</string>
 	<string name="send_scan_url">URL to forward to</string>
 	<string name="send_scan_type">Request type</string>
+	<string name="send_scan_image_failed">Could not encode the camera image. The scan was not forwarded.</string>
 	<string name="send_scan_device_id">Scanner/device ID</string>
 	<string name="send_type_get_add_content">GET and simply add content</string>
 	<string name="send_type_get_query_string">GET with complete query string</string>
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Open in external browser</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data with camera image</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data with reduced camera image</string>
 	<string name="test_url">Test URL</string>
 	<string name="send_scan_bluetooth">Forward scans with Bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Enable to forward scans to a given Bluetooth host.</string>
@@ -515,4 +518,5 @@
 	<string name="copy_hex">Copy hex</string>
 	<string name="error_incomplete_byte">Incomplete byte</string>
 	<string name="section_hex_dump_editable">Hex dump (editable)</string>
+	<string name="profile_import_forward_images">A camera image is also sent with every camera scan.</string>
 </resources>

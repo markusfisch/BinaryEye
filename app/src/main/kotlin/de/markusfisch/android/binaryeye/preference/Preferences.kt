@@ -13,6 +13,7 @@ import de.markusfisch.android.binaryeye.automation.AutomatedAction
 import de.markusfisch.android.binaryeye.automation.AutomatedAction.Companion.fromJsonArray
 import de.markusfisch.android.binaryeye.automation.AutomatedAction.Companion.toJsonArray
 import de.markusfisch.android.binaryeye.net.isHttpCallback
+import de.markusfisch.android.binaryeye.net.isImageSendType
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.json.JSONArray
@@ -461,6 +462,8 @@ class Preferences {
 		val defaultSearchUrl: String = settings.optString(DEFAULT_SEARCH_URL, "")
 		val opensImmediately: Boolean = settings.optBoolean(OPEN_IMMEDIATELY)
 		val usesKdeConnect: Boolean = settings.optBoolean(SEND_SCAN_KDE_CONNECT)
+		val sendsCameraImages: Boolean = forwardingUrl != null &&
+				isImageSendType(settings.optString(SEND_SCAN_TYPE))
 		val actions = fromJsonArray(settings.optString(AUTOMATED_ACTIONS))
 	}
 

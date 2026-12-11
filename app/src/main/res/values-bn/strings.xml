@@ -216,6 +216,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">বাহ্যিক ব্রাউজারে খোলুন</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data ক্যামেরার ছবিসহ</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data ছোট করা ক্যামেরার ছবিসহ</string>
 	<string name="test_url">পরীক্ষার জন্য ইউআরএল</string>
 	<string name="send_scan_bluetooth">ব্লুটুথ দিয়ে স্ক্যান ফরোয়ার্ড করুন</string>
 	<string name="send_scan_bluetooth_summary">Enable to forwards scans to a given Bluetooth host.</string>
@@ -516,4 +518,6 @@
 	<string name="copy_hex">হেক্স কপি করুন</string>
 	<string name="error_incomplete_byte">অসম্পূর্ণ বাইট</string>
 	<string name="section_hex_dump_editable">হেক্স ডাম্প (সম্পাদনাযোগ্য)</string>
+	<string name="send_scan_image_failed">ক্যামেরার ছবি এনকোড করা যায়নি। স্ক্যানটি ফরোয়ার্ড করা হয়নি।</string>
+	<string name="profile_import_forward_images">প্রতিটি ক্যামেরা স্ক্যানের সাথে একটি ক্যামেরার ছবিও পাঠানো হয়।</string>
 </resources>

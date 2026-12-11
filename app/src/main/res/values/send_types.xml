@@ -5,6 +5,8 @@
 		<item>@string/send_type_post_form</item>
 		<item>@string/send_type_post_json</item>
 		<item>@string/send_type_external_browser</item>
+		<item>@string/send_type_post_multipart_image</item>
+		<item>@string/send_type_post_multipart_small_image</item>
 	</string-array>
 	<string-array name="send_type_values">
 		<item>0</item>
@@ -12,5 +14,7 @@
 		<item>2</item>
 		<item>3</item>
 		<item>4</item>
+		<item>5</item>
+		<item>6</item>
 	</string-array>
 </resources>

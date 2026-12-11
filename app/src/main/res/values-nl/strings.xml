@@ -216,6 +216,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Openen in externe browser</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data met camerabeeld</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data met verkleind camerabeeld</string>
 	<string name="test_url">URL testen</string>
 	<string name="send_scan_bluetooth">Stuur scans door met Bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Enable to forwards scans to a given Bluetooth host.</string>
@@ -516,4 +518,6 @@
 	<string name="copy_hex">Hex kopiëren</string>
 	<string name="error_incomplete_byte">Onvolledige byte</string>
 	<string name="section_hex_dump_editable">Hexdump (bewerkbaar)</string>
+	<string name="send_scan_image_failed">Het camerabeeld kon niet worden gecodeerd. De scan is niet doorgestuurd.</string>
+	<string name="profile_import_forward_images">Bij elke camerascan wordt ook een camerabeeld verzonden.</string>
 </resources>

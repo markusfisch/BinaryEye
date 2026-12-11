@@ -238,6 +238,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Otwórz w zewnętrznej przeglądarce</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data z obrazem z aparatu</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data z pomniejszonym obrazem z aparatu</string>
 	<string name="test_url">Testuj URL</string>
 	<string name="send_scan_bluetooth">Przekazuj skany za pomocą Bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Enable to forwards scans to a given Bluetooth host.</string>
@@ -526,4 +528,6 @@
 	<string name="copy_hex">Kopiuj hex</string>
 	<string name="error_incomplete_byte">Niepełny bajt</string>
 	<string name="section_hex_dump_editable">Zrzut szesnastkowy (edytowalny)</string>
+	<string name="send_scan_image_failed">Nie można zakodować obrazu z aparatu. Skan nie został przekazany.</string>
+	<string name="profile_import_forward_images">Z każdym skanem z aparatu wysyłany jest też obraz z aparatu.</string>
 </resources>

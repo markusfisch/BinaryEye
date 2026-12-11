@@ -210,12 +210,15 @@
 	<string name="send_scan_active_summary">Aktivieren Sie diese Option, um Scans an die angegebene URL weiterzuleiten.</string>
 	<string name="send_scan_url">URL, an die weitergeleitet werden soll</string>
 	<string name="send_scan_type">Requesttyp</string>
+	<string name="send_scan_image_failed">Das Kamerabild konnte nicht kodiert werden. Der Scan wurde nicht weitergeleitet.</string>
 	<string name="send_scan_device_id">Scanner-/Geräte-ID</string>
 	<string name="send_type_get_add_content">GET mit an die URL angehängtem Inhalt</string>
 	<string name="send_type_get_query_string">GET mit vollständigem Query-String</string>
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">In externem Browser öffnen</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data mit Kamerabild</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data mit verkleinertem Kamerabild</string>
 	<string name="test_url">URL testen</string>
 	<string name="send_scan_bluetooth">Scans per Bluetooth weiterleiten</string>
 	<string name="send_scan_bluetooth_summary">Aktivieren Sie diese Option, um Scans an das angegebene Bluetooth-Gerät weiterzuleiten.</string>
@@ -516,4 +519,5 @@
 	<string name="copy_hex">Hex kopieren</string>
 	<string name="error_incomplete_byte">Unvollständiges Byte</string>
 	<string name="section_hex_dump_editable">Hexdump (bearbeitbar)</string>
+	<string name="profile_import_forward_images">Mit jedem Kamerascan wird auch ein Kamerabild gesendet.</string>
 </resources>

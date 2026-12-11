@@ -224,6 +224,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Открыть во внешнем браузере</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data с изображением с камеры</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data с уменьшенным изображением с камеры</string>
 	<string name="test_url">Проверка URL</string>
 	<string name="send_scan_bluetooth">Отправлять сканирования по bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Пересылать сканированные данные на указанный узел bluetooth.</string>
@@ -526,4 +528,6 @@
 	<string name="copy_hex">Копировать hex</string>
 	<string name="error_incomplete_byte">Неполный байт</string>
 	<string name="section_hex_dump_editable">Шестнадцатеричный дамп (редактируемый)</string>
+	<string name="send_scan_image_failed">Не удалось закодировать изображение с камеры. Скан не был переслан.</string>
+	<string name="profile_import_forward_images">С каждым сканом камерой также отправляется изображение с камеры.</string>
 </resources>
