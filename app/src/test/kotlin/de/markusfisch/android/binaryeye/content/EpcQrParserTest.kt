@@ -33,6 +33,36 @@ class EpcQrParserTest {
 	}
 
 	@Test
+	fun acceptsAmountsWithUpToTwoDecimals() {
+		listOf(
+			"EUR12" to "12",
+			"EUR12.5" to "12.5",
+			"EUR12.50" to "12.50",
+			"EUR0.01" to "0.01",
+			"EUR999999999.99" to "999999999.99"
+		).forEach { (amount, expected) ->
+			val info = EpcQrParser.parse(withAmount(amount))
+				?: throw AssertionError("expected $amount to be valid")
+			assertEquals(expected, info[EpcQrElement.AMOUNT])
+		}
+	}
+
+	@Test
+	fun rejectsInvalidAmounts() {
+		listOf(
+			"EUR1000000000",
+			"EUR12.345",
+			"EUR12.",
+			"EUR.5",
+			"EUR12,50",
+			"USD12.50",
+			"12.50"
+		).forEach { amount ->
+			assertNull(amount, EpcQrParser.parse(withAmount(amount)))
+		}
+	}
+
+	@Test
 	fun rejectsInvalidHeader() {
 		assertNull(
 			EpcQrParser.parse(
@@ -49,4 +79,7 @@ class EpcQrParserTest {
 			)
 		)
 	}
+
+	private fun withAmount(amount: String) =
+		"BCD\n002\n1\nSCT\n\nRecipient\nDE12345678901234567890\n$amount"
 }

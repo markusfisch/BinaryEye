@@ -8,7 +8,7 @@ enum class EpcQrElement {
 object EpcQrParser {
 	private val BIC_REGEX = Regex("[A-Z0-9]{8}([A-Z0-9]{3})?")
 	private val IBAN_REGEX = Regex("[A-Z]{2}[0-9A-Z]{13,32}")
-	private val AMOUNT_REGEX = Regex("EUR\\d{1,10}(\\.\\d{2})?")
+	private val AMOUNT_REGEX = Regex("EUR\\d{1,9}(\\.\\d{1,2})?")
 	private val PURPOSE_REGEX = Regex("[A-Z]{4}")
 
 	private val charsetMap = mapOf(
