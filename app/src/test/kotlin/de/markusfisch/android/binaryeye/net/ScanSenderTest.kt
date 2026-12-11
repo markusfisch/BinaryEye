@@ -62,4 +62,29 @@ class ScanSenderTest {
 			buildUrl("https://example.org/scan?key=1#results", "content=abc")
 		)
 	}
+
+	@Test
+	fun keepsImageAsSeparatePart() {
+		val jpeg = byteArrayOf(1, 2, 3)
+		val parts = multipartParts(mapOf("content" to "x"), jpeg, "b")
+		assertEquals(3, parts.size)
+		assertTrue(parts[1] === jpeg)
+	}
+
+	@Test
+	fun limitsPendingUploads() {
+		val limit = UploadLimit(2)
+		assertTrue(limit.tryAcquire())
+		assertTrue(limit.tryAcquire())
+		assertFalse(limit.tryAcquire())
+		limit.release()
+		assertTrue(limit.tryAcquire())
+		assertFalse(limit.tryAcquire())
+	}
+
+	private fun multipartBody(
+		fields: Map<String, String>,
+		jpeg: ByteArray?,
+		boundary: String
+	) = multipartParts(fields, jpeg, boundary).reduce { a, b -> a + b }
 }

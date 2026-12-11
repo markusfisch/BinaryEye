@@ -19,10 +19,12 @@ import java.net.HttpURLConnection
 import java.net.MalformedURLException
 import java.net.URL
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
 
 private const val READ_TIMEOUT_MS = 10_000
 private const val RESPONSE_PREVIEW_LENGTH = 240
 private const val MAX_REDIRECTS = 5
+private const val MAX_PENDING_IMAGE_UPLOADS = 8
 private val redirectCodes = setOf(
 	HttpURLConnection.HTTP_MOVED_PERM,
 	HttpURLConnection.HTTP_MOVED_TEMP,
@@ -50,6 +52,26 @@ internal fun shouldSendScanImage() = prefs.sendScanActive &&
 internal fun scanImageMaxSize(type: String = prefs.sendScanType) =
 	if (type == SEND_TYPE_POST_MULTIPART_SMALL_IMAGE) SMALL_SCAN_IMAGE_SIZE else null
 
+// Send camera images one after another so they don't pile up in memory
+// when the network is slow.
+private val imageUploads = Dispatchers.IO.limitedParallelism(1)
+private val imageUploadLimit = UploadLimit(MAX_PENDING_IMAGE_UPLOADS)
+
+internal class UploadLimit(private val max: Int) {
+	private val pending = AtomicInteger()
+
+	fun tryAcquire() = if (pending.incrementAndGet() > max) {
+		pending.decrementAndGet()
+		false
+	} else {
+		true
+	}
+
+	fun release() {
+		pending.decrementAndGet()
+	}
+}
+
 internal fun FragmentActivity.sendAsync(
 	scan: Scan,
 	url: String = prefs.sendScanUrl,
@@ -66,8 +88,22 @@ internal fun FragmentActivity.sendAsync(
 	}
 	withLocalNetworkPermission {
 		// Public destinations remain accessible if permission is denied.
-		CoroutineScope(Dispatchers.IO).launch(Dispatchers.IO) {
-			val response = scan.send(url, type, extras, image) ?: return@launch
+		val limited = image != null
+		if (limited && !imageUploadLimit.tryAcquire()) {
+			// Drop this scan rather than run out of memory.
+			callback(null, null)
+			return@withLocalNetworkPermission
+		}
+		CoroutineScope(Dispatchers.IO).launch(
+			if (limited) imageUploads else Dispatchers.IO
+		) {
+			val response = try {
+				scan.send(url, type, extras, image)
+			} finally {
+				if (limited) {
+					imageUploadLimit.release()
+				}
+			} ?: return@launch
 			withContext(Dispatchers.Main) {
 				callback(response.code, response.body)
 			}
@@ -115,15 +151,16 @@ internal fun Scan.send(
 	SEND_TYPE_POST_MULTIPART_IMAGE,
 	SEND_TYPE_POST_MULTIPART_SMALL_IMAGE -> request(url) { con ->
 		val boundary = "BinaryEye-${UUID.randomUUID()}"
-		val payload = multipartBody(getMap(extras), image, boundary)
+		val parts = multipartParts(getMap(extras), image, boundary)
 		con.requestMethod = "POST"
 		con.doOutput = true
 		con.setRequestProperty(
 			"Content-Type",
 			"multipart/form-data; boundary=$boundary"
 		)
-		con.setFixedLengthStreamingMode(payload.size)
-		con.outputStream.use { it.write(payload) }
+		// Write the image as it is instead of copying it into one body.
+		con.setFixedLengthStreamingMode(parts.sumOf { it.size.toLong() })
+		con.outputStream.use { out -> parts.forEach { out.write(it) } }
 	}
 
 	else -> null
@@ -154,30 +191,31 @@ internal fun Scan.asJson(
 	getMap(extras).forEach { (k, v) -> put(k, v) }
 }
 
-internal fun multipartBody(
+internal fun multipartParts(
 	fields: Map<String, String>,
 	jpeg: ByteArray?,
 	boundary: String
-): ByteArray = ByteArrayOutputStream().apply {
-	fun writeLine(line: String = "") = write("$line\r\n".toByteArray())
-	fields.forEach { (name, value) ->
-		writeLine("--$boundary")
-		writeLine("Content-Disposition: form-data; name=\"$name\"")
-		writeLine()
-		writeLine(value)
-	}
-	if (jpeg != null) {
-		writeLine("--$boundary")
-		writeLine(
-			"Content-Disposition: form-data; name=\"image\"; filename=\"scan.jpg\""
-		)
-		writeLine("Content-Type: image/jpeg")
-		writeLine()
-		write(jpeg)
-		writeLine()
-	}
-	writeLine("--$boundary--")
-}.toByteArray()
+): List<ByteArray> {
+	val head = ByteArrayOutputStream().apply {
+		fun writeLine(line: String = "") = write("$line\r\n".toByteArray())
+		fields.forEach { (name, value) ->
+			writeLine("--$boundary")
+			writeLine("Content-Disposition: form-data; name=\"$name\"")
+			writeLine()
+			writeLine(value)
+		}
+		if (jpeg != null) {
+			writeLine("--$boundary")
+			writeLine(
+				"Content-Disposition: form-data; name=\"image\"; filename=\"scan.jpg\""
+			)
+			writeLine("Content-Type: image/jpeg")
+			writeLine()
+		}
+	}.toByteArray()
+	val tail = "${if (jpeg != null) "\r\n" else ""}--$boundary--\r\n".toByteArray()
+	return listOfNotNull(head, jpeg, tail)
+}
 
 private fun Scan.getMap(extras: Map<String, String>): Map<String, String> = (mapOf(
 	"content" to text,
