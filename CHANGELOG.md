@@ -1,5 +1,21 @@
 # Change Log
 
+## 1.77.0
+* Add forms to create Wi-Fi, contact, event, payment and other barcodes
+* Warn about deceptive links
+* Combine barcodes that are split into a sequence
+* Detect multiple barcodes in picked images
+* Rescan picked images in high resolution
+* Make the hex dump editable
+* Add options to forward camera images with scans
+* Add an option to count duplicate scans
+* Add an option to look up products by barcode number
+* Add home screen shortcuts for profiles
+* Show geo: locations on a map
+* Import history from a database export
+* Split settings into screens by topic
+* Update ZXingCpp, Bouncy Castle and Italian translation
+
 ## 1.76.1
 * Make Wi-Fi hardware optional
 
