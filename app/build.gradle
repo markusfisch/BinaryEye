@@ -92,9 +92,9 @@ dependencies {
 		// Use the jdk15to18 provider declared below.
 		exclude group: 'org.bouncycastle', module: 'bcprov-jdk18on'
 	}
-	implementation 'org.bouncycastle:bcpkix-jdk15to18:1.86'
-	implementation 'org.bouncycastle:bcprov-jdk15to18:1.86'
-	implementation 'org.bouncycastle:bcutil-jdk15to18:1.86'
+	implementation 'org.bouncycastle:bcpkix-jdk15to18:1.87'
+	implementation 'org.bouncycastle:bcprov-jdk15to18:1.87'
+	implementation 'org.bouncycastle:bcutil-jdk15to18:1.87'
 
 	// Testing
 	testImplementation 'junit:junit:4.13.2'
