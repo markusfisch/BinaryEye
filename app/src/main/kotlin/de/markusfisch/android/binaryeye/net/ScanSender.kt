@@ -16,11 +16,20 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
+import java.net.MalformedURLException
 import java.net.URL
 import java.util.UUID
 
 private const val READ_TIMEOUT_MS = 10_000
 private const val RESPONSE_PREVIEW_LENGTH = 240
+private const val MAX_REDIRECTS = 5
+private val redirectCodes = setOf(
+	HttpURLConnection.HTTP_MOVED_PERM,
+	HttpURLConnection.HTTP_MOVED_TEMP,
+	HttpURLConnection.HTTP_SEE_OTHER,
+	307, // Temporary Redirect
+	308 // Permanent Redirect
+)
 
 private const val SEND_TYPE_GET_ADD_CONTENT = "0"
 private const val SEND_TYPE_GET_QUERY_STRING = "1"
@@ -66,7 +75,7 @@ internal fun FragmentActivity.sendAsync(
 	}
 }
 
-private fun Scan.send(
+internal fun Scan.send(
 	url: String,
 	type: String,
 	extras: Map<String, String>,
@@ -82,6 +91,7 @@ private fun Scan.send(
 
 	SEND_TYPE_POST_FORM -> request(url) { con ->
 		con.requestMethod = "POST"
+		con.doOutput = true
 		con.setRequestProperty(
 			"Content-Type",
 			"application/x-www-form-urlencoded"
@@ -94,6 +104,7 @@ private fun Scan.send(
 
 	SEND_TYPE_POST_JSON -> request(url) { con ->
 		con.requestMethod = "POST"
+		con.doOutput = true
 		con.setRequestProperty("Content-Type", "application/json")
 		con.outputStream.apply {
 			write(asJson(extras).toString().toByteArray())
@@ -102,14 +113,11 @@ private fun Scan.send(
 	}
 
 	SEND_TYPE_POST_MULTIPART_IMAGE,
-	SEND_TYPE_POST_MULTIPART_SMALL_IMAGE -> request(
-		url,
-		// A redirect would need the whole body to be sent again.
-		followRedirects = image == null
-	) { con ->
+	SEND_TYPE_POST_MULTIPART_SMALL_IMAGE -> request(url) { con ->
 		val boundary = "BinaryEye-${UUID.randomUUID()}"
 		val payload = multipartBody(getMap(extras), image, boundary)
 		con.requestMethod = "POST"
+		con.doOutput = true
 		con.setRequestProperty(
 			"Content-Type",
 			"multipart/form-data; boundary=$boundary"
@@ -197,20 +205,56 @@ private fun request(
 	readSuccessBody: Boolean = true,
 	writer: ((HttpURLConnection) -> Any)? = null
 ): Response {
+	var target = url
+	var write = writer
+	var redirects = 0
+	while (true) {
+		val (response, location) = connect(
+			target,
+			followRedirects && redirects < MAX_REDIRECTS,
+			readTimeout,
+			readSuccessBody,
+			write
+		)
+		location ?: return response
+		if (response.code == HttpURLConnection.HTTP_SEE_OTHER) {
+			// The server has taken the request and points to a result.
+			write = null
+		}
+		target = location
+		++redirects
+	}
+}
+
+/** Returns the response, or the location to send the request to next. */
+private fun connect(
+	url: String,
+	followRedirects: Boolean,
+	readTimeout: Int,
+	readSuccessBody: Boolean,
+	writer: ((HttpURLConnection) -> Any)?
+): Pair<Response, String?> {
 	var con: HttpURLConnection? = null
 	return try {
 		val target = URL(url)
 		if (target.protocol != "http" && target.protocol != "https") {
-			return Response(null, null)
+			return Response(null, null) to null
 		}
 		con = target.openConnection() as HttpURLConnection
 		con.connectTimeout = 5000
 		con.readTimeout = readTimeout
-		con.instanceFollowRedirects = followRedirects
+		// HttpURLConnection would turn a POST into a GET without a body,
+		// or fail because a streamed body can't be sent again.
+		con.instanceFollowRedirects = false
 		writer?.invoke(con)
 		val code = con.responseCode
 		if (code == -1) {
-			return Response(null, null)
+			return Response(null, null) to null
+		}
+		if (followRedirects) {
+			redirectTarget(target, code, con.getHeaderField("Location"))?.let {
+				return Response(code, null) to it
+			}
 		}
 		val body = try {
 			when {
@@ -221,11 +265,28 @@ private fun request(
 		} catch (e: IOException) {
 			e.message
 		}
-		Response(code, body)
+		Response(code, body) to null
 	} catch (e: IOException) {
-		Response(null, e.message)
+		Response(null, e.message) to null
 	} finally {
 		con?.disconnect()
+	}
+}
+
+internal fun redirectTarget(from: URL, code: Int, location: String?): String? {
+	if (location.isNullOrEmpty() || code !in redirectCodes) {
+		return null
+	}
+	val to = try {
+		URL(from, location)
+	} catch (_: MalformedURLException) {
+		return null
+	}
+	// Never downgrade to an unencrypted connection.
+	return when (to.protocol) {
+		"https" -> to.toString()
+		"http" -> to.toString().takeIf { from.protocol == "http" }
+		else -> null
 	}
 }
 
