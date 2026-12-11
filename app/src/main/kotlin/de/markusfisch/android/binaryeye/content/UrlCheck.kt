@@ -12,6 +12,11 @@ enum class UrlWarning {
 	// isn't, like in https://bank.example@attacker.example/.
 	USER_INFO,
 
+	// A backslash ends the domain early because browsers read it like
+	// "/", so https://attacker.example\@bank.example/ opens
+	// attacker.example.
+	BACKSLASH,
+
 	// The link points to a bare IP address.
 	IP_ADDRESS,
 
@@ -74,9 +79,13 @@ fun checkUrl(content: String): UrlCheck? {
 	} else {
 		return null
 	}
-	val authority = rest.substringBefore('/')
+	val authorityAndBackslash = rest.substringBefore('/')
 		.substringBefore('?')
 		.substringBefore('#')
+	if (authorityAndBackslash.contains('\\')) {
+		warnings.add(UrlWarning.BACKSLASH)
+	}
+	val authority = authorityAndBackslash.substringBefore('\\')
 	if (authority.contains('@')) {
 		warnings.add(UrlWarning.USER_INFO)
 	}

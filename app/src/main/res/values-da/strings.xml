@@ -489,6 +489,7 @@
 	<string name="url_warning_title">Tjek dette link, før du åbner det</string>
 	<string name="url_warning_international_domain">Domænet indeholder internationale tegn, der kan efterligne et andet domæne: %1$s</string>
 	<string name="url_warning_user_info">Delen før @ er ikke domænet. Det rigtige domæne er: %1$s</string>
+	<string name="url_warning_backslash">En omvendt skråstreg afslutter domænet tidligt. Det rigtige domæne er: %1$s</string>
 	<string name="url_warning_ip_address">Linket peger på en IP-adresse i stedet for et domæne: %1$s</string>
 	<string name="url_warning_shortener">En URL-forkorter skjuler den rigtige destination</string>
 	<string name="url_warning_insecure">Forbindelsen er ikke krypteret</string>

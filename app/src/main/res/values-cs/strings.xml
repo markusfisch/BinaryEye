@@ -499,6 +499,7 @@
 	<string name="url_warning_title">Před otevřením tento odkaz zkontrolujte</string>
 	<string name="url_warning_international_domain">Doména obsahuje mezinárodní znaky, které mohou napodobovat jinou doménu: %1$s</string>
 	<string name="url_warning_user_info">Část před @ není doména. Skutečná doména je: %1$s</string>
+	<string name="url_warning_backslash">Zpětné lomítko předčasně ukončuje doménu. Skutečná doména je: %1$s</string>
 	<string name="url_warning_ip_address">Odkaz vede na IP adresu místo na doménu: %1$s</string>
 	<string name="url_warning_shortener">Zkracovač URL skrývá skutečný cíl</string>
 	<string name="url_warning_insecure">Spojení není šifrované</string>

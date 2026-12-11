@@ -59,6 +59,28 @@ class UrlCheckTest {
 	}
 
 	@Test
+	fun flagsBackslashAndShowsRealHost() {
+		// Browsers open evil.example here, not mybank.com.
+		val check = checkUrl("https://evil.example\\@mybank.com/login")
+		assertEquals("evil.example", check?.host)
+		assertEquals(listOf(UrlWarning.BACKSLASH), check?.warnings)
+		assertEquals(
+			"evil.example",
+			checkUrl("https://evil.example\\.mybank.com/")?.host
+		)
+		assertEquals(
+			listOf(UrlWarning.BACKSLASH),
+			warnings("evil.example\\.mybank.com")
+		)
+		// Backslashes after the domain are harmless.
+		assertEquals(
+			emptyList<UrlWarning>(),
+			warnings("https://example.com/a\\b?c=\\")
+		)
+		assertTrue(UrlWarning.BACKSLASH.blocksOpeningImmediately)
+	}
+
+	@Test
 	fun flagsIpAddresses() {
 		assertEquals(
 			listOf(UrlWarning.IP_ADDRESS),

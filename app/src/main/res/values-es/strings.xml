@@ -490,6 +490,7 @@
 	<string name="url_warning_title">Comprueba este enlace antes de abrirlo</string>
 	<string name="url_warning_international_domain">El dominio contiene caracteres internacionales que pueden imitar otro dominio: %1$s</string>
 	<string name="url_warning_user_info">La parte anterior a @ no es el dominio. El dominio real es: %1$s</string>
+	<string name="url_warning_backslash">Una barra invertida termina el dominio antes de tiempo. El dominio real es: %1$s</string>
 	<string name="url_warning_ip_address">El enlace apunta a una dirección IP en lugar de a un dominio: %1$s</string>
 	<string name="url_warning_shortener">Un acortador de URL oculta el destino real</string>
 	<string name="url_warning_insecure">La conexión no está cifrada</string>

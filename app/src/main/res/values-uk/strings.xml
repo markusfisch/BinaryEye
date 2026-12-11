@@ -499,6 +499,7 @@
 	<string name="url_warning_title">Перевірте це посилання перед відкриттям</string>
 	<string name="url_warning_international_domain">Домен містить міжнародні символи, які можуть імітувати інший домен: %1$s</string>
 	<string name="url_warning_user_info">Частина перед @ не є доменом. Справжній домен: %1$s</string>
+	<string name="url_warning_backslash">Зворотна скісна риска передчасно обриває домен. Справжній домен: %1$s</string>
 	<string name="url_warning_ip_address">Посилання вказує на IP-адресу замість домену: %1$s</string>
 	<string name="url_warning_shortener">Сервіс скорочення посилань приховує справжню адресу</string>
 	<string name="url_warning_insecure">З\'єднання не зашифроване</string>

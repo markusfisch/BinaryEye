@@ -509,6 +509,7 @@
 	<string name="url_warning_title">تحقق من هذا الرابط قبل فتحه</string>
 	<string name="url_warning_international_domain">يحتوي النطاق على أحرف دولية قد تحاكي نطاقًا آخر: %1$s</string>
 	<string name="url_warning_user_info">الجزء الذي يسبق @ ليس النطاق. النطاق الحقيقي هو: %1$s</string>
+	<string name="url_warning_backslash">شرطة مائلة عكسية تُنهي النطاق مبكرًا. النطاق الحقيقي هو: %1$s</string>
 	<string name="url_warning_ip_address">يشير الرابط إلى عنوان IP بدلًا من نطاق: %1$s</string>
 	<string name="url_warning_shortener">خدمة تقصير الروابط تخفي الوجهة الحقيقية</string>
 	<string name="url_warning_insecure">الاتصال غير مشفر</string>

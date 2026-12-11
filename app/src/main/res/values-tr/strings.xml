@@ -489,6 +489,7 @@
 	<string name="url_warning_title">Açmadan önce bu bağlantıyı kontrol edin</string>
 	<string name="url_warning_international_domain">Alan adı, başka bir alan adını taklit edebilecek uluslararası karakterler içeriyor: %1$s</string>
 	<string name="url_warning_user_info">@ işaretinden önceki kısım alan adı değil. Gerçek alan adı: %1$s</string>
+	<string name="url_warning_backslash">Ters eğik çizgi alan adını erken bitiriyor. Gerçek alan adı: %1$s</string>
 	<string name="url_warning_ip_address">Bağlantı bir alan adı yerine bir IP adresini gösteriyor: %1$s</string>
 	<string name="url_warning_shortener">Bir URL kısaltıcı gerçek hedefi gizliyor</string>
 	<string name="url_warning_insecure">Bağlantı şifreli değil</string>

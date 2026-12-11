@@ -489,6 +489,7 @@
 	<string name="url_warning_title">খোলার আগে এই লিংকটি যাচাই করুন</string>
 	<string name="url_warning_international_domain">ডোমেইনে আন্তর্জাতিক অক্ষর আছে যা অন্য ডোমেইনের অনুকরণ করতে পারে: %1$s</string>
 	<string name="url_warning_user_info">@ এর আগের অংশটি ডোমেইন নয়। আসল ডোমেইন হলো: %1$s</string>
+	<string name="url_warning_backslash">একটি ব্যাকস্ল্যাশ ডোমেইনটিকে আগেই শেষ করে দেয়। আসল ডোমেইন হলো: %1$s</string>
 	<string name="url_warning_ip_address">লিংকটি ডোমেইনের বদলে একটি আইপি ঠিকানার দিকে নির্দেশ করে: %1$s</string>
 	<string name="url_warning_shortener">একটি ইউআরএল শর্টনার আসল গন্তব্য লুকিয়ে রাখে</string>
 	<string name="url_warning_insecure">সংযোগটি এনক্রিপ্ট করা নয়</string>

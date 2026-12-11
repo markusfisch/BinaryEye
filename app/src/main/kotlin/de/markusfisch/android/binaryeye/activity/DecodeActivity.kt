@@ -504,6 +504,11 @@ class DecodeActivity : AbstractBaseActivity() {
 			check.host
 		)
 
+		UrlWarning.BACKSLASH -> getString(
+			R.string.url_warning_backslash,
+			check.host
+		)
+
 		UrlWarning.IP_ADDRESS -> getString(
 			R.string.url_warning_ip_address,
 			check.host

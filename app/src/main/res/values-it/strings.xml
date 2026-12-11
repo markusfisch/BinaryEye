@@ -488,6 +488,7 @@
 	<string name="url_warning_title">Prima di aprirlo controlla questo collegamento</string>
 	<string name="url_warning_international_domain">Il dominio contiene caratteri internazionali che possono imitare un altro dominio: %1$s</string>
 	<string name="url_warning_user_info">La parte prima della @ non è il dominio. Il dominio reale è: %1$s</string>
+	<string name="url_warning_backslash">Una barra rovesciata termina il dominio in anticipo. Il dominio reale è: %1$s</string>
 	<string name="url_warning_ip_address">Il collegamento punta a un indirizzo IP invece che a un dominio: %1$s</string>
 	<string name="url_warning_shortener">Un servizio di URL brevi nasconde la destinazione reale</string>
 	<string name="url_warning_insecure">La connessione non è cifrata</string>

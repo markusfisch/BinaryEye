@@ -499,6 +499,7 @@
 	<string name="url_warning_title">Sprawdź ten link przed otwarciem</string>
 	<string name="url_warning_international_domain">Domena zawiera znaki międzynarodowe, które mogą naśladować inną domenę: %1$s</string>
 	<string name="url_warning_user_info">Część przed @ nie jest domeną. Prawdziwa domena to: %1$s</string>
+	<string name="url_warning_backslash">Ukośnik wsteczny przedwcześnie kończy domenę. Prawdziwa domena to: %1$s</string>
 	<string name="url_warning_ip_address">Link wskazuje na adres IP zamiast domeny: %1$s</string>
 	<string name="url_warning_shortener">Skracacz adresów URL ukrywa prawdziwy cel</string>
 	<string name="url_warning_insecure">Połączenie nie jest szyfrowane</string>

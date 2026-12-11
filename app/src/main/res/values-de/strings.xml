@@ -490,6 +490,7 @@
 	<string name="url_warning_title">Prüfe diesen Link vor dem Öffnen</string>
 	<string name="url_warning_international_domain">Die Domain enthält internationale Zeichen, die eine andere Domain nachahmen können: %1$s</string>
 	<string name="url_warning_user_info">Der Teil vor dem @ ist nicht die Domain. Die tatsächliche Domain ist: %1$s</string>
+	<string name="url_warning_backslash">Ein Backslash beendet die Domain vorzeitig. Die tatsächliche Domain ist: %1$s</string>
 	<string name="url_warning_ip_address">Der Link verweist auf eine IP-Adresse statt auf eine Domain: %1$s</string>
 	<string name="url_warning_shortener">Ein URL-Kürzer verbirgt das tatsächliche Ziel</string>
 	<string name="url_warning_insecure">Die Verbindung ist nicht verschlüsselt</string>

@@ -494,6 +494,7 @@
 	<string name="url_warning_title">Pirms atvēršanas pārbaudiet šo saiti</string>
 	<string name="url_warning_international_domain">Domēnā ir starptautiskas rakstzīmes, kas var atdarināt citu domēnu: %1$s</string>
 	<string name="url_warning_user_info">Daļa pirms @ nav domēns. Īstais domēns ir: %1$s</string>
+	<string name="url_warning_backslash">Atpakaļvērstā slīpsvītra priekšlaicīgi beidz domēnu. Īstais domēns ir: %1$s</string>
 	<string name="url_warning_ip_address">Saite norāda uz IP adresi, nevis domēnu: %1$s</string>
 	<string name="url_warning_shortener">URL saīsinātājs slēpj īsto galamērķi</string>
 	<string name="url_warning_insecure">Savienojums nav šifrēts</string>

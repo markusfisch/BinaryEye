@@ -489,6 +489,7 @@
 	<string name="url_warning_title">Megnyitás előtt ellenőrizze ezt a hivatkozást</string>
 	<string name="url_warning_international_domain">A domain nemzetközi karaktereket tartalmaz, amelyek egy másik domaint utánozhatnak: %1$s</string>
 	<string name="url_warning_user_info">A @ előtti rész nem a domain. A valódi domain: %1$s</string>
+	<string name="url_warning_backslash">Egy fordított perjel idő előtt lezárja a domaint. A valódi domain: %1$s</string>
 	<string name="url_warning_ip_address">A hivatkozás domain helyett IP-címre mutat: %1$s</string>
 	<string name="url_warning_shortener">Egy URL-rövidítő elrejti a valódi célt</string>
 	<string name="url_warning_insecure">A kapcsolat nincs titkosítva</string>

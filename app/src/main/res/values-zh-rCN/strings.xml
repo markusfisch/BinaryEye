@@ -487,6 +487,7 @@
 	<string name="url_warning_title">打开前请检查此链接</string>
 	<string name="url_warning_international_domain">域名包含可能仿冒其他域名的国际字符：%1$s</string>
 	<string name="url_warning_user_info">@ 前面的部分不是域名。真实域名是：%1$s</string>
+	<string name="url_warning_backslash">反斜杠提前结束了域名。真实域名是：%1$s</string>
 	<string name="url_warning_ip_address">链接指向 IP 地址而不是域名：%1$s</string>
 	<string name="url_warning_shortener">短网址服务隐藏了真实目标</string>
 	<string name="url_warning_insecure">连接未加密</string>
