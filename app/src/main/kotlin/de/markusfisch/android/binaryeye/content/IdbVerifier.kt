@@ -138,7 +138,7 @@ object IdbVerifier {
 		}.getOrNull()
 	}
 
-	private fun Context.loadMasterListCertificates(): List<X509Certificate> {
+	internal fun Context.loadMasterListCertificates(): List<X509Certificate> {
 		cachedMasterListCertificates?.let {
 			return it
 		}
@@ -176,7 +176,7 @@ object IdbVerifier {
 		}.getOrNull()
 	}
 
-	private fun curveNameFrom(certificate: X509Certificate): String? {
+	internal fun curveNameFrom(certificate: X509Certificate): String? {
 		return runCatching {
 			val subjectPublicKeyInfo = SubjectPublicKeyInfo.getInstance(
 				certificate.publicKey.encoded
