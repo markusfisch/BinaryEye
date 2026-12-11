@@ -156,6 +156,11 @@ class CameraActivity : AppCompatActivity() {
 
 	@Volatile
 	private var ignoreNext: ScanContent? = null
+
+	// The last code that didn't match the search term, so its error
+	// isn't repeated for every frame. Kept apart from ignoreNext, so it
+	// can't replace the code that was just accepted.
+	private var ignoreMismatch: ScanContent? = null
 	private var requestCameraPermission = true
 	private var useLocalAverage = false
 
@@ -701,6 +706,7 @@ class CameraActivity : AppCompatActivity() {
 					searchTerm = null
 				}
 				ignoreNext = null
+				ignoreMismatch = null
 				updateHintsAndTitle()
 			}
 			.setNegativeButton(android.R.string.cancel) { _, _ ->
@@ -1084,8 +1090,8 @@ class CameraActivity : AppCompatActivity() {
 			}
 		}
 		mismatch?.let { result ->
-			if (ignoreNext?.matches(result.scanText, result.format.name, result.rawBytes) != true) {
-				ignoreNext = result.scanContent()
+			if (ignoreMismatch?.matches(result.scanText, result.format.name, result.rawBytes) != true) {
+				ignoreMismatch = result.scanContent()
 				errorFeedback()
 				toast(R.string.does_not_match_search_term)
 			}
