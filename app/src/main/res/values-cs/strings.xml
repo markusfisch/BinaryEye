@@ -533,5 +533,4 @@
 	<string name="profile_import_forward_images">S každým skenem z fotoaparátu se odešle i snímek z fotoaparátu.</string>
 	<string name="open_source_licenses">Licence open source</string>
 	<string name="open_source_licenses_summary">Knihovny použité v této aplikaci</string>
-	<string name="source_code">Zdrojový kód</string>
 </resources>

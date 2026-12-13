@@ -533,5 +533,4 @@
 	<string name="profile_import_forward_images">З кожним скануванням камерою також надсилається зображення з камери.</string>
 	<string name="open_source_licenses">Ліцензії відкритого ПЗ</string>
 	<string name="open_source_licenses_summary">Бібліотеки, використані в цьому застосунку</string>
-	<string name="source_code">Вихідний код</string>
 </resources>

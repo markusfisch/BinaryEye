@@ -522,5 +522,4 @@
 	<string name="profile_import_forward_images">Con ogni scansione della fotocamera viene inviata anche un\'immagine della fotocamera.</string>
 	<string name="open_source_licenses">Licenze open source</string>
 	<string name="open_source_licenses_summary">Librerie utilizzate in questa app</string>
-	<string name="source_code">Codice sorgente</string>
 </resources>

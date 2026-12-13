@@ -6,8 +6,6 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.TextView
-import androidx.annotation.RawRes
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.content.openUrl
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
@@ -23,23 +21,9 @@ class LicensesActivity : AbstractBaseActivity() {
 		listView.adapter = LibrariesAdapter()
 		listView.setOnScrollListener(systemBarListViewScrollListener)
 		listView.setOnItemClickListener { _, _, position, _ ->
-			showLicense(libraries[position])
+			openUrl(libraries[position].url)
 		}
 		listView.setPaddingFromWindowInsets()
-	}
-
-	private fun showLicense(library: Library) {
-		val license = resources.openRawResource(library.licenseResId)
-			.bufferedReader()
-			.use { it.readText() }
-		MaterialAlertDialogBuilder(this)
-			.setTitle(library.name)
-			.setMessage(listOfNotNull(library.notice, license).joinToString("\n\n"))
-			.setPositiveButton(android.R.string.ok) { _, _ -> }
-			.setNeutralButton(R.string.source_code) { _, _ ->
-				openUrl(library.url)
-			}
-			.show()
 	}
 
 	private inner class LibrariesAdapter : ArrayAdapter<Library>(
@@ -67,11 +51,7 @@ class LicensesActivity : AbstractBaseActivity() {
 internal data class Library(
 	val name: String,
 	val license: String,
-	val url: String,
-	@param:RawRes val licenseResId: Int,
-	// Contents of the NOTICE file, if there is one. The Apache License
-	// requires to pass it on.
-	val notice: String? = null
+	val url: String
 )
 
 // Open source libraries that are essential for what this app does. Leaves
@@ -81,56 +61,46 @@ internal val libraries = listOf(
 	Library(
 		"ZXing-C++",
 		"Apache License 2.0",
-		"https://github.com/zxing-cpp/zxing-cpp",
-		R.raw.license_apache_2_0
+		"https://github.com/zxing-cpp/zxing-cpp"
 	),
 	Library(
 		"Zint",
 		"BSD 3-Clause License",
-		"https://github.com/zint/zint",
-		R.raw.license_zint
+		"https://github.com/zint/zint"
 	),
 	Library(
 		"libzueci",
 		"BSD 3-Clause License",
-		"https://sourceforge.net/projects/libzueci/",
-		R.raw.license_libzueci
+		"https://sourceforge.net/projects/libzueci/"
 	),
 	Library(
 		"VdsTools",
 		"Apache License 2.0",
-		"https://github.com/tsenger/vdstools",
-		R.raw.license_apache_2_0,
-		notice = "VdsTools\nCopyright 2023-2026 Tobias Senger info@tsenger.de"
+		"https://github.com/tsenger/vdstools"
 	),
 	Library(
 		"Bouncy Castle",
 		"MIT License",
-		"https://github.com/bcgit/bc-java",
-		R.raw.license_bouncy_castle
+		"https://github.com/bcgit/bc-java"
 	),
 	Library(
 		"cryptography-kotlin",
 		"Apache License 2.0",
-		"https://github.com/whyoleg/cryptography-kotlin",
-		R.raw.license_apache_2_0
+		"https://github.com/whyoleg/cryptography-kotlin"
 	),
 	Library(
 		"XmlUtil",
 		"Apache License 2.0",
-		"https://github.com/pdvrieze/xmlutil",
-		R.raw.license_apache_2_0
+		"https://github.com/pdvrieze/xmlutil"
 	),
 	Library(
 		"Okio",
 		"Apache License 2.0",
-		"https://github.com/lysine-dev/okio",
-		R.raw.license_apache_2_0
+		"https://github.com/lysine-dev/okio"
 	),
 	Library(
 		"ScalingImageView",
 		"The Unlicense",
-		"https://github.com/markusfisch/ScalingImageView",
-		R.raw.license_unlicense
+		"https://github.com/markusfisch/ScalingImageView"
 	)
 )

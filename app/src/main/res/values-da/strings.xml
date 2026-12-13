@@ -523,5 +523,4 @@
 	<string name="profile_import_forward_images">Et kamerabillede sendes også med hver kamerascanning.</string>
 	<string name="open_source_licenses">Open source-licenser</string>
 	<string name="open_source_licenses_summary">Biblioteker brugt i denne app</string>
-	<string name="source_code">Kildekode</string>
 </resources>

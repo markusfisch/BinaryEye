@@ -523,5 +523,4 @@
 	<string name="profile_import_forward_images">კამერით ყოველ სკანირებასთან ერთად იგზავნება კამერის სურათიც.</string>
 	<string name="open_source_licenses">ღია კოდის ლიცენზიები</string>
 	<string name="open_source_licenses_summary">ამ აპში გამოყენებული ბიბლიოთეკები</string>
-	<string name="source_code">საწყისი კოდი</string>
 </resources>

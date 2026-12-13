@@ -523,5 +523,4 @@
 	<string name="profile_import_forward_images">Minden kamerás beolvasással egy kamerakép is elküldésre kerül.</string>
 	<string name="open_source_licenses">Nyílt forráskódú licencek</string>
 	<string name="open_source_licenses_summary">Az alkalmazásban használt könyvtárak</string>
-	<string name="source_code">Forráskód</string>
 </resources>

@@ -521,5 +521,4 @@
 	<string name="profile_import_forward_images">每次相機掃描時也會傳送一張相機影像。</string>
 	<string name="open_source_licenses">開放原始碼授權</string>
 	<string name="open_source_licenses_summary">此應用程式使用的程式庫</string>
-	<string name="source_code">原始碼</string>
 </resources>

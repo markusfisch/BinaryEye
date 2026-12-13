@@ -521,5 +521,4 @@
 	<string name="profile_import_forward_images">Gambar kamera juga dikirim bersama setiap pemindaian kamera.</string>
 	<string name="open_source_licenses">Lisensi sumber terbuka</string>
 	<string name="open_source_licenses_summary">Pustaka yang digunakan dalam aplikasi ini</string>
-	<string name="source_code">Kode sumber</string>
 </resources>

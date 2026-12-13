@@ -523,5 +523,4 @@
 	<string name="profile_import_forward_images">Bij elke camerascan wordt ook een camerabeeld verzonden.</string>
 	<string name="open_source_licenses">Opensourcelicenties</string>
 	<string name="open_source_licenses_summary">Bibliotheken die in deze app worden gebruikt</string>
-	<string name="source_code">Broncode</string>
 </resources>

@@ -521,5 +521,4 @@
 	<string name="profile_import_forward_images">Mỗi lần quét bằng máy ảnh cũng gửi kèm một ảnh từ máy ảnh.</string>
 	<string name="open_source_licenses">Giấy phép nguồn mở</string>
 	<string name="open_source_licenses_summary">Các thư viện được dùng trong ứng dụng này</string>
-	<string name="source_code">Mã nguồn</string>
 </resources>

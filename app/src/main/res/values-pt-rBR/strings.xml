@@ -523,5 +523,4 @@
 	<string name="profile_import_forward_images">Com cada leitura da câmera também é enviada uma imagem da câmera.</string>
 	<string name="open_source_licenses">Licenças de código aberto</string>
 	<string name="open_source_licenses_summary">Bibliotecas usadas neste aplicativo</string>
-	<string name="source_code">Código-fonte</string>
 </resources>

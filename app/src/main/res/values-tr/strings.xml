@@ -523,5 +523,4 @@
 	<string name="profile_import_forward_images">Her kamera taramasıyla birlikte bir kamera görüntüsü de gönderilir.</string>
 	<string name="open_source_licenses">Açık kaynak lisansları</string>
 	<string name="open_source_licenses_summary">Bu uygulamada kullanılan kütüphaneler</string>
-	<string name="source_code">Kaynak kodu</string>
 </resources>

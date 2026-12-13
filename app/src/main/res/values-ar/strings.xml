@@ -543,5 +543,4 @@
 	<string name="profile_import_forward_images">تُرسل أيضًا صورة من الكاميرا مع كل عملية مسح بالكاميرا.</string>
 	<string name="open_source_licenses">تراخيص المصادر المفتوحة</string>
 	<string name="open_source_licenses_summary">المكتبات المستخدمة في هذا التطبيق</string>
-	<string name="source_code">الشفرة المصدرية</string>
 </resources>

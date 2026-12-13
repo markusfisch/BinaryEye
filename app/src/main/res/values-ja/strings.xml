@@ -521,5 +521,4 @@
 	<string name="profile_import_forward_images">カメラでスキャンするたびに、カメラ画像も送信されます。</string>
 	<string name="open_source_licenses">オープンソースライセンス</string>
 	<string name="open_source_licenses_summary">このアプリで使用しているライブラリ</string>
-	<string name="source_code">ソースコード</string>
 </resources>
