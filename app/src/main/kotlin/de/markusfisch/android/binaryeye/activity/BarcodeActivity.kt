@@ -38,6 +38,7 @@ import de.markusfisch.android.binaryeye.view.doOnApplyWindowInsets
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.ConfinedScalingImageView
 import de.markusfisch.android.binaryeye.widget.toast
+import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import kotlinx.coroutines.CoroutineScope
@@ -571,20 +572,22 @@ private fun readAndAddToHistory(
 	bitmap: Bitmap,
 	format: BarcodeFormat
 ) {
-	ZxingCpp.readBitmap(
-		bitmap,
-		0, 0,
-		bitmap.width, bitmap.height,
-		0,
-		ZxingCpp.ReaderOptions(
-			tryHarder = true,
-			tryRotate = true,
-			tryInvert = true,
-			tryDownscale = true,
-			maxNumberOfSymbols = 1,
-			formats = setOf(format)
+	readOrNull {
+		ZxingCpp.readBitmap(
+			bitmap,
+			0, 0,
+			bitmap.width, bitmap.height,
+			0,
+			ZxingCpp.ReaderOptions(
+				tryHarder = true,
+				tryRotate = true,
+				tryInvert = true,
+				tryDownscale = true,
+				maxNumberOfSymbols = 1,
+				formats = setOf(format)
+			)
 		)
-	)?.first {
+	}?.first {
 		val scan = it.toScan()
 		if (!prefs.shouldIgnoreHistoryContent(scan.text, scan.format.name)) {
 			db.insertScan(scan)

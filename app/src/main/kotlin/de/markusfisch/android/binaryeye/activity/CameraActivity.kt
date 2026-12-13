@@ -93,6 +93,7 @@ import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.DetectorView
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
+import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import de.markusfisch.android.zxingcpp.ZxingCpp.Binarizer
@@ -1056,29 +1057,32 @@ class CameraActivity : AppCompatActivity() {
 			val frameMapping = getFrameMapping(frameMetrics) ?: return
 			useLocalAverage = useLocalAverage xor true
 			val yPlane = image.planes[0]
-			val results = ZxingCpp.readYBuffer(
-				yPlane.buffer,
-				yPlane.rowStride,
-				frameMapping.frameRoi,
-				frameMetrics.orientation,
-				readerOptions.apply {
-					binarizer = if (useLocalAverage) {
-						Binarizer.LOCAL_AVERAGE
-					} else {
-						Binarizer.GLOBAL_HISTOGRAM
-					}
-					formats = formatsToRead
-					tryHarder = prefs.tryHarder
-					tryRotate = prefs.autoRotate
-					// Stopping at the first code is faster, so only ask
-					// for more if the first one may be rejected.
-					maxNumberOfSymbols = if (mayRejectResults()) {
-						MAX_SYMBOLS_PER_FRAME
-					} else {
-						1
-					}
+			val options = readerOptions.apply {
+				binarizer = if (useLocalAverage) {
+					Binarizer.LOCAL_AVERAGE
+				} else {
+					Binarizer.GLOBAL_HISTOGRAM
 				}
-			).orEmpty()
+				formats = formatsToRead
+				tryHarder = prefs.tryHarder
+				tryRotate = prefs.autoRotate
+				// Stopping at the first code is faster, so only ask
+				// for more if the first one may be rejected.
+				maxNumberOfSymbols = if (mayRejectResults()) {
+					MAX_SYMBOLS_PER_FRAME
+				} else {
+					1
+				}
+			}
+			val results = readOrNull {
+				ZxingCpp.readYBuffer(
+					yPlane.buffer,
+					yPlane.rowStride,
+					frameMapping.frameRoi,
+					frameMetrics.orientation,
+					options
+				)
+			}.orEmpty()
 			if (results.isNotEmpty()) {
 				val term = searchTerm
 				val scanImage = if (shouldSendScanImage() && activeSequence == null &&

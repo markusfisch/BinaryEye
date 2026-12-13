@@ -43,6 +43,7 @@ import de.markusfisch.android.binaryeye.widget.CropImageView
 import de.markusfisch.android.binaryeye.widget.DetectorView
 import de.markusfisch.android.binaryeye.widget.ResultMarkersView
 import de.markusfisch.android.binaryeye.widget.toast
+import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
 import de.markusfisch.android.zxingcpp.ZxingCpp.Binarizer
 import de.markusfisch.android.zxingcpp.ZxingCpp.ReaderOptions
@@ -402,15 +403,19 @@ class PickActivity : AppCompatActivity() {
 			maxNumberOfSymbols = MAX_SYMBOLS,
 			formats = formats
 		)
-		ZxingCpp.readBitmap(
-			this, 0, 0, width, height, 0,
-			options.apply { binarizer = Binarizer.LOCAL_AVERAGE }
-		)?.takeIf { it.isNotEmpty() } ?: run {
-			checkCancelled()
+		readOrNull {
 			ZxingCpp.readBitmap(
 				this, 0, 0, width, height, 0,
-				options.apply { binarizer = Binarizer.GLOBAL_HISTOGRAM }
+				options.apply { binarizer = Binarizer.LOCAL_AVERAGE }
 			)
+		}?.takeIf { it.isNotEmpty() } ?: run {
+			checkCancelled()
+			readOrNull {
+				ZxingCpp.readBitmap(
+					this, 0, 0, width, height, 0,
+					options.apply { binarizer = Binarizer.GLOBAL_HISTOGRAM }
+				)
+			}
 		}
 	}
 
