@@ -8,6 +8,7 @@ import android.graphics.Matrix
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
+import android.text.TextUtils
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
@@ -16,9 +17,11 @@ import android.view.ViewConfiguration
 import android.widget.EditText
 import android.widget.SeekBar
 import android.widget.Spinner
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.camera.core.Camera
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
@@ -34,6 +37,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import androidx.core.view.children
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -75,6 +79,7 @@ import de.markusfisch.android.binaryeye.net.ContinuousScanSession
 import de.markusfisch.android.binaryeye.net.isContinuousScanDeeplink
 import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.net.isScanDeeplink
+import de.markusfisch.android.binaryeye.net.returnTargetLabel
 import de.markusfisch.android.binaryeye.net.scanImageMaxSize
 import de.markusfisch.android.binaryeye.net.sendAsync
 import de.markusfisch.android.binaryeye.net.shouldSendScanImage
@@ -432,6 +437,29 @@ class CameraActivity : AppCompatActivity() {
 		if (wasContinuous && !continuousScan) {
 			bulkMode = prefs.bulkMode
 		}
+		// In continuous mode, scans aren't sent to the return URL.
+		showReturnTarget(
+			returnUrlTemplate?.takeUnless { continuousScan }
+				?.let(::returnTargetLabel)
+		)
+	}
+
+	private fun showReturnTarget(label: String?) {
+		supportActionBar?.subtitle = label
+		if (label == null) {
+			return
+		}
+		// Toolbar doesn't give access to its subtitle view.
+		val view = findViewById<Toolbar>(R.id.toolbar).children
+			.filterIsInstance<TextView>()
+			.lastOrNull { it.text.toString() == label } ?: return
+		// The end of a host name tells who owns it.
+		view.ellipsize = TextUtils.TruncateAt.START
+		val size = view.textSize.toInt()
+		val icon = ContextCompat.getDrawable(this, R.drawable.ic_action_forward)
+		icon?.setBounds(0, 0, size, size)
+		view.compoundDrawablePadding = size / 4
+		view.setCompoundDrawablesRelative(icon, null, null, null)
 	}
 
 	private fun finishContinuousScan() {

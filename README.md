@@ -99,6 +99,8 @@ argument with a (URL encoded) URI template. For example:
 
 [http://markusfisch.de/BinaryEye?ret=http%3A%2F%2Fexample.com%2F%3Fresult%3D{RESULT}](http://markusfisch.de/BinaryEye?ret=http%3A%2F%2Fexample.com%2F%3Fresult%3D{RESULT})
 
+The scanner shows the host of this URI in the toolbar.
+
 Supported symbols are:
 
 * `RESULT` - scanned content

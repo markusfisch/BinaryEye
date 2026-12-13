@@ -17,6 +17,11 @@ fun isContinuousScanDeeplink(text: String) =
 	isScanDeeplink(text) &&
 			text.toUri().getQueryParameter("continuous") == "true"
 
+// Custom schemes don't need to have a host.
+fun returnTargetLabel(template: String): String? = template.toUri().run {
+	host?.ifEmpty { null } ?: scheme
+}
+
 fun isHttpCallback(url: String): Boolean = try {
 	val uri = java.net.URI(url)
 	(uri.scheme == "https" || uri.scheme == "http") &&

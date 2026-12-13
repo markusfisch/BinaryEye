@@ -54,6 +54,19 @@ class BinaryEyeDeeplinkTest {
     }
 
     @Test
+    fun returnTargetLabelTests() {
+        assertEquals("example.com", returnTargetLabel("https://example.com:8443/?q={RESULT}"))
+        assertEquals("example.com", returnTargetLabel("https://example.com/?t=a b|c&q={RESULT}"))
+        assertEquals("evil.com", returnTargetLabel("https://good.com@evil.com/{RESULT}"))
+        assertEquals("{CODE}.example.com", returnTargetLabel("https://{CODE}.example.com/"))
+        assertEquals("münchen.de", returnTargetLabel("https://münchen.de/{RESULT}"))
+        assertEquals("scan_result", returnTargetLabel("myapp://scan_result?c={CODE}"))
+        assertEquals("myapp", returnTargetLabel("myapp:scan?c={CODE}"))
+        assertEquals("myapp", returnTargetLabel("myapp:///scan?c={CODE}"))
+        assertEquals(null, returnTargetLabel(""))
+    }
+
+    @Test
     fun isEncodeDeeplinkTests() {
         // Test for binaryeye://encode
         assertEquals(true, isEncodeDeeplink("binaryeye://encode"))
