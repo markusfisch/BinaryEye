@@ -55,7 +55,8 @@ internal data class Library(
 )
 
 // Open source libraries that are essential for what this app does. Leaves
-// out the Android and Kotlin standard libraries and their dependencies.
+// out the Android and Kotlin standard libraries and dependencies of other
+// libraries.
 // Zint and libzueci are part of the native code in ZXing-C++.
 internal val libraries = listOf(
 	Library(
@@ -82,21 +83,6 @@ internal val libraries = listOf(
 		"Bouncy Castle",
 		"MIT License",
 		"https://github.com/bcgit/bc-java"
-	),
-	Library(
-		"cryptography-kotlin",
-		"Apache License 2.0",
-		"https://github.com/whyoleg/cryptography-kotlin"
-	),
-	Library(
-		"XmlUtil",
-		"Apache License 2.0",
-		"https://github.com/pdvrieze/xmlutil"
-	),
-	Library(
-		"Okio",
-		"Apache License 2.0",
-		"https://github.com/lysine-dev/okio"
 	),
 	Library(
 		"ScalingImageView",
