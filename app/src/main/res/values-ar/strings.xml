@@ -541,4 +541,7 @@
 	<string name="section_hex_dump_editable">التفريغ الست عشري (قابل للتحرير)</string>
 	<string name="send_scan_image_failed">تعذر ترميز صورة الكاميرا. لم تتم إعادة توجيه المسح.</string>
 	<string name="profile_import_forward_images">تُرسل أيضًا صورة من الكاميرا مع كل عملية مسح بالكاميرا.</string>
+	<string name="open_source_licenses">تراخيص المصادر المفتوحة</string>
+	<string name="open_source_licenses_summary">المكتبات المستخدمة في هذا التطبيق</string>
+	<string name="source_code">الشفرة المصدرية</string>
 </resources>

@@ -531,4 +531,7 @@
 	<string name="section_hex_dump_editable">Zrzut szesnastkowy (edytowalny)</string>
 	<string name="send_scan_image_failed">Nie można zakodować obrazu z aparatu. Skan nie został przekazany.</string>
 	<string name="profile_import_forward_images">Z każdym skanem z aparatu wysyłany jest też obraz z aparatu.</string>
+	<string name="open_source_licenses">Licencje open source</string>
+	<string name="open_source_licenses_summary">Biblioteki użyte w tej aplikacji</string>
+	<string name="source_code">Kod źródłowy</string>
 </resources>

@@ -531,4 +531,7 @@
 	<string name="section_hex_dump_editable">Hex výpis (upravitelný)</string>
 	<string name="send_scan_image_failed">Snímek z fotoaparátu nelze zakódovat. Sken nebyl přeposlán.</string>
 	<string name="profile_import_forward_images">S každým skenem z fotoaparátu se odešle i snímek z fotoaparátu.</string>
+	<string name="open_source_licenses">Licence open source</string>
+	<string name="open_source_licenses_summary">Knihovny použité v této aplikaci</string>
+	<string name="source_code">Zdrojový kód</string>
 </resources>

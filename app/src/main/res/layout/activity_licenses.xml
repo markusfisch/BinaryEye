@@ -1,0 +1,17 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+	<ListView
+		android:id="@+id/libraries"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:divider="?attr/colorOutlineVariant"
+		android:dividerHeight="1px"/>
+	<FrameLayout
+		android:id="@+id/main"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fitsSystemWindows="@bool/fitsSystemWindows">
+		<include layout="@layout/toolbar"/>
+	</FrameLayout>
+	<include layout="@layout/navbar"/>
+</merge>

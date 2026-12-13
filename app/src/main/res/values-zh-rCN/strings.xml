@@ -519,4 +519,7 @@
 	<string name="section_hex_dump_editable">十六进制转储（可编辑）</string>
 	<string name="send_scan_image_failed">无法编码相机图像。扫描结果未被转发。</string>
 	<string name="profile_import_forward_images">每次相机扫描时也会发送一张相机图像。</string>
+	<string name="open_source_licenses">开源许可</string>
+	<string name="open_source_licenses_summary">此应用使用的库</string>
+	<string name="source_code">源代码</string>
 </resources>

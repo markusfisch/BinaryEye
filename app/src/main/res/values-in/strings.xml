@@ -519,4 +519,7 @@
 	<string name="section_hex_dump_editable">Dump hex (dapat diedit)</string>
 	<string name="send_scan_image_failed">Tidak dapat mengodekan gambar kamera. Pemindaian tidak diteruskan.</string>
 	<string name="profile_import_forward_images">Gambar kamera juga dikirim bersama setiap pemindaian kamera.</string>
+	<string name="open_source_licenses">Lisensi sumber terbuka</string>
+	<string name="open_source_licenses_summary">Pustaka yang digunakan dalam aplikasi ini</string>
+	<string name="source_code">Kode sumber</string>
 </resources>

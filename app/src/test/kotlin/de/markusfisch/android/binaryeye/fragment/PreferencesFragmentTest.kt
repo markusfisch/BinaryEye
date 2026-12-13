@@ -59,7 +59,8 @@ class PreferencesFragmentTest {
 					"show_checksum", "show_recreation", "close_automatically",
 					"default_search_url", "product_lookup_url", "open_with_url",
 					"automated_actions", "clear_network_suggestions",
-					"brighten_screen", "custom_locale", "dynamic_colors"
+					"brighten_screen", "custom_locale", "dynamic_colors",
+					"open_source_licenses"
 				),
 				keys.toSet()
 			)
@@ -67,11 +68,13 @@ class PreferencesFragmentTest {
 	}
 
 	@Test
-	fun listsProfileAndTopicsOnMainScreen() {
+	fun listsProfileTopicsAndLicensesOnMainScreen() {
 		launch { activity ->
 			val screen = activity.fragment().preferenceScreen
 			assertEquals("profile", screen.getPreference(0).key)
-			val topics = (1 until screen.preferenceCount).map { screen.getPreference(it) }
+			val last = screen.preferenceCount - 1
+			assertEquals("open_source_licenses", screen.getPreference(last).key)
+			val topics = (1 until last).map { screen.getPreference(it) }
 			assertEquals(8, topics.size)
 			assertTrue(topics.all { it is PreferenceScreen && !it.summary.isNullOrEmpty() })
 		}

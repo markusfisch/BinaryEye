@@ -521,4 +521,7 @@
 	<string name="error_incomplete_byte">Unvollständiges Byte</string>
 	<string name="section_hex_dump_editable">Hexdump (bearbeitbar)</string>
 	<string name="profile_import_forward_images">Mit jedem Kamerascan wird auch ein Kamerabild gesendet.</string>
+	<string name="open_source_licenses">Open-Source-Lizenzen</string>
+	<string name="open_source_licenses_summary">In dieser App verwendete Bibliotheken</string>
+	<string name="source_code">Quellcode</string>
 </resources>

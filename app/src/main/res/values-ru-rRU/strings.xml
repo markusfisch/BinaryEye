@@ -531,4 +531,7 @@
 	<string name="section_hex_dump_editable">Шестнадцатеричный дамп (редактируемый)</string>
 	<string name="send_scan_image_failed">Не удалось закодировать изображение с камеры. Скан не был переслан.</string>
 	<string name="profile_import_forward_images">С каждым сканом камерой также отправляется изображение с камеры.</string>
+	<string name="open_source_licenses">Лицензии открытого ПО</string>
+	<string name="open_source_licenses_summary">Библиотеки, используемые в этом приложении</string>
+	<string name="source_code">Исходный код</string>
 </resources>

@@ -29,6 +29,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.activity.AutomatedActionsActivity
 import de.markusfisch.android.binaryeye.activity.IgnoreCodesActivity
+import de.markusfisch.android.binaryeye.activity.LicensesActivity
 import de.markusfisch.android.binaryeye.activity.NetworkSuggestionsActivity
 import de.markusfisch.android.binaryeye.activity.ProfilesActivity
 import de.markusfisch.android.binaryeye.activity.SplashActivity
@@ -117,6 +118,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		wireIgnoreCodes()
 		setBluetoothResources()
 		wireClearNetworkPreferences()
+		wireLicenses()
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
 			findPreference<Preference>(DYNAMIC_COLORS)?.isVisible = false
 		}
@@ -254,6 +256,15 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 			} else {
 				// There are no network suggestions below Q.
 				isVisible = false
+			}
+		}
+	}
+
+	private fun wireLicenses() {
+		findPreference<Preference>(OPEN_SOURCE_LICENSES)?.apply {
+			onPreferenceClickListener = Preference.OnPreferenceClickListener {
+				startActivity(Intent(activity, LicensesActivity::class.java))
+				true
 			}
 		}
 	}
@@ -438,6 +449,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setIcon(SCREEN_OPEN, R.drawable.ic_action_open)
 		setIcon(SCREEN_FORWARDING, R.drawable.ic_action_forward)
 		setIcon(SCREEN_GENERAL, R.drawable.ic_action_preferences)
+		setIcon(OPEN_SOURCE_LICENSES, R.drawable.ic_action_link)
 		setIcon("formats", R.drawable.ic_action_scan)
 		setIcon("show_crop_handle", R.drawable.ic_action_crop)
 		setIcon("show_crosshairs", R.drawable.ic_action_search)
@@ -603,6 +615,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		private const val DYNAMIC_COLORS = "dynamic_colors"
 		private const val DEFAULT_CAMERA = "default_camera"
 		private const val CAMERA_INTENT = "camera_intent"
+		private const val OPEN_SOURCE_LICENSES = "open_source_licenses"
 		private const val IGNORE_CODES = "ignore_codes"
 		private const val SEND_SCAN_BLUETOOTH = "send_scan_bluetooth"
 		private const val SEND_SCAN_BLUETOOTH_HOST = "send_scan_bluetooth_host"

@@ -521,4 +521,7 @@
 	<string name="section_hex_dump_editable">হেক্স ডাম্প (সম্পাদনাযোগ্য)</string>
 	<string name="send_scan_image_failed">ক্যামেরার ছবি এনকোড করা যায়নি। স্ক্যানটি ফরোয়ার্ড করা হয়নি।</string>
 	<string name="profile_import_forward_images">প্রতিটি ক্যামেরা স্ক্যানের সাথে একটি ক্যামেরার ছবিও পাঠানো হয়।</string>
+	<string name="open_source_licenses">ওপেন সোর্স লাইসেন্স</string>
+	<string name="open_source_licenses_summary">এই অ্যাপে ব্যবহৃত লাইব্রেরি</string>
+	<string name="source_code">সোর্স কোড</string>
 </resources>
