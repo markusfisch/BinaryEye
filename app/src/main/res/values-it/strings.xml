@@ -231,8 +231,8 @@
 	<string name="send_type_post_form">POST application/x-www-form-urlencoded</string>
 	<string name="send_type_post_json">POST application/json</string>
 	<string name="send_type_external_browser">Apri nel browser esterno</string>
-	<string name="send_type_post_multipart_image">POST multipart/form-data con immagine della fotocamera</string>
-	<string name="send_type_post_multipart_small_image">POST multipart/form-data con immagine ridotta della fotocamera</string>
+	<string name="send_type_post_multipart_image">POST multipart/form-data con immagine fotocamera</string>
+	<string name="send_type_post_multipart_small_image">POST multipart/form-data con immagine fotocamera ridotta</string>
 	<string name="test_url">Prova URL</string>
 	<string name="send_scan_bluetooth">Inoltra scansioni con Bluetooth</string>
 	<string name="send_scan_bluetooth_summary">Abilita per inoltrare le scansioni ad un determinato host Bluetooth.</string>
@@ -488,7 +488,7 @@
 	<string name="url_warning_title">Prima di aprirlo controlla questo collegamento</string>
 	<string name="url_warning_international_domain">Il dominio contiene caratteri internazionali che possono imitare un altro dominio: %1$s</string>
 	<string name="url_warning_user_info">La parte prima della @ non è il dominio. Il dominio reale è: %1$s</string>
-	<string name="url_warning_backslash">Una barra rovesciata termina il dominio in anticipo. Il dominio reale è: %1$s</string>
+	<string name="url_warning_backslash">Il dominio termina in anticipo con Una barra rovesciata. Il dominio reale è: %1$s</string>
 	<string name="url_warning_ip_address">Il collegamento punta a un indirizzo IP invece che a un dominio: %1$s</string>
 	<string name="url_warning_shortener">Un servizio di URL brevi nasconde la destinazione reale</string>
 	<string name="url_warning_insecure">La connessione non è cifrata</string>
