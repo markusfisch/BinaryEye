@@ -520,4 +520,6 @@
 	<string name="section_hex_dump_editable">Dump esadecimale (modificabile)</string>
 	<string name="send_scan_image_failed">Impossibile codificare l\'immagine della fotocamera. La scansione non è stata inoltrata.</string>
 	<string name="profile_import_forward_images">Con ogni scansione della fotocamera viene inviata anche un\'immagine della fotocamera.</string>
+	<string name="open_source_licenses">Licenze open source</string>
+	<string name="open_source_licenses_summary">Librerie utilizzate in questa app</string>
 </resources>

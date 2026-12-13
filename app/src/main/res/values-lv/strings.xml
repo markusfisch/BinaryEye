@@ -526,4 +526,6 @@
 	<string name="section_hex_dump_editable">Hex izdruka (rediģējama)</string>
 	<string name="send_scan_image_failed">Neizdevās kodēt kameras attēlu. Skenējums netika pārsūtīts.</string>
 	<string name="profile_import_forward_images">Ar katru kameras skenējumu tiek nosūtīts arī kameras attēls.</string>
+	<string name="open_source_licenses">Atvērtā pirmkoda licences</string>
+	<string name="open_source_licenses_summary">Šajā lietotnē izmantotās bibliotēkas</string>
 </resources>

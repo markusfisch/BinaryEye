@@ -522,4 +522,6 @@
 	<string name="section_hex_dump_editable">Volcado hexadecimal (editable)</string>
 	<string name="send_scan_image_failed">No se pudo codificar la imagen de la cámara. El escaneo no se reenvió.</string>
 	<string name="profile_import_forward_images">Con cada escaneo de la cámara también se envía una imagen de la cámara.</string>
+	<string name="open_source_licenses">Licencias de código abierto</string>
+	<string name="open_source_licenses_summary">Bibliotecas usadas en esta aplicación</string>
 </resources>

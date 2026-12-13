@@ -521,4 +521,6 @@
 	<string name="section_hex_dump_editable">نمایش هگز (قابل ویرایش)</string>
 	<string name="send_scan_image_failed">تصویر دوربین کدگذاری نشد. اسکن ارسال نشد.</string>
 	<string name="profile_import_forward_images">با هر اسکن دوربین، یک تصویر دوربین نیز ارسال می‌شود.</string>
+	<string name="open_source_licenses">مجوزهای متن‌باز</string>
+	<string name="open_source_licenses_summary">کتابخانه‌های استفاده‌شده در این برنامه</string>
 </resources>

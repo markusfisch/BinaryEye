@@ -521,4 +521,6 @@
 	<string name="section_hex_dump_editable">Hexdump (kan redigeres)</string>
 	<string name="send_scan_image_failed">Kamerabilledet kunne ikke kodes. Scanningen blev ikke videresendt.</string>
 	<string name="profile_import_forward_images">Et kamerabillede sendes også med hver kamerascanning.</string>
+	<string name="open_source_licenses">Open source-licenser</string>
+	<string name="open_source_licenses_summary">Biblioteker brugt i denne app</string>
 </resources>

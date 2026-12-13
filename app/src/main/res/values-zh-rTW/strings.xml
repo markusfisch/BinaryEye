@@ -519,4 +519,6 @@
 	<string name="section_hex_dump_editable">十六進位傾印（可編輯）</string>
 	<string name="send_scan_image_failed">無法編碼相機影像。掃描結果未被轉送。</string>
 	<string name="profile_import_forward_images">每次相機掃描時也會傳送一張相機影像。</string>
+	<string name="open_source_licenses">開放原始碼授權</string>
+	<string name="open_source_licenses_summary">此應用程式使用的程式庫</string>
 </resources>

@@ -521,4 +521,6 @@
 	<string name="section_hex_dump_editable">Шестнадесетичен изглед (редактируем)</string>
 	<string name="send_scan_image_failed">Изображението от камерата не може да бъде кодирано. Сканирането не беше препратено.</string>
 	<string name="profile_import_forward_images">С всяко сканиране с камерата се изпраща и изображение от камерата.</string>
+	<string name="open_source_licenses">Лицензи за отворен код</string>
+	<string name="open_source_licenses_summary">Библиотеки, използвани в това приложение</string>
 </resources>

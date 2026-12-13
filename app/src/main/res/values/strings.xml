@@ -520,4 +520,6 @@
 	<string name="error_incomplete_byte">Incomplete byte</string>
 	<string name="section_hex_dump_editable">Hex dump (editable)</string>
 	<string name="profile_import_forward_images">A camera image is also sent with every camera scan.</string>
+	<string name="open_source_licenses">Open source licenses</string>
+	<string name="open_source_licenses_summary">Libraries used in this app</string>
 </resources>

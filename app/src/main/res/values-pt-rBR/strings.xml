@@ -521,4 +521,6 @@
 	<string name="section_hex_dump_editable">Despejo hexadecimal (editável)</string>
 	<string name="send_scan_image_failed">Não foi possível codificar a imagem da câmera. A leitura não foi encaminhada.</string>
 	<string name="profile_import_forward_images">Com cada leitura da câmera também é enviada uma imagem da câmera.</string>
+	<string name="open_source_licenses">Licenças de código aberto</string>
+	<string name="open_source_licenses_summary">Bibliotecas usadas neste aplicativo</string>
 </resources>

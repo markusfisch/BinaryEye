@@ -521,4 +521,6 @@
 	<string name="section_hex_dump_editable">Hexa nézet (szerkeszthető)</string>
 	<string name="send_scan_image_failed">A kamerakép nem kódolható. A beolvasás nem lett továbbítva.</string>
 	<string name="profile_import_forward_images">Minden kamerás beolvasással egy kamerakép is elküldésre kerül.</string>
+	<string name="open_source_licenses">Nyílt forráskódú licencek</string>
+	<string name="open_source_licenses_summary">Az alkalmazásban használt könyvtárak</string>
 </resources>

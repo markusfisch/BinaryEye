@@ -173,6 +173,9 @@
 		<activity
 			android:name=".activity.NetworkSuggestionsActivity"
 			android:exported="false"/>
+		<activity
+			android:name=".activity.LicensesActivity"
+			android:exported="false"/>
 		<service
 			android:name=".service.ScanTileService"
 			android:icon="@drawable/ic_action_scan"

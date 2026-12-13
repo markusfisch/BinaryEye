@@ -243,4 +243,8 @@
 			android:title="@string/brighten_screen"
 			android:summary="@string/brighten_screen_summary"/>
 	</PreferenceScreen>
+	<Preference
+		android:key="open_source_licenses"
+		android:title="@string/open_source_licenses"
+		android:summary="@string/open_source_licenses_summary"/>
 </PreferenceScreen>
