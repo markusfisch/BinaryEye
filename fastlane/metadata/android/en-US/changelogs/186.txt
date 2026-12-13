@@ -1,0 +1,6 @@
+* Fix forwarding into external browser to open immediately again
+* Fix crash when a pattern is mistaken for a barcode
+* Show in the toolbar where a scan is returned to
+* Add a page with open source licenses
+* Update ZXingCpp and Italian translation
+
