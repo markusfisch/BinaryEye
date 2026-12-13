@@ -57,22 +57,11 @@ internal data class Library(
 // Open source libraries that are essential for what this app does. Leaves
 // out the Android and Kotlin standard libraries and dependencies of other
 // libraries.
-// Zint and libzueci are part of the native code in ZXing-C++.
 internal val libraries = listOf(
 	Library(
 		"ZXing-C++",
 		"Apache License 2.0",
 		"https://github.com/zxing-cpp/zxing-cpp"
-	),
-	Library(
-		"Zint",
-		"BSD 3-Clause License",
-		"https://github.com/zint/zint"
-	),
-	Library(
-		"libzueci",
-		"BSD 3-Clause License",
-		"https://sourceforge.net/projects/libzueci/"
 	),
 	Library(
 		"VdsTools",
