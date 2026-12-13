@@ -1141,7 +1141,12 @@ class CameraActivity : AppCompatActivity() {
 			}
 		}
 		mismatch?.let { result ->
-			if (ignoreMismatch?.matches(result.scanText, result.format.name, result.rawBytes) != true) {
+			if (ignoreMismatch?.matches(
+					result.scanText,
+					result.format.name,
+					result.rawBytes
+				) != true
+			) {
 				ignoreMismatch = result.scanContent()
 				errorFeedback()
 				toast(R.string.does_not_match_search_term)
