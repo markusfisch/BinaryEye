@@ -45,6 +45,10 @@ internal fun isImageSendType(type: String) =
 	type == SEND_TYPE_POST_MULTIPART_IMAGE ||
 			type == SEND_TYPE_POST_MULTIPART_SMALL_IMAGE
 
+/** Test the URL of an external browser in the background, too. */
+internal fun testSendType(type: String) =
+	if (type == SEND_TYPE_EXTERNAL_BROWSER) SEND_TYPE_GET_ADD_CONTENT else type
+
 internal fun shouldSendScanImage() = prefs.sendScanActive &&
 		prefs.sendScanUrl.isNotEmpty() && isImageSendType(prefs.sendScanType)
 

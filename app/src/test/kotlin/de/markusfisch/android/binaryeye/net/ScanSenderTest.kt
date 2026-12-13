@@ -52,6 +52,14 @@ class ScanSenderTest {
 	}
 
 	@Test
+	fun testsBrowserUrlInTheBackground() {
+		assertEquals("0", testSendType("4"))
+		for (type in listOf("0", "1", "2", "3", "5", "6")) {
+			assertEquals(type, testSendType(type))
+		}
+	}
+
+	@Test
 	fun addsOnlyTheEncodedContent() {
 		assertEquals(
 			"https://example.org/Book/CreateBook?query=9783753800080",
