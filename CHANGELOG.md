@@ -1,5 +1,9 @@
 # Change Log
 
+## 1.77.1
+* Fix forwarding into external browser to open immediately again
+* Append only the content when forwarding into external browser
+
 ## 1.77.0
 * Add forms to create Wi-Fi, contact, event, payment and other barcodes
 * Warn about deceptive links

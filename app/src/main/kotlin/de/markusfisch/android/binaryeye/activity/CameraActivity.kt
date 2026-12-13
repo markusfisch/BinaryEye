@@ -1550,12 +1550,16 @@ internal fun FragmentActivity.showResult(
 	) {
 		scan.id = db.insertScan(scan)
 	}
+	var openedInBrowser = false
 	val image = scanImage.takeIf { shouldSendScanImage() }
 	if (image?.isFailure == true) {
 		errorFeedback()
 		toast(R.string.send_scan_image_failed)
 	} else if (prefs.sendScanActive && prefs.sendScanUrl.isNotEmpty()) {
-		sendAsync(scan, image = image?.getOrNull()) { code, body ->
+		openedInBrowser = sendAsync(
+			scan,
+			image = image?.getOrNull()
+		) { code, body ->
 			if (code == null || code < 200 || code > 299) {
 				errorFeedback()
 			}
@@ -1596,6 +1600,10 @@ internal fun FragmentActivity.showResult(
 		!bulkMode &&
 		sendToKdeConnect(scan)
 	) {
+		return
+	}
+	// Don't cover the browser with another activity.
+	if (openedInBrowser) {
 		return
 	}
 	if (runAutomatedActions(scan)) {

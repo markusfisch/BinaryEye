@@ -72,20 +72,20 @@ internal class UploadLimit(private val max: Int) {
 	}
 }
 
+/** Returns true if the scan was opened in an external browser. */
 internal fun FragmentActivity.sendAsync(
 	scan: Scan,
 	url: String = prefs.sendScanUrl,
 	type: String = prefs.sendScanType,
 	image: ByteArray? = null,
 	callback: (Int?, String?) -> Unit
-) {
+): Boolean {
+	if (type == SEND_TYPE_EXTERNAL_BROWSER) {
+		return openUrl(addContent(url, scan.text))
+	}
 	val extras = mapOf(
 		"deviceId" to prefs.sendScanDeviceId.trim()
 	)
-	if (type == SEND_TYPE_EXTERNAL_BROWSER) {
-		openUrl(buildUrl(url, scan.asUrlArguments(extras)))
-		return
-	}
 	withLocalNetworkPermission {
 		// Public destinations remain accessible if permission is denied.
 		val limited = image != null
@@ -109,6 +109,7 @@ internal fun FragmentActivity.sendAsync(
 			}
 		}
 	}
+	return false
 }
 
 internal fun Scan.send(
@@ -118,7 +119,7 @@ internal fun Scan.send(
 	image: ByteArray?
 ): Response? = when (type) {
 	SEND_TYPE_GET_ADD_CONTENT -> request(
-		url + text.urlEncode()
+		addContent(url, text)
 	)
 
 	SEND_TYPE_GET_QUERY_STRING -> request(
@@ -165,6 +166,9 @@ internal fun Scan.send(
 
 	else -> null
 }
+
+internal fun addContent(url: String, content: String) =
+	url + content.urlEncode()
 
 internal fun buildUrl(url: String, arguments: String): String {
 	if (arguments.isEmpty()) {
