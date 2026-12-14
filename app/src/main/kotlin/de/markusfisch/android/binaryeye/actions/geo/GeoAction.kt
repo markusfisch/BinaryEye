@@ -40,7 +40,7 @@ object GeoAction : IntentAction() {
 		}
 	}
 
-	private fun parse(content: String): MatchResult? {
+	internal fun parse(content: String): MatchResult? {
 		val match = geoRegex.matchEntire(content) ?: return null
 		val latitude = match.groupValues[1].toDouble()
 		val longitude = match.groupValues[2].toDouble()

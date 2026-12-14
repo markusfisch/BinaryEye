@@ -25,6 +25,7 @@ import de.markusfisch.android.binaryeye.adapter.toFormatDescriptionResId
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.content.TemplateResult
+import de.markusfisch.android.binaryeye.content.readLocationForForm
 import de.markusfisch.android.binaryeye.content.readVCardForForm
 import de.markusfisch.android.binaryeye.net.isEncodeDeeplink
 import de.markusfisch.android.binaryeye.text.toTextOrNull
@@ -306,7 +307,10 @@ class EncodeActivity : AbstractBaseActivity() {
 			template != ContentTemplate.TEXT
 		menu.findItem(R.id.edit_as_form).isVisible =
 			template == ContentTemplate.TEXT && bytes == null &&
-					contentView.text.trimStart().startsWith("BEGIN:VCARD", true)
+					contentView.text.let {
+						it.trimStart().startsWith("BEGIN:VCARD", true) ||
+								readLocationForForm(it.toString()) != null
+					}
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -444,17 +448,23 @@ class EncodeActivity : AbstractBaseActivity() {
 		}
 	}
 
-	// Put a shared contact into the form, which drops photos and
-	// other fields that don't fit into a barcode anyway.
+	// Put a shared contact or location into the form, which drops photos
+	// and other fields that don't fit into a barcode anyway.
 	private fun editAsForm() {
-		val values = readVCardForForm(contentView.text.toString())
+		val text = contentView.text.toString()
+		val location = readLocationForForm(text)
+		val values = location ?: readVCardForForm(text)
 		if (values == null) {
 			toast(R.string.error_no_content)
 			return
 		}
 		hideSoftKeyboard(contentView)
 		setTemplate(
-			ContentTemplate.CONTACT,
+			if (location != null) {
+				ContentTemplate.LOCATION
+			} else {
+				ContentTemplate.CONTACT
+			},
 			Bundle().apply {
 				for ((key, value) in values) {
 					putString(key, value)

@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import android.os.Bundle
+import android.text.InputFilter
 import android.text.InputType
 import android.text.format.DateFormat
 import android.view.Gravity
@@ -22,6 +23,7 @@ import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.content.FieldKind
 import de.markusfisch.android.binaryeye.content.TemplateField
 import de.markusfisch.android.binaryeye.content.TemplateResult
+import de.markusfisch.android.binaryeye.content.readLocationForForm
 import java.util.Calendar
 
 class TemplateForm(
@@ -125,6 +127,9 @@ class TemplateForm(
 			inputType = field.inputType
 			isSingleLine = true
 		}
+		if (template == ContentTemplate.LOCATION) {
+			filters += createLocationFilter()
+		}
 		if (!field.required) {
 			setHint(R.string.optional_field)
 		}
@@ -134,6 +139,24 @@ class TemplateForm(
 			error = null
 		}
 		inputs[field.key] = this
+	}
+
+	// Spread pasted coordinates over both fields. This needs to be a filter
+	// because the filter of the number input would garble them before any
+	// text watcher is called.
+	private fun createLocationFilter() = InputFilter { source, start, end, _, _, _ ->
+		val location = readLocationForForm(
+			source.subSequence(start, end).toString()
+		) ?: return@InputFilter null
+		container.post {
+			for ((key, value) in location) {
+				(inputs[key] as? EditText)?.apply {
+					setText(value)
+					setSelection(text.length)
+				}
+			}
+		}
+		""
 	}
 
 	private fun createCheckBox(field: TemplateField) = CheckBox(context).apply {
