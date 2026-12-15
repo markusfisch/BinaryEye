@@ -563,7 +563,9 @@ class Preferences {
 				putBoolean(CLOSE_AUTOMATICALLY, json)
 				putString(DEFAULT_SEARCH_URL, profile.defaultSearchUrl)
 				// Only accept the predefined product databases.
-				json.optString(PRODUCT_LOOKUP_URL).takeIf {
+				migrateProductLookupUrl(
+					json.optString(PRODUCT_LOOKUP_URL)
+				).takeIf {
 					it in context.resources.getStringArray(
 						R.array.product_lookup_values
 					)
@@ -706,7 +708,7 @@ class Preferences {
 			defaultSearchUrl = it
 		}
 		preferences.getString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)?.also {
-			productLookupUrl = it
+			productLookupUrl = migrateProductLookupUrl(it)
 		}
 		preferences.getString(OPEN_WITH_URL, defaults.openWithUrl)?.also {
 			openWithUrl = it
@@ -835,6 +837,17 @@ class Preferences {
 		return formats.mapTo(mutableSetOf()) { format ->
 			format.migrateBarcodeFormatName()
 		}
+	}
+
+	// The Open Facts sites redirect to each other, so there's just one
+	// entry for all of them now.
+	private fun migrateProductLookupUrl(url: String): String = when (url) {
+		"https://world.openbeautyfacts.org/product/",
+		"https://world.openpetfoodfacts.org/product/",
+		"https://world.openproductsfacts.org/product/" ->
+			"https://world.openfoodfacts.org/product/"
+
+		else -> url
 	}
 
 	private fun addFormatsOnUpdate(

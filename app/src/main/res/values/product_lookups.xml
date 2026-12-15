@@ -2,19 +2,15 @@
 	<string-array name="product_lookup_names">
 		<item>@string/product_lookup_like_unknown</item>
 		<item>@string/always_ask</item>
-		<item>Open Food Facts</item>
-		<item>Open Beauty Facts</item>
-		<item>Open Pet Food Facts</item>
-		<item>Open Products Facts</item>
+		<item>Open Facts</item>
 		<item>Barcode Lookup</item>
 	</string-array>
 	<string-array name="product_lookup_values">
 		<item></item>
 		<item>ask</item>
+		<!-- Redirects to Open Beauty, Pet Food or Products Facts if the
+			product is listed there. -->
 		<item>https://world.openfoodfacts.org/product/</item>
-		<item>https://world.openbeautyfacts.org/product/</item>
-		<item>https://world.openpetfoodfacts.org/product/</item>
-		<item>https://world.openproductsfacts.org/product/</item>
 		<item>https://www.barcodelookup.com/</item>
 	</string-array>
 </resources>

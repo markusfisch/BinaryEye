@@ -225,4 +225,36 @@ class PreferencesTest {
 		prefs.load(context, "forwarding")
 		assertEquals("https://example.com", prefs.sendScanUrl)
 	}
+
+	@Test
+	fun mergesOpenFactsSitesIntoOne() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val key = "product_lookup_url"
+		val openFacts = "https://world.openfoodfacts.org/product/"
+		for (site in listOf("openbeautyfacts", "openpetfoodfacts", "openproductsfacts")) {
+			val url = "https://world.$site.org/product/"
+			val settings = context.getSharedPreferences(site, 0)
+			settings.edit().putString(key, url).apply()
+
+			prefs.load(context, site)
+			assertEquals(openFacts, prefs.productLookupUrl)
+			assertEquals(openFacts, settings.getString(key, null))
+
+			val profile = checkNotNull(prefs.parseProfileImport(
+				"""{"type":"binaryeye_profile","name":"import_$site","$key":"$url"}"""
+			))
+			assertTrue(prefs.importProfile(context, profile))
+			assertEquals(
+				openFacts,
+				context.getSharedPreferences(profile.name, 0).getString(key, null)
+			)
+		}
+
+		for (url in listOf("", "ask", "https://www.barcodelookup.com/")) {
+			prefs.productLookupUrl = url
+			prefs.update()
+			assertEquals(url, prefs.productLookupUrl)
+		}
+	}
 }
