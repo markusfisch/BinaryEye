@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.text.format.DateFormat
 import de.markusfisch.android.binaryeye.content.ParsedContentType
 import de.markusfisch.android.binaryeye.content.parsedContentTypeFromName
+import de.markusfisch.android.binaryeye.text.toTextWithoutTrailingNulsOrNull
+import de.markusfisch.android.binaryeye.text.trimTrailingNuls
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import de.markusfisch.android.zxingcpp.ZxingCpp.BitMatrix
@@ -96,13 +98,34 @@ data class Scan(
 }
 
 internal val Result.scanText: String
-	get() = when (contentType) {
-		ContentType.GS1,
-		ContentType.ISO15434,
-		ContentType.TEXT -> text
+	get() = scanText(contentType, text, rawBytes)
 
-		else -> "" // Show as binary.
-	}
+internal fun scanText(
+	contentType: ContentType,
+	text: String,
+	rawBytes: ByteArray
+): String = when (contentType) {
+	ContentType.GS1,
+	ContentType.ISO15434,
+	ContentType.TEXT -> text
+
+	// Some generators terminate text with NUL bytes like a C string.
+	// zxing-cpp classifies every segment of a code separately, so the
+	// content becomes MIXED if the NUL bytes are in the last segment
+	// only, or BINARY if there is just one segment.
+	ContentType.BINARY,
+	ContentType.MIXED -> rawBytes.toTextWithoutTrailingNulsOrNull() ?: ""
+
+	else -> "" // Show as binary.
+}
+
+// Bytes for parsers and actions. The raw bytes of text content may
+// end with NUL bytes, see scanText().
+internal fun contentBytes(text: String, raw: ByteArray?): ByteArray = when {
+	raw == null -> text.toByteArray()
+	text.isEmpty() -> raw
+	else -> raw.trimTrailingNuls()
+}
 
 internal class ScanContent(
 	val text: String,

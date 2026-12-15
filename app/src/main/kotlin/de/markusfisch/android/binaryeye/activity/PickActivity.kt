@@ -28,6 +28,7 @@ import de.markusfisch.android.binaryeye.content.checkUrl
 import de.markusfisch.android.binaryeye.content.getContentPreview
 import de.markusfisch.android.binaryeye.content.parseData
 import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.binaryeye.database.contentBytes
 import de.markusfisch.android.binaryeye.database.toScan
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
 import de.markusfisch.android.binaryeye.graphics.ImportedImage
@@ -521,7 +522,7 @@ private const val MAX_SYMBOLS = 32
 // Format and content type, a short preview of the content and a
 // warning for deceptive links.
 internal fun scanSummary(context: Context, scan: Scan): String {
-	val bytes = scan.raw ?: scan.text.toByteArray()
+	val bytes = contentBytes(scan.text, scan.raw)
 	val format = scan.format.name
 	val type = parseData(context, scan.text, bytes, format).type
 	val title = format.prettifyFormatName().let {

@@ -466,7 +466,7 @@ class Database {
 	) = parseData(
 		context,
 		text,
-		raw ?: text.toByteArray(),
+		contentBytes(text, raw),
 		format
 	).type
 

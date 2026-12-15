@@ -101,6 +101,26 @@ class ScanSequenceTest {
 		assertEquals("", merged.text)
 		assertArrayEquals(byteArrayOf(0, 1, 2, -1), merged.raw)
 	}
+
+	@Test
+	fun removesTrailingNulsOfTheLastPartOnly() {
+		val merged = listOf(
+			part("foo", 0, size = 2, raw = "foo".toByteArray()),
+			part("bar", 1, size = 2, raw = "bar\u0000".toByteArray())
+		).mergeSequence()
+		assertEquals("foobar", merged.text)
+		assertArrayEquals("foobar\u0000".toByteArray(), merged.raw)
+	}
+
+	@Test
+	fun keepsEmbeddedNulsBinary() {
+		val merged = listOf(
+			part("foo", 0, size = 2, raw = "foo\u0000".toByteArray()),
+			part("bar", 1, size = 2, raw = "bar".toByteArray())
+		).mergeSequence()
+		assertEquals("", merged.text)
+		assertArrayEquals("foo\u0000bar".toByteArray(), merged.raw)
+	}
 }
 
 private const val DATE_TIME = "2026-12-08 12:00:00"

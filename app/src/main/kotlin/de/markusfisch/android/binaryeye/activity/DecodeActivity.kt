@@ -63,6 +63,7 @@ import de.markusfisch.android.binaryeye.io.writeExternalFile
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.text.toTextOrNull
+import de.markusfisch.android.binaryeye.text.trimTrailingNuls
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.HexEditorView
@@ -339,7 +340,12 @@ class DecodeActivity : AbstractBaseActivity() {
 	// Bytes from the hex editor may or may not be text.
 	private fun onHexChanged(bytes: ByteArray) {
 		currentBytes = bytes
-		val text = bytes.toTextOrNull()
+		// Restore the original classification for the original bytes.
+		val text = if (bytes.contentEquals(originalBytes)) {
+			scan.text.ifEmpty { null }
+		} else {
+			bytes.toTextOrNull()
+		}
 		setBinary(text == null)
 		syncing = true
 		contentView.setText(text ?: String(bytes).foldNonAlNum())
@@ -386,8 +392,9 @@ class DecodeActivity : AbstractBaseActivity() {
 			getString(R.string.save_as_file_name)
 		} else {
 			val prevAction = action
-			if (!prevAction.canExecuteOn(bytes, format)) {
-				action = ActionRegistry.getAction(bytes, format)
+			val content = bytes.trimTrailingNuls()
+			if (!prevAction.canExecuteOn(content, format)) {
+				action = ActionRegistry.getAction(content, format)
 			}
 			if (prevAction !== action) {
 				fab.setImageResource(action.iconResId)
@@ -568,7 +575,13 @@ class DecodeActivity : AbstractBaseActivity() {
 		isEditing: Boolean
 	) {
 		val items = mutableListOf<Field>()
-		val parsedData = parseData(this@DecodeActivity, text, bytes, format, action)
+		val parsedData = parseData(
+			this@DecodeActivity,
+			text,
+			if (isBinary) bytes else bytes.trimTrailingNuls(),
+			format,
+			action
+		)
 		items.addAll(parsedData.fields)
 		when (prefs.showChecksum) {
 			"CRC4" -> items.addField(R.string.crc4, String.format("%X", crc4(bytes)))

@@ -1,6 +1,7 @@
 package de.markusfisch.android.binaryeye.content
 
 import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.binaryeye.text.toTextWithoutTrailingNulsOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
@@ -72,12 +73,15 @@ fun Scan.isSequencePart() = sequenceSize > 1 &&
 fun List<Scan>.mergeSequence(): Scan {
 	require(isNotEmpty())
 	val raw = fold(ByteArray(0)) { acc, scan -> acc + scan.payloadBytes() }
-	val text = if (all { it.text.isNotEmpty() }) {
+	val text = when {
+		any { it.text.isEmpty() } -> ""
+		// Parts may be text with trailing NUL bytes, see scanText().
+		// Only NUL bytes at the very end of the payload are allowed.
+		any { it.raw?.lastOrNull() == 0.toByte() } ->
+			raw.toTextWithoutTrailingNulsOrNull() ?: ""
 		// A multi-byte character may be split between two symbols,
 		// so decode the joined bytes if they are valid UTF-8.
-		raw.decodeUtf8OrNull() ?: joinToString("") { it.text }
-	} else {
-		""
+		else -> raw.decodeUtf8OrNull() ?: joinToString("") { it.text }
 	}
 	return first().copy(
 		text = text,

@@ -98,6 +98,29 @@ class DecodeHexEditTest {
 	}
 
 	@Test
+	fun restoresTextWithTrailingNul() {
+		val raw = "Hi\u0000".toByteArray()
+		launch(Scan("Hi", raw, BarcodeFormat.QRCode)) { activity ->
+			assertTrue(activity.content().isEnabled)
+			activity.hex().setText("48 6F 00")
+			assertFalse(activity.content().isEnabled)
+			activity.hex().setText("48 69 00")
+			assertTrue(activity.content().isEnabled)
+			assertEquals("Hi", activity.content().text.toString())
+		}
+	}
+
+	@Test
+	fun restoresBinaryContent() {
+		launch(Scan("", byteArrayOf(0, 1, 2), BarcodeFormat.DataMatrix)) { activity ->
+			activity.hex().setText("4F 4B")
+			assertTrue(activity.content().isEnabled)
+			activity.hex().setText("00 01 02")
+			assertFalse(activity.content().isEnabled)
+		}
+	}
+
+	@Test
 	fun ignoresIncompleteBytes() {
 		launch(Scan("Hi", null, BarcodeFormat.QRCode)) { activity ->
 			activity.hex().setText("48 6")
