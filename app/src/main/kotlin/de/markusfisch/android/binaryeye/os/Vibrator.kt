@@ -2,8 +2,10 @@ package de.markusfisch.android.binaryeye.os
 
 import android.content.Context
 import android.os.Build
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
+import androidx.annotation.RequiresApi
 
 private const val DURATION_IN_MS = 250L
 
@@ -41,7 +43,7 @@ fun Vibrator.vibrate() {
 		@Suppress("DEPRECATION")
 		vibrate(DURATION_IN_MS)
 	} else {
-		vibrate(
+		vibrateEffect(
 			VibrationEffect.createOneShot(
 				DURATION_IN_MS,
 				VibrationEffect.DEFAULT_AMPLITUDE
@@ -55,7 +57,7 @@ fun Vibrator.error() {
 		@Suppress("DEPRECATION")
 		vibrate(errorPatternTimings, -1)
 	} else {
-		vibrate(
+		vibrateEffect(
 			VibrationEffect.createWaveform(
 				errorPatternTimings,
 				errorPatternAmplitudes,
@@ -63,4 +65,25 @@ fun Vibrator.error() {
 			)
 		)
 	}
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+private fun Vibrator.vibrateEffect(effect: VibrationEffect) {
+	if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+		vibrate(effect)
+	} else {
+		vibrateAsMedia(effect)
+	}
+}
+
+// Without a usage, some systems block the vibration while the camera
+// is open (e.g. OriginOS) or treat it as touch feedback, which may be
+// disabled. A scan is not touch feedback, and MEDIA is for "interactive
+// media that isn't for touch feedback specifically".
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+private fun Vibrator.vibrateAsMedia(effect: VibrationEffect) {
+	vibrate(
+		effect,
+		VibrationAttributes.createForUsage(VibrationAttributes.USAGE_MEDIA)
+	)
 }
