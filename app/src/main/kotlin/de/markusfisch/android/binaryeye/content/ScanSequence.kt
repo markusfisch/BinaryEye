@@ -1,10 +1,9 @@
 package de.markusfisch.android.binaryeye.content
 
 import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.binaryeye.text.decodeUtf8OrNull
 import de.markusfisch.android.binaryeye.text.toTextWithoutTrailingNulsOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
-import java.nio.ByteBuffer
-import java.nio.charset.CodingErrorAction
 
 // Collects the symbols of a Structured Append sequence (QR Code,
 // DataMatrix, Aztec) until it is complete.
@@ -95,13 +94,3 @@ fun List<Scan>.mergeSequence(): Scan {
 
 private fun Scan.payloadBytes() = raw?.takeIf { it.isNotEmpty() }
 	?: text.toByteArray()
-
-private fun ByteArray.decodeUtf8OrNull(): String? = try {
-	Charsets.UTF_8.newDecoder()
-		.onMalformedInput(CodingErrorAction.REPORT)
-		.onUnmappableCharacter(CodingErrorAction.REPORT)
-		.decode(ByteBuffer.wrap(this))
-		.toString()
-} catch (_: CharacterCodingException) {
-	null
-}

@@ -3,28 +3,25 @@ package de.markusfisch.android.binaryeye.text
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 
+// Returns the bytes as text if they are valid UTF-8.
+fun ByteArray.decodeUtf8OrNull(): String? = try {
+	Charsets.UTF_8.newDecoder()
+		.onMalformedInput(CodingErrorAction.REPORT)
+		.onUnmappableCharacter(CodingErrorAction.REPORT)
+		.decode(ByteBuffer.wrap(this))
+		.toString()
+} catch (_: CharacterCodingException) {
+	null
+}
+
 // Returns the bytes as text if they are valid UTF-8 without control
 // characters other than tabs and line breaks.
-fun ByteArray.toTextOrNull(): String? {
-	val text = try {
-		Charsets.UTF_8.newDecoder()
-			.onMalformedInput(CodingErrorAction.REPORT)
-			.onUnmappableCharacter(CodingErrorAction.REPORT)
-			.decode(ByteBuffer.wrap(this))
-			.toString()
-	} catch (_: CharacterCodingException) {
-		return null
-	}
-	return text.takeIf { t ->
-		t.none { it.code < 32 && it !in "\t\n\r" }
-	}
+fun ByteArray.toTextOrNull(): String? = decodeUtf8OrNull()?.takeIf { t ->
+	t.none { it.code < 32 && it !in "\t\n\r" }
 }
 
 fun ByteArray.trimTrailingNuls(): ByteArray {
-	var end = size
-	while (end > 0 && this[end - 1] == 0.toByte()) {
-		--end
-	}
+	val end = indexOfLast { it != 0.toByte() } + 1
 	return if (end < size) copyOf(end) else this
 }
 

@@ -55,6 +55,7 @@ import de.markusfisch.android.binaryeye.content.shareText
 import de.markusfisch.android.binaryeye.content.toBarcode
 import de.markusfisch.android.binaryeye.content.toErrorCorrectionInt
 import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.binaryeye.database.contentBytes
 import de.markusfisch.android.binaryeye.database.toBundle
 import de.markusfisch.android.binaryeye.database.toScan
 import de.markusfisch.android.binaryeye.io.askForFileName
@@ -63,7 +64,6 @@ import de.markusfisch.android.binaryeye.io.writeExternalFile
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.text.toTextOrNull
-import de.markusfisch.android.binaryeye.text.trimTrailingNuls
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.HexEditorView
@@ -383,7 +383,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 	private fun updateViewsAndFab(text: String, bytes: ByteArray? = null) {
 		val b = bytes ?: text.toByteArray()
-		resolveActionAndUpdateFab(b)
+		resolveActionAndUpdateFab(contentBytes(text, b))
 		updateViews(text, b)
 	}
 
@@ -392,9 +392,8 @@ class DecodeActivity : AbstractBaseActivity() {
 			getString(R.string.save_as_file_name)
 		} else {
 			val prevAction = action
-			val content = bytes.trimTrailingNuls()
-			if (!prevAction.canExecuteOn(content, format)) {
-				action = ActionRegistry.getAction(content, format)
+			if (!prevAction.canExecuteOn(bytes, format)) {
+				action = ActionRegistry.getAction(bytes, format)
 			}
 			if (prevAction !== action) {
 				fab.setImageResource(action.iconResId)
@@ -575,13 +574,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		isEditing: Boolean
 	) {
 		val items = mutableListOf<Field>()
-		val parsedData = parseData(
-			this@DecodeActivity,
-			text,
-			if (isBinary) bytes else bytes.trimTrailingNuls(),
-			format,
-			action
-		)
+		val parsedData = parseData(this@DecodeActivity, text, bytes, format, action)
 		items.addAll(parsedData.fields)
 		when (prefs.showChecksum) {
 			"CRC4" -> items.addField(R.string.crc4, String.format("%X", crc4(bytes)))
