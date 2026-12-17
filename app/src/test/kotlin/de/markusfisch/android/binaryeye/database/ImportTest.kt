@@ -128,6 +128,7 @@ class ImportTest {
 
 	@Test
 	fun skipsScansThatUsersChangedSinceTheBackup() {
+		val newLabel = "Renamed"
 		val scan = textScans.first()
 		assertEquals(1, db.importScans(listOf(scan)))
 		val backup = snapshot()
@@ -135,7 +136,7 @@ class ImportTest {
 		assertEquals(
 			1,
 			db.importScans(
-				listOf(scan.copy(label = "Renamed", pinned = !scan.pinned, quantity = 3))
+				listOf(scan.copy(label = newLabel, pinned = !scan.pinned, quantity = 3))
 			)
 		)
 
@@ -143,7 +144,7 @@ class ImportTest {
 
 		assertEquals(0, result?.imported)
 		assertEquals(1, result?.skipped)
-		assertEquals("Renamed", storedScans().single().label)
+		assertEquals(newLabel, storedScans().single().label)
 	}
 
 	@Test

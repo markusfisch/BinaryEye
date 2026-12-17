@@ -29,7 +29,8 @@ class ScanSummaryTest {
 
 	@Test
 	fun showsPlainTextAsIs() {
-		assertEquals(listOf("EAN 13", "4006381333931"), summary("4006381333931", BarcodeFormat.EAN13))
+		val ean = "4006381333931"
+		assertEquals(listOf("EAN 13", ean), summary(ean, BarcodeFormat.EAN13))
 	}
 
 	@Test

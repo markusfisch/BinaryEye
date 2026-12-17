@@ -79,6 +79,8 @@ class EncodeActivityTest {
 
 	@Test
 	fun encodesWifiFormAndKeepsItAfterRecreation() {
+		val networkName = "Home"
+		val networkPassword = "secret123"
 		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
 			val main = shadowOf(Looper.getMainLooper())
 			val activity = controller.get()
@@ -88,18 +90,18 @@ class EncodeActivityTest {
 			main.idle()
 			val form = activity.findViewById<LinearLayout>(R.id.template_form)
 			val (ssid, password) = form.editTexts()
-			ssid.setText("Home")
-			password.setText("secret123")
+			ssid.setText(networkName)
+			password.setText(networkPassword)
 
 			controller.recreate()
 			main.idle()
 			val recreated = controller.get()
 			val recreatedForm = recreated.findViewById<LinearLayout>(R.id.template_form)
-			assertEquals("Home", recreatedForm.editTexts()[0].text.toString())
+			assertEquals(networkName, recreatedForm.editTexts()[0].text.toString())
 			recreated.findViewById<View>(R.id.encode).performClick()
 			main.idle()
 			assertEquals(
-				"WIFI:T:WPA;S:Home;P:secret123;;",
+				"WIFI:T:WPA;S:$networkName;P:$networkPassword;;",
 				shadowOf(recreated).nextStartedActivity.getStringExtra("content_text")
 			)
 		}
@@ -187,6 +189,7 @@ class EncodeActivityTest {
 
 	@Test
 	fun encodesBytesFromHexEditor() {
+		val text = "Hi"
 		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
 			val main = shadowOf(Looper.getMainLooper())
 			val activity = controller.get()
@@ -204,11 +207,11 @@ class EncodeActivityTest {
 
 			hex.setText("48 69")
 			assertTrue(content.isEnabled)
-			assertEquals("Hi", content.text.toString())
+			assertEquals(text, content.text.toString())
 			activity.findViewById<View>(R.id.encode).performClick()
 			main.idle()
 			assertEquals(
-				"Hi",
+				text,
 				shadowOf(activity).nextStartedActivity.getStringExtra("content_text")
 			)
 		}

@@ -30,11 +30,12 @@ class QuantityTest {
 
 	@Test
 	fun countsDuplicates() {
+		val ean = "4006381333931"
 		prefs.ignoreDuplicatesName = "count_duplicates"
-		val first = db.insertScan(scan("4006381333931"))
+		val first = db.insertScan(scan(ean))
 		val other = db.insertScan(scan("96385074"))
-		assertEquals(first, db.insertScan(scan("4006381333931")))
-		assertEquals(first, db.insertScan(scan("4006381333931")))
+		assertEquals(first, db.insertScan(scan(ean)))
+		assertEquals(first, db.insertScan(scan(ean)))
 		assertNotEquals(first, other)
 		assertEquals(3, db.getScan(first)?.quantity)
 		assertEquals(3, db.getQuantity(first))
@@ -44,9 +45,10 @@ class QuantityTest {
 
 	@Test
 	fun keepsQuantityOneForOtherModes() {
+		val ean = "4006381333931"
 		prefs.ignoreDuplicatesName = "ignore_any_duplicates"
-		val id = db.insertScan(scan("4006381333931"))
-		assertEquals(id, db.insertScan(scan("4006381333931")))
+		val id = db.insertScan(scan(ean))
+		assertEquals(id, db.insertScan(scan(ean)))
 		assertEquals(1, db.getScan(id)?.quantity)
 	}
 }

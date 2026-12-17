@@ -25,6 +25,7 @@ class EscapeTest {
 
 	@Test
 	fun incomplete() {
-		assertEquals("foo\\", "foo\\".unescape())
+		val incomplete = "foo\\"
+		assertEquals(incomplete, incomplete.unescape())
 	}
 }

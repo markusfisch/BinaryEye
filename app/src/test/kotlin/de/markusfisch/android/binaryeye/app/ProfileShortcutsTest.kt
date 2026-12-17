@@ -27,13 +27,14 @@ class ProfileShortcutsTest {
 
 	@Test
 	fun onlyAcceptsProfileFromAlias() {
+		val profile = "work"
 		val shortcut = Intent()
 			.setComponent(ComponentName(context, PROFILE_SCAN_ACTIVITY))
-			.putExtra(EXTRA_PROFILE, "work")
-		assertEquals("work", shortcut.shortcutProfile())
+			.putExtra(EXTRA_PROFILE, profile)
+		assertEquals(profile, shortcut.shortcutProfile())
 
 		val direct = Intent(context, CameraActivity::class.java)
-			.putExtra(EXTRA_PROFILE, "work")
+			.putExtra(EXTRA_PROFILE, profile)
 		assertNull(direct.shortcutProfile())
 	}
 }

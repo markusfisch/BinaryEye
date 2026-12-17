@@ -82,14 +82,15 @@ class PreferencesFragmentTest {
 
 	@Test
 	fun opensTopicOnOwnScreen() {
+		val cameraKey = "screen_camera"
 		launch { activity ->
 			val root = activity.fragment()
-			val camera = root.findPreference<PreferenceScreen>("screen_camera")!!
+			val camera = root.findPreference<PreferenceScreen>(cameraKey)!!
 			activity.onPreferenceStartScreen(root, camera)
 			shadowOf(Looper.getMainLooper()).idle()
 
 			val sub = activity.fragment()
-			assertEquals("screen_camera", sub.preferenceScreen.key)
+			assertEquals(cameraKey, sub.preferenceScreen.key)
 			assertEquals(activity.getString(R.string.settings_camera), activity.title)
 			assertEquals("formats", sub.preferenceScreen.getPreference(0).key)
 

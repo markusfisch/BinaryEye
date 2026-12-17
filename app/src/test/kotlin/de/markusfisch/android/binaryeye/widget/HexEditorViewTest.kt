@@ -7,8 +7,9 @@ import org.junit.Test
 class HexEditorViewTest {
 	@Test
 	fun formatsEightBytesPerLine() {
+		val digit = "4"
 		assertEquals("", formatHexDigits(""))
-		assertEquals("4", formatHexDigits("4"))
+		assertEquals(digit, formatHexDigits(digit))
 		assertEquals("48 69", formatHexDigits("4869"))
 		assertEquals(
 			"00 01 02 03 04 05 06 07\n08",

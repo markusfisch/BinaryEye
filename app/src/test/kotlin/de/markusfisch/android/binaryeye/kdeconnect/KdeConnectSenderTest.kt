@@ -10,7 +10,8 @@ import org.robolectric.RobolectricTestRunner
 class KdeConnectSenderTest {
 	@Test
 	fun createKdeConnectIntent() {
-		val intent = createKdeConnectIntent("test scan")
+		val text = "test scan"
+		val intent = createKdeConnectIntent(text)
 
 		assertEquals(Intent.ACTION_SEND, intent.action)
 		assertEquals("text/x-keystrokes", intent.type)
@@ -19,6 +20,6 @@ class KdeConnectSenderTest {
 			"org.kde.kdeconnect.plugins.mousepad.SendKeystrokesToHostActivity",
 			intent.component?.className
 		)
-		assertEquals("test scan", intent.getStringExtra(Intent.EXTRA_TEXT))
+		assertEquals(text, intent.getStringExtra(Intent.EXTRA_TEXT))
 	}
 }

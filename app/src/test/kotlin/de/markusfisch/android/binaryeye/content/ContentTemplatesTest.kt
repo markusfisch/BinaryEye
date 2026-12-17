@@ -176,21 +176,23 @@ class ContentTemplatesTest {
 
 	@Test
 	fun buildsEpcQrCode() {
+		val name = "Wikimedia Foerdergesellschaft"
+		val text = "Donation"
 		val content = ContentTemplate.EPC.content(
-			KEY_NAME to "Wikimedia Foerdergesellschaft",
+			KEY_NAME to name,
 			KEY_IBAN to "de33 1002 0500 0001 1947 00",
 			KEY_BIC to "bfswde33ber",
 			KEY_AMOUNT to "12,5",
-			KEY_TEXT to "Donation"
+			KEY_TEXT to text
 		)
 		assertEquals(
-			"BCD\n002\n1\nSCT\nBFSWDE33BER\nWikimedia Foerdergesellschaft\n" +
-					"DE33100205000001194700\nEUR12.50\n\n\nDonation",
+			"BCD\n002\n1\nSCT\nBFSWDE33BER\n$name\n" +
+					"DE33100205000001194700\nEUR12.50\n\n\n$text",
 			content
 		)
 		val parsed = EpcQrParser.parse(content)!!
 		assertEquals("12.50", parsed[EpcQrElement.AMOUNT])
-		assertEquals("Donation", parsed[EpcQrElement.TEXT])
+		assertEquals(text, parsed[EpcQrElement.TEXT])
 	}
 
 	@Test
@@ -206,26 +208,28 @@ class ContentTemplatesTest {
 
 	@Test
 	fun validatesEpcInput() {
+		val name = "Jane Doe"
+		val iban = "DE33100205000001194700"
 		assertEquals(
 			KEY_IBAN,
 			ContentTemplate.EPC.invalid(
-				KEY_NAME to "Jane Doe",
+				KEY_NAME to name,
 				KEY_IBAN to "DE34100205000001194700"
 			).key
 		)
 		assertEquals(
 			KEY_AMOUNT,
 			ContentTemplate.EPC.invalid(
-				KEY_NAME to "Jane Doe",
-				KEY_IBAN to "DE33100205000001194700",
+				KEY_NAME to name,
+				KEY_IBAN to iban,
 				KEY_AMOUNT to "0"
 			).key
 		)
 		assertEquals(
 			R.string.error_epc_reference_and_text,
 			ContentTemplate.EPC.invalid(
-				KEY_NAME to "Jane Doe",
-				KEY_IBAN to "DE33100205000001194700",
+				KEY_NAME to name,
+				KEY_IBAN to iban,
 				KEY_REFERENCE to "RF18539007547034",
 				KEY_TEXT to "Invoice"
 			).messageResId
@@ -258,20 +262,22 @@ class ContentTemplatesTest {
 
 	@Test
 	fun buildsPhoneAndSms() {
+		val phone = "0123"
+		val message = "Hello: you"
 		assertEquals(
 			"tel:+4930123456",
 			ContentTemplate.PHONE.content(KEY_PHONE to "+49 30 123456")
 		)
 		assertEquals(
-			"SMSTO:0123:Hello: you",
+			"SMSTO:$phone:$message",
 			ContentTemplate.SMS.content(
-				KEY_PHONE to "0123",
-				KEY_MESSAGE to "Hello: you"
+				KEY_PHONE to phone,
+				KEY_MESSAGE to message
 			)
 		)
 		assertEquals(
-			"SMSTO:0123",
-			ContentTemplate.SMS.content(KEY_PHONE to "0123")
+			"SMSTO:$phone",
+			ContentTemplate.SMS.content(KEY_PHONE to phone)
 		)
 		assertEquals(
 			KEY_PHONE,
@@ -281,17 +287,18 @@ class ContentTemplatesTest {
 
 	@Test
 	fun buildsMailtoWithEncodedParameters() {
+		val address = "jane@example.com"
 		assertEquals(
-			"mailto:jane@example.com?subject=Hi%20%26%20bye&body=A%0AB%3F",
+			"mailto:$address?subject=Hi%20%26%20bye&body=A%0AB%3F",
 			ContentTemplate.EMAIL.content(
-				KEY_TO to "jane@example.com",
+				KEY_TO to address,
 				KEY_SUBJECT to "Hi & bye",
 				KEY_BODY to "A\nB?\n"
 			)
 		)
 		assertEquals(
-			"mailto:jane@example.com",
-			ContentTemplate.EMAIL.content(KEY_TO to "jane@example.com")
+			"mailto:$address",
+			ContentTemplate.EMAIL.content(KEY_TO to address)
 		)
 		assertEquals(
 			KEY_TO,

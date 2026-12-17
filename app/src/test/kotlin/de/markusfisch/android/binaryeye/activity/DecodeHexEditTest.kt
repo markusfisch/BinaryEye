@@ -72,13 +72,14 @@ class DecodeHexEditTest {
 	@Test
 	fun switchesToBinaryAndBack() {
 		launch(Scan("Hi", null, BarcodeFormat.QRCode)) { activity ->
-			activity.hex().setText("00 FF")
+			val binaryHex = "00 FF"
+			activity.hex().setText(binaryHex)
 			assertFalse(activity.content().isEnabled)
 
 			activity.onOptionsItemSelected(RoboMenuItem(R.id.copy_hex))
 			val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE)
 				as ClipboardManager
-			assertEquals("00 FF", clipboard.primaryClip?.getItemAt(0)?.text.toString())
+			assertEquals(binaryHex, clipboard.primaryClip?.getItemAt(0)?.text.toString())
 
 			activity.hex().setText("41 42")
 			assertTrue(activity.content().isEnabled)
@@ -99,14 +100,16 @@ class DecodeHexEditTest {
 
 	@Test
 	fun restoresTextWithTrailingNul() {
-		val raw = "Hi\u0000".toByteArray()
-		launch(Scan("Hi", raw, BarcodeFormat.QRCode)) { activity ->
+		val text = "Hi"
+		val raw = "$text\u0000".toByteArray()
+		launch(Scan(text, raw, BarcodeFormat.QRCode)) { activity ->
+			val originalHex = activity.hex().text.toString()
 			assertTrue(activity.content().isEnabled)
 			activity.hex().setText("48 6F 00")
 			assertFalse(activity.content().isEnabled)
-			activity.hex().setText("48 69 00")
+			activity.hex().setText(originalHex)
 			assertTrue(activity.content().isEnabled)
-			assertEquals("Hi", activity.content().text.toString())
+			assertEquals(text, activity.content().text.toString())
 		}
 	}
 
@@ -122,9 +125,10 @@ class DecodeHexEditTest {
 
 	@Test
 	fun ignoresIncompleteBytes() {
-		launch(Scan("Hi", null, BarcodeFormat.QRCode)) { activity ->
+		val text = "Hi"
+		launch(Scan(text, null, BarcodeFormat.QRCode)) { activity ->
 			activity.hex().setText("48 6")
-			assertEquals("Hi", activity.content().text.toString())
+			assertEquals(text, activity.content().text.toString())
 			assertEquals(
 				activity.getString(R.string.error_incomplete_byte),
 				activity.hex().error

@@ -32,10 +32,11 @@ END:VCARD"""
 		val info = VTypeParser.parseMap(content)
 
 		assertEquals("Doe;John", info["N"]?.singleOrNull()?.value)
-		val work = info["TEL"]?.get(0)
+		val tel = info["TEL"]
+		val work = tel?.get(0)
 		assertEquals("511", work?.value)
 		assertEquals("WORK", work?.firstTypeOrFirstInfo)
-		val home = info["TEL"]?.get(1)
+		val home = tel?.get(1)
 		assertEquals("311", home?.value)
 		assertEquals("HOME", home?.firstTypeOrFirstInfo)
 	}

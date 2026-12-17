@@ -34,11 +34,12 @@ class Gs1MedicationParserTest {
 
 	@Test
 	fun parsesItalianAndCostaRicanNationalIdentifiers() {
+		val identifier = "123456789"
 		for (ai in listOf("716", "717")) {
 			for (humanReadable in listOf(false, true)) {
-				val parsed = parse(medicationData(ai, "123456789", humanReadable))
+				val parsed = parse(medicationData(ai, identifier, humanReadable))
 
-				assertEquals(mapOf(ai to "123456789"), parsed?.nationalIdentifiers)
+				assertEquals(mapOf(ai to identifier), parsed?.nationalIdentifiers)
 			}
 		}
 	}
@@ -150,13 +151,15 @@ class Gs1MedicationParserTest {
 
 	@Test
 	fun validatesVariableFieldsInBothRepresentations() {
-		for (ai in listOf("10", "21", "710", "711", "712", "713", "714", "715", "716", "717")) {
+		val batch = "10"
+		val serial = "21"
+		for (ai in listOf(batch, serial, "710", "711", "712", "713", "714", "715", "716", "717")) {
 			for (value in listOf("", "A".repeat(21))) {
 				val elements = linkedMapOf(
 					"01" to "09506000134352",
 					"17" to "261231",
-					"10" to "LOT-7",
-					"21" to "SERIAL-9"
+					batch to "LOT-7",
+					serial to "SERIAL-9"
 				)
 				elements[ai] = value
 				val plain = elements.entries.joinToString("\u001d") { (key, data) ->

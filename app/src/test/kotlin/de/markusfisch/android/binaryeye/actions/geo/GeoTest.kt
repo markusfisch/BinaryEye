@@ -35,17 +35,21 @@ class GeoTest {
 
 	@Test
 	fun addsMarkerQuery() {
+		val location = "52.52,13.40"
+		val marker = "geo:$location"
+		val markerWithAccuracy = "$marker;u=35"
+		val query = "geo:0,0?q=Berlin"
 		assertEquals(
-			"geo:52.52,13.40?q=52.52,13.40",
-			GeoAction.toMapUri("geo:52.52,13.40")
+			"$marker?q=$location",
+			GeoAction.toMapUri(marker)
 		)
 		assertEquals(
-			"geo:52.52,13.40;u=35?q=52.52,13.40",
-			GeoAction.toMapUri("geo:52.52,13.40;u=35")
+			"$markerWithAccuracy?q=$location",
+			GeoAction.toMapUri(markerWithAccuracy)
 		)
 		assertEquals(
-			"geo:0,0?q=Berlin",
-			GeoAction.toMapUri("geo:0,0?q=Berlin")
+			query,
+			GeoAction.toMapUri(query)
 		)
 		assertNull(GeoAction.toMapUri("geo:95,0"))
 	}

@@ -52,20 +52,22 @@ class ScansAdapterTest {
 
 	@Test
 	fun keepsLabelsAheadOfGs1Preview() {
+		val label = "My medicine"
 		for (type in listOf(ParsedContentType.GS1_DATA, ParsedContentType.UNKNOWN)) {
-			cursor(hri, type, "My medicine").use { cursor ->
+			cursor(hri, type, label).use { cursor ->
 				val adapter = ScansAdapter(context, cursor) { _, _ -> }
 				val view = bind(adapter, cursor)
 
-				assertEquals("My medicine", view.findViewById<TextView>(R.id.content).text.toString())
+				assertEquals(label, view.findViewById<TextView>(R.id.content).text.toString())
 			}
 		}
 	}
 
 	@Test
 	fun preservesOtherTextAndBinaryPreviews() {
+		val url = "https://example.com/path"
 		for ((text, raw, expected) in listOf(
-			Triple("https://example.com/path", ByteArray(0), "https://example.com/path"),
+			Triple(url, ByteArray(0), url),
 			Triple("", byteArrayOf(0, 1, 2), "000102")
 		)) {
 			cursor(text, ParsedContentType.UNKNOWN, raw = raw).use { cursor ->

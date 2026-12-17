@@ -39,17 +39,21 @@ class ScanSequenceTest {
 
 	@Test
 	fun collectsPartsInAnyOrderAndMerges() {
-		val sequence = ScanSequence.startWith(part("lo, ", 1))!!
+		val first = "Hel"
+		val second = "lo, "
+		val third = "world"
+		val sequence = ScanSequence.startWith(part(second, 1))!!
 		assertEquals(1, sequence.count)
-		assertTrue(sequence.add(part("world", 2)))
-		assertFalse(sequence.add(part("lo, ", 1)))
+		assertTrue(sequence.add(part(third, 2)))
+		assertFalse(sequence.add(part(second, 1)))
 		assertFalse(sequence.isComplete)
-		assertTrue(sequence.add(part("Hel", 0)))
+		assertTrue(sequence.add(part(first, 0)))
 		assertTrue(sequence.isComplete)
 
 		val merged = sequence.merge()
-		assertEquals("Hello, world", merged.text)
-		assertArrayEquals("Hello, world".toByteArray(), merged.raw)
+		val text = first + second + third
+		assertEquals(text, merged.text)
+		assertArrayEquals(text.toByteArray(), merged.raw)
 		assertEquals(-1, merged.sequenceSize)
 		assertEquals(-1, merged.sequenceIndex)
 		assertEquals("", merged.sequenceId)
@@ -59,9 +63,10 @@ class ScanSequenceTest {
 	@Test
 	fun rejectsPartsOfOtherSequences() {
 		val sequence = ScanSequence.startWith(part("a", 0))!!
-		assertFalse(sequence.add(part("b", 1, id = "7")))
-		assertFalse(sequence.add(part("b", 1, size = 4)))
-		assertFalse(sequence.add(part("b", 1, format = BarcodeFormat.DataMatrix)))
+		val other = "b"
+		assertFalse(sequence.add(part(other, 1, id = "7")))
+		assertFalse(sequence.add(part(other, 1, size = 4)))
+		assertFalse(sequence.add(part(other, 1, format = BarcodeFormat.DataMatrix)))
 		assertEquals(1, sequence.count)
 	}
 
@@ -81,7 +86,8 @@ class ScanSequenceTest {
 
 	@Test
 	fun joinsUtf8CharactersSplitBetweenSymbols() {
-		val bytes = "Grüße".toByteArray()
+		val text = "Grüße"
+		val bytes = text.toByteArray()
 		// Split in the middle of the two bytes of "ü".
 		val first = bytes.copyOfRange(0, 3)
 		val second = bytes.copyOfRange(3, bytes.size)
@@ -89,7 +95,7 @@ class ScanSequenceTest {
 			part("Gr?", 0, size = 2, raw = first),
 			part("?ße", 1, size = 2, raw = second)
 		).mergeSequence()
-		assertEquals("Grüße", merged.text)
+		assertEquals(text, merged.text)
 	}
 
 	@Test
@@ -104,22 +110,28 @@ class ScanSequenceTest {
 
 	@Test
 	fun removesTrailingNulsOfTheLastPartOnly() {
+		val foo = "foo"
+		val bar = "bar"
+		val barWithNul = "$bar\u0000"
 		val merged = listOf(
-			part("foo", 0, size = 2, raw = "foo".toByteArray()),
-			part("bar", 1, size = 2, raw = "bar\u0000".toByteArray())
+			part(foo, 0, size = 2, raw = foo.toByteArray()),
+			part(bar, 1, size = 2, raw = barWithNul.toByteArray())
 		).mergeSequence()
-		assertEquals("foobar", merged.text)
-		assertArrayEquals("foobar\u0000".toByteArray(), merged.raw)
+		assertEquals(foo + bar, merged.text)
+		assertArrayEquals((foo + barWithNul).toByteArray(), merged.raw)
 	}
 
 	@Test
 	fun keepsEmbeddedNulsBinary() {
+		val foo = "foo"
+		val fooWithNul = "$foo\u0000"
+		val bar = "bar"
 		val merged = listOf(
-			part("foo", 0, size = 2, raw = "foo\u0000".toByteArray()),
-			part("bar", 1, size = 2, raw = "bar".toByteArray())
+			part(foo, 0, size = 2, raw = fooWithNul.toByteArray()),
+			part(bar, 1, size = 2, raw = bar.toByteArray())
 		).mergeSequence()
 		assertEquals("", merged.text)
-		assertArrayEquals("foo\u0000bar".toByteArray(), merged.raw)
+		assertArrayEquals((fooWithNul + bar).toByteArray(), merged.raw)
 	}
 }
 

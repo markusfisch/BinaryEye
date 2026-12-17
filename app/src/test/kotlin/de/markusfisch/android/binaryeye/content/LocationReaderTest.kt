@@ -25,11 +25,13 @@ class LocationReaderTest {
 
 	@Test
 	fun readsCoordinates() {
-		assertLocation("52.520008", "13.404954", "52.520008, 13.404954")
-		assertLocation("52.520008", "-13.404954", "52.520008,-13.404954")
-		assertLocation("52.520008", "13.404954", "52.520008 13.404954\n")
-		assertLocation("52.520008", "13.404954", "52,520008, 13,404954")
-		assertLocation("52.520008", "13.404954", "52,520008; 13,404954")
+		val latitude = "52.520008"
+		val longitude = "13.404954"
+		assertLocation(latitude, longitude, "$latitude, $longitude")
+		assertLocation(latitude, "-$longitude", "$latitude,-$longitude")
+		assertLocation(latitude, longitude, "$latitude $longitude\n")
+		assertLocation(latitude, longitude, "52,520008, 13,404954")
+		assertLocation(latitude, longitude, "52,520008; 13,404954")
 	}
 
 	@Test

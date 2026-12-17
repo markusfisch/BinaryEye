@@ -25,13 +25,14 @@ class ProductTest {
 
 	@Test
 	fun letsTheFormatDecideBetweenEan8AndUpcE() {
+		val upcE = "UPCE"
 		// These digits pass both the EAN-8 and the UPC-E check.
 		val code = "01000009"
-		assertEquals("010000000009", gtinOf(code, "UPCE"))
+		assertEquals("010000000009", gtinOf(code, upcE))
 		assertEquals(code, gtinOf(code, "EAN8"))
 		assertEquals(code, gtinOf(code))
 		// Not a valid UPC-E.
-		assertNull(gtinOf("96385074", "UPCE"))
+		assertNull(gtinOf("96385074", upcE))
 	}
 
 	@Test

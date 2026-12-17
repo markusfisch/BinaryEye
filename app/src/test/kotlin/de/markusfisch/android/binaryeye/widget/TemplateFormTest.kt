@@ -42,8 +42,9 @@ class TemplateFormTest {
 
 	@Test
 	fun pastesSingleCoordinateIntoOneField() {
-		inputs[0].paste("52.520008")
-		assertEquals("52.520008", form.values()[KEY_LATITUDE])
+		val latitude = "52.520008"
+		inputs[0].paste(latitude)
+		assertEquals(latitude, form.values()[KEY_LATITUDE])
 		assertEquals("", form.values()[KEY_LONGITUDE])
 	}
 

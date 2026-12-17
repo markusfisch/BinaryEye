@@ -65,17 +65,20 @@ class VCardReaderTest {
 
 	@Test
 	fun roundTripsTheContactForm() {
+		val firstName = "Jane"
+		val organization = "A; B, C"
+		val note = "Two\nlines"
 		val content = (ContentTemplate.CONTACT.validateAndBuild(
 			mapOf(
-				KEY_FIRST_NAME to "Jane",
-				KEY_ORGANIZATION to "A; B, C",
-				KEY_NOTE to "Two\nlines"
+				KEY_FIRST_NAME to firstName,
+				KEY_ORGANIZATION to organization,
+				KEY_NOTE to note
 			)
 		) as TemplateResult.Content).text
 		val values = readVCardForForm(content)
-		assertEquals("Jane", values?.get(KEY_FIRST_NAME))
-		assertEquals("A; B, C", values?.get(KEY_ORGANIZATION))
-		assertEquals("Two\nlines", values?.get(KEY_NOTE))
+		assertEquals(firstName, values?.get(KEY_FIRST_NAME))
+		assertEquals(organization, values?.get(KEY_ORGANIZATION))
+		assertEquals(note, values?.get(KEY_NOTE))
 	}
 
 	@Test

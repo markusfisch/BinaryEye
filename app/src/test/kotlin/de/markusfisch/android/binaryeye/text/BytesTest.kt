@@ -7,10 +7,10 @@ import org.junit.Test
 class BytesTest {
 	@Test
 	fun trailingNulsAreRemoved() {
+		val wifi = "WIFI:T:WPA;S:rtgfgye;P:112233444;;"
 		assertEquals(
-			"WIFI:T:WPA;S:rtgfgye;P:112233444;;",
-			"WIFI:T:WPA;S:rtgfgye;P:112233444;;\u0000".toByteArray()
-				.toTextWithoutTrailingNulsOrNull()
+			wifi,
+			"$wifi\u0000".toByteArray().toTextWithoutTrailingNulsOrNull()
 		)
 		assertEquals(
 			"foo",

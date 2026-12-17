@@ -11,16 +11,19 @@ class ScanTextTest {
 	// https://github.com/markusfisch/BinaryEye/issues/721
 	@Test
 	fun wifiCodeWithTrailingNulIsText() {
-		val bytes = "WIFI:T:WPA;S:rtgfgye;P:112233444;;\u0000".toByteArray()
+		val ssid = "rtgfgye"
+		val password = "112233444"
+		val wifi = "WIFI:T:WPA;S:$ssid;P:$password;;"
+		val bytes = "$wifi\u0000".toByteArray()
 		// zxing-cpp reports MIXED if the code has more than one segment,
 		// and BINARY if it has only one.
 		for (contentType in listOf(ContentType.MIXED, ContentType.BINARY)) {
 			val text = scanText(contentType, String(bytes), bytes)
-			assertEquals("WIFI:T:WPA;S:rtgfgye;P:112233444;;", text)
+			assertEquals(wifi, text)
 			val map = WifiConnector.parseMap(text)
 			assertNotNull(map)
-			assertEquals("rtgfgye", map?.get("S"))
-			assertEquals("112233444", map?.get("P"))
+			assertEquals(ssid, map?.get("S"))
+			assertEquals(password, map?.get("P"))
 			assertArrayEquals(
 				bytes.copyOf(bytes.size - 1),
 				contentBytes(text, bytes)
@@ -38,16 +41,18 @@ class ScanTextTest {
 
 	@Test
 	fun binaryContentWithoutTrailingNulStaysBinary() {
-		val bytes = "foo".toByteArray()
-		assertEquals("", scanText(ContentType.BINARY, "foo", bytes))
-		assertEquals("", scanText(ContentType.MIXED, "foo", bytes))
+		val foo = "foo"
+		val bytes = foo.toByteArray()
+		assertEquals("", scanText(ContentType.BINARY, foo, bytes))
+		assertEquals("", scanText(ContentType.MIXED, foo, bytes))
 	}
 
 	@Test
 	fun textIsKept() {
+		val foo = "foo"
 		assertEquals(
-			"foo",
-			scanText(ContentType.TEXT, "foo", "foo".toByteArray())
+			foo,
+			scanText(ContentType.TEXT, foo, foo.toByteArray())
 		)
 	}
 }

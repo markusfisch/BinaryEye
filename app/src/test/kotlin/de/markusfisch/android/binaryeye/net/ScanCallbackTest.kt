@@ -59,25 +59,28 @@ class ScanCallbackTest {
 
 	@Test
 	fun ignoresSuccessfulResponseBody() {
-		server.createContext("/body") { exchange ->
+		val path = "/body"
+		server.createContext(path) { exchange ->
 			exchange.requestBody.use { it.readBytes() }
 			val body = "unused".toByteArray()
 			exchange.sendResponseHeaders(200, body.size.toLong())
 			exchange.responseBody.use { it.write(body) }
 		}
-		assertEquals(Response(200, null), postScanCallback(url.replace("/scan", "/body"), "{}"))
+		assertEquals(Response(200, null), postScanCallback(url.replace("/scan", path), "{}"))
 	}
 
 	@Test
 	fun truncatesLongErrorLine() {
-		server.createContext("/error") { exchange ->
+		val path = "/error"
+		val filler = "x"
+		server.createContext(path) { exchange ->
 			exchange.requestBody.use { it.readBytes() }
-			val body = "x".repeat(1000).toByteArray()
+			val body = filler.repeat(1000).toByteArray()
 			exchange.sendResponseHeaders(400, body.size.toLong())
 			exchange.responseBody.use { it.write(body) }
 		}
-		val response = postScanCallback(url.replace("/scan", "/error"), "{}")
-		assertEquals(Response(400, "x".repeat(240)), response)
+		val response = postScanCallback(url.replace("/scan", path), "{}")
+		assertEquals(Response(400, filler.repeat(240)), response)
 	}
 
 	@Test
@@ -89,23 +92,26 @@ class ScanCallbackTest {
 
 	@Test
 	fun reportsHttpErrorsAndConnectionFailures() {
+		val payload = "{}"
 		responseCode = 400
-		assertEquals(400, postScanCallback(url, "{}").code)
+		assertEquals(400, postScanCallback(url, payload).code)
 		server.stop(0)
-		assertNull(postScanCallback(url, "{}").code)
+		assertNull(postScanCallback(url, payload).code)
 	}
 
 	@Test
 	fun timesOutWhenEndpointDoesNotRespond() {
-		server.createContext("/slow") { exchange ->
+		val path = "/slow"
+		server.createContext(path) { exchange ->
 			Thread.sleep(500)
 			exchange.close()
 		}
-		assertNull(postScanCallback(url.replace("/scan", "/slow"), "{}", 100).code)
+		assertNull(postScanCallback(url.replace("/scan", path), "{}", 100).code)
 	}
 
 	@Test
 	fun pausesOnFailureAndRetriesIdenticalPayloadAfterRestoration() {
+		val text = "ä\n你好"
 		val session = ContinuousScanSession()
 		session.configure(url)
 		assertTrue(session.blocked)
@@ -113,13 +119,13 @@ class ScanCallbackTest {
 		session.approve()
 		assertFalse(session.blocked)
 		responseCode = 503
-		session.submit(Scan("ä\n你好", byteArrayOf(0, -1), BarcodeFormat.QRCode))
+		session.submit(Scan(text, byteArrayOf(0, -1), BarcodeFormat.QRCode))
 		assertTrue(session.blocked)
 		session.retry()
 		session.submit(Scan("another scan", null, BarcodeFormat.QRCode))
 		awaitState(session, ContinuousScanSession.State.FAILED)
 		val first = JSONObject(bodies.single())
-		assertEquals("ä\n你好", first.getString("content"))
+		assertEquals(text, first.getString("content"))
 		assertEquals("00ff", first.getString("raw").lowercase())
 		assertEquals("QRCode", first.getString("format"))
 		assertTrue(first.getString("scanId").isNotEmpty())
@@ -128,7 +134,7 @@ class ScanCallbackTest {
 		restored.configure(url, session.saveState())
 		assertEquals(ContinuousScanSession.State.FAILED, restored.state.value)
 		assertTrue(restored.blocked)
-		assertEquals("ä\n你好", restored.lastText)
+		assertEquals(text, restored.lastText)
 		responseCode = 204
 		restored.retry()
 		awaitState(restored, ContinuousScanSession.State.READY)
@@ -142,6 +148,7 @@ class ScanCallbackTest {
 
 	@Test
 	fun distinguishesBinaryScansAfterRestoration() {
+		val qrCode = "QRCode"
 		val session = ContinuousScanSession()
 		session.configure(url)
 		session.approve()
@@ -152,8 +159,8 @@ class ScanCallbackTest {
 		val restored = ContinuousScanSession()
 		restored.configure(url, session.saveState())
 		val lastScan = requireNotNull(restored.lastScan)
-		assertTrue(lastScan.matches("", "QRCode", byteArrayOf(0, 1)))
-		assertFalse(lastScan.matches("", "QRCode", byteArrayOf(0, 2)))
+		assertTrue(lastScan.matches("", qrCode, byteArrayOf(0, 1)))
+		assertFalse(lastScan.matches("", qrCode, byteArrayOf(0, 2)))
 		assertFalse(lastScan.matches("", "DataMatrix", byteArrayOf(0, 1)))
 	}
 

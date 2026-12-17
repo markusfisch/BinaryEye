@@ -65,12 +65,13 @@ class DecodeActivityTest {
 
 	@Test
 	fun opensHarmlessLinkImmediately() {
-		launch("https://example.com/") { activity ->
+		val url = "https://example.com/"
+		launch(url) { activity ->
 			val warning = activity.findViewById<TextView>(R.id.url_warning)
 			assertEquals(View.GONE, warning.visibility)
 			val started = shadowOf(activity).nextStartedActivity
 			assertEquals(Intent.ACTION_VIEW, started.action)
-			assertEquals("https://example.com/", started.dataString)
+			assertEquals(url, started.dataString)
 		}
 	}
 

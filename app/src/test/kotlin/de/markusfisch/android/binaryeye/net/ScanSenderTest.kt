@@ -9,24 +9,28 @@ import org.junit.Test
 class ScanSenderTest {
 	@Test
 	fun buildsMultipartBodyWithImage() {
+		val content = "Grüße\r\nzwei Zeilen"
+		val format = "QRCode"
+		val boundary = "b"
+		val delimiter = "--$boundary\r\n"
 		val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0x0D, 0x0A, 0xFF.toByte(), 0xD9.toByte())
 		val body = multipartBody(
-			mapOf("content" to "Grüße\r\nzwei Zeilen", "format" to "QRCode"),
+			mapOf("content" to content, "format" to format),
 			jpeg,
-			"b"
+			boundary
 		)
 		val head = (
-			"--b\r\n" +
+			delimiter +
 				"Content-Disposition: form-data; name=\"content\"\r\n\r\n" +
-				"Grüße\r\nzwei Zeilen\r\n" +
-				"--b\r\n" +
+				"$content\r\n" +
+				delimiter +
 				"Content-Disposition: form-data; name=\"format\"\r\n\r\n" +
-				"QRCode\r\n" +
-				"--b\r\n" +
+				"$format\r\n" +
+				delimiter +
 				"Content-Disposition: form-data; name=\"image\"; filename=\"scan.jpg\"\r\n" +
 				"Content-Type: image/jpeg\r\n\r\n"
 			).toByteArray()
-		val tail = "\r\n--b--\r\n".toByteArray()
+		val tail = "\r\n--$boundary--\r\n".toByteArray()
 		assertEquals(
 			(head + jpeg + tail).toList(),
 			body.toList()
@@ -44,17 +48,20 @@ class ScanSenderTest {
 
 	@Test
 	fun onlyMultipartTypesSendImages() {
+		val fullImage = "5"
+		val smallImage = "6"
 		assertFalse((0..4).any { isImageSendType(it.toString()) })
-		assertTrue(isImageSendType("5"))
-		assertTrue(isImageSendType("6"))
-		assertNull(scanImageMaxSize("5"))
-		assertEquals(1024, scanImageMaxSize("6"))
+		assertTrue(isImageSendType(fullImage))
+		assertTrue(isImageSendType(smallImage))
+		assertNull(scanImageMaxSize(fullImage))
+		assertEquals(1024, scanImageMaxSize(smallImage))
 	}
 
 	@Test
 	fun testsBrowserUrlInTheBackground() {
-		assertEquals("0", testSendType("4"))
-		for (type in listOf("0", "1", "2", "3", "5", "6")) {
+		val get = "0"
+		assertEquals(get, testSendType("4"))
+		for (type in listOf(get, "1", "2", "3", "5", "6")) {
 			assertEquals(type, testSendType(type))
 		}
 	}
@@ -76,13 +83,14 @@ class ScanSenderTest {
 
 	@Test
 	fun addsScanArgumentsBeforeTheFragment() {
+		val arguments = "content=abc"
 		assertEquals(
-			"https://example.org/scan?content=abc#results?view=full",
-			buildUrl("https://example.org/scan#results?view=full", "content=abc")
+			"https://example.org/scan?$arguments#results?view=full",
+			buildUrl("https://example.org/scan#results?view=full", arguments)
 		)
 		assertEquals(
-			"https://example.org/scan?key=1&content=abc#results",
-			buildUrl("https://example.org/scan?key=1#results", "content=abc")
+			"https://example.org/scan?key=1&$arguments#results",
+			buildUrl("https://example.org/scan?key=1#results", arguments)
 		)
 	}
 

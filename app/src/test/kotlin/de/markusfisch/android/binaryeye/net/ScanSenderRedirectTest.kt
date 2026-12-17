@@ -27,6 +27,7 @@ class ScanSenderRedirectTest {
 
 	@Before
 	fun startServer() {
+		val loop = "/loop"
 		server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
 		base = "http://127.0.0.1:${server.address.port}"
 		server.createContext("/") { exchange ->
@@ -44,13 +45,13 @@ class ScanSenderRedirectTest {
 				"/303" -> 303
 				"/307" -> 307
 				"/308" -> 308
-				"/loop" -> 302
+				loop -> 302
 				else -> 200
 			}
 			if (code != 200) {
 				exchange.responseHeaders.add(
 					"Location",
-					if (path == "/loop") "/loop" else "/target"
+					if (path == loop) loop else "/target"
 				)
 			}
 			exchange.sendResponseHeaders(code, -1)
@@ -66,12 +67,13 @@ class ScanSenderRedirectTest {
 
 	@Test
 	fun resendsMultipartImageAfterRedirect() {
+		val post = "POST"
 		val jpeg = ByteArray(100_000) { it.toByte() }
 		for (code in listOf(301, 302, 307, 308)) {
 			hits.clear()
 			assertEquals(200, scan.send("$base/$code", "5", emptyMap(), jpeg)?.code)
 			assertEquals(listOf("/$code", "/target"), hits.map { it.path })
-			assertEquals(listOf("POST", "POST"), hits.map { it.method })
+			assertEquals(listOf(post, post), hits.map { it.method })
 			// Every request gets a new boundary.
 			assertEquals(withoutBoundary(hits[0].body), withoutBoundary(hits[1].body))
 			assertTrue(withoutBoundary(hits[1].body).contains(String(jpeg, Charsets.ISO_8859_1)))
@@ -80,10 +82,11 @@ class ScanSenderRedirectTest {
 
 	@Test
 	fun resendsFormAndJsonAfterRedirect() {
+		val post = "POST"
 		for (type in listOf("2", "3")) {
 			hits.clear()
 			assertEquals(200, scan.send("$base/301", type, emptyMap(), null)?.code)
-			assertEquals(listOf("POST", "POST"), hits.map { it.method })
+			assertEquals(listOf(post, post), hits.map { it.method })
 			assertArrayEquals(hits[0].body, hits[1].body)
 			assertTrue(String(hits[1].body).contains("QRCode"))
 		}
@@ -107,15 +110,17 @@ class ScanSenderRedirectTest {
 
 	@Test
 	fun resolvesOnlySafeRedirectTargets() {
+		val path = "/x"
+		val target = "https://example.com$path"
 		val http = URL("http://example.com/a/b")
 		val https = URL("https://example.com/a/b")
 		assertEquals("http://example.com/a/c", redirectTarget(http, 301, "c"))
-		assertEquals("https://example.com/x", redirectTarget(http, 302, "https://example.com/x"))
+		assertEquals(target, redirectTarget(http, 302, target))
 		assertEquals("https://other.example/", redirectTarget(https, 308, "//other.example/"))
 		assertNull(redirectTarget(https, 301, "http://example.com/"))
 		assertNull(redirectTarget(http, 301, "ftp://example.com/"))
 		assertNull(redirectTarget(http, 301, null))
-		assertNull(redirectTarget(http, 304, "/x"))
-		assertNull(redirectTarget(http, 200, "/x"))
+		assertNull(redirectTarget(http, 304, path))
+		assertNull(redirectTarget(http, 200, path))
 	}
 }
