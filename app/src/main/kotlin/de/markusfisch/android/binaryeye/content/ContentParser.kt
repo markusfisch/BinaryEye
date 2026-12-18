@@ -254,7 +254,7 @@ private fun List<ParsedField>.firstValue(
 	predicate(it) && !it.value.isNullOrBlank()
 }?.value
 
-private fun MutableList<ParsedField>.addField(
+internal fun MutableList<ParsedField>.addField(
 	key: Any,
 	value: CharSequence?,
 	link: String? = null

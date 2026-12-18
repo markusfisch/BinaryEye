@@ -46,6 +46,7 @@ import de.markusfisch.android.binaryeye.content.ParsedContentType
 import de.markusfisch.android.binaryeye.content.ReplayScans
 import de.markusfisch.android.binaryeye.content.UrlCheck
 import de.markusfisch.android.binaryeye.content.UrlWarning
+import de.markusfisch.android.binaryeye.content.addField
 import de.markusfisch.android.binaryeye.content.checkUrl
 import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.openUrl
@@ -648,11 +649,7 @@ class DecodeActivity : AbstractBaseActivity() {
 				val text = item.value
 				val tr = TableRow(ctx)
 				val keyView = TextView(ctx).apply {
-					when (val key = item.key) {
-						is Int -> setText(key)
-						is String -> this.text = key
-						else -> this.text = key.toString()
-					}
+					setKey(item.key)
 				}
 				val valueView = TextView(ctx).apply {
 					setPadding(spaceBetween, 0, 0, 0)
@@ -726,11 +723,7 @@ class DecodeActivity : AbstractBaseActivity() {
 					this,
 					R.style.SecondaryText
 				)
-				when (val key = item.key) {
-					is Int -> setText(key)
-					is String -> this.text = key
-					else -> this.text = key.toString()
-				}
+				setKey(item.key)
 			}
 
 			val valueView = TextView(ctx).apply {
@@ -989,12 +982,12 @@ class DecodeActivity : AbstractBaseActivity() {
 	}
 }
 
-private fun MutableList<Field>.addField(
-	key: Any,
-	value: CharSequence?,
-	link: String? = null
-) {
-	add(Field(key, value, link))
+// A key is either a string resource or text.
+private fun TextView.setKey(key: Any) {
+	when (key) {
+		is Int -> setText(key)
+		else -> text = key.toString()
+	}
 }
 
 private inline fun <T : View> T.showIf(
