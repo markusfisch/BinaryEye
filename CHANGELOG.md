@@ -1,5 +1,16 @@
 # Change Log
 
+## 1.77.2
+* Fix vibration on some devices
+* Fill in the location form from coordinates
+* Look up products in all Open Facts databases at once
+* Use the time zone of calendar events
+* Fix sharing or removing scans
+* Keep edits when the device is rotated
+* Fix copying the wrong Wi-Fi password
+* Recognize payment codes with long references
+* Update Italian translation
+
 ## 1.77.1
 * Fix forwarding into external browser to open immediately again
 * Fix crash when a pattern is mistaken for a barcode
