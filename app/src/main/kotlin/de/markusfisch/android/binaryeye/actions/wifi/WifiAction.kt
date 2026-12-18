@@ -21,13 +21,12 @@ object WifiAction : Action() {
 		return !inputMap["S"].isNullOrEmpty()
 	}
 
-	override suspend fun execute(context: Context, data: ByteArray) {
+	override suspend fun execute(context: Context, data: ByteArray) =
 		withContext(Dispatchers.IO) {
 			val config = WifiConnector.parse(String(data))
 			val result = if (config == null) false else WifiConnector.addNetwork(context, config)
-			executed = result == true
 			if (result == null) {
-				return@withContext
+				return@withContext false
 			}
 			withContext(Dispatchers.Main) {
 				context.toast(
@@ -38,6 +37,6 @@ object WifiAction : Action() {
 					}
 				)
 			}
+			result
 		}
-	}
 }

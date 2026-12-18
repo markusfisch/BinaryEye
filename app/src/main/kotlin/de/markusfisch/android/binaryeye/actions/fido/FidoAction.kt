@@ -17,7 +17,6 @@ object FidoAction : Action() {
 		return String(data).trim().matches(fidoUriRegex)
 	}
 
-	override suspend fun execute(context: Context, data: ByteArray) {
-		executed = context.openUrl(String(data).trim())
-	}
+	override suspend fun execute(context: Context, data: ByteArray) =
+		context.openUrl(String(data).trim())
 }

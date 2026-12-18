@@ -118,6 +118,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 	private var closeAutomatically = false
 	private var action = ActionRegistry.DEFAULT_ACTION
+	private var actionExecuted = false
 	private var isBinary = false
 	private var originalBytes: ByteArray = ByteArray(0)
 
@@ -270,7 +271,7 @@ class DecodeActivity : AbstractBaseActivity() {
 				label = newLabel
 			}
 		}
-		if (action.executed) {
+		if (actionExecuted) {
 			maybeFinish()
 		}
 	}
@@ -891,7 +892,11 @@ class DecodeActivity : AbstractBaseActivity() {
 			return
 		}
 		scope.launch {
-			action.execute(this@DecodeActivity, str.toByteArray(), format)
+			actionExecuted = action.execute(
+				this@DecodeActivity,
+				str.toByteArray(),
+				format
+			)
 		}
 	}
 

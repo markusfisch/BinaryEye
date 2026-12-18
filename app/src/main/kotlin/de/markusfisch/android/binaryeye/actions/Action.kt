@@ -10,29 +10,34 @@ abstract class Action {
 	abstract val iconResId: Int
 	abstract val titleResId: Int
 
-	var executed: Boolean = false
-
 	abstract fun canExecuteOn(data: ByteArray): Boolean
-	abstract suspend fun execute(context: Context, data: ByteArray)
+
+	// Returns true if the action was executed. Actions are singletons,
+	// so they must not keep any state of a particular execution.
+	abstract suspend fun execute(context: Context, data: ByteArray): Boolean
 
 	// For actions that depend on the barcode format, which isn't
 	// always known.
 	open fun canExecuteOn(data: ByteArray, format: String?): Boolean =
 		canExecuteOn(data)
 
-	open suspend fun execute(context: Context, data: ByteArray, format: String?) =
-		execute(context, data)
+	open suspend fun execute(
+		context: Context,
+		data: ByteArray,
+		format: String?
+	): Boolean = execute(context, data)
 }
 
 abstract class IntentAction : Action() {
 	abstract val errorMsg: Int
 
-	final override suspend fun execute(context: Context, data: ByteArray) {
+	final override suspend fun execute(context: Context, data: ByteArray): Boolean {
 		val intent = createIntent(context, data)
-		if (intent == null) {
+		return if (intent == null) {
 			context.toast(errorMsg)
+			false
 		} else {
-			executed = context.startIntentOrToast(intent)
+			context.startIntentOrToast(intent)
 		}
 	}
 
@@ -59,7 +64,6 @@ abstract class SchemeAction : Action() {
 		}
 	}
 
-	final override suspend fun execute(context: Context, data: ByteArray) {
-		executed = context.openUrl(String(data))
-	}
+	final override suspend fun execute(context: Context, data: ByteArray) =
+		context.openUrl(String(data))
 }

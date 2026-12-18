@@ -16,7 +16,7 @@ object WebAction : Action() {
 		return String(data).trim().matches(colloquialRegex)
 	}
 
-	override suspend fun execute(context: Context, data: ByteArray) {
+	override suspend fun execute(context: Context, data: ByteArray): Boolean {
 		var url = String(data).trim()
 		if (url.startsWith("URL:")) {
 			url = url.substring(4).trim()
@@ -24,6 +24,6 @@ object WebAction : Action() {
 		if (!url.startsWith("http") && !url.startsWith("ftp")) {
 			url = "http://${url}"
 		}
-		executed = context.openUrl(url)
+		return context.openUrl(url)
 	}
 }

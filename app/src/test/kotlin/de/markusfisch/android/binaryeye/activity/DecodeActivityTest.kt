@@ -10,6 +10,7 @@ import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -99,6 +100,29 @@ class DecodeActivityTest {
 			}
 		} finally {
 			prefs.productLookupUrl = ""
+		}
+	}
+
+	@Test
+	fun staysOpenWhenPausedAfterAnotherScreenOpenedAction() {
+		val url = "https://example.com/"
+		prefs.closeAutomatically = true
+		try {
+			// Opens the link right away, which used to mark the action
+			// as executed for every later screen.
+			launch(url) {}
+			prefs.openImmediately = false
+			val intent = DecodeActivity.newIntent(
+				RuntimeEnvironment.getApplication(),
+				Scan(url, null, BarcodeFormat.QRCode)
+			)
+			Robolectric.buildActivity(DecodeActivity::class.java, intent).setup().use {
+				shadowOf(Looper.getMainLooper()).idle()
+				it.pause()
+				assertFalse(it.get().isFinishing)
+			}
+		} finally {
+			prefs.closeAutomatically = false
 		}
 	}
 }

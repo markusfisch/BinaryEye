@@ -14,9 +14,8 @@ object OpenOrSearchAction : Action() {
 
 	override fun canExecuteOn(data: ByteArray): Boolean = false
 
-	override suspend fun execute(context: Context, data: ByteArray) {
-		executed = openUrlOrSearch(context, String(data))
-	}
+	override suspend fun execute(context: Context, data: ByteArray) =
+		openUrlOrSearch(context, String(data))
 }
 
 private suspend fun openUrlOrSearch(

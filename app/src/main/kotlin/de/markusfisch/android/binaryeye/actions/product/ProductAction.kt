@@ -23,13 +23,17 @@ object ProductAction : Action() {
 	override suspend fun execute(context: Context, data: ByteArray) =
 		execute(context, data, null)
 
-	override suspend fun execute(context: Context, data: ByteArray, format: String?) {
-		val gtin = gtinOf(String(data), format) ?: return
+	override suspend fun execute(
+		context: Context,
+		data: ByteArray,
+		format: String?
+	): Boolean {
+		val gtin = gtinOf(String(data), format) ?: return false
 		val url = when (val lookupUrl = prefs.productLookupUrl) {
 			PRODUCT_LOOKUP_ASK -> pickProductDatabase(context)
 			else -> lookupUrl
-		} ?: return
-		executed = context.openUrl(url + gtin)
+		} ?: return false
+		return context.openUrl(url + gtin)
 	}
 }
 
