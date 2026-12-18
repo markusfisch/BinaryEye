@@ -1,5 +1,7 @@
 package de.markusfisch.android.binaryeye.zxingcpp
 
+import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
+
 val oldToNewFormatNames = mapOf(
 	"NONE" to "None",
 	"AZTEC" to "Aztec",
@@ -38,3 +40,10 @@ val oldToNewFormatNames = mapOf(
  * to current BarcodeFormat enum names.
  */
 fun String.migrateBarcodeFormatName() = oldToNewFormatNames[this] ?: this
+
+// Returns null for names this version of ZXingC++ doesn't know.
+fun String.toBarcodeFormatOrNull(): BarcodeFormat? = try {
+	BarcodeFormat.valueOf(migrateBarcodeFormatName())
+} catch (_: IllegalArgumentException) {
+	null
+}

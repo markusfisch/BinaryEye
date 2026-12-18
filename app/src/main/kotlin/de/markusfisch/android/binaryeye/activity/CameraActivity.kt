@@ -95,8 +95,8 @@ import de.markusfisch.android.binaryeye.view.scanFeedback
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.DetectorView
 import de.markusfisch.android.binaryeye.widget.toast
-import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
+import de.markusfisch.android.binaryeye.zxingcpp.toBarcodeFormatOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import de.markusfisch.android.zxingcpp.ZxingCpp.Binarizer
@@ -1532,8 +1532,9 @@ class CameraActivity : AppCompatActivity() {
 	}
 }
 
-fun Set<String>.toFormatSet(): Set<BarcodeFormat> = map {
-	BarcodeFormat.valueOf(it.migrateBarcodeFormatName())
+// Unknown names are skipped.
+fun Set<String>.toFormatSet(): Set<BarcodeFormat> = mapNotNull {
+	it.toBarcodeFormatOrNull()
 }.toSet()
 
 fun FragmentActivity.showResult(

@@ -2,9 +2,8 @@ package de.markusfisch.android.binaryeye.database
 
 import android.database.Cursor
 import de.markusfisch.android.binaryeye.content.parsedContentTypeFromName
-import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
+import de.markusfisch.android.binaryeye.zxingcpp.toBarcodeFormatOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
-import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 
 fun Cursor.getInt(name: String): Int {
 	val idx = getColumnIndex(name)
@@ -46,7 +45,7 @@ fun Cursor.getBitMatrix(
 internal fun Cursor.toScan(): Scan? {
 	val text = getString(Database.SCANS_TEXT)
 	val raw = getBlob(Database.SCANS_RAW)
-	val format = getString(Database.SCANS_FORMAT).toBarcodeFormat()
+	val format = getString(Database.SCANS_FORMAT).toBarcodeFormatOrNull()
 	val dateTime = getString(Database.SCANS_DATETIME).ifEmpty { null }
 	if ((text.isEmpty() && raw == null) || format == null || dateTime == null) {
 		return null
@@ -107,10 +106,4 @@ private fun Cursor.getStringOrNull(name: String, legacyName: String? = null): St
 private fun Cursor.getIntOrDefault(name: String, default: Int): Int {
 	val idx = getColumnIndex(name)
 	return if (idx < 0 || isNull(idx)) default else getInt(idx)
-}
-
-private fun String.toBarcodeFormat(): BarcodeFormat? = try {
-	BarcodeFormat.valueOf(migrateBarcodeFormatName())
-} catch (_: IllegalArgumentException) {
-	null
 }
