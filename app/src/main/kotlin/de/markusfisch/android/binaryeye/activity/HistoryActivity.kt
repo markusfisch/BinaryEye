@@ -291,7 +291,8 @@ class HistoryActivity : AbstractBaseActivity() {
 	}
 
 	private fun update(query: String? = null) {
-		query?.let { filter = it }
+		// An empty search shows all scans, so it's no filter.
+		query?.let { filter = it.ifEmpty { null } }
 		val currentFilter = filter
 		updateJob?.cancel()
 		updateJob = scope.launch {
