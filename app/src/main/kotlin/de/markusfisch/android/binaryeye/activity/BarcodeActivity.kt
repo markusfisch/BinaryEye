@@ -195,12 +195,7 @@ class BarcodeActivity : AbstractBaseActivity() {
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		return when (item.itemId) {
 			R.id.add_to_history -> {
-				readAndAddToHistory(
-					barcode.bitmap(),
-					barcode.format
-				)
-				addToHistoryItem?.isVisible = false
-				toast(R.string.added_to_history)
+				addToHistory()
 				true
 			}
 
@@ -377,6 +372,26 @@ class BarcodeActivity : AbstractBaseActivity() {
 			).toSaveResult()
 			withContext(Dispatchers.Main) {
 				toast(message)
+			}
+		}
+	}
+
+	private fun addToHistory() {
+		val bitmap = barcode.bitmap()
+		val format = barcode.format
+		scope.launch {
+			val result = readAndAddToHistory(bitmap, format)
+			withContext(Dispatchers.Main) {
+				when (result) {
+					AddToHistoryResult.ADDED -> {
+						addToHistoryItem?.isVisible = false
+						toast(R.string.added_to_history)
+					}
+
+					AddToHistoryResult.NOT_FOUND -> toast(R.string.no_barcode_found)
+					// The user excluded this code from the history.
+					AddToHistoryResult.IGNORED -> Unit
+				}
 			}
 		}
 	}
@@ -568,11 +583,13 @@ private fun getSize(step: Int) = when (step) {
 	else -> 128 shl (step - 1)
 }
 
+private enum class AddToHistoryResult { ADDED, IGNORED, NOT_FOUND }
+
 private fun readAndAddToHistory(
 	bitmap: Bitmap,
 	format: BarcodeFormat
-) {
-	readOrNull {
+): AddToHistoryResult {
+	val result = readOrNull {
 		ZxingCpp.readBitmap(
 			bitmap,
 			0, 0,
@@ -587,11 +604,11 @@ private fun readAndAddToHistory(
 				formats = setOf(format)
 			)
 		)
-	}?.first {
-		val scan = it.toScan()
-		if (!prefs.shouldIgnoreHistoryContent(scan.text, scan.format.name)) {
-			db.insertScan(scan)
-		}
-		true
+	}?.firstOrNull() ?: return AddToHistoryResult.NOT_FOUND
+	val scan = result.toScan()
+	if (prefs.shouldIgnoreHistoryContent(scan.text, scan.format.name)) {
+		return AddToHistoryResult.IGNORED
 	}
+	db.insertScan(scan)
+	return AddToHistoryResult.ADDED
 }
