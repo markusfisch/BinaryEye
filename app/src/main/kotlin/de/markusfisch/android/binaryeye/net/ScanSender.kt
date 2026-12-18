@@ -45,9 +45,12 @@ internal fun isImageSendType(type: String) =
 	type == SEND_TYPE_POST_MULTIPART_IMAGE ||
 			type == SEND_TYPE_POST_MULTIPART_SMALL_IMAGE
 
+internal fun isExternalBrowserSendType(type: String) =
+	type == SEND_TYPE_EXTERNAL_BROWSER
+
 /** Test the URL of an external browser in the background, too. */
 internal fun testSendType(type: String) =
-	if (type == SEND_TYPE_EXTERNAL_BROWSER) SEND_TYPE_GET_ADD_CONTENT else type
+	if (isExternalBrowserSendType(type)) SEND_TYPE_GET_ADD_CONTENT else type
 
 internal fun shouldSendScanImage() = prefs.sendScanActive &&
 		prefs.sendScanUrl.isNotEmpty() && isImageSendType(prefs.sendScanType)
@@ -84,7 +87,7 @@ internal fun FragmentActivity.sendAsync(
 	image: ByteArray? = null,
 	callback: (Int?, String?) -> Unit
 ): Boolean {
-	if (type == SEND_TYPE_EXTERNAL_BROWSER) {
+	if (isExternalBrowserSendType(type)) {
 		return openUrl(addContent(url, scan.text))
 	}
 	val extras = mapOf(

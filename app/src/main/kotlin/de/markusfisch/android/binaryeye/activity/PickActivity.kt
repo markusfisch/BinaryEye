@@ -36,6 +36,7 @@ import de.markusfisch.android.binaryeye.graphics.crop
 import de.markusfisch.android.binaryeye.graphics.mapPosition
 import de.markusfisch.android.binaryeye.graphics.openImageUri
 import de.markusfisch.android.binaryeye.media.releaseToneGenerators
+import de.markusfisch.android.binaryeye.net.isExternalBrowserSendType
 import de.markusfisch.android.binaryeye.view.colorSystemAndToolBars
 import de.markusfisch.android.binaryeye.view.initBars
 import de.markusfisch.android.binaryeye.view.scanFeedback
@@ -504,7 +505,8 @@ class PickActivity : AppCompatActivity() {
 		// Keep this activity alive while permission is requested, so the
 		// pending scan can be forwarded before finishing.
 		if (prefs.sendScanActive &&
-			prefs.sendScanUrl.isNotEmpty() && prefs.sendScanType != "4"
+			prefs.sendScanUrl.isNotEmpty() &&
+			!isExternalBrowserSendType(prefs.sendScanType)
 		) {
 			withLocalNetworkPermission {
 				showResult(r)
