@@ -135,4 +135,57 @@ class DecodeHexEditTest {
 			)
 		}
 	}
+
+	private fun launchAndRecreate(
+		scan: Scan,
+		edit: (DecodeActivity) -> Unit,
+		check: (DecodeActivity) -> Unit
+	) {
+		val intent = DecodeActivity.newIntent(RuntimeEnvironment.getApplication(), scan)
+		Robolectric.buildActivity(DecodeActivity::class.java, intent).setup().use {
+			val main = shadowOf(Looper.getMainLooper())
+			main.idle()
+			edit(it.get())
+			it.recreate()
+			main.idle()
+			check(it.get())
+		}
+	}
+
+	@Test
+	fun keepsBinaryEditsOfTextWhenRecreated() {
+		val binaryHex = "00 FF"
+		launchAndRecreate(
+			Scan("Hi", null, BarcodeFormat.QRCode),
+			{ it.hex().setText(binaryHex) }
+		) { activity ->
+			assertEquals(binaryHex, activity.hex().text.toString())
+			assertFalse(activity.content().isEnabled)
+		}
+	}
+
+	@Test
+	fun keepsTextEditsOfBinaryContentWhenRecreated() {
+		val text = "OK"
+		launchAndRecreate(
+			Scan("", byteArrayOf(0, 1, 2), BarcodeFormat.DataMatrix),
+			{ it.hex().setText("4F 4B") }
+		) { activity ->
+			assertEquals(text, activity.content().text.toString())
+			assertTrue(activity.content().isEnabled)
+			assertEquals("4F 4B", activity.hex().text.toString())
+		}
+	}
+
+	@Test
+	fun keepsTextEditsWhenRecreated() {
+		val text = "Hey"
+		launchAndRecreate(
+			Scan("Hi", null, BarcodeFormat.QRCode),
+			{ it.content().setText(text) }
+		) { activity ->
+			assertEquals(text, activity.content().text.toString())
+			assertEquals("48 65 79", activity.hex().text.toString())
+		}
+	}
 }

@@ -188,6 +188,9 @@ class DecodeActivity : AbstractBaseActivity() {
 
 		labelHeadlineView = findViewById(R.id.label_headline)
 		contentView = findViewById(R.id.content)
+		// The edited bytes are restored below. Android would restore
+		// the text only, which is a folded preview for binary content.
+		contentView.isSaveEnabled = false
 		contentHeadlineView = findViewById(R.id.content_headline)
 		characterCountView = findViewById(R.id.character_count)
 		dataHeadlineView = findViewById(R.id.data_headline)
@@ -242,10 +245,20 @@ class DecodeActivity : AbstractBaseActivity() {
 
 		initContentAndFab(justScanned)
 		updateViewsAndFab(scan.text, originalBytes)
+		state?.getByteArray(CURRENT_BYTES)?.let { bytes ->
+			if (!bytes.contentEquals(originalBytes)) {
+				onHexChanged(bytes)
+			}
+		}
 		// The icon only changes with the action, so set the first one.
 		if (!isBinary) {
 			fab.setImageResource(action.iconResId)
 		}
+	}
+
+	override fun onSaveInstanceState(outState: Bundle) {
+		super.onSaveInstanceState(outState)
+		outState.putByteArray(CURRENT_BYTES, currentBytes)
 	}
 
 	override fun onResume() {
@@ -959,6 +972,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		private const val OPEN_DOCUMENT = 1
 		private const val SCHEME_FILE = "file://"
 		private const val SHOW_WHEN_LOCKED = "show_when_locked"
+		private const val CURRENT_BYTES = "current_bytes"
 
 		fun newIntent(
 			context: Context,
