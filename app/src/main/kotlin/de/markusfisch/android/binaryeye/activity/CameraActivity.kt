@@ -1631,7 +1631,7 @@ private fun Result.scanContent() = ScanContent(scanText, format.name, rawBytes)
 
 private fun Scan.scanContent() = ScanContent(text, format.name, raw)
 
-private fun String.matchesSearchTerm(term: Regex) = matches(term) || contains(term)
+private fun String.matchesSearchTerm(term: Regex) = contains(term)
 
 private fun Result.isSequencePart() = isSequencePart(sequenceSize, sequenceIndex)
 
