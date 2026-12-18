@@ -523,7 +523,7 @@ private fun String.escapeVType() = buildString {
 
 private fun buildEpc(values: Map<String, String>): TemplateResult {
 	val name = values.text(KEY_NAME)
-	if (name.length > 70) {
+	if (name.length > EPC_MAX_NAME_LENGTH) {
 		return invalid(KEY_NAME)
 	}
 	val iban = values.text(KEY_IBAN).filterNot { it.isWhitespace() }.uppercase(Locale.US)
@@ -548,10 +548,10 @@ private fun buildEpc(values: Map<String, String>): TemplateResult {
 	if (reference.isNotEmpty() && text.isNotEmpty()) {
 		return invalid(KEY_REFERENCE, R.string.error_epc_reference_and_text)
 	}
-	if (reference.length > 35) {
+	if (reference.length > EPC_MAX_REFERENCE_LENGTH) {
 		return invalid(KEY_REFERENCE)
 	}
-	if (text.length > 140) {
+	if (text.length > EPC_MAX_TEXT_LENGTH) {
 		return invalid(KEY_TEXT)
 	}
 	val lines = listOf(

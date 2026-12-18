@@ -237,6 +237,18 @@ class ContentTemplatesTest {
 	}
 
 	@Test
+	fun parsesEpcWithLongestReference() {
+		val prefix = "RF18"
+		val reference = prefix + "5".repeat(EPC_MAX_REFERENCE_LENGTH - prefix.length)
+		val content = ContentTemplate.EPC.content(
+			KEY_NAME to "Jane Doe",
+			KEY_IBAN to "DE33100205000001194700",
+			KEY_REFERENCE to reference
+		)
+		assertEquals(reference, EpcQrParser.parse(content)?.get(EpcQrElement.REFERENCE))
+	}
+
+	@Test
 	fun validatesIbanChecksum() {
 		assertTrue("GB82WEST12345698765432".isValidIban())
 		assertFalse("GB82WEST12345698765433".isValidIban())

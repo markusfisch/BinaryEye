@@ -5,6 +5,12 @@ enum class EpcQrElement {
 	BIC, NAME, IBAN, AMOUNT, PURPOSE, REFERENCE, TEXT, INFORMATION
 }
 
+// Limits of the EPC QR code guidelines (EPC069-12), shared with the
+// template that creates EPC QR codes.
+internal const val EPC_MAX_NAME_LENGTH = 70
+internal const val EPC_MAX_REFERENCE_LENGTH = 35
+internal const val EPC_MAX_TEXT_LENGTH = 140
+
 object EpcQrParser {
 	private val BIC_REGEX = Regex("[A-Z0-9]{8}([A-Z0-9]{3})?")
 	private val IBAN_REGEX = Regex("[A-Z]{2}[0-9A-Z]{13,32}")
@@ -85,7 +91,7 @@ object EpcQrParser {
 		}
 
 		val recipient = lines.getOrElse(5) { "" }
-		if (recipient.isBlank() || recipient.length > 70) {
+		if (recipient.isBlank() || recipient.length > EPC_MAX_NAME_LENGTH) {
 			return null
 		}
 
@@ -105,12 +111,12 @@ object EpcQrParser {
 		}
 
 		val remittanceReference = lines.getOrElse(9) { "" }
-		if (remittanceReference.length > 25) {
+		if (remittanceReference.length > EPC_MAX_REFERENCE_LENGTH) {
 			return null
 		}
 
 		val remittanceText = lines.getOrElse(10) { "" }
-		if (remittanceText.length > 140) {
+		if (remittanceText.length > EPC_MAX_TEXT_LENGTH) {
 			return null
 		}
 
