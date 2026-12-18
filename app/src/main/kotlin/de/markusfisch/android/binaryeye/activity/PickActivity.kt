@@ -524,7 +524,8 @@ private const val MAX_SYMBOLS = 32
 internal fun scanSummary(context: Context, scan: Scan): String {
 	val bytes = contentBytes(scan.text, scan.raw)
 	val format = scan.format.name
-	val type = parseData(context, scan.text, bytes, format).type
+	val parsedData = parseData(context, scan.text, bytes, format)
+	val type = parsedData.type
 	val title = format.prettifyFormatName().let {
 		if (type == ParsedContentType.UNKNOWN) {
 			it
@@ -534,7 +535,7 @@ internal fun scanSummary(context: Context, scan: Scan): String {
 	}
 	val lines = mutableListOf<CharSequence>(
 		title,
-		getContentPreview(context, scan.text, bytes, format)
+		parsedData.getContentPreview(scan.text, bytes)
 	)
 	if (checkUrl(scan.text)?.warnings?.any { it.blocksOpeningImmediately } == true) {
 		lines.add("⚠ " + context.getString(R.string.url_warning_title))
