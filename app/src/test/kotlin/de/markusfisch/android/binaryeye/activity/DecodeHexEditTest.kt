@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.activity
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Looper
+import android.view.View
 import android.widget.EditText
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.prefs
@@ -12,6 +13,7 @@ import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -133,6 +135,19 @@ class DecodeHexEditTest {
 				activity.getString(R.string.error_incomplete_byte),
 				activity.hex().error
 			)
+		}
+	}
+
+	@Test
+	fun doesNotUseIncompleteBytes() {
+		val text = "Hi"
+		launch(Scan(text, null, BarcodeFormat.QRCode)) { activity ->
+			activity.hex().setText("48 6")
+			activity.onOptionsItemSelected(RoboMenuItem(R.id.share))
+			assertNull(shadowOf(activity).nextStartedActivity)
+			activity.findViewById<View>(R.id.open).performClick()
+			shadowOf(Looper.getMainLooper()).idle()
+			assertNull(shadowOf(activity).nextStartedActivity)
 		}
 	}
 

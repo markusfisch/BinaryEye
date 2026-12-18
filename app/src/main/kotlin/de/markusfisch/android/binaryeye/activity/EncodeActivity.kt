@@ -531,6 +531,11 @@ class EncodeActivity : AbstractBaseActivity() {
 				}
 			}
 		}
+		// Don't use the last complete bytes while the hex dump shows others.
+		if (!hexView.isComplete) {
+			toast(R.string.error_incomplete_byte)
+			return null
+		}
 		if (bytes != null) {
 			return bytes
 		}

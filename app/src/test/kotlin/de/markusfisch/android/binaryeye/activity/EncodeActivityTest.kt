@@ -46,6 +46,19 @@ class EncodeActivityTest {
 	}
 
 	@Test
+	fun doesNotEncodeIncompleteHexInput() {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use {
+			val main = shadowOf(Looper.getMainLooper())
+			val activity = it.get()
+			activity.findViewById<EditText>(R.id.content).setText("Hi")
+			activity.findViewById<HexEditorView>(R.id.hex).hexView.setText("48 6")
+			activity.findViewById<View>(R.id.encode).performClick()
+			main.idle()
+			assertEquals(null, shadowOf(activity).nextStartedActivity)
+		}
+	}
+
+	@Test
 	fun keepsImportedBytesAfterRecreation() {
 		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
 			val activity = controller.get()

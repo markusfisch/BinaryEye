@@ -28,6 +28,11 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 	var onBytesChanged: ((ByteArray) -> Unit)? = null
 
 	val hexView: EditText = EditText(context)
+
+	// False while the last byte has only one digit. The bytes are then
+	// still the ones before that edit.
+	val isComplete: Boolean
+		get() = lastDigits.length % 2 == 0
 	private val offsetView = TextView(context)
 	private val asciiView = TextView(context)
 	private var updating = false

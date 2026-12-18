@@ -301,6 +301,9 @@ class DecodeActivity : AbstractBaseActivity() {
 	private fun initContentAndFab(justScanned: Boolean) {
 		hexView.onBytesChanged = { bytes -> onHexChanged(bytes) }
 		fab.setOnClickListener {
+			if (!hasCompleteBytes()) {
+				return@setOnClickListener
+			}
 			if (isBinary) {
 				askForFileNameAndSave(currentBytes)
 			} else {
@@ -783,6 +786,9 @@ class DecodeActivity : AbstractBaseActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId in contentMenuItems && !hasCompleteBytes()) {
+			return true
+		}
 		return when (item.itemId) {
 			R.id.copy_password -> {
 				copyPasswordToClipboard()
@@ -845,6 +851,15 @@ class DecodeActivity : AbstractBaseActivity() {
 
 			else -> super.onOptionsItemSelected(item)
 		}
+	}
+
+	// Don't use the last complete bytes while the hex dump shows others.
+	private fun hasCompleteBytes(): Boolean {
+		if (hexView.isComplete) {
+			return true
+		}
+		toast(R.string.error_incomplete_byte)
+		return false
 	}
 
 	private fun askToRemoveScan(id: Long) {
@@ -973,6 +988,17 @@ class DecodeActivity : AbstractBaseActivity() {
 		private const val SCHEME_FILE = "file://"
 		private const val SHOW_WHEN_LOCKED = "show_when_locked"
 		private const val CURRENT_BYTES = "current_bytes"
+
+		// Menu items that use the content.
+		private val contentMenuItems = setOf(
+			R.id.copy_password,
+			R.id.copy_to_clipboard,
+			R.id.copy_hex,
+			R.id.copy_as_deeplink,
+			R.id.share,
+			R.id.share_file,
+			R.id.create
+		)
 
 		fun newIntent(
 			context: Context,
