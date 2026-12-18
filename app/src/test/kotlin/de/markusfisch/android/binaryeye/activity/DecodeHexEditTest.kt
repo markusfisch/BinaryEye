@@ -203,4 +203,17 @@ class DecodeHexEditTest {
 			assertEquals("48 65 79", activity.hex().text.toString())
 		}
 	}
+
+	@Test
+	fun keepsTextEditsWithControlCharactersWhenRecreated() {
+		val prefix = "0104150575203338\u001D10"
+		val text = "${prefix}ABD"
+		launchAndRecreate(
+			Scan("${prefix}ABC", null, BarcodeFormat.DataMatrix),
+			{ it.content().setText(text) }
+		) { activity ->
+			assertTrue(activity.content().isEnabled)
+			assertEquals(text, activity.content().text.toString())
+		}
+	}
 }

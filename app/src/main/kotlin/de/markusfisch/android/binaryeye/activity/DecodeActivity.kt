@@ -249,7 +249,10 @@ class DecodeActivity : AbstractBaseActivity() {
 		updateViewsAndFab(scan.text, originalBytes)
 		state?.getByteArray(CURRENT_BYTES)?.let { bytes ->
 			if (!bytes.contentEquals(originalBytes)) {
-				onHexChanged(bytes)
+				// Don't classify the bytes again, because edited text
+				// may contain control characters, like the GS separators
+				// of GS1 codes, that toTextOrNull() doesn't accept.
+				showContent(bytes, state.getString(CURRENT_TEXT))
 			}
 		}
 		// The icon only changes with the action, so set the first one.
@@ -261,6 +264,9 @@ class DecodeActivity : AbstractBaseActivity() {
 	override fun onSaveInstanceState(outState: Bundle) {
 		super.onSaveInstanceState(outState)
 		outState.putByteArray(CURRENT_BYTES, currentBytes)
+		if (!isBinary) {
+			outState.putString(CURRENT_TEXT, content)
+		}
 	}
 
 	override fun onResume() {
@@ -359,13 +365,18 @@ class DecodeActivity : AbstractBaseActivity() {
 
 	// Bytes from the hex editor may or may not be text.
 	private fun onHexChanged(bytes: ByteArray) {
-		currentBytes = bytes
 		// Restore the original classification for the original bytes.
 		val text = if (bytes.contentEquals(originalBytes)) {
 			scan.text.ifEmpty { null }
 		} else {
 			bytes.toTextOrNull()
 		}
+		showContent(bytes, text)
+	}
+
+	// Shows the bytes as text, or as binary content if text is null.
+	private fun showContent(bytes: ByteArray, text: String?) {
+		currentBytes = bytes
 		setBinary(text == null)
 		syncing = true
 		contentView.setText(text ?: String(bytes).foldNonAlNum())
@@ -990,6 +1001,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		private const val SCHEME_FILE = "file://"
 		private const val SHOW_WHEN_LOCKED = "show_when_locked"
 		private const val CURRENT_BYTES = "current_bytes"
+		private const val CURRENT_TEXT = "current_text"
 
 		// Menu items that use the content.
 		private val contentMenuItems = setOf(
