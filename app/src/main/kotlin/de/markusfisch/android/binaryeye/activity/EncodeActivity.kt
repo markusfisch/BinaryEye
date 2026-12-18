@@ -395,7 +395,10 @@ class EncodeActivity : AbstractBaseActivity() {
 			)
 		} else if (applyDefaultFormat) {
 			formatView.post {
-				formatView.setSelection(prefs.indexOfLastSelectedFormat)
+				// An imported profile may hold any index.
+				prefs.indexOfLastSelectedFormat.takeIf {
+					it in writeableFormats.indices
+				}?.let(formatView::setSelection)
 			}
 		}
 

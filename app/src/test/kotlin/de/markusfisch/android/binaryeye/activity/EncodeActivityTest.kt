@@ -11,6 +11,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
@@ -42,6 +43,23 @@ class EncodeActivityTest {
 				bytes,
 				shadowOf(activity).nextStartedActivity.getByteArrayExtra("content_raw")
 			)
+		}
+	}
+
+	@Test
+	fun ignoresFormatIndexOutOfRange() {
+		val index = prefs.indexOfLastSelectedFormat
+		prefs.indexOfLastSelectedFormat = Int.MAX_VALUE
+		try {
+			Robolectric.buildActivity(EncodeActivity::class.java).setup().use {
+				shadowOf(Looper.getMainLooper()).idle()
+				assertEquals(
+					0,
+					it.get().findViewById<Spinner>(R.id.format).selectedItemPosition
+				)
+			}
+		} finally {
+			prefs.indexOfLastSelectedFormat = index
 		}
 	}
 
