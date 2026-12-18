@@ -35,6 +35,7 @@ import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.widget.TemplateForm
 import de.markusfisch.android.binaryeye.widget.toast
+import de.markusfisch.android.binaryeye.zxingcpp.toBarcodeFormatOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -390,9 +391,11 @@ class EncodeActivity : AbstractBaseActivity() {
 
 		val barcodeFormat = args?.getString(FORMAT)
 		if (barcodeFormat != null) {
-			formatView.setSelection(
-				writeableFormats.indexOf(barcodeFormat.toFormat())
-			)
+			// Links may use legacy names like DATA_MATRIX.
+			val format = barcodeFormat.toBarcodeFormatOrNull()?.takeIf {
+				it in writeableFormats
+			} ?: BarcodeFormat.QRCode
+			formatView.setSelection(writeableFormats.indexOf(format))
 		} else if (applyDefaultFormat) {
 			formatView.post {
 				// An imported profile may hold any index.
@@ -744,14 +747,6 @@ private fun BarcodeFormat.canBeInverted() = when (this) {
 	BarcodeFormat.RMQRCode -> true
 
 	else -> false
-}
-
-private fun String.toFormat(
-	default: BarcodeFormat = BarcodeFormat.QRCode
-): BarcodeFormat = try {
-	BarcodeFormat.valueOf(this)
-} catch (_: IllegalArgumentException) {
-	default
 }
 
 private fun BarcodeFormat.getErrorCorrectionLevel(position: Int) = when (this) {

@@ -15,6 +15,7 @@ import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
+import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -42,6 +43,21 @@ class EncodeActivityTest {
 			assertArrayEquals(
 				bytes,
 				shadowOf(activity).nextStartedActivity.getByteArrayExtra("content_raw")
+			)
+		}
+	}
+
+	@Test
+	fun encodesLegacyFormatNameFromDeepLink() {
+		val link = createEncodeDeeplink("DATA_MATRIX", "Test")
+		val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
+		Robolectric.buildActivity(EncodeActivity::class.java, intent).setup().use {
+			val activity = it.get()
+			activity.findViewById<View>(R.id.encode).performClick()
+			shadowOf(Looper.getMainLooper()).idle()
+			assertEquals(
+				BarcodeFormat.DataMatrix.name,
+				shadowOf(activity).nextStartedActivity.getStringExtra("format")
 			)
 		}
 	}
