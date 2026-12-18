@@ -146,7 +146,7 @@ class DecodeActivity : AbstractBaseActivity() {
 					when (status) {
 						Settings.ADD_WIFI_RESULT_SUCCESS -> {
 							toast(R.string.wifi_added)
-							maybeBackOrFinish()
+							maybeFinish()
 						}
 
 						Settings.ADD_WIFI_RESULT_ALREADY_EXISTS -> Unit
@@ -271,7 +271,7 @@ class DecodeActivity : AbstractBaseActivity() {
 			}
 		}
 		if (action.executed) {
-			maybeBackOrFinish()
+			maybeFinish()
 		}
 	}
 
@@ -772,31 +772,31 @@ class DecodeActivity : AbstractBaseActivity() {
 		return when (item.itemId) {
 			R.id.copy_password -> {
 				copyPasswordToClipboard()
-				maybeBackOrFinish()
+				maybeFinish()
 				true
 			}
 
 			R.id.copy_to_clipboard -> {
 				copyToClipboard(textOrHex())
-				maybeBackOrFinish()
+				maybeFinish()
 				true
 			}
 
 			R.id.copy_hex -> {
 				copyToClipboard(formatHexDigits(currentBytes.toHexDigits()).replace('\n', ' '))
-				maybeBackOrFinish()
+				maybeFinish()
 				true
 			}
 
 			R.id.copy_as_deeplink -> {
 				copyToClipboard(deeplinkToCopy())
-				maybeBackOrFinish()
+				maybeFinish()
 				true
 			}
 
 			R.id.share -> {
 				shareText(textOrHex())
-				maybeBackOrFinish()
+				maybeFinish()
 				true
 			}
 
@@ -808,7 +808,7 @@ class DecodeActivity : AbstractBaseActivity() {
 				}
 				scope.launch {
 					shareAsFile(data, name)
-					maybeBackOrFinish()
+					maybeFinish()
 				}
 				true
 			}
@@ -838,7 +838,7 @@ class DecodeActivity : AbstractBaseActivity() {
 			.setMessage(R.string.really_remove_scan)
 			.setPositiveButton(android.R.string.ok) { _, _ ->
 				db.removeScan(id)
-				backOrFinish()
+				finish()
 			}
 			.setNegativeButton(android.R.string.cancel) { _, _ ->
 			}
@@ -874,14 +874,10 @@ class DecodeActivity : AbstractBaseActivity() {
 		}
 	}
 
-	private fun maybeBackOrFinish() {
+	private fun maybeFinish() {
 		if (closeAutomatically) {
-			backOrFinish()
+			finish()
 		}
-	}
-
-	private fun backOrFinish() {
-		finish()
 	}
 
 	private fun executeAction(str: String) {
