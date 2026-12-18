@@ -50,6 +50,24 @@ class ScansAdapter(
 		)
 	}
 
+	// Selects the scans with the given ids that are still there, for
+	// example to keep the selection of a previous adapter. Positions may
+	// have changed.
+	fun select(ids: Collection<Long>) {
+		if (ids.isEmpty()) {
+			return
+		}
+		val cursor = cursor ?: return
+		for (position in 0 until cursor.count) {
+			if (cursor.moveToPosition(position)) {
+				val id = cursor.getLong(idIndex)
+				if (id in ids) {
+					selections[id] = position
+				}
+			}
+		}
+	}
+
 	fun clearSelection() {
 		selections.clear()
 	}
