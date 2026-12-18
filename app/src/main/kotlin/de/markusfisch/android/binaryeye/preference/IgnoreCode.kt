@@ -1,5 +1,6 @@
 package de.markusfisch.android.binaryeye.preference
 
+import de.markusfisch.android.binaryeye.text.toRegexOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -7,13 +8,7 @@ data class IgnoreCode(
 	val pattern: String,
 	val format: String? = null
 ) {
-	private val compiledRegex: Regex? by lazy {
-		try {
-			Regex(pattern)
-		} catch (_: Exception) {
-			null
-		}
-	}
+	private val compiledRegex: Regex? by lazy { pattern.toRegexOrNull() }
 
 	fun matches(content: String, format: String): Boolean =
 		(this.format == null || this.format == format) &&

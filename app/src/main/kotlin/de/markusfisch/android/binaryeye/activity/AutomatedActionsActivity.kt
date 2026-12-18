@@ -18,6 +18,7 @@ import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.automation.AutomatedAction
+import de.markusfisch.android.binaryeye.text.toRegexOrNull
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
 
@@ -177,9 +178,7 @@ class AutomatedActionsActivity : AbstractBaseActivity() {
 			regexView.error = getString(R.string.automated_action_regex_required)
 			return
 		}
-		try {
-			Regex(pattern)
-		} catch (_: Exception) {
+		if (pattern.toRegexOrNull() == null) {
 			regexView.error = getString(R.string.automated_action_regex_invalid)
 			return
 		}

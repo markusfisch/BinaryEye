@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.automation
 import android.net.Uri
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.net.urlEncode
+import de.markusfisch.android.binaryeye.text.toRegexOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
@@ -19,12 +20,11 @@ data class AutomatedAction(
 		Intent, CustomIntent
 	}
 
-	fun matches(content: String, format: String): Boolean = try {
+	private val compiledRegex: Regex? by lazy { pattern.toRegexOrNull() }
+
+	fun matches(content: String, format: String): Boolean =
 		(this.format == null || this.format == format) &&
-				Regex(pattern).matches(content)
-	} catch (_: Exception) {
-		false
-	}
+				compiledRegex?.matches(content) == true
 
 	fun toJson(): JSONObject = JSONObject().apply {
 		put(KEY_PATTERN, pattern)
