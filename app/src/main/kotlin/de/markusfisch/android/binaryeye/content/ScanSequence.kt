@@ -66,8 +66,10 @@ class ScanSequence private constructor(
 	}
 }
 
-fun Scan.isSequencePart() = sequenceSize > 1 &&
-		sequenceIndex in 0 until sequenceSize
+fun Scan.isSequencePart() = isSequencePart(sequenceSize, sequenceIndex)
+
+fun isSequencePart(sequenceSize: Int, sequenceIndex: Int) =
+	sequenceSize > 1 && sequenceIndex in 0 until sequenceSize
 
 fun List<Scan>.mergeSequence(): Scan {
 	require(isNotEmpty())

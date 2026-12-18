@@ -62,6 +62,7 @@ import de.markusfisch.android.binaryeye.camera.cameraSelector
 import de.markusfisch.android.binaryeye.camera.encodeScanImage
 import de.markusfisch.android.binaryeye.content.ScanSequence
 import de.markusfisch.android.binaryeye.content.copyToClipboard
+import de.markusfisch.android.binaryeye.content.isSequencePart
 import de.markusfisch.android.binaryeye.content.startIntentOrToast
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.database.ScanContent
@@ -1632,8 +1633,7 @@ private fun Scan.scanContent() = ScanContent(text, format.name, raw)
 
 private fun String.matchesSearchTerm(term: Regex) = matches(term) || contains(term)
 
-private fun Result.isSequencePart() = sequenceSize > 1 &&
-		sequenceIndex in 0 until sequenceSize
+private fun Result.isSequencePart() = isSequencePart(sequenceSize, sequenceIndex)
 
 private fun getReturnIntent(
 	scan: Scan,
