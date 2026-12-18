@@ -54,6 +54,7 @@ import de.markusfisch.android.binaryeye.app.hasBluetoothPermission
 import de.markusfisch.android.binaryeye.app.hasCameraPermission
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.app.shortcutProfile
+import de.markusfisch.android.binaryeye.automation.buildUrl
 import de.markusfisch.android.binaryeye.automation.runAutomatedActions
 import de.markusfisch.android.binaryeye.bluetooth.sendBluetoothAsync
 import de.markusfisch.android.binaryeye.camera.availableDefaultCameras
@@ -83,7 +84,6 @@ import de.markusfisch.android.binaryeye.net.returnTargetLabel
 import de.markusfisch.android.binaryeye.net.scanImageMaxSize
 import de.markusfisch.android.binaryeye.net.sendAsync
 import de.markusfisch.android.binaryeye.net.shouldSendScanImage
-import de.markusfisch.android.binaryeye.net.urlEncode
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.preference.Preferences
 import de.markusfisch.android.binaryeye.view.errorFeedback
@@ -1649,11 +1649,5 @@ private fun getReturnIntent(
 	}
 }
 
-private fun completeUrl(urlTemplate: String, scan: Scan, text: String) = (
-		urlTemplate
-			.replace("{RESULT}", text.urlEncode())
-			.replace("{RESULT_BYTES}", (scan.raw ?: ByteArray(0)).toHexString())
-			.replace("{FORMAT}", scan.format.name.urlEncode())
-			// And support {CODE} from the old ZXing app, too.
-			.replace("{CODE}", text.urlEncode())
-		).toUri()
+private fun completeUrl(urlTemplate: String, scan: Scan, text: String) =
+	urlTemplate.buildUrl(scan, text).toUri()

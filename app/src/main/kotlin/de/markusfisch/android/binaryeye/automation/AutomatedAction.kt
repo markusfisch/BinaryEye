@@ -94,15 +94,24 @@ data class AutomatedAction(
 	}
 }
 
-fun String.buildUrl(scan: Scan) = buildTemplate(scan) { it.urlEncode() }
+fun String.buildUrl(
+	scan: Scan,
+	text: String = scan.text
+) = buildTemplate(scan, text) { it.urlEncode() }
 
-internal fun String.buildIntentUri(scan: Scan) = buildTemplate(scan) { Uri.encode(it) }
+internal fun String.buildIntentUri(scan: Scan) =
+	buildTemplate(scan, scan.text) { Uri.encode(it) }
 
-private fun String.buildTemplate(scan: Scan, encode: (String) -> String): String {
-	val text = scan.text
+private fun String.buildTemplate(
+	scan: Scan,
+	text: String,
+	encode: (String) -> String
+): String {
 	val raw = scan.raw ?: text.toByteArray()
 	return this
 		.replace("{RESULT}", encode(text))
 		.replace("{RESULT_BYTES}", raw.toHexString())
 		.replace("{FORMAT}", encode(scan.format.name))
+		// And support {CODE} from the old ZXing app, too.
+		.replace("{CODE}", encode(text))
 }
