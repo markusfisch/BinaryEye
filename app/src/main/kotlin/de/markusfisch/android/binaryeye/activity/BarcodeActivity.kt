@@ -389,8 +389,7 @@ class BarcodeActivity : AbstractBaseActivity() {
 					}
 
 					AddToHistoryResult.NOT_FOUND -> toast(R.string.no_barcode_found)
-					// The user excluded this code from the history.
-					AddToHistoryResult.IGNORED -> Unit
+					AddToHistoryResult.IGNORED -> toast(R.string.excluded_from_history)
 				}
 			}
 		}

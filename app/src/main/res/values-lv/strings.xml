@@ -314,6 +314,7 @@
 	<string name="search_scan">Meklēt skenējumu</string>
 	<string name="add_to_history">Pievienot vēsturei</string>
 	<string name="added_to_history">Pievienots vēsturei</string>
+	<string name="excluded_from_history">Šis kods ir izslēgts no vēstures</string>
 	<string name="export_to_file">Eksportēt failā</string>
 	<string name="export_csv_comma">CSV fails ar komatiem</string>
 	<string name="export_csv_semicolon">CSV fails ar semikoliem</string>

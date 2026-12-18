@@ -278,6 +278,7 @@
 	<string name="search_scan">Поиск сканирования</string>
 	<string name="add_to_history">Добавить в историю</string>
 	<string name="added_to_history">Добавлено в историю</string>
+	<string name="excluded_from_history">Этот код исключён из истории</string>
 	<string name="pin_item">Закрепить элемент</string>
 	<string name="unpin_item">Открепить элемент</string>
 	<string name="export_to_file">Экспортировать в файл</string>

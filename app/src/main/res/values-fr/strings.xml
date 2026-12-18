@@ -271,6 +271,7 @@
 	<string name="search_scan">Rechercher un scan</string>
 	<string name="add_to_history">Ajouter à l\'historique</string>
 	<string name="added_to_history">Ajouté à l\'historique</string>
+	<string name="excluded_from_history">Ce code est exclu de l\'historique</string>
 	<string name="pin_item">Épingler</string>
 	<string name="unpin_item">Désépingler</string>
 	<string name="export_to_file">Exporter en tant que fichier</string>
