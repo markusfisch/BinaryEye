@@ -11,15 +11,15 @@ object WifiAction : Action() {
 	override val iconResId = R.drawable.ic_action_wifi
 	override val titleResId = R.string.connect_to_wifi
 
-	var password: String? = null
-
 	override fun canExecuteOn(data: ByteArray): Boolean {
 		// Just check if the data can be parsed as the app should also
 		// show invalid configurations so users can still access them.
 		val inputMap = WifiConnector.parseMap(String(data)) ?: return false
-		password = inputMap["P"]
 		return !inputMap["S"].isNullOrEmpty()
 	}
+
+	fun getPassword(content: String): String? =
+		WifiConnector.parseMap(content)?.get("P")
 
 	override suspend fun execute(context: Context, data: ByteArray) =
 		withContext(Dispatchers.IO) {

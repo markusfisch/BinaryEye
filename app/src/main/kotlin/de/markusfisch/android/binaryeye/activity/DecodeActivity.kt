@@ -859,11 +859,8 @@ class DecodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun copyPasswordToClipboard() {
-		val ac = action
-		if (ac is WifiAction) {
-			ac.password?.let { password ->
-				copyToClipboard(password, isSensitive = true)
-			}
+		WifiAction.getPassword(content)?.let { password ->
+			copyToClipboard(password, isSensitive = true)
 		}
 	}
 
