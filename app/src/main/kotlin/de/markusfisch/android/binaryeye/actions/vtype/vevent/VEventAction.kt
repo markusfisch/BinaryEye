@@ -6,9 +6,11 @@ import android.provider.CalendarContract
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.IntentAction
 import de.markusfisch.android.binaryeye.actions.vtype.VTypeParser
+import de.markusfisch.android.binaryeye.actions.vtype.VTypeProperty
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 object VEventAction : IntentAction() {
 	override val iconResId: Int
@@ -41,7 +43,7 @@ object VEventAction : IntentAction() {
 				if (eventStart.info.any { it.equals("VALUE=DATE", true) }) {
 					putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
 				}
-				dateFormats.simpleFindParse(eventStart.value)?.also {
+				eventStart.toDate()?.also {
 					putExtra(
 						CalendarContract.EXTRA_EVENT_BEGIN_TIME,
 						it.time
@@ -49,7 +51,7 @@ object VEventAction : IntentAction() {
 				}
 			}
 			info["DTEND"]?.singleOrNull()?.also { eventEnd ->
-				dateFormats.simpleFindParse(eventEnd.value)?.also {
+				eventEnd.toDate()?.also {
 					putExtra(
 						CalendarContract.EXTRA_EVENT_END_TIME,
 						it.time
@@ -73,12 +75,31 @@ private val dateFormats = listOf(
 	"yyyyMMdd"
 )
 
-private fun List<String>.simpleFindParse(date: String): Date? {
+// A time without an offset is in the time zone given by TZID, or in
+// the time zone of the device if there's none.
+internal fun VTypeProperty.toDate(): Date? =
+	dateFormats.simpleFindParse(value, timeZone())
+
+private fun VTypeProperty.timeZone(): TimeZone? {
+	val tzidParameter = "TZID="
+	val id = info.find {
+		it.startsWith(tzidParameter, true)
+	}?.substring(tzidParameter.length)?.trim('"') ?: return null
+	// getTimeZone() returns GMT for unknown ids.
+	return TimeZone.getTimeZone(id).takeIf { it.id == id }
+}
+
+private fun List<String>.simpleFindParse(
+	date: String,
+	timeZone: TimeZone?
+): Date? {
 	for (pattern in this) {
 		return SimpleDateFormat(
 			pattern,
 			Locale.getDefault()
-		).simpleParse(date) ?: continue
+		).apply {
+			timeZone?.let { setTimeZone(it) }
+		}.simpleParse(date) ?: continue
 	}
 	return null
 }
