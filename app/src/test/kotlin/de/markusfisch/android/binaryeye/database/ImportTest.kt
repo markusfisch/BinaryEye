@@ -331,14 +331,13 @@ class ImportTest {
 	}
 
 	// Everything an export keeps; ids and derived values differ.
-	// Database.getScan() reads NULL columns as "".
 	private fun List<Scan>.keys() = map {
 		listOf(
 			it.dateTime, it.text, it.raw?.toHexString(), it.format,
-			it.label.orEmpty(), it.pinned, it.quantity, it.errorCorrectionLevel.orEmpty(),
-			it.version.orEmpty(), it.sequenceSize, it.sequenceIndex,
-			it.sequenceId, it.country.orEmpty(), it.addOn.orEmpty(),
-			it.price.orEmpty(), it.issueNumber.orEmpty()
+			it.label, it.pinned, it.quantity, it.errorCorrectionLevel,
+			it.version, it.sequenceSize, it.sequenceIndex,
+			it.sequenceId, it.country, it.addOn,
+			it.price, it.issueNumber
 		)
 	}.sortedBy { it[0] as String }
 }

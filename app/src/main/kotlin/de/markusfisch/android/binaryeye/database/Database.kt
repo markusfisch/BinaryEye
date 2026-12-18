@@ -10,10 +10,8 @@ import androidx.core.database.sqlite.transaction
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ParsedContentType
 import de.markusfisch.android.binaryeye.content.parseData
-import de.markusfisch.android.binaryeye.content.parsedContentTypeFromName
 import de.markusfisch.android.binaryeye.io.writeExternalFile
 import de.markusfisch.android.binaryeye.preference.Preferences
-import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.binaryeye.zxingcpp.oldToNewFormatNames
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import java.io.File
@@ -165,38 +163,7 @@ class Database {
 			WHERE $SCANS_ID = ?
 		""".trimMargin(), arrayOf("$id")
 	).use {
-		if (it.moveToFirst()) {
-			Scan(
-				it.getString(SCANS_TEXT),
-				it.getBlob(SCANS_RAW),
-				BarcodeFormat.valueOf(
-					it.getString(SCANS_FORMAT).migrateBarcodeFormatName()
-				),
-				it.getString(SCANS_ERROR_CORRECTION_LEVEL),
-				it.getString(SCANS_VERSION),
-				it.getInt(SCANS_DATA_MASK),
-				it.getBitMatrix(
-					SCANS_SYMBOL_WIDTH,
-					SCANS_SYMBOL_HEIGHT,
-					SCANS_SYMBOL_DATA
-				),
-				it.getInt(SCANS_SEQUENCE_SIZE),
-				it.getInt(SCANS_SEQUENCE_INDEX),
-				it.getString(SCANS_SEQUENCE_ID),
-				it.getString(SCANS_GTIN_COUNTRY),
-				it.getString(SCANS_GTIN_ADD_ON),
-				it.getString(SCANS_GTIN_PRICE),
-				it.getString(SCANS_GTIN_ISSUE_NUMBER),
-				it.getString(SCANS_DATETIME),
-				it.getLong(SCANS_ID),
-				it.getString(SCANS_NAME),
-				it.getInt(SCANS_PINNED) != 0,
-				parsedContentTypeFromName(it.getString(SCANS_CONTENT_TYPE)),
-				it.getInt(SCANS_QUANTITY)
-			)
-		} else {
-			null
-		}
+		if (it.moveToFirst()) it.toScan() else null
 	}
 
 	fun insertScan(scan: Scan): Long {
@@ -298,7 +265,7 @@ class Database {
 			arrayOf(scan.dateTime, scan.format.name, scan.text)
 		).use { cursor ->
 			while (cursor.moveToNext()) {
-				if (cursor.toImportedScan()?.importKey() == key) {
+				if (cursor.toScan()?.importKey() == key) {
 					return@use true
 				}
 			}
