@@ -317,6 +317,9 @@ private fun connect(
 		Response(code, body) to null
 	} catch (e: IOException) {
 		Response(null, e.message) to null
+	} catch (e: SecurityException) {
+		// Thrown if access to the local network is denied.
+		Response(null, e.message) to null
 	} finally {
 		con?.disconnect()
 	}
@@ -360,19 +363,15 @@ internal fun postScanCallback(
 	url: String,
 	payload: String,
 	readTimeout: Int = READ_TIMEOUT_MS
-): Response = try {
-	request(
-		url,
-		followRedirects = false,
-		readTimeout = readTimeout,
-		readSuccessBody = false
-	) { con ->
-		con.requestMethod = "POST"
-		con.doOutput = true
-		con.useCaches = false
-		con.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-		con.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
-	}
-} catch (e: SecurityException) {
-	Response(null, e.message)
+): Response = request(
+	url,
+	followRedirects = false,
+	readTimeout = readTimeout,
+	readSuccessBody = false
+) { con ->
+	con.requestMethod = "POST"
+	con.doOutput = true
+	con.useCaches = false
+	con.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+	con.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
 }
