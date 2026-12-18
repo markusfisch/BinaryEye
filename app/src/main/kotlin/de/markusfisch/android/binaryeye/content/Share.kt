@@ -54,11 +54,9 @@ fun Context.openUri(uri: Uri, silent: Boolean = false): Boolean {
 	} else {
 		uri
 	}
-	val intent = Intent(Intent.ACTION_VIEW, cleaned).apply {
-		if (cleaned.scheme == "content") {
-			addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-		}
-	}
+	// Never grant access to the URI. It comes from a scanned code and
+	// could point to the files the FileProvider of this app can read.
+	val intent = Intent(Intent.ACTION_VIEW, cleaned)
 	return if (silent) {
 		startIntent(intent)
 	} else {
