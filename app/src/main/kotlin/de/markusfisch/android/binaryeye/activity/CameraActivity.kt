@@ -117,12 +117,10 @@ import kotlin.math.roundToInt
 class CameraActivity : AppCompatActivity() {
 	private val analyzerExecutor: ExecutorService =
 		Executors.newSingleThreadExecutor()
+	// analyzeImage() sets the options that can change for every frame.
 	private val readerOptions = ReaderOptions(
-		tryHarder = prefs.tryHarder,
-		tryRotate = prefs.autoRotate,
 		tryInvert = true,
 		tryDownscale = true,
-		maxNumberOfSymbols = 1,
 		textMode = TextMode.PLAIN
 	)
 
