@@ -321,12 +321,14 @@ class Database {
 				LIMIT 1
 			""".trimMargin(), null
 	).use {
-		if (it.count > 0 &&
-			it.moveToFirst() &&
-			it.getString(SCANS_TEXT) == content &&
-			(raw == null || it.getBlob(SCANS_RAW)
-				?.contentEquals(raw) == true) &&
-			it.getString(SCANS_FORMAT) == format.name
+		// Compare like getIdOfScanByContent(), which ignores the raw
+		// bytes of text.
+		if (it.moveToFirst() &&
+			ScanContent(
+				it.getString(SCANS_TEXT),
+				it.getString(SCANS_FORMAT),
+				it.getBlob(SCANS_RAW)
+			).matches(content, format.name, raw)
 		) {
 			it.getLong(SCANS_ID)
 		} else {
