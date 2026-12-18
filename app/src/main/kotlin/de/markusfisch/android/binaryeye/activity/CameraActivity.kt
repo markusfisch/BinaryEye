@@ -87,6 +87,7 @@ import de.markusfisch.android.binaryeye.net.sendAsync
 import de.markusfisch.android.binaryeye.net.shouldSendScanImage
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.preference.Preferences
+import de.markusfisch.android.binaryeye.text.toRegexOrNull
 import de.markusfisch.android.binaryeye.view.errorFeedback
 import de.markusfisch.android.binaryeye.view.initBars
 import de.markusfisch.android.binaryeye.view.scanFeedback
@@ -565,7 +566,7 @@ class CameraActivity : AppCompatActivity() {
 		selectedCamera = savedState.getString(SELECTED_CAMERA, selectedCamera)
 		bulkMode = savedState.getBoolean(BULK_MODE)
 		restrictFormat = savedState.getString(RESTRICT_FORMAT)
-		searchTerm = savedState.getString(SEARCH_TERM)?.toRegex()
+		searchTerm = savedState.getString(SEARCH_TERM)?.toSearchTerm()
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -732,7 +733,7 @@ class CameraActivity : AppCompatActivity() {
 					null
 				}
 				if (!term.isEmpty()) {
-					searchTerm = term.toRegex()
+					searchTerm = term.toSearchTerm()
 				} else {
 					searchTerm = null
 				}
@@ -1629,7 +1630,11 @@ private fun Result.scanContent() = ScanContent(scanText, format.name, rawBytes)
 
 private fun Scan.scanContent() = ScanContent(text, format.name, raw)
 
-private fun String.matchesSearchTerm(term: Regex) = contains(term)
+// The term is searched for as it is if it isn't a valid regular
+// expression, like "*" or "(".
+internal fun String.toSearchTerm() = toRegexOrNull() ?: Regex(this, RegexOption.LITERAL)
+
+internal fun String.matchesSearchTerm(term: Regex) = contains(term)
 
 private fun Result.isSequencePart() = isSequencePart(sequenceSize, sequenceIndex)
 
