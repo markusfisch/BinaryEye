@@ -579,9 +579,9 @@ class DecodeActivity : AbstractBaseActivity() {
 		items.addAll(parsedData.fields)
 		when (prefs.showChecksum) {
 			"CRC4" -> items.addField(R.string.crc4, String.format("%X", crc4(bytes)))
-			"MD5" -> items.addField(R.string.md5, bytes.md5().toHexString().fold())
-			"SHA1" -> items.addField(R.string.sha1, bytes.sha1().toHexString().fold())
-			"SHA256" -> items.addField(R.string.sha256, bytes.sha256().toHexString().fold())
+			"MD5" -> items.addField(R.string.md5, bytes.digest("MD5"))
+			"SHA1" -> items.addField(R.string.sha1, bytes.digest("SHA-1"))
+			"SHA256" -> items.addField(R.string.sha256, bytes.digest("SHA-256"))
 		}
 		if (parsedData.type != ParsedContentType.UNKNOWN) {
 			items.add(
@@ -1033,26 +1033,8 @@ private fun crc4(input: ByteArray): Int {
 	return crc
 }
 
-private fun ByteArray.md5(): ByteArray = MessageDigest.getInstance(
-	"MD5"
-).run {
-	update(this@md5)
-	digest()
-}
-
-private fun ByteArray.sha1(): ByteArray = MessageDigest.getInstance(
-	"SHA-1"
-).run {
-	update(this@sha1)
-	digest()
-}
-
-private fun ByteArray.sha256(): ByteArray = MessageDigest.getInstance(
-	"SHA-256"
-).run {
-	update(this@sha256)
-	digest()
-}
+private fun ByteArray.digest(algorithm: String): CharSequence =
+	MessageDigest.getInstance(algorithm).digest(this).toHexString().fold()
 
 private fun String.fold(): CharSequence {
 	val l = length
