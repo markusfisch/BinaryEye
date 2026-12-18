@@ -29,6 +29,7 @@ import de.markusfisch.android.binaryeye.content.getContentPreview
 import de.markusfisch.android.binaryeye.content.parseData
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.database.contentBytes
+import de.markusfisch.android.binaryeye.database.resultText
 import de.markusfisch.android.binaryeye.database.toScan
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
 import de.markusfisch.android.binaryeye.graphics.ImportedImage
@@ -491,7 +492,7 @@ class PickActivity : AppCompatActivity() {
 			.setTitle(R.string.pick_code_to_scan)
 			.setItems(
 				f.results.map {
-					"${it.format.name.prettifyFormatName()}: ${it.text.take(64)}"
+					"${it.format.name.prettifyFormatName()}: ${it.resultText.take(64)}"
 				}.toTypedArray()
 			) { _, which ->
 				f.selected = which

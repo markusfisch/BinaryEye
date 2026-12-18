@@ -119,6 +119,18 @@ internal fun scanText(
 	else -> "" // Show as binary.
 }
 
+// The text to hand over to other apps and to search. Unlike the text
+// of the scan, it isn't empty for binary content, but keeps what
+// zxing-cpp made of it.
+internal val Result.resultText: String
+	get() = resultText(contentType, text, rawBytes)
+
+internal fun resultText(
+	contentType: ContentType,
+	text: String,
+	rawBytes: ByteArray
+): String = scanText(contentType, text, rawBytes).ifEmpty { text }
+
 // Bytes for parsers and actions. The raw bytes of text content may
 // end with NUL bytes, see scanText().
 internal fun contentBytes(text: String, raw: ByteArray?): ByteArray = when {

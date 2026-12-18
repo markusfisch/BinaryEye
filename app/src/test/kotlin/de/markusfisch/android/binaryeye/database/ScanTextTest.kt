@@ -55,4 +55,20 @@ class ScanTextTest {
 			scanText(ContentType.TEXT, foo, foo.toByteArray())
 		)
 	}
+
+	@Test
+	fun resultTextHasNoTrailingNuls() {
+		val foo = "foo"
+		val bytes = "$foo\u0000".toByteArray()
+		for (contentType in listOf(ContentType.MIXED, ContentType.BINARY)) {
+			assertEquals(foo, resultText(contentType, String(bytes), bytes))
+		}
+	}
+
+	@Test
+	fun resultTextKeepsTextOfBinaryContent() {
+		val bytes = byteArrayOf(0x66, 0, 0x6f, 0)
+		val text = String(bytes)
+		assertEquals(text, resultText(ContentType.BINARY, text, bytes))
+	}
 }

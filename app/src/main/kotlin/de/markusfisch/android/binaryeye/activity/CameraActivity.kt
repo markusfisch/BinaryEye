@@ -66,6 +66,7 @@ import de.markusfisch.android.binaryeye.content.isSequencePart
 import de.markusfisch.android.binaryeye.content.startIntentOrToast
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.database.ScanContent
+import de.markusfisch.android.binaryeye.database.resultText
 import de.markusfisch.android.binaryeye.database.scanText
 import de.markusfisch.android.binaryeye.database.toScan
 import de.markusfisch.android.binaryeye.fragment.withLocalNetworkPermission
@@ -1088,7 +1089,7 @@ class CameraActivity : AppCompatActivity() {
 				val scanImage = if (shouldSendScanImage() && activeSequence == null &&
 					results.any { result ->
 						!result.isSequencePart() &&
-								(term == null || result.text.matchesSearchTerm(term)) &&
+								(term == null || result.resultText.matchesSearchTerm(term)) &&
 								passesScanFilters(result, frameMapping)
 					}
 				) {
@@ -1133,7 +1134,7 @@ class CameraActivity : AppCompatActivity() {
 			// Parts of a sequence only hold a piece of the text, so the
 			// search term is checked once the sequence is complete.
 			if (term != null && !result.isSequencePart() &&
-				!result.text.matchesSearchTerm(term)
+				!result.resultText.matchesSearchTerm(term)
 			) {
 				mismatch = mismatch ?: result
 			} else if (handleDecodeResult(result, frameMapping, scanImage)) {
@@ -1177,7 +1178,7 @@ class CameraActivity : AppCompatActivity() {
 		scanFeedback()
 		// The filters can change between analysis and delivery, so there
 		// may be no image for this scan. Forward it without one then.
-		deliverScan(result.toScan(), result.text, result.orientation, scanImage = scanImage)
+		deliverScan(result.toScan(), result.resultText, result.orientation, scanImage = scanImage)
 		return true
 	}
 
@@ -1538,7 +1539,7 @@ fun Set<String>.toFormatSet(): Set<BarcodeFormat> = map {
 fun FragmentActivity.showResult(
 	result: Result,
 	bulkMode: Boolean = false,
-) = showResult(result.toScan(), result.text, bulkMode)
+) = showResult(result.toScan(), result.resultText, bulkMode)
 
 internal fun FragmentActivity.showResult(
 	scan: Scan,
