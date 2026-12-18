@@ -77,6 +77,23 @@ class DecodeActivityTest {
 	}
 
 	@Test
+	fun opensLinkImmediatelyOnlyOnce() {
+		val url = "https://example.com/"
+		val intent = DecodeActivity.newIntent(
+			RuntimeEnvironment.getApplication(),
+			Scan(url, null, BarcodeFormat.QRCode)
+		)
+		Robolectric.buildActivity(DecodeActivity::class.java, intent).setup().use {
+			val main = shadowOf(Looper.getMainLooper())
+			main.idle()
+			assertEquals(url, shadowOf(it.get()).nextStartedActivity.dataString)
+			it.recreate()
+			main.idle()
+			assertNull(shadowOf(it.get()).nextStartedActivity)
+		}
+	}
+
+	@Test
 	fun opensInsecureLinkImmediatelyButShowsWarning() {
 		launch("http://example.com/") { activity ->
 			val warning = activity.findViewById<TextView>(R.id.url_warning)

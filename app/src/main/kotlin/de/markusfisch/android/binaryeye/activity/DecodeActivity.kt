@@ -243,7 +243,9 @@ class DecodeActivity : AbstractBaseActivity() {
 		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(bottom = false)
 		findViewById<View>(R.id.scroll_view).setPaddingFromWindowInsets()
 
-		initContentAndFab(justScanned)
+		// Open the content only once, not again when the screen is
+		// recreated, for example after rotating the device.
+		initContentAndFab(justScanned && state == null)
 		updateViewsAndFab(scan.text, originalBytes)
 		state?.getByteArray(CURRENT_BYTES)?.let { bytes ->
 			if (!bytes.contentEquals(originalBytes)) {
@@ -298,7 +300,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		}
 	}
 
-	private fun initContentAndFab(justScanned: Boolean) {
+	private fun initContentAndFab(mayOpenImmediately: Boolean) {
 		hexView.onBytesChanged = { bytes -> onHexChanged(bytes) }
 		fab.setOnClickListener {
 			if (!hasCompleteBytes()) {
@@ -344,7 +346,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		}
 		syncing = false
 		if (!isBinary) {
-			if (justScanned && prefs.openImmediately &&
+			if (mayOpenImmediately && prefs.openImmediately &&
 				checkUrl(content)?.warnings?.any {
 					it.blocksOpeningImmediately
 				} != true
