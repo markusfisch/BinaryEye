@@ -602,6 +602,10 @@ class Preferences {
 		return true
 	}
 
+	// Settings missing from a profile keep the values of the profile
+	// that was loaded before, and the setters store them. This is on
+	// purpose: a new profile starts as a copy of the current one. Only
+	// settings that open, forward or keep content use defaults instead.
 	fun update() {
 		val defaults = Preferences()
 		preferences.getStringSet(BARCODE_FORMATS, barcodeFormats)?.let {

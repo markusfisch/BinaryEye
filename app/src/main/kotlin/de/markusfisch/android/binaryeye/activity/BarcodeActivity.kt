@@ -413,6 +413,9 @@ class BarcodeActivity : AbstractBaseActivity() {
 
 	private fun Context.share(bitmap: Bitmap, mimeType: String, ext: String) {
 		scope.launch(Dispatchers.IO) {
+			// One file per type on purpose. Sharing another image
+			// replaces it. That only matters if the receiving app reads
+			// the first one after that, which is very unlikely.
 			val file = File(
 				externalCacheDir,
 				"shared_barcode.$ext"
