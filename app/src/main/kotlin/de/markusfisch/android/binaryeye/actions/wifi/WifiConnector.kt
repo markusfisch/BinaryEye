@@ -117,6 +117,10 @@ object WifiConnector {
 		}
 	}
 
+	// "AI" is the documented key, but some generators write "A".
+	internal fun anonymousIdentity(inputMap: Map<String, String>): String? =
+		inputMap["AI"] ?: inputMap["A"]
+
 	internal class SimpleDataAccessor private constructor(
 		private val inputMap: Map<String, String>
 	) {
@@ -130,7 +134,7 @@ object WifiConnector {
 		internal val hidden: Boolean
 			get() = inputMap["H"] == "true"
 		internal val anonymousIdentity: String
-			get() = inputMap["AI"] ?: inputMap["A"] ?: ""
+			get() = anonymousIdentity(inputMap) ?: ""
 		internal val identity: String
 			get() = inputMap["I"] ?: ""
 		internal val eapMethod: Int?

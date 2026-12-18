@@ -38,6 +38,19 @@ class ContentParserTest {
 	}
 
 	@Test
+	fun showsDocumentedWifiAnonymousIdentity() {
+		val identity = "anonymous"
+		val wifi = "WIFI:T:WPA2-EAP;S:wifi;E:PEAP;AI:$identity;I:ident;P:password;;"
+		val parsed = parseData(context, wifi, wifi.toByteArray(), format)
+
+		assertEquals(ParsedContentType.WIFI_NETWORK, parsed.type)
+		assertEquals(
+			identity,
+			parsed.fields.first { it.key == R.string.wifi_anonymous_identity }.value
+		)
+	}
+
+	@Test
 	fun fallsBackToTextWithoutRawBytes() {
 		val parsed = parseData(context, hri, ByteArray(0), format)
 

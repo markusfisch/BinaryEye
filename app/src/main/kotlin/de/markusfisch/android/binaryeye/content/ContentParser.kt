@@ -188,7 +188,7 @@ fun parseData(
 			fields.addField(R.string.wifi_hidden, wifiData["H"])
 			fields.addField(R.string.wifi_eap, wifiData["E"])
 			fields.addField(R.string.wifi_identity, wifiData["I"])
-			fields.addField(R.string.wifi_anonymous_identity, wifiData["A"])
+			fields.addField(R.string.wifi_anonymous_identity, WifiConnector.anonymousIdentity(wifiData))
 			fields.addField(R.string.wifi_phase2, wifiData["PH2"])
 			return ParsedData(ParsedContentType.WIFI_NETWORK, fields)
 		}
