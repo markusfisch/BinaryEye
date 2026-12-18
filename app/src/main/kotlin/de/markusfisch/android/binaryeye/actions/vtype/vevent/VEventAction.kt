@@ -26,7 +26,7 @@ object VEventAction : IntentAction() {
 	}
 
 	override suspend fun createIntent(context: Context, data: ByteArray): Intent? {
-		val info = VTypeParser.parseMap(String(data))
+		val info = eventProperties(String(data))
 
 		return Intent(Intent.ACTION_EDIT).apply {
 			type = "vnd.android.cursor.item/event"
@@ -60,6 +60,38 @@ object VEventAction : IntentAction() {
 			}
 		}
 	}
+}
+
+private const val BEGIN = "BEGIN:"
+private const val END = "END:"
+private const val EVENT = "VEVENT"
+
+// The properties of the first event, without those of other components
+// like VTIMEZONE, which has its own DTSTART, or VALARM inside the event,
+// which has its own DESCRIPTION. Falls back to all properties if there's
+// no event.
+internal fun eventProperties(data: String): Map<String, List<VTypeProperty>> {
+	val lines = mutableListOf<String>()
+	var depth = 0
+	var found = false
+	for (line in data.lines()) {
+		val trimmed = line.trim()
+		when {
+			trimmed.startsWith(BEGIN, true) -> if (depth > 0) {
+				++depth
+			} else if (trimmed.equals(BEGIN + EVENT, true)) {
+				found = true
+				depth = 1
+			}
+
+			trimmed.startsWith(END, true) -> if (depth > 0 && --depth == 0) {
+				break
+			}
+
+			depth == 1 -> lines.add(line)
+		}
+	}
+	return VTypeParser.parseMap(if (found) lines.joinToString("\n") else data)
 }
 
 private val dateFormats = listOf(
