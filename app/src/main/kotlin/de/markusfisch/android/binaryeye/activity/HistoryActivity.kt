@@ -149,6 +149,7 @@ class HistoryActivity : AbstractBaseActivity() {
 	private var listViewState: Parcelable? = null
 	private var actionMode: ActionMode? = null
 	private var filter: String? = null
+	private var searchMenuItem: MenuItem? = null
 	private var clearListMenuItem: MenuItem? = null
 	private var exportHistoryMenuItem: MenuItem? = null
 	private var shareAsFileMenuItem: MenuItem? = null
@@ -211,10 +212,11 @@ class HistoryActivity : AbstractBaseActivity() {
 
 	override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
 		inflater.inflate(R.menu.fragment_history, menu)
-		val searchMenuItem = menu.findItem(R.id.search)
-		initSearchView(searchMenuItem)
 		val visible = scansAdapter?.count != 0
-		searchMenuItem?.isVisible = visible
+		searchMenuItem = menu.findItem(R.id.search)?.apply {
+			initSearchView(this)
+			isVisible = visible
+		}
 		exportHistoryMenuItem = menu.findItem(R.id.export_history)?.apply {
 			isVisible = visible
 		}
@@ -226,8 +228,7 @@ class HistoryActivity : AbstractBaseActivity() {
 		}
 	}
 
-	private fun initSearchView(item: MenuItem?) {
-		item ?: return
+	private fun initSearchView(item: MenuItem) {
 		val ac = this
 		val searchView = item.actionView as SearchView
 		val searchManager = ac.getSystemService(
@@ -286,6 +287,8 @@ class HistoryActivity : AbstractBaseActivity() {
 	}
 
 	private fun updateAndClearFilter() {
+		// Rebuilding the menu doesn't close an open search anymore.
+		searchMenuItem?.collapseActionView()
 		filter = null
 		update()
 	}
@@ -319,7 +322,11 @@ class HistoryActivity : AbstractBaseActivity() {
 			if (!hasScans) {
 				listView.emptyView = useHistorySwitch
 			}
-			invalidateOptionsMenu()
+			// Opening the search, or clearing its text, shows all scans
+			// too. Rebuilding the menu would close the search then.
+			if (searchMenuItem?.isActionViewExpanded != true) {
+				invalidateOptionsMenu()
+			}
 		}
 		enableMenuItems(hasScans)
 		fab.visibility = if (hasScans) View.VISIBLE else View.GONE
