@@ -447,6 +447,13 @@
 		<item quantity="many">%d символів</item>
 		<item quantity="other">%d символів</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d байт</item>
+		<item quantity="few">%d байти</item>
+		<item quantity="many">%d байтів</item>
+		<item quantity="other">%d байта</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">Тип вмісту</string>
 	<string name="parsed_type_otp">Одноразовий пароль</string>
 	<string name="parsed_type_json">JSON</string>

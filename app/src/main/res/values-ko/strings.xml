@@ -435,6 +435,11 @@
 		<item quantity="one">%d자</item>
 		<item quantity="other">%d자</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d바이트</item>
+		<item quantity="other">%d바이트</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">콘텐츠 유형</string>
 	<string name="parsed_type_otp">일회용 비밀번호</string>
 	<string name="parsed_type_json">JSON</string>

@@ -438,6 +438,11 @@
 		<item quantity="one">%d carácter</item>
 		<item quantity="other">%d caracteres</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d byte</item>
+		<item quantity="other">%d bytes</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">Tipo de contenido</string>
 	<string name="parsed_type_otp">Contraseña de un solo uso</string>
 	<string name="parsed_type_json">JSON</string>

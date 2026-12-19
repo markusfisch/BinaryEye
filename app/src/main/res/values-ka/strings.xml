@@ -437,6 +437,11 @@
 		<item quantity="one">%d სიმბოლო</item>
 		<item quantity="other">%d სიმბოლო</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d ბაიტი</item>
+		<item quantity="other">%d ბაიტი</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">შიგთავსის ტიპი</string>
 	<string name="parsed_type_otp">ერთჯერადი პაროლი</string>
 	<string name="parsed_type_json">JSON</string>

@@ -437,6 +437,11 @@
 		<item quantity="one">%d অক্ষর</item>
 		<item quantity="other">%d অক্ষর</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d বাইট</item>
+		<item quantity="other">%d বাইট</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">বিষয়বস্তুর ধরন</string>
 	<string name="parsed_type_otp">এককালীন পাসওয়ার্ড</string>
 	<string name="parsed_type_json">JSON</string>

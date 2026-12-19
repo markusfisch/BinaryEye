@@ -437,6 +437,11 @@
 		<item quantity="one">%d karakter</item>
 		<item quantity="other">%d karakter</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d bayt</item>
+		<item quantity="other">%d bayt</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">İçerik türü</string>
 	<string name="parsed_type_otp">Tek kullanımlık parola</string>
 	<string name="parsed_type_json">JSON</string>

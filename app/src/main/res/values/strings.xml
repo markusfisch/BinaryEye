@@ -24,6 +24,11 @@
 		<item quantity="one">%d character</item>
 		<item quantity="other">%d characters</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d byte</item>
+		<item quantity="other">%d bytes</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="error_correction_level">Error correction level</string>
 	<string name="error_correction_level_l" formatted="false">Low (~7&#37; correction)</string>
 	<string name="error_correction_level_m" formatted="false">Medium (~15&#37; correction)</string>

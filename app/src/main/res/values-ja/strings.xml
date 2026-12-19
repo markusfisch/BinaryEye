@@ -435,6 +435,11 @@
 		<item quantity="one">%d 文字</item>
 		<item quantity="other">%d 文字</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d バイト</item>
+		<item quantity="other">%d バイト</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s、%2$s</string>
 	<string name="parsed_type">コンテンツの種類</string>
 	<string name="parsed_type_otp">ワンタイムパスワード</string>
 	<string name="parsed_type_json">JSON</string>

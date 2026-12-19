@@ -447,6 +447,13 @@
 		<item quantity="many">%d znaków</item>
 		<item quantity="other">%d znaku</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d bajt</item>
+		<item quantity="few">%d bajty</item>
+		<item quantity="many">%d bajtów</item>
+		<item quantity="other">%d bajta</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">Typ treści</string>
 	<string name="parsed_type_otp">Hasło jednorazowe</string>
 	<string name="parsed_type_json">JSON</string>

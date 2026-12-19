@@ -438,6 +438,11 @@
 		<item quantity="one">%d Zeichen</item>
 		<item quantity="other">%d Zeichen</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d Byte</item>
+		<item quantity="other">%d Bytes</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">Inhaltstyp</string>
 	<string name="parsed_type_otp">Einmalpasswort</string>
 	<string name="parsed_type_json">JSON</string>

@@ -437,6 +437,11 @@
 		<item quantity="one">%d نویسه</item>
 		<item quantity="other">%d نویسه</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d بایت</item>
+		<item quantity="other">%d بایت</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s، %2$s</string>
 	<string name="parsed_type">نوع محتوا</string>
 	<string name="parsed_type_otp">رمز یک‌بارمصرف</string>
 	<string name="parsed_type_json">JSON</string>

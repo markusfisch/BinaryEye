@@ -457,6 +457,15 @@
 		<item quantity="many">%d حرفًا</item>
 		<item quantity="other">%d أحرف</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="zero">%d بايت</item>
+		<item quantity="one">%d بايت</item>
+		<item quantity="two">%d بايت</item>
+		<item quantity="few">%d بايتات</item>
+		<item quantity="many">%d بايت</item>
+		<item quantity="other">%d بايت</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s، %2$s</string>
 	<string name="parsed_type">نوع المحتوى</string>
 	<string name="parsed_type_otp">كلمة مرور لمرة واحدة</string>
 	<string name="parsed_type_json">JSON</string>

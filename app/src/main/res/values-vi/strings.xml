@@ -435,6 +435,11 @@
 		<item quantity="one">%d ký tự</item>
 		<item quantity="other">%d ký tự</item>
 	</plurals>
+	<plurals name="byte_count">
+		<item quantity="one">%d byte</item>
+		<item quantity="other">%d byte</item>
+	</plurals>
+	<string name="character_and_byte_count">%1$s, %2$s</string>
 	<string name="parsed_type">Loại nội dung</string>
 	<string name="parsed_type_otp">Mật khẩu dùng một lần</string>
 	<string name="parsed_type_json">JSON</string>
