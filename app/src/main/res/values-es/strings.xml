@@ -245,6 +245,7 @@
 	<string name="separator_line_break">Línea separadora</string>
 	<string name="separator_ruler">Regla</string>
 	<string name="save_as_file_name">¿Desea guardar el archivo en Descargas?</string>
+	<string name="save_in_downloads">Guardar en Descargas</string>
 	<string name="file_name">Nombre del archivo</string>
 	<string name="error_saving_file">No se puede guardar el archivo</string>
 	<string name="connect_to_wifi">Conectar al Wifi</string>

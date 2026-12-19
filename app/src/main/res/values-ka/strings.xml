@@ -244,6 +244,7 @@
 	<string name="separator_line_break">ხაზის გამყოფი</string>
 	<string name="separator_ruler">ჰორიზონტალური ხაზი</string>
 	<string name="save_as_file_name">ფაილის შენახვა როგორც</string>
+	<string name="save_in_downloads">ჩამოტვირთვებში შენახვა</string>
 	<string name="file_name">ფაილის სახელი</string>
 	<string name="error_saving_file">ფაილის შენახვა ვერ ხერხდება</string>
 	<string name="connect_to_wifi">დაკავშირება WiFi-სთან</string>

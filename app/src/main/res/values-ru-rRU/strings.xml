@@ -252,6 +252,7 @@
 	<string name="separator_line_break">Разрыв строки</string>
 	<string name="separator_ruler">Горизонтальная линия</string>
 	<string name="save_as_file_name">Сохранить в папке скачиваний Downloads?</string>
+	<string name="save_in_downloads">Сохранить в Загрузки</string>
 	<string name="file_name">Имя файла</string>
 	<string name="error_saving_file">Невозможно сохранить файл</string>
 	<string name="connect_to_wifi">Подключиться к Wi-Fi</string>

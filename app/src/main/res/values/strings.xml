@@ -265,6 +265,7 @@
 	<string name="separator_line_break">Line break</string>
 	<string name="separator_ruler">Ruler</string>
 	<string name="save_as_file_name">Save in Downloads folder?</string>
+	<string name="save_in_downloads">Save in Downloads</string>
 	<string name="file_name">File name</string>
 	<string name="error_saving_file">Cannot save file</string>
 	<string name="connect_to_wifi">Connect to Wi-Fi</string>

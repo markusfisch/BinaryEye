@@ -421,7 +421,7 @@ class DecodeActivity : AbstractBaseActivity() {
 
 	private fun resolveActionAndUpdateFab(bytes: ByteArray) {
 		val tooltipText = if (isBinary) {
-			getString(R.string.save_as_file_name)
+			getString(R.string.save_in_downloads)
 		} else {
 			val prevAction = action
 			if (!prevAction.canExecuteOn(bytes, format)) {

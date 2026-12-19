@@ -244,6 +244,7 @@
 	<string name="separator_line_break">Regeleinde</string>
 	<string name="separator_ruler">Koppelteken</string>
 	<string name="save_as_file_name">Opslaan in Downloads als?</string>
+	<string name="save_in_downloads">Opslaan in Downloads</string>
 	<string name="file_name">Bestandsnaam</string>
 	<string name="error_saving_file">Kan bestand niet opslaan</string>
 	<string name="connect_to_wifi">Verbinden met WiFi</string>

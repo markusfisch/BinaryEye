@@ -244,6 +244,7 @@
 	<string name="separator_line_break">Нова линия</string>
 	<string name="separator_ruler">Лента</string>
 	<string name="save_as_file_name">Запазване в папка за изтегляния?</string>
+	<string name="save_in_downloads">Запазване в Изтегляния</string>
 	<string name="file_name">Име на файл</string>
 	<string name="error_saving_file">Неуспешно запазване на Файлът</string>
 	<string name="connect_to_wifi">Свържи се към Wi-Fi</string>

@@ -244,6 +244,7 @@
 	<string name="separator_line_break">خط بعدی</string>
 	<string name="separator_ruler">خط كش</string>
 	<string name="save_as_file_name">به عنوان پرونده در بارگیری‌ها ذخیره شود؟</string>
+	<string name="save_in_downloads">ذخیره در دانلودها</string>
 	<string name="file_name">نام پرونده</string>
 	<string name="error_saving_file">نمی‌توان پرونده را ذخیره کرد</string>
 	<string name="connect_to_wifi">اتّصال به وای‌فای</string>

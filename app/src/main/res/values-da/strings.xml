@@ -244,6 +244,7 @@
 	<string name="separator_line_break">Linjeskift</string>
 	<string name="separator_ruler">Lineal</string>
 	<string name="save_as_file_name">Vil du gemme som i downloads?</string>
+	<string name="save_in_downloads">Gem i Overførsler</string>
 	<string name="file_name">Filnavn</string>
 	<string name="error_saving_file">Kan ikke gemme filen</string>
 	<string name="connect_to_wifi">Opret forbindelse til WiFi</string>

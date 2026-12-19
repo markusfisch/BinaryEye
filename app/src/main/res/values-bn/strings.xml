@@ -244,6 +244,7 @@
 	<string name="separator_line_break">বাক্য বিরতি</string>
 	<string name="separator_ruler">মাপকাঠি</string>
 	<string name="save_as_file_name">ডাউনলোডে নথি হিসেবে সংরক্ষণ করবে?</string>
+	<string name="save_in_downloads">ডাউনলোডে সংরক্ষণ করুন</string>
 	<string name="file_name">নথির নাম</string>
 	<string name="error_saving_file">নথি সংরক্ষণ করা যায়নি</string>
 	<string name="connect_to_wifi">ওয়াইফাইর সাথে যুক্ত করো</string>

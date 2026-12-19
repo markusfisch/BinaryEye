@@ -242,6 +242,7 @@
 	<string name="separator_line_break">換行符號</string>
 	<string name="separator_ruler">分割線</string>
 	<string name="save_as_file_name">在下載資料夾儲存為檔案？</string>
+	<string name="save_in_downloads">儲存至下載</string>
 	<string name="file_name">檔案名稱</string>
 	<string name="error_saving_file">無法儲存檔案</string>
 	<string name="connect_to_wifi">連線到 Wi-Fi</string>

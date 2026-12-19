@@ -244,6 +244,7 @@
 	<string name="separator_line_break">Sortörés</string>
 	<string name="separator_ruler">Vonalzó</string>
 	<string name="save_as_file_name">Menti fájlként?</string>
+	<string name="save_in_downloads">Mentés a Letöltésekbe</string>
 	<string name="file_name">Fájlnév</string>
 	<string name="error_saving_file">Nem lehet elmenteni a fájlt</string>
 	<string name="connect_to_wifi">Kapcsolódás Wi-Fi-hez</string>

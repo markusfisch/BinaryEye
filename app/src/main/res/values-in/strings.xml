@@ -242,6 +242,7 @@
 	<string name="separator_line_break">Baris baru</string>
 	<string name="separator_ruler">Penggaris</string>
 	<string name="save_as_file_name">Simpan sebagai berkas Unduhan?</string>
+	<string name="save_in_downloads">Simpan di Unduhan</string>
 	<string name="file_name">Nama berkas</string>
 	<string name="error_saving_file">Tidak bisa menyimpan berkas</string>
 	<string name="connect_to_wifi">Sambungkan ke WiFi</string>

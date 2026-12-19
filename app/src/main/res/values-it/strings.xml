@@ -264,6 +264,7 @@
 	<string name="separator_line_break">Interruzione di linea</string>
 	<string name="separator_ruler">Righello</string>
 	<string name="save_as_file_name">Salva come file nei download?</string>
+	<string name="save_in_downloads">Salva in Download</string>
 	<string name="file_name">Nome file</string>
 	<string name="error_saving_file">Impossibile salvare il file</string>
 	<string name="connect_to_wifi">Connetti al WiFi</string>

@@ -300,6 +300,7 @@
 	<string name="auto_rotate">Rozpoznawaj kody kreskowe 1D pionowo</string>
 	<string name="auto_rotate_summary">Automatycznie obracaj ramkę aparatu, aby rozpoznać pionowe kody kreskowe 1D. W zależności od urządzenia może to mieć wpływ na wydajność.</string>
 	<string name="save_as_file_name">Jak zapisać plik w pobranych?</string>
+	<string name="save_in_downloads">Zapisz w Pobranych</string>
 	<string name="gtin_issue_number">Numer wydania</string>
 	<string name="background_request_failed">Żądanie w tle nie powiodło się</string>
 	<string name="entry_type">Typ</string>

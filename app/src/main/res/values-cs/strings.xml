@@ -252,6 +252,7 @@
 	<string name="separator_line_break">Nový řádek</string>
 	<string name="separator_ruler">Svislice</string>
 	<string name="save_as_file_name">Uložit do složky Stahování?</string>
+	<string name="save_in_downloads">Uložit do Stažených</string>
 	<string name="file_name">Název souboru</string>
 	<string name="error_saving_file">Soubor se nepodařilo uložit</string>
 	<string name="connect_to_wifi">Připojit k Wi-Fi</string>

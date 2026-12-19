@@ -245,6 +245,7 @@
 	<string name="separator_line_break">Saut de ligne</string>
 	<string name="separator_ruler">Règle</string>
 	<string name="save_as_file_name">Sauvegarder dans les Téléchargements ?</string>
+	<string name="save_in_downloads">Enregistrer dans Téléchargements</string>
 	<string name="file_name">Nom du fichier</string>
 	<string name="error_saving_file">Impossible de sauvegarder le fichier</string>
 	<string name="connect_to_wifi">Connecter au Wi-Fi</string>

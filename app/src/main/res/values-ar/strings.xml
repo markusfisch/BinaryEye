@@ -260,6 +260,7 @@
 	<string name="separator_line_break">خط فاصل</string>
 	<string name="separator_ruler">المسطرة</string>
 	<string name="save_as_file_name">حفظ في مجلد التنزيلات؟</string>
+	<string name="save_in_downloads">حفظ في التنزيلات</string>
 	<string name="file_name">اسم الملف</string>
 	<string name="error_saving_file">يتعذر حفظ الملف</string>
 	<string name="connect_to_wifi">الاتصال بشبكة Wi-Fi</string>

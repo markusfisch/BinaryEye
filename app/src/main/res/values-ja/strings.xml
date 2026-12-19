@@ -242,6 +242,7 @@
 	<string name="separator_line_break">改行</string>
 	<string name="separator_ruler">ルーラー</string>
 	<string name="save_as_file_name">ファイルはダウンロードフォルダに保存されます</string>
+	<string name="save_in_downloads">ダウンロードに保存</string>
 	<string name="file_name">ファイル名</string>
 	<string name="error_saving_file">ファイルを保存できませんでした</string>
 	<string name="connect_to_wifi">WiFiに接続</string>

@@ -244,6 +244,7 @@
 	<string name="separator_line_break">Satır kesmesi</string>
 	<string name="separator_ruler">Çizgi</string>
 	<string name="save_as_file_name">Hangi adla İndirilenler\'e kaydedilsin?</string>
+	<string name="save_in_downloads">İndirilenlere kaydet</string>
 	<string name="file_name">Dosya adı</string>
 	<string name="error_saving_file">Dosya kaydedilemedi</string>
 	<string name="connect_to_wifi">WiFi\'ye bağlan</string>
