@@ -6,6 +6,11 @@ data class IdlInfo(
 )
 
 object IdlParser {
+	// The file type follows the compliance indicator and the separators,
+	// but some codes have additional or missing separators.
+	private const val HEADER_SEARCH_LENGTH = 12
+	private val FILE_TYPES = listOf("ANSI", "AAMVA")
+
 	private fun resolveSex(value: String): String = when (value.firstOrNull()) {
 		'1' -> "M"
 		'2' -> "F"
@@ -85,8 +90,21 @@ object IdlParser {
 		return s.substring(iinStart, p)
 	}
 
+	// AAMVA data starts with "@", three separator characters, and the
+	// file type "ANSI " (or "AAMVA" in versions before 2000). Without
+	// it, any text with lines like "DTSTART" or "DEAR" would look like
+	// data elements.
+	private fun hasHeader(s: String): Boolean {
+		val p = skipWhitespace(s, 0)
+		if (p >= s.length || s[p] != '@') {
+			return false
+		}
+		val header = s.substring(p, minOf(s.length, p + HEADER_SEARCH_LENGTH))
+		return FILE_TYPES.any { header.contains(it) }
+	}
+
 	fun parse(s: String?): IdlInfo? {
-		if (s.isNullOrEmpty()) {
+		if (s.isNullOrEmpty() || !hasHeader(s)) {
 			return null
 		}
 

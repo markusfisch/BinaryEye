@@ -14,6 +14,7 @@ class ContentParserTest {
 	private val batch = "LOT-7"
 	private val serial = "SERIAL-9"
 	private val format = "DataMatrix"
+	private val qrCode = "QRCode"
 	private val plain = "01095060001343521726123110$batch\u001d21$serial"
 	private val hri = "(01)09506000134352(17)261231(10)$batch(21)$serial"
 
@@ -78,8 +79,28 @@ class ContentParserTest {
 
 	@Test
 	fun preservesOtherContentParsers() {
-		val parsed = parseData(context, "{}", plain.toByteArray(), "QRCode")
+		val parsed = parseData(context, "{}", plain.toByteArray(), qrCode)
 
 		assertEquals(ParsedContentType.JSON, parsed.type)
+	}
+
+	@Test
+	fun parsesCalendarEventWithTimeZone() {
+		// The lines of the event look like the data elements of a
+		// driver's license.
+		val event = """BEGIN:VCALENDAR
+BEGIN:VTIMEZONE
+TZID:America/New_York
+END:VTIMEZONE
+BEGIN:VEVENT
+SUMMARY:Test
+DTSTART;TZID=America/New_York:20270115T100000
+DTEND;TZID=America/New_York:20270115T113000
+DESCRIPTION:Event
+END:VEVENT
+END:VCALENDAR"""
+		val parsed = parseData(context, event, event.toByteArray(), qrCode)
+
+		assertEquals(ParsedContentType.CALENDAR_EVENT, parsed.type)
 	}
 }
