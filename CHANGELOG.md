@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.77.3
+* Fix search in history closing immediately
+* Fix calendar events shown as driver's licenses
+* Count characters and bytes of content separately
+* Describe the main button for screen readers
+
 ## 1.77.2
 * Fix vibration on some devices
 * Fill in the location form from coordinates

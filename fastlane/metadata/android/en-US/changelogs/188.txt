@@ -1,0 +1,4 @@
+* Fix search in history closing immediately
+* Fix calendar events shown as driver's licenses
+* Count characters and bytes of content separately
+* Describe the main button for screen readers
