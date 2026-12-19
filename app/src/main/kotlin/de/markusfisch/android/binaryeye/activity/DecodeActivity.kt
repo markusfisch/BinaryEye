@@ -431,6 +431,9 @@ class DecodeActivity : AbstractBaseActivity() {
 			}
 			getString(action.titleResId)
 		}
+		// Screen readers announce what the button does now, not the
+		// description from the layout.
+		fab.contentDescription = tooltipText
 		// Run this for the initial action too.
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
 			fab.setOnLongClickListener { v ->
