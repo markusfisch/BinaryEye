@@ -443,6 +443,7 @@
 		<item quantity="other">%d bytes</item>
 	</plurals>
 	<string name="character_and_byte_count">%1$s, %2$s</string>
+	<string name="content_size_modified">%1$s (modificado)</string>
 	<string name="parsed_type">Tipo de conteúdo</string>
 	<string name="parsed_type_otp">Senha de uso único</string>
 	<string name="parsed_type_json">JSON</string>

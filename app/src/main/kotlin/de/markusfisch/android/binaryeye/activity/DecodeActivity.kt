@@ -407,10 +407,13 @@ class DecodeActivity : AbstractBaseActivity() {
 		)
 	}
 
-	private fun isUnmodified() = if (isBinary) {
-		currentBytes.contentEquals(originalBytes)
+	private fun isUnmodified(
+		text: String = content,
+		bytes: ByteArray = currentBytes
+	) = if (isBinary) {
+		bytes.contentEquals(originalBytes)
 	} else {
-		content == scan.text
+		text == scan.text
 	}
 
 	private fun updateViewsAndFab(text: String, bytes: ByteArray? = null) {
@@ -449,22 +452,25 @@ class DecodeActivity : AbstractBaseActivity() {
 	private fun updateViews(text: String, bytes: ByteArray) {
 		updateUrlWarning(text)
 		dataView.fillDataView(text, bytes, text != scan.text)
-		characterCountView.text = resources.contentSize(text, bytes, isBinary)
+		val unmodified = isUnmodified(text, bytes)
+		characterCountView.text = resources.contentSize(
+			text,
+			bytes,
+			isBinary,
+			!unmodified
+		)
 		recreationView.showIf(prefs.showRecreation) { v ->
-			val unmodified: Boolean
 			val content = if (isBinary) {
 				if (bytes.isEmpty()) {
 					clearRecreation()
 					return@showIf
 				}
-				unmodified = bytes.contentEquals(originalBytes)
 				bytes
 			} else {
 				if (text.isEmpty()) {
 					clearRecreation()
 					return@showIf
 				}
-				unmodified = text == scan.text
 				text
 			}
 			val barcode = if (unmodified) {
@@ -1036,8 +1042,23 @@ class DecodeActivity : AbstractBaseActivity() {
 
 // Binary content only has bytes. Text is counted in the characters that
 // are shown, and in bytes too if that differs, because the bytes decide
-// how much fits into a code.
+// how much fits into a code. Modified content is marked, so it's clear
+// when editing it back restored the original.
 internal fun Resources.contentSize(
+	text: String,
+	bytes: ByteArray,
+	binary: Boolean,
+	modified: Boolean
+): String {
+	val size = countContent(text, bytes, binary)
+	return if (modified) {
+		getString(R.string.content_size_modified, size)
+	} else {
+		size
+	}
+}
+
+private fun Resources.countContent(
 	text: String,
 	bytes: ByteArray,
 	binary: Boolean

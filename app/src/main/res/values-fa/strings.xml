@@ -443,6 +443,7 @@
 		<item quantity="other">%d بایت</item>
 	</plurals>
 	<string name="character_and_byte_count">%1$s، %2$s</string>
+	<string name="content_size_modified">%1$s (تغییریافته)</string>
 	<string name="parsed_type">نوع محتوا</string>
 	<string name="parsed_type_otp">رمز یک‌بارمصرف</string>
 	<string name="parsed_type_json">JSON</string>

@@ -441,6 +441,7 @@
 		<item quantity="other">%d 字节</item>
 	</plurals>
 	<string name="character_and_byte_count">%1$s，%2$s</string>
+	<string name="content_size_modified">%1$s（已修改）</string>
 	<string name="parsed_type">内容类型</string>
 	<string name="parsed_type_otp">一次性密码</string>
 	<string name="parsed_type_json">JSON</string>

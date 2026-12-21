@@ -441,6 +441,7 @@
 		<item quantity="other">%d byte</item>
 	</plurals>
 	<string name="character_and_byte_count">%1$s, %2$s</string>
+	<string name="content_size_modified">%1$s (diubah)</string>
 	<string name="parsed_type">Jenis konten</string>
 	<string name="parsed_type_otp">Kata sandi sekali pakai</string>
 	<string name="parsed_type_json">JSON</string>

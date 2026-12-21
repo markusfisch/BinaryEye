@@ -11,19 +11,23 @@ import org.robolectric.RuntimeEnvironment
 class ContentSizeTest {
 	private val resources: Resources = RuntimeEnvironment.getApplication().resources
 	private val hello = "Hello"
+	private val helloSize = "5 characters"
 
 	private fun assertSize(expected: String, text: String, bytes: ByteArray) =
-		assertEquals(expected, resources.contentSize(text, bytes, false))
+		assertEquals(
+			expected,
+			resources.contentSize(text, bytes, binary = false, modified = false)
+		)
 
 	@Test
 	fun countsCharactersOfText() {
-		assertSize("5 characters", hello, hello.toByteArray())
+		assertSize(helloSize, hello, hello.toByteArray())
 	}
 
 	@Test
 	fun addsBytesIfTheyDiffer() {
 		assertSize(
-			"5 characters, 7 bytes",
+			"$helloSize, 7 bytes",
 			hello,
 			hello.toByteArray() + ByteArray(2)
 		)
@@ -38,7 +42,25 @@ class ContentSizeTest {
 	fun countsBytesOfBinaryContent() {
 		assertEquals(
 			"5 bytes",
-			resources.contentSize("", byteArrayOf(0, -1, 16, -85, -128), true)
+			resources.contentSize(
+				"",
+				byteArrayOf(0, -1, 16, -85, -128),
+				binary = true,
+				modified = false
+			)
+		)
+	}
+
+	@Test
+	fun tellsIfTheContentWasModified() {
+		assertEquals(
+			"$helloSize (modified)",
+			resources.contentSize(
+				hello,
+				hello.toByteArray(),
+				binary = false,
+				modified = true
+			)
 		)
 	}
 }

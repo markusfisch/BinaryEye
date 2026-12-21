@@ -112,6 +112,7 @@
 		<item quantity="other">%d baiti</item>
 	</plurals>
 	<string name="character_and_byte_count">%1$s, %2$s</string>
+	<string name="content_size_modified">%1$s (mainīts)</string>
 	<string name="error_correction_level_l" formatted="false">Zems (~7&#37; labojums)</string>
 	<string name="error_correction_level_m" formatted="false">Vidējs (~15&#37; labojums)</string>
 	<string name="error_correction_level_q" formatted="false">Kvartile (~25&#37; labojums)</string>

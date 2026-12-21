@@ -455,6 +455,7 @@
 		<item quantity="other">%d bajtů</item>
 	</plurals>
 	<string name="character_and_byte_count">%1$s, %2$s</string>
+	<string name="content_size_modified">%1$s (upraveno)</string>
 	<string name="parsed_type">Typ obsahu</string>
 	<string name="parsed_type_otp">Jednorázové heslo</string>
 	<string name="parsed_type_json">JSON</string>
