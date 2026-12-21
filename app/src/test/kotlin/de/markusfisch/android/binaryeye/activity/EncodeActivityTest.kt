@@ -11,6 +11,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ContentTemplate
 import de.markusfisch.android.binaryeye.widget.HexEditorView
@@ -72,6 +73,73 @@ class EncodeActivityTest {
 				assertEquals(
 					0,
 					it.get().findViewById<Spinner>(R.id.format).selectedItemPosition
+				)
+			}
+		} finally {
+			prefs.indexOfLastSelectedFormat = index
+		}
+	}
+
+	@Test
+	fun offersOnlyFormatsThatHoldTextForForms() {
+		val textFormats = listOf(
+			BarcodeFormat.Aztec,
+			BarcodeFormat.DataMatrix,
+			BarcodeFormat.PDF417,
+			BarcodeFormat.QRCode,
+			BarcodeFormat.RMQRCode,
+		)
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use {
+			val main = shadowOf(Looper.getMainLooper())
+			val activity = it.get()
+			val templateView = activity.findViewById<Spinner>(R.id.template)
+			val formatView = activity.findViewById<Spinner>(R.id.format)
+			val allFormats = formatView.formatNames()
+			assertTrue(BarcodeFormat.EAN8.prettyName() in allFormats)
+
+			templateView.setSelection(ContentTemplate.CONTACT.ordinal)
+			main.idle()
+			assertEquals(textFormats.map { f -> f.prettyName() }, formatView.formatNames())
+
+			templateView.setSelection(ContentTemplate.EPC.ordinal)
+			main.idle()
+			assertEquals(
+				listOf(BarcodeFormat.QRCode.prettyName()),
+				formatView.formatNames()
+			)
+
+			templateView.setSelection(ContentTemplate.TEXT.ordinal)
+			main.idle()
+			assertEquals(allFormats, formatView.formatNames())
+		}
+	}
+
+	@Test
+	fun remembersFormatOfFormAmongAllFormats() {
+		val index = prefs.indexOfLastSelectedFormat
+		try {
+			Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+				val main = shadowOf(Looper.getMainLooper())
+				val activity = controller.get()
+				val formatView = activity.findViewById<Spinner>(R.id.format)
+				val allFormats = formatView.formatNames()
+				val dataMatrix = BarcodeFormat.DataMatrix.prettyName()
+				activity.findViewById<Spinner>(R.id.template).setSelection(
+					ContentTemplate.CONTACT.ordinal
+				)
+				main.idle()
+				formatView.setSelection(formatView.formatNames().indexOf(dataMatrix))
+				main.idle()
+
+				controller.recreate()
+				main.idle()
+				val recreated = controller.get().findViewById<Spinner>(R.id.format)
+				assertEquals(dataMatrix, recreated.selectedItem)
+
+				controller.pause()
+				assertEquals(
+					allFormats.indexOf(dataMatrix),
+					prefs.indexOfLastSelectedFormat
 				)
 			}
 		} finally {
@@ -275,6 +343,12 @@ class EncodeActivityTest {
 			assertFalse(unescape.isChecked)
 		}
 	}
+}
+
+private fun BarcodeFormat.prettyName() = name.prettifyFormatName()
+
+private fun Spinner.formatNames() = (0 until adapter.count).map {
+	adapter.getItem(it) as String
 }
 
 private fun ViewGroup.editTexts(): List<EditText> {

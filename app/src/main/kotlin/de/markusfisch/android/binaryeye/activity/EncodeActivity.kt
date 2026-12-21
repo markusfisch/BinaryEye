@@ -98,6 +98,11 @@ class EncodeActivity : AbstractBaseActivity() {
 		BarcodeFormat.RMQRCode,
 	)
 
+	// The formats the user can pick for the current template.
+	private var formats: List<BarcodeFormat> = writeableFormats
+	private val selectedFormat: BarcodeFormat
+		get() = formats[formatView.selectedItemPosition]
+
 	private var bytes: ByteArray? = null
 	private var bytesFromFile = false
 	private var fileImport: Job? = null
@@ -176,15 +181,7 @@ class EncodeActivity : AbstractBaseActivity() {
 
 		formatView = findViewById(R.id.format)
 		formatDescriptionView = findViewById(R.id.format_description)
-		val formatAdapter = ArrayAdapter(
-			this,
-			android.R.layout.simple_spinner_item,
-			writeableFormats.map { it.name.prettifyFormatName() }
-		)
-		formatAdapter.setDropDownViewResource(
-			android.R.layout.simple_spinner_dropdown_item
-		)
-		formatView.adapter = formatAdapter
+		setFormatAdapter()
 		formatView.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
 			override fun onItemSelected(
 				parentView: AdapterView<*>?,
@@ -192,7 +189,7 @@ class EncodeActivity : AbstractBaseActivity() {
 				position: Int,
 				id: Long
 			) {
-				val format = writeableFormats[position]
+				val format = formats[position]
 				val descResId = format.name.toFormatDescriptionResId()
 				if (descResId != 0) {
 					formatDescriptionView.setText(descResId)
@@ -237,8 +234,7 @@ class EncodeActivity : AbstractBaseActivity() {
 				position: Int,
 				id: Long
 			) {
-				val format = writeableFormats[formatView.selectedItemPosition]
-				prefs.indexOfLastSelectedEcLevel = format.packEcLevel(
+				prefs.indexOfLastSelectedEcLevel = selectedFormat.packEcLevel(
 					prefs.indexOfLastSelectedEcLevel,
 					position
 				)
@@ -356,7 +352,9 @@ class EncodeActivity : AbstractBaseActivity() {
 
 	override fun onPause() {
 		super.onPause()
-		prefs.indexOfLastSelectedFormat = formatView.selectedItemPosition
+		// Remember the format among all formats, not its position in the
+		// list of the current template.
+		prefs.indexOfLastSelectedFormat = writeableFormats.indexOf(selectedFormat)
 		prefs.expandEscapeSequences = unescapeCheckBox.isChecked
 		prefs.addQuietZone = addQuietZoneSwitch.isChecked
 	}
@@ -392,16 +390,17 @@ class EncodeActivity : AbstractBaseActivity() {
 		val barcodeFormat = args?.getString(FORMAT)
 		if (barcodeFormat != null) {
 			// Links may use legacy names like DATA_MATRIX.
-			val format = barcodeFormat.toBarcodeFormatOrNull()?.takeIf {
-				it in writeableFormats
-			} ?: BarcodeFormat.QRCode
-			formatView.setSelection(writeableFormats.indexOf(format))
+			selectFormat(
+				barcodeFormat.toBarcodeFormatOrNull()?.takeIf {
+					it in formats
+				} ?: BarcodeFormat.QRCode
+			)
 		} else if (applyDefaultFormat) {
 			formatView.post {
 				// An imported profile may hold any index.
-				prefs.indexOfLastSelectedFormat.takeIf {
-					it in writeableFormats.indices
-				}?.let(formatView::setSelection)
+				writeableFormats.getOrNull(
+					prefs.indexOfLastSelectedFormat
+				)?.takeIf { it in formats }?.let(::selectFormat)
 			}
 		}
 
@@ -490,6 +489,15 @@ class EncodeActivity : AbstractBaseActivity() {
 		if (templateView.selectedItemPosition != newTemplate.ordinal) {
 			templateView.setSelection(newTemplate.ordinal)
 		}
+		setFormats(
+			when (newTemplate) {
+				ContentTemplate.TEXT -> writeableFormats
+				// EPC QR codes must be QR Codes.
+				ContentTemplate.EPC -> listOf(BarcodeFormat.QRCode)
+				// Structured content needs a format that can hold any text.
+				else -> writeableFormats.filter { it in templateFormats }
+			}
+		)
 		if (newTemplate == ContentTemplate.TEXT) {
 			templateForm = null
 			templateFormView.removeAllViews()
@@ -501,20 +509,38 @@ class EncodeActivity : AbstractBaseActivity() {
 		templateForm = TemplateForm(templateFormView, newTemplate, savedValues)
 		templateFormView.visibility = View.VISIBLE
 		textInputView.visibility = View.GONE
-		// Structured content needs a format that can hold any text,
-		// and EPC QR codes must be QR Codes.
-		val format = writeableFormats[formatView.selectedItemPosition]
-		if (newTemplate == ContentTemplate.EPC ||
-			format !in templateFormats
-		) {
-			formatView.setSelection(
-				writeableFormats.indexOf(BarcodeFormat.QRCode)
+	}
+
+	// Keeps the selected format if the new list has it, and picks a QR
+	// Code otherwise, which every list has.
+	private fun setFormats(newFormats: List<BarcodeFormat>) {
+		if (newFormats == formats) {
+			return
+		}
+		val previous = selectedFormat
+		formats = newFormats
+		setFormatAdapter()
+		selectFormat(previous.takeIf { it in formats } ?: BarcodeFormat.QRCode)
+	}
+
+	private fun setFormatAdapter() {
+		formatView.adapter = ArrayAdapter(
+			this,
+			android.R.layout.simple_spinner_item,
+			formats.map { it.name.prettifyFormatName() }
+		).apply {
+			setDropDownViewResource(
+				android.R.layout.simple_spinner_dropdown_item
 			)
 		}
 	}
 
+	private fun selectFormat(format: BarcodeFormat) {
+		formatView.setSelection(formats.indexOf(format))
+	}
+
 	private fun newBarcodeIntent(content: Any): Intent {
-		val format = writeableFormats[formatView.selectedItemPosition]
+		val format = selectedFormat
 		return BarcodeActivity.newIntent(
 			this,
 			content,
