@@ -272,4 +272,38 @@ class PreferencesTest {
 			assertEquals(url, prefs.productLookupUrl)
 		}
 	}
+
+	@Test
+	fun mergesOpenFactsSearchesIntoOne() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		val key = "default_search_url"
+		val search = "cgi/search.pl?search_terms="
+		val openFacts = "https://world.openfoodfacts.org/$search"
+		for (site in listOf("openbeautyfacts", "openpetfoodfacts")) {
+			val url = "https://world.$site.org/$search"
+			val name = "search_$site"
+			val settings = context.getSharedPreferences(name, 0)
+			settings.edit().putString(key, url).apply()
+
+			prefs.load(context, name)
+			assertEquals(openFacts, prefs.defaultSearchUrl)
+			assertEquals(openFacts, settings.getString(key, null))
+
+			val profile = checkNotNull(prefs.parseProfileImport(
+				"""{"type":"binaryeye_profile","name":"import_$name","$key":"$url"}"""
+			))
+			assertTrue(prefs.importProfile(context, profile))
+			assertEquals(
+				openFacts,
+				context.getSharedPreferences(profile.name, 0).getString(key, null)
+			)
+		}
+
+		for (url in listOf("", openFacts, "https://ean-suche.net/suche?q=")) {
+			prefs.defaultSearchUrl = url
+			prefs.update()
+			assertEquals(url, prefs.defaultSearchUrl)
+		}
+	}
 }

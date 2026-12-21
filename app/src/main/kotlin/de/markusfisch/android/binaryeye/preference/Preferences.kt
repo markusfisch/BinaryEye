@@ -460,7 +460,9 @@ class Preferences {
 						BluetoothAdapter.checkBluetoothAddress(it)
 			}
 		val openWithUrl: String = settings.optString(OPEN_WITH_URL, "")
-		val defaultSearchUrl: String = settings.optString(DEFAULT_SEARCH_URL, "")
+		val defaultSearchUrl: String = migrateOpenFactsUrl(
+			settings.optString(DEFAULT_SEARCH_URL, "")
+		)
 		val opensImmediately: Boolean = settings.optBoolean(OPEN_IMMEDIATELY)
 		val usesKdeConnect: Boolean = settings.optBoolean(SEND_SCAN_KDE_CONNECT)
 		val sendsCameraImages: Boolean = forwardingUrl != null &&
@@ -561,7 +563,7 @@ class Preferences {
 				putBoolean(CLOSE_AUTOMATICALLY, json)
 				putString(DEFAULT_SEARCH_URL, profile.defaultSearchUrl)
 				// Only accept the predefined product databases.
-				migrateProductLookupUrl(
+				migrateOpenFactsUrl(
 					json.optString(PRODUCT_LOOKUP_URL)
 				).takeIf {
 					it in context.resources.getStringArray(
@@ -707,10 +709,10 @@ class Preferences {
 			closeAutomatically
 		)
 		preferences.getString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)?.also {
-			defaultSearchUrl = it
+			defaultSearchUrl = migrateOpenFactsUrl(it)
 		}
 		preferences.getString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)?.also {
-			productLookupUrl = migrateProductLookupUrl(it)
+			productLookupUrl = migrateOpenFactsUrl(it)
 		}
 		preferences.getString(OPEN_WITH_URL, defaults.openWithUrl)?.also {
 			openWithUrl = it
@@ -839,17 +841,6 @@ class Preferences {
 		return formats.mapTo(mutableSetOf()) { format ->
 			format.migrateBarcodeFormatName()
 		}
-	}
-
-	// The Open Facts sites redirect to each other, so there's just one
-	// entry for all of them now.
-	private fun migrateProductLookupUrl(url: String): String = when (url) {
-		"https://world.openbeautyfacts.org/product/",
-		"https://world.openpetfoodfacts.org/product/",
-		"https://world.openproductsfacts.org/product/" ->
-			"https://world.openfoodfacts.org/product/"
-
-		else -> url
 	}
 
 	private fun addFormatsOnUpdate(
@@ -1106,3 +1097,21 @@ private fun SharedPreferences.Editor.putFloat(key: String, json: JSONObject) {
 		putFloat(key, json.getDouble(key).toFloat())
 	}
 }
+
+// The Open Facts sites redirect to each other, so there's just one
+// entry for all of them now.
+private fun migrateOpenFactsUrl(url: String): String {
+	for (site in listOf(
+		"openbeautyfacts",
+		"openpetfoodfacts",
+		"openproductsfacts"
+	)) {
+		val host = openFactsHost(site)
+		if (url.startsWith(host)) {
+			return openFactsHost("openfoodfacts") + url.substring(host.length)
+		}
+	}
+	return url
+}
+
+private fun openFactsHost(site: String) = "https://world.$site.org/"
