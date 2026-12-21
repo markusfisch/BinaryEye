@@ -4,6 +4,7 @@
 		<item>@string/always_ask</item>
 		<item>Open Facts</item>
 		<item>Barcode Lookup</item>
+		<item>EAN-Suche</item>
 	</string-array>
 	<string-array name="product_lookup_values">
 		<item></item>
@@ -12,5 +13,6 @@
 			product is listed there. -->
 		<item>https://world.openfoodfacts.org/product/</item>
 		<item>https://www.barcodelookup.com/</item>
+		<item>https://ean-suche.net/produkt/</item>
 	</string-array>
 </resources>
