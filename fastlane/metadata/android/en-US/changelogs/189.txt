@@ -1,0 +1,5 @@
+* Add EAN-Suche to look up and search products
+* Search all Open Facts databases at once
+* Show if the content of a scan was modified
+* Only offer barcode formats that can hold a form
+

@@ -8,8 +8,8 @@ android {
 		minSdk 21
 		targetSdk sdk_version
 
-		versionCode 188
-		versionName '1.77.3'
+		versionCode 189
+		versionName '1.77.4'
 	}
 
 	signingConfigs {

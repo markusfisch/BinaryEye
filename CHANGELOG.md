@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.77.4
+* Add EAN-Suche to look up and search products
+* Search all Open Facts databases at once
+* Show if the content of a scan was modified
+* Only offer barcode formats that can hold a form
+
 ## 1.77.3
 * Fix search in history closing immediately
 * Fix calendar events shown as driver's licenses
