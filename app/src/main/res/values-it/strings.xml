@@ -231,6 +231,7 @@
 	<string name="send_scan_active_summary">Abilita per inoltrare le scansioni a un URL specificato</string>
 	<string name="send_scan_url">URL a cui inoltrare</string>
 	<string name="send_scan_type">Tipo di richiesta</string>
+	<string name="send_scan_image_failed">Impossibile codificare l\'immagine della fotocamera. La scansione non è stata inoltrata.</string>
 	<string name="send_scan_device_id">ID scanner/dispositivo</string>
 	<string name="send_type_get_add_content">GET e aggiungi contenuto</string>
 	<string name="send_type_get_query_string">GET con stringa completa richiesta</string>
@@ -526,7 +527,6 @@
 	<string name="copy_hex">Copia hex</string>
 	<string name="error_incomplete_byte">Byte non completo</string>
 	<string name="section_hex_dump_editable">Dump esadecimale (modificabile)</string>
-	<string name="send_scan_image_failed">Impossibile codificare l\'immagine della fotocamera. La scansione non è stata inoltrata.</string>
 	<string name="profile_import_forward_images">Con ogni scansione della fotocamera viene inviata anche un\'immagine della fotocamera.</string>
 	<string name="open_source_licenses">Licenze open source</string>
 	<string name="open_source_licenses_summary">Librerie usate in questa app</string>
