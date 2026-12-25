@@ -52,6 +52,17 @@ class ContentParserTest {
 	}
 
 	@Test
+	fun showsPropertiesOfMeCard() {
+		val phone = "511"
+		val meCard = "MECARD:N:Doe,John;TEL:$phone;;"
+		val parsed = parseData(context, meCard, meCard.toByteArray(), qrCode)
+
+		assertEquals(ParsedContentType.CONTACT_CARD, parsed.type)
+		assertEquals("John Doe", parsed.fields.first { it.key == "FN" }.value)
+		assertEquals(phone, parsed.fields.first { it.key == "TEL" }.value)
+	}
+
+	@Test
 	fun fallsBackToTextWithoutRawBytes() {
 		val parsed = parseData(context, hri, ByteArray(0), format)
 
