@@ -24,12 +24,15 @@ object VCardAction : IntentAction() {
 
 	override suspend fun createIntent(context: Context, data: ByteArray): Intent {
 		val info = VTypeParser.parseMap(String(data))
+		fun firstNonBlank(key: String) = info[key]?.firstOrNull { property ->
+			property.components.any { it.isNotBlank() }
+		}
 
 		return Intent(Intent.ACTION_INSERT_OR_EDIT).apply {
 			type = ContactsContract.Contacts.CONTENT_ITEM_TYPE
-			info["FN"]?.singleOrNull()?.also { name ->
+			firstNonBlank("FN")?.also { name ->
 				putExtra(ContactsContract.Intents.Insert.NAME, name.value)
-			} ?: info["N"]?.singleOrNull()?.also { name ->
+			} ?: firstNonBlank("N")?.also { name ->
 				putExtra(ContactsContract.Intents.Insert.NAME, name.nameFormat)
 			}
 			info["TEL"]?.filter { it.value.isNotEmpty() }?.forEachIndexed { index, phoneProperty ->
@@ -75,13 +78,13 @@ object VCardAction : IntentAction() {
 				}
 				putExtra(extraMail, mailProperty.value)
 			}
-			info["ORG"]?.singleOrNull()?.also { organization ->
+			firstNonBlank("ORG")?.also { organization ->
 				putExtra(
 					ContactsContract.Intents.Insert.COMPANY,
 					organization.components.filter { it.isNotBlank() }.joinToString(", ")
 				)
 			}
-			info["TITLE"]?.singleOrNull()?.also { jobTitle ->
+			firstNonBlank("TITLE")?.also { jobTitle ->
 				putExtra(ContactsContract.Intents.Insert.JOB_TITLE, jobTitle.value)
 			}
 			info["ADR"]?.forEach { addr ->

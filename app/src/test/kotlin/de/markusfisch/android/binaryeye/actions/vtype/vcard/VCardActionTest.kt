@@ -98,6 +98,31 @@ class VCardActionTest {
 	}
 
 	@Test
+	fun keepsFirstValueOfRepeatedVCardProperties() {
+		val intent = intentFor(
+			"BEGIN:VCARD\r\nVERSION:4.0\r\n" +
+					"FN:$name\r\nitem1.FN:Johnny Doe\r\n" +
+					"ORG:ACME;Sales\r\nitem1.ORG:Other\r\n" +
+					"TITLE:Manager\r\nitem1.TITLE:Writer\r\nEND:VCARD\r\n"
+		)
+		assertEquals(name, intent.getStringExtra(Insert.NAME))
+		assertEquals("ACME, Sales", intent.getStringExtra(Insert.COMPANY))
+		assertEquals("Manager", intent.getStringExtra(Insert.JOB_TITLE))
+	}
+
+	@Test
+	fun skipsBlankVCardProperties() {
+		val intent = intentFor(
+			"BEGIN:VCARD\r\nVERSION:3.0\r\nFN: \r\n" +
+					"N:;;;;\r\nN:Doe;John;;;\r\n" +
+					"ORG:;\r\nORG:ACME\r\nTITLE: \r\nTITLE:Manager\r\nEND:VCARD\r\n"
+		)
+		assertEquals(name, intent.getStringExtra(Insert.NAME))
+		assertEquals("ACME", intent.getStringExtra(Insert.COMPANY))
+		assertEquals("Manager", intent.getStringExtra(Insert.JOB_TITLE))
+	}
+
+	@Test
 	fun readsQuotedPrintableNameOfVCard() {
 		val intent = intentFor(
 			"BEGIN:VCARD\r\nVERSION:2.1\r\n" +
