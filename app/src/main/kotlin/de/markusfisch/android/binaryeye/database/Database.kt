@@ -93,9 +93,9 @@ class Database {
 		query: String?,
 		prefix: String = "WHERE"
 	) = if (query?.isNotEmpty() == true) {
-		"""$prefix $SCANS_TEXT LIKE ?
-			OR $SCANS_NAME LIKE ?
-			OR $SCANS_FORMAT LIKE ?"""
+		"""$prefix $SCANS_TEXT LIKE ? ESCAPE '\'
+			OR $SCANS_NAME LIKE ? ESCAPE '\'
+			OR $SCANS_FORMAT LIKE ? ESCAPE '\'"""
 	} else {
 		""
 	}
@@ -103,10 +103,28 @@ class Database {
 	private fun getWhereArguments(
 		query: String?
 	) = if (query?.isNotEmpty() == true) {
-		val instr = "%$query%"
-		arrayOf(instr, instr, instr)
+		val pattern = searchPattern(query)
+		arrayOf(pattern, pattern, pattern)
 	} else {
 		null
+	}
+
+	private fun searchPattern(query: String) = buildString {
+		append('%')
+		var i = 0
+		while (i < query.length) {
+			val c = query[i++]
+			append(c)
+			if (c == '\\') {
+				// Only escape wildcards and backslashes. Keep other
+				// backslashes literal, including one at the end.
+				when (query.getOrNull(i)) {
+					'%', '_', '\\' -> append(query[i++])
+					else -> append('\\')
+				}
+			}
+		}
+		append('%')
 	}
 
 	fun getScansDetailed(ids: LongArray): Cursor = db.rawQuery(
