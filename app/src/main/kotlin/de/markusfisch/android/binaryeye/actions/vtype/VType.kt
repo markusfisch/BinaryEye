@@ -1,5 +1,7 @@
 package de.markusfisch.android.binaryeye.actions.vtype
 
+import de.markusfisch.android.binaryeye.content.splitUnescaped
+import de.markusfisch.android.binaryeye.content.unescapeVCard
 import java.util.Locale
 
 object VTypeParser {
@@ -13,13 +15,17 @@ object VTypeParser {
 		RegexOption.MULTILINE
 	)
 
-	fun parseVType(data: String): String? = vTypeRegex.matchEntire(
+	fun parseVType(data: String): String? = parseMeCard(data)?.let {
+		"VCARD"
+	} ?: vTypeRegex.matchEntire(
 		data
 	)?.groupValues?.get(1)?.uppercase(Locale.US)
 
 	fun parseMap(
 		data: String
-	): Map<String, List<VTypeProperty>> = propertyRegex.findAll(data).map {
+	): Map<String, List<VTypeProperty>> = parseMeCard(
+		data
+	) ?: propertyRegex.findAll(data).map {
 		it.groupValues[1].split(';').let { typeAndInfo ->
 			typeAndInfo[0] to VTypeProperty(
 				typeAndInfo.drop(1),
@@ -27,6 +33,39 @@ object VTypeParser {
 			)
 		}
 	}.groupBy({ it.first.uppercase(Locale.US) }) { it.second }
+}
+
+private const val MECARD = "MECARD:"
+
+// A MECARD has the same properties as a vCard but separates them with a
+// semicolon, and the parts of a value with a comma. Returns null if the
+// data isn't a MECARD.
+private fun parseMeCard(data: String): Map<String, List<VTypeProperty>>? {
+	if (!data.startsWith(MECARD)) {
+		return null
+	}
+	return data.removePrefix(MECARD).splitUnescaped(';').filter {
+		it.contains(':')
+	}.map {
+		val name = it.substringBefore(':').trim().uppercase(Locale.US)
+		val value = it.substringAfter(':').trim()
+		val parts = value.splitUnescaped(',').map { part ->
+			part.unescapeVCard().trim()
+		}
+		when {
+			// The last name comes first.
+			name == "N" -> "FN" to (parts.drop(1) + parts.first())
+				.filter { part -> part.isNotEmpty() }
+				.joinToString(" ")
+
+			// A complete address has the same parts as in a vCard.
+			name == "ADR" && parts.size == 7 -> name to parts.joinToString(";")
+
+			else -> name to value.unescapeVCard()
+		}
+	}.groupBy({ it.first }) {
+		VTypeProperty(emptyList(), it.second)
+	}.takeIf { it.isNotEmpty() }
 }
 
 data class VTypeProperty(

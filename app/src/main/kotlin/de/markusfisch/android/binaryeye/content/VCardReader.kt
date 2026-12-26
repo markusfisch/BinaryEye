@@ -129,7 +129,7 @@ private fun String.decodeQuotedPrintable(): ByteArray {
 	return out.toByteArray()
 }
 
-private fun String.splitUnescaped(delimiter: Char): List<String> {
+internal fun String.splitUnescaped(delimiter: Char): List<String> {
 	val parts = mutableListOf<String>()
 	val current = StringBuilder()
 	var escaped = false
@@ -156,7 +156,7 @@ private fun String.splitUnescaped(delimiter: Char): List<String> {
 	return parts
 }
 
-private fun String.unescapeVCard(): String {
+internal fun String.unescapeVCard(): String {
 	val sb = StringBuilder()
 	var escaped = false
 	for (c in this) {
