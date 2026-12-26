@@ -40,7 +40,7 @@ object VCardAction : IntentAction() {
 							ContactsContract.Intents.Insert.SECONDARY_PHONE
 
 					2 -> ContactsContract.Intents.Insert.TERTIARY_PHONE_TYPE to
-							ContactsContract.Intents.Insert.TERTIARY_PHONE_TYPE
+							ContactsContract.Intents.Insert.TERTIARY_PHONE
 
 					else -> return@forEachIndexed
 				}
