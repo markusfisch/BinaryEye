@@ -63,6 +63,18 @@ class ContentParserTest {
 	}
 
 	@Test
+	fun showsDecodedPropertiesOfVCard() {
+		val phone = "511"
+		val vCard = "BEGIN:VCARD\nVERSION:3.0\nFN:John Doe\n" +
+				"ORG:ACME\\, Inc.\nitem1.TEL:$phone\nEND:VCARD"
+		val parsed = parseData(context, vCard, vCard.toByteArray(), qrCode)
+
+		assertEquals(ParsedContentType.CONTACT_CARD, parsed.type)
+		assertEquals("ACME, Inc.", parsed.fields.first { it.key == "ORG" }.value)
+		assertEquals(phone, parsed.fields.first { it.key == "TEL" }.value)
+	}
+
+	@Test
 	fun fallsBackToTextWithoutRawBytes() {
 		val parsed = parseData(context, hri, ByteArray(0), format)
 

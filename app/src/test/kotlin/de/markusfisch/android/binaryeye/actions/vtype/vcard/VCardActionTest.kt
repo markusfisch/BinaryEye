@@ -66,6 +66,49 @@ class VCardActionTest {
 	}
 
 	@Test
+	fun unescapesValuesOfVCard() {
+		val intent = intentFor(
+			"BEGIN:VCARD\r\nVERSION:3.0\r\nN:Doe;John;;;\r\nFN:Doe\\, John\r\n" +
+					"ORG:ACME\\, Inc.;\r\nTITLE:Research\\; Development\r\n" +
+					"ADR:;;1 Main St\\, 2nd floor;Springfield;IL;62701;USA\r\n" +
+					"END:VCARD\r\n"
+		)
+		assertEquals("Doe, John", intent.getStringExtra(Insert.NAME))
+		assertEquals("ACME, Inc.", intent.getStringExtra(Insert.COMPANY))
+		assertEquals(
+			"Research; Development",
+			intent.getStringExtra(Insert.JOB_TITLE)
+		)
+		assertEquals(
+			"1 Main St, 2nd floor\nSpringfield 62701\nIL USA",
+			intent.getStringExtra(Insert.POSTAL)
+		)
+	}
+
+	@Test
+	fun readsGroupedAndFoldedPropertiesOfVCard() {
+		val intent = intentFor(
+			"BEGIN:VCARD\r\nVERSION:3.0\r\nN:Doe;John;;;\r\nFN:$name\r\n" +
+					"item1.TEL;TYPE=WORK:$phone\r\nitem1.X-ABLabel:Office\r\n" +
+					"item2.EMAIL:john@exam\r\n ple.com\r\nEND:VCARD\r\n"
+		)
+		assertEquals(phone, intent.getStringExtra(Insert.PHONE))
+		assertEquals(Phone.TYPE_WORK, intent.getIntExtra(Insert.PHONE_TYPE, -1))
+		assertEquals("john@example.com", intent.getStringExtra(Insert.EMAIL))
+	}
+
+	@Test
+	fun readsQuotedPrintableNameOfVCard() {
+		val intent = intentFor(
+			"BEGIN:VCARD\r\nVERSION:2.1\r\n" +
+					"N;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:M=C3=BCller;J=C3=BCrgen\r\n" +
+					"TEL;CELL:$phone\r\nEND:VCARD\r\n"
+		)
+		assertEquals("Jürgen Müller", intent.getStringExtra(Insert.NAME))
+		assertEquals(phone, intent.getStringExtra(Insert.PHONE))
+	}
+
+	@Test
 	fun keepsThirdPhoneNumberAndType() {
 		val intent = intentFor(
 			"BEGIN:VCARD\r\nVERSION:3.0\r\nFN:$name\r\n" +
