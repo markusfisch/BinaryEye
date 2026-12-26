@@ -8,7 +8,7 @@ import java.util.Locale
 // or 4.0), like the ones contact apps share. Returns null if the text
 // isn't a vCard.
 fun readVCardForForm(text: String): Map<String, String>? {
-	val lines = text.trim().unfoldVCard()
+	val lines = text.unfoldVCard()
 	if (!lines.firstOrNull().equals("BEGIN:VCARD", true) ||
 		!lines.lastOrNull().equals("END:VCARD", true) ||
 		lines.count { it.equals("BEGIN:VCARD", true) } != 1
@@ -47,7 +47,12 @@ fun readVCardForForm(text: String): Map<String, String>? {
 	return values.mapValues { it.value.trim() }.filterValues { it.isNotEmpty() }
 }
 
-private class Property(
+// Reads the properties of a vCard, without a group prefix and in upper case.
+internal fun readVCardProperties(
+	text: String
+): List<VCardProperty> = text.unfoldVCard().mapNotNull { it.toProperty() }
+
+internal class VCardProperty(
 	val name: String,
 	val parameters: List<String>,
 	val value: String
@@ -79,7 +84,7 @@ private class Property(
 	fun components() = decoded.splitUnescaped(';').map { it.unescapeVCard() }
 }
 
-private fun String.toProperty(): Property? {
+private fun String.toProperty(): VCardProperty? {
 	val colon = indexOf(':')
 	if (colon < 1) {
 		return null
@@ -87,12 +92,12 @@ private fun String.toProperty(): Property? {
 	val head = substring(0, colon).split(';')
 	// Drop a group prefix like "item1.".
 	val name = head[0].substringAfterLast('.').uppercase(Locale.US)
-	return Property(name, head.drop(1), substring(colon + 1))
+	return VCardProperty(name, head.drop(1), substring(colon + 1))
 }
 
 private fun String.unfoldVCard(): List<String> {
 	val result = mutableListOf<String>()
-	for (line in replace("\r\n", "\n").replace('\r', '\n').split('\n')) {
+	for (line in trim().replace("\r\n", "\n").replace('\r', '\n').split('\n')) {
 		val last = result.lastOrNull()
 		when {
 			// RFC folding: a continuation starts with white space.
