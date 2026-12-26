@@ -472,7 +472,7 @@ class BarcodeActivity : AbstractBaseActivity() {
 		private const val COLORS = "colors"
 		private const val MIME_PNG = "image/png"
 		private const val MIME_JPG = "image/jpeg"
-		private const val MIME_SVG = "image/svg+xmg"
+		private const val MIME_SVG = "image/svg+xml"
 		private const val MIME_TXT = "text/plain"
 
 		fun newIntent(
