@@ -342,6 +342,7 @@
 	<string name="parsed_type_digital_seal">Digitālais zīmogs</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Maksājuma kods</string>
+	<string name="parsed_type_swiss_qr_bill">Šveices QR rēķins</string>
 	<string name="parsed_type_email">E-pasts</string>
 	<string name="parsed_type_url">Tīmekļa vietne</string>
 	<string name="parsed_type_contact_card">Kontakta kartīte</string>
@@ -472,6 +473,8 @@
 	<string name="emv_currency">Valūta</string>
 	<string name="emv_bill_number">Rēķina numurs</string>
 	<string name="emv_checksum">Kontrolsumma</string>
+	<string name="qr_bill_address">Adrese</string>
+	<string name="qr_bill_payable_by">Maksātājs</string>
 	<string name="idb_verification">Verifikācija</string>
 	<string name="idb_certificate_reference">Sertifikāta atsauce</string>
 	<string name="idb_signer_certificate_subject">Parakstītāja sertifikāta subjekts</string>

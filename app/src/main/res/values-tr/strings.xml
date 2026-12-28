@@ -412,6 +412,8 @@
 	<string name="emv_currency">Para birimi</string>
 	<string name="emv_bill_number">Fatura numarası</string>
 	<string name="emv_checksum">Sağlama toplamı</string>
+	<string name="qr_bill_address">Adres</string>
+	<string name="qr_bill_payable_by">Ödeyecek kişi</string>
 	<string name="idb_verification">Doğrulama</string>
 	<string name="idb_certificate_reference">Sertifika Referansı</string>
 	<string name="idb_signer_certificate_subject">İmzalayan Sertifika Konusu</string>
@@ -449,6 +451,7 @@
 	<string name="parsed_type_digital_seal">Dijital mühür</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Ödeme kodu</string>
+	<string name="parsed_type_swiss_qr_bill">İsviçre QR faturası</string>
 	<string name="parsed_type_email">E-posta</string>
 	<string name="parsed_type_url">Web sitesi</string>
 	<string name="parsed_type_contact_card">Kişi kartı</string>

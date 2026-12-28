@@ -28,17 +28,6 @@ object EpcQrParser {
 		"8" to "ISO 8859-15"
 	)
 
-	private fun splitLines(s: String): List<String>? {
-		val normalized = s
-			.replace("\r\n", "\n")
-			.replace('\r', '\n')
-			.removeSuffix("\n")
-		if (normalized.isEmpty()) {
-			return null
-		}
-		return normalized.split('\n')
-	}
-
 	private fun isValidVersion(value: String): Boolean {
 		return value == "001" || value == "002"
 	}
@@ -144,4 +133,16 @@ object EpcQrParser {
 			EpcQrElement.INFORMATION to information
 		)
 	}
+}
+
+// Payment codes may have any kind of line break.
+internal fun splitLines(s: String): List<String>? {
+	val normalized = s
+		.replace("\r\n", "\n")
+		.replace('\r', '\n')
+		.removeSuffix("\n")
+	if (normalized.isEmpty()) {
+		return null
+	}
+	return normalized.split('\n')
 }

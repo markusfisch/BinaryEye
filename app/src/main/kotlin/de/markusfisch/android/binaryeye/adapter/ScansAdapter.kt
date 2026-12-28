@@ -31,6 +31,7 @@ import java.util.Locale
 // The text of these is hard to read.
 private val previewedTypes = setOf(
 	ParsedContentType.EMV_PAYMENT,
+	ParsedContentType.SWISS_QR_BILL,
 	ParsedContentType.GS1_DATA,
 	ParsedContentType.GS1_PRODUCT,
 	ParsedContentType.BOARDING_PASS,

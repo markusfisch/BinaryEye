@@ -412,6 +412,8 @@
 	<string name="emv_currency">Valuta</string>
 	<string name="emv_bill_number">Regningsnummer</string>
 	<string name="emv_checksum">Kontrolsum</string>
+	<string name="qr_bill_address">Adresse</string>
+	<string name="qr_bill_payable_by">Betales af</string>
 	<string name="idb_verification">Verifikation</string>
 	<string name="idb_certificate_reference">Certifikatreference</string>
 	<string name="idb_signer_certificate_subject">Emne for signeringscertifikat</string>
@@ -449,6 +451,7 @@
 	<string name="parsed_type_digital_seal">Digitalt segl</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Betalingskode</string>
+	<string name="parsed_type_swiss_qr_bill">Schweizisk QR-regning</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Websted</string>
 	<string name="parsed_type_contact_card">Kontaktkort</string>

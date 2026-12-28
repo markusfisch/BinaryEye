@@ -412,6 +412,8 @@
 	<string name="emv_currency">মুদ্রা</string>
 	<string name="emv_bill_number">বিল নম্বর</string>
 	<string name="emv_checksum">চেকসাম</string>
+	<string name="qr_bill_address">ঠিকানা</string>
+	<string name="qr_bill_payable_by">পরিশোধকারী</string>
 	<string name="idb_verification">যাচাইকরণ</string>
 	<string name="idb_certificate_reference">সনদ রেফারেন্স</string>
 	<string name="idb_signer_certificate_subject">স্বাক্ষরকারী সনদের বিষয়</string>
@@ -449,6 +451,7 @@
 	<string name="parsed_type_digital_seal">ডিজিটাল সিল</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">পেমেন্ট কোড</string>
+	<string name="parsed_type_swiss_qr_bill">সুইস QR বিল</string>
 	<string name="parsed_type_email">ইমেইল</string>
 	<string name="parsed_type_url">ওয়েবসাইট</string>
 	<string name="parsed_type_contact_card">কনট্যাক্ট কার্ড</string>

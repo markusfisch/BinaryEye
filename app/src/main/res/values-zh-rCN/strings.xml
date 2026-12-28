@@ -410,6 +410,8 @@
 	<string name="emv_currency">货币</string>
 	<string name="emv_bill_number">账单编号</string>
 	<string name="emv_checksum">校验和</string>
+	<string name="qr_bill_address">地址</string>
+	<string name="qr_bill_payable_by">付款人</string>
 	<string name="idb_verification">验证</string>
 	<string name="idb_certificate_reference">证书引用</string>
 	<string name="idb_signer_certificate_subject">签名证书主题</string>
@@ -447,6 +449,7 @@
 	<string name="parsed_type_digital_seal">数字印章</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">付款码</string>
+	<string name="parsed_type_swiss_qr_bill">瑞士二维码账单</string>
 	<string name="parsed_type_email">电子邮件</string>
 	<string name="parsed_type_url">网站</string>
 	<string name="parsed_type_contact_card">联系人卡片</string>

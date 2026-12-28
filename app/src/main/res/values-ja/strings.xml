@@ -410,6 +410,8 @@
 	<string name="emv_currency">通貨</string>
 	<string name="emv_bill_number">請求書番号</string>
 	<string name="emv_checksum">チェックサム</string>
+	<string name="qr_bill_address">住所</string>
+	<string name="qr_bill_payable_by">支払人</string>
 	<string name="idb_verification">検証</string>
 	<string name="idb_certificate_reference">証明書参照</string>
 	<string name="idb_signer_certificate_subject">署名証明書のサブジェクト</string>
@@ -447,6 +449,7 @@
 	<string name="parsed_type_digital_seal">デジタルシール</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">支払いコード</string>
+	<string name="parsed_type_swiss_qr_bill">スイスQR請求書</string>
 	<string name="parsed_type_email">メール</string>
 	<string name="parsed_type_url">ウェブサイト</string>
 	<string name="parsed_type_contact_card">連絡先カード</string>

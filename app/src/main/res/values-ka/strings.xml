@@ -412,6 +412,8 @@
 	<string name="emv_currency">ვალუტა</string>
 	<string name="emv_bill_number">ანგარიშ-ფაქტურის ნომერი</string>
 	<string name="emv_checksum">საკონტროლო ჯამი</string>
+	<string name="qr_bill_address">მისამართი</string>
+	<string name="qr_bill_payable_by">გადამხდელი</string>
 	<string name="idb_verification">გადამოწმება</string>
 	<string name="idb_certificate_reference">სერტიფიკატის მითითება</string>
 	<string name="idb_signer_certificate_subject">ხელმომწერის სერტიფიკატის სუბიექტი</string>
@@ -449,6 +451,7 @@
 	<string name="parsed_type_digital_seal">ციფრული ბეჭედი</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">გადახდის კოდი</string>
+	<string name="parsed_type_swiss_qr_bill">შვეიცარიული QR ანგარიში</string>
 	<string name="parsed_type_email">ელფოსტა</string>
 	<string name="parsed_type_url">ვებსაიტი</string>
 	<string name="parsed_type_contact_card">საკონტაქტო ბარათი</string>

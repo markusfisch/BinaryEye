@@ -32,6 +32,7 @@ enum class ParsedContentType(
 	DIGITAL_SEAL(R.string.parsed_type_digital_seal),
 	SEPA_EPC_QR(R.string.parsed_type_sepa_epc_qr),
 	EMV_PAYMENT(R.string.parsed_type_emv_payment),
+	SWISS_QR_BILL(R.string.parsed_type_swiss_qr_bill),
 	EMAIL(R.string.parsed_type_email),
 	URL(R.string.parsed_type_url),
 	OTP(R.string.parsed_type_otp),
@@ -119,6 +120,26 @@ fun parseData(
 			ParsedField(context.epcQrToRes(id), value)
 		})
 		return ParsedData(ParsedContentType.SEPA_EPC_QR, fields)
+	}
+
+	SwissQrBillParser.parse(text)?.let { bill ->
+		fields.addField(R.string.epc_name, bill.payee.name)
+		fields.addField(R.string.qr_bill_address, bill.payee.address)
+		fields.addField(R.string.epc_iban, bill.iban)
+		fields.addField(R.string.epc_amount, bill.amount)
+		fields.addField(R.string.emv_currency, bill.currency)
+		fields.addField(R.string.epc_reference, bill.reference)
+		fields.addField(R.string.epc_text, bill.message)
+		bill.debtor?.let {
+			fields.addField(
+				R.string.qr_bill_payable_by,
+				"${it.name}\n${it.address}".trim()
+			)
+		}
+		bill.information.forEach {
+			fields.addField(R.string.epc_information, it)
+		}
+		return ParsedData(ParsedContentType.SWISS_QR_BILL, fields)
 	}
 
 	EmvQrParser.parse(text)?.let { payment ->

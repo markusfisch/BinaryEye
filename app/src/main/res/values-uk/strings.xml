@@ -420,6 +420,8 @@
 	<string name="emv_currency">Валюта</string>
 	<string name="emv_bill_number">Номер рахунку на оплату</string>
 	<string name="emv_checksum">Контрольна сума</string>
+	<string name="qr_bill_address">Адреса</string>
+	<string name="qr_bill_payable_by">Платник</string>
 	<string name="idb_verification">Перевірка</string>
 	<string name="idb_certificate_reference">Посилання на Сертифікат</string>
 	<string name="idb_signer_certificate_subject">Суб’єкт сертифіката підписувача</string>
@@ -461,6 +463,7 @@
 	<string name="parsed_type_digital_seal">Цифрова печатка</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Платіжний код</string>
+	<string name="parsed_type_swiss_qr_bill">Швейцарський QR-рахунок</string>
 	<string name="parsed_type_email">Ел. пошта</string>
 	<string name="parsed_type_url">Вебсайт</string>
 	<string name="parsed_type_contact_card">Картка контакту</string>

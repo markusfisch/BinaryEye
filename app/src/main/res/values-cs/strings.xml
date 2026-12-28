@@ -420,6 +420,8 @@
 	<string name="emv_currency">Měna</string>
 	<string name="emv_bill_number">Číslo účtenky</string>
 	<string name="emv_checksum">Kontrolní součet</string>
+	<string name="qr_bill_address">Adresa</string>
+	<string name="qr_bill_payable_by">Plátce</string>
 	<string name="idb_verification">Ověření</string>
 	<string name="idb_certificate_reference">Reference certifikátu</string>
 	<string name="idb_signer_certificate_subject">Subjekt podpisového certifikátu</string>
@@ -461,6 +463,7 @@
 	<string name="parsed_type_digital_seal">Digitální pečeť</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Platební kód</string>
+	<string name="parsed_type_swiss_qr_bill">Švýcarská QR faktura</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Webová stránka</string>
 	<string name="parsed_type_contact_card">Kontaktní karta</string>

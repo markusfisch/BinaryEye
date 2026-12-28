@@ -336,6 +336,7 @@
 	<string name="parsed_type_digital_seal">Sigillo digitale</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Codice di pagamento</string>
+	<string name="parsed_type_swiss_qr_bill">QR-fattura svizzera</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Sito web</string>
 	<string name="parsed_type_contact_card">Scheda contatto</string>
@@ -466,6 +467,8 @@
 	<string name="emv_currency">Valuta</string>
 	<string name="emv_bill_number">Numero della fattura</string>
 	<string name="emv_checksum">Checksum</string>
+	<string name="qr_bill_address">Indirizzo</string>
+	<string name="qr_bill_payable_by">Pagabile da</string>
 	<string name="idb_verification">Verifica</string>
 	<string name="idb_certificate_reference">Riferimento certificato</string>
 	<string name="idb_signer_certificate_subject">Soggetto certificato firma</string>

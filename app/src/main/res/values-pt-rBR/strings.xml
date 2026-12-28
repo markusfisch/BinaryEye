@@ -412,6 +412,8 @@
 	<string name="emv_currency">Moeda</string>
 	<string name="emv_bill_number">Número da fatura</string>
 	<string name="emv_checksum">Soma de verificação</string>
+	<string name="qr_bill_address">Endereço</string>
+	<string name="qr_bill_payable_by">A pagar por</string>
 	<string name="idb_verification">Verificação</string>
 	<string name="idb_certificate_reference">Referência do certificado</string>
 	<string name="idb_signer_certificate_subject">Assunto do certificado do signatário</string>
@@ -449,6 +451,7 @@
 	<string name="parsed_type_digital_seal">Selo digital</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Código de pagamento</string>
+	<string name="parsed_type_swiss_qr_bill">Fatura QR suíça</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Site</string>
 	<string name="parsed_type_contact_card">Cartão de contato</string>

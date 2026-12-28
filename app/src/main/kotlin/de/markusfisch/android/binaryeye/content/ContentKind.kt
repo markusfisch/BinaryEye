@@ -34,6 +34,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 	LOCATION(R.string.template_location, R.drawable.ic_action_location),
 	PRODUCT(R.string.content_kind_product, R.drawable.ic_action_product),
 	PAYMENT(R.string.parsed_type_sepa_epc_qr, R.drawable.ic_content_payment),
+	SWISS_QR_BILL(
+		R.string.parsed_type_swiss_qr_bill,
+		R.drawable.ic_content_payment
+	),
 	MERCHANT_PAYMENT(
 		R.string.parsed_type_emv_payment,
 		R.drawable.ic_content_payment
@@ -85,6 +89,7 @@ fun contentKind(
 	ParsedContentType.DIGITAL_SEAL -> ContentKind.SEAL
 	ParsedContentType.SEPA_EPC_QR -> ContentKind.PAYMENT
 	ParsedContentType.EMV_PAYMENT -> ContentKind.MERCHANT_PAYMENT
+	ParsedContentType.SWISS_QR_BILL -> ContentKind.SWISS_QR_BILL
 	ParsedContentType.EMAIL -> ContentKind.EMAIL
 	ParsedContentType.URL -> ContentKind.WEBSITE
 	ParsedContentType.OTP -> ContentKind.OTP

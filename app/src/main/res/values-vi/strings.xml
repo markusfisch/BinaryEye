@@ -410,6 +410,8 @@
 	<string name="emv_currency">Tiền tệ</string>
 	<string name="emv_bill_number">Số hóa đơn</string>
 	<string name="emv_checksum">Mã kiểm tra</string>
+	<string name="qr_bill_address">Địa chỉ</string>
+	<string name="qr_bill_payable_by">Người thanh toán</string>
 	<string name="idb_verification">Xác minh</string>
 	<string name="idb_certificate_reference">Tham chiếu chứng chỉ</string>
 	<string name="idb_signer_certificate_subject">Chủ thể của chứng chỉ ký</string>
@@ -447,6 +449,7 @@
 	<string name="parsed_type_digital_seal">Dấu số</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Mã thanh toán</string>
+	<string name="parsed_type_swiss_qr_bill">Hóa đơn QR Thụy Sĩ</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Trang web</string>
 	<string name="parsed_type_contact_card">Thẻ liên hệ</string>

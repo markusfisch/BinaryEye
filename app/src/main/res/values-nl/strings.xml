@@ -412,6 +412,8 @@
 	<string name="emv_currency">Valuta</string>
 	<string name="emv_bill_number">Factuurnummer</string>
 	<string name="emv_checksum">Checksum</string>
+	<string name="qr_bill_address">Adres</string>
+	<string name="qr_bill_payable_by">Te betalen door</string>
 	<string name="idb_verification">Verificatie</string>
 	<string name="idb_certificate_reference">Certificaatreferentie</string>
 	<string name="idb_signer_certificate_subject">Onderwerp van het ondertekeningscertificaat</string>
@@ -449,6 +451,7 @@
 	<string name="parsed_type_digital_seal">Digitaal zegel</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Betaalcode</string>
+	<string name="parsed_type_swiss_qr_bill">Zwitserse QR-factuur</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Website</string>
 	<string name="parsed_type_contact_card">Contactkaart</string>
