@@ -11,6 +11,8 @@ import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import com.google.android.material.shape.MaterialShapeDrawable
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.content.PIX
+import de.markusfisch.android.binaryeye.content.PIX_MERCHANT
 import de.markusfisch.android.binaryeye.content.ParsedContentType
 import de.markusfisch.android.binaryeye.database.Database
 import org.junit.Assert.assertEquals
@@ -99,6 +101,15 @@ class ScansAdapterTest {
 
 			assertEquals(name, view.findViewById<TextView>(R.id.content).text.toString())
 			assertEquals(vCard, adapter.getContent(0))
+		}
+	}
+
+	@Test
+	fun showsPayeeOfPaymentCode() {
+		cursor(PIX, ParsedContentType.EMV_PAYMENT, raw = null).use { cursor ->
+			val view = bind(ScansAdapter(context, cursor) { _, _ -> }, cursor)
+
+			assertEquals(PIX_MERCHANT, view.findViewById<TextView>(R.id.content).text.toString())
 		}
 	}
 

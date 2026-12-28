@@ -41,7 +41,8 @@ private val name = tlv(NAME_ID, MERCHANT)
 private val required = header + account + currency + country
 
 // Without spaces, so it looks like a colloquial URL.
-internal val PIX = withCrc(required + tlv(NAME_ID, "Fulano") + tlv(CITY_ID, CITY))
+internal const val PIX_MERCHANT = "Fulano"
+internal val PIX = withCrc(required + tlv(NAME_ID, PIX_MERCHANT) + tlv(CITY_ID, CITY))
 
 private fun tlv(id: String, value: String) =
 	id + value.length.toString().padStart(2, '0') + value

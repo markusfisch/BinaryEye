@@ -28,6 +28,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+// The text of these is hard to read.
+private val previewedTypes = setOf(
+	ParsedContentType.EMV_PAYMENT,
+	ParsedContentType.GS1_DATA,
+	ParsedContentType.GS1_PRODUCT,
+	ParsedContentType.BOARDING_PASS,
+	ParsedContentType.CONTACT_CARD
+)
+
 class ScansAdapter(
 	context: Context,
 	cursor: Cursor,
@@ -190,11 +199,7 @@ class ScansAdapter(
 
 				medication != null -> medication.gtin
 
-				text.isNullOrEmpty() ||
-						contentType == ParsedContentType.GS1_DATA ||
-						contentType == ParsedContentType.GS1_PRODUCT ||
-						contentType == ParsedContentType.BOARDING_PASS ||
-						contentType == ParsedContentType.CONTACT_CARD ->
+				text.isNullOrEmpty() || contentType in previewedTypes ->
 					getContentPreview(
 						context,
 						text ?: "",
