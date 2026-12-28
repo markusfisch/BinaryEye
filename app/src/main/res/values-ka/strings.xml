@@ -463,6 +463,7 @@
 	<string name="parsed_type_gs1_product">პროდუქტის GS1 მონაცემები</string>
 	<string name="parsed_type_boarding_pass">ჩასხდომის ბარათი</string>
 	<string name="parsed_type_german_receipt">გერმანული ქვითარი</string>
+	<string name="parsed_type_austrian_receipt">ავსტრიული ქვითარი</string>
 	<string name="parsed_type_medication_plan">მედიკამენტების გეგმა</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect მოწყობილობა</string>
@@ -496,10 +497,13 @@
 	<string name="receipt_standard_rate">დღგ-ს სტანდარტული განაკვეთით</string>
 	<string name="receipt_reduced_rate">დღგ-ს შემცირებული განაკვეთით</string>
 	<string name="receipt_average_rate">დღგ-ს საშუალო განაკვეთით</string>
+	<string name="receipt_special_rate">დღგ-ს სპეციალური განაკვეთით</string>
 	<string name="receipt_untaxed">დღგ-ს გარეშე</string>
 	<string name="receipt_paid_cash">გადახდილია ნაღდით</string>
 	<string name="receipt_paid_cashless">გადახდილია უნაღდოდ</string>
+	<string name="receipt_date">თარიღი</string>
 	<string name="receipt_type">ოპერაციის ტიპი</string>
+	<string name="receipt_number">ქვითრის ნომერი</string>
 	<string name="receipt_register_serial">სალაროს სერიული ნომერი</string>
 	<string name="receipt_security_module_serial">TSE-ის სერიული ნომერი</string>
 	<string name="receipt_transaction_number">ტრანზაქციის ნომერი</string>

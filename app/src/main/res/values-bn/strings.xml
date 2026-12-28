@@ -463,6 +463,7 @@
 	<string name="parsed_type_gs1_product">GS1 পণ্যের তথ্য</string>
 	<string name="parsed_type_boarding_pass">বোর্ডিং পাস</string>
 	<string name="parsed_type_german_receipt">জার্মান রসিদ</string>
+	<string name="parsed_type_austrian_receipt">অস্ট্রীয় রসিদ</string>
 	<string name="parsed_type_medication_plan">ওষুধের পরিকল্পনা</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect ডিভাইস</string>
@@ -496,10 +497,13 @@
 	<string name="receipt_standard_rate">সাধারণ ভ্যাট হারে</string>
 	<string name="receipt_reduced_rate">হ্রাসকৃত ভ্যাট হারে</string>
 	<string name="receipt_average_rate">গড় ভ্যাট হারে</string>
+	<string name="receipt_special_rate">বিশেষ ভ্যাট হারে</string>
 	<string name="receipt_untaxed">ভ্যাট ছাড়া</string>
 	<string name="receipt_paid_cash">নগদে পরিশোধিত</string>
 	<string name="receipt_paid_cashless">নগদবিহীন পরিশোধিত</string>
+	<string name="receipt_date">তারিখ</string>
 	<string name="receipt_type">লেনদেনের ধরন</string>
+	<string name="receipt_number">রসিদ নম্বর</string>
 	<string name="receipt_register_serial">ক্যাশ রেজিস্টারের ক্রমিক নম্বর</string>
 	<string name="receipt_security_module_serial">TSE ক্রমিক নম্বর</string>
 	<string name="receipt_transaction_number">লেনদেন নম্বর</string>

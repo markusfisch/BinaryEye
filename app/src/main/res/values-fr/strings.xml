@@ -464,6 +464,7 @@
 	<string name="parsed_type_gs1_product">Données GS1 du produit</string>
 	<string name="parsed_type_boarding_pass">Carte d\'embarquement</string>
 	<string name="parsed_type_german_receipt">Ticket de caisse allemand</string>
+	<string name="parsed_type_austrian_receipt">Ticket de caisse autrichien</string>
 	<string name="parsed_type_medication_plan">Plan de médication</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Appareil pour Wi-Fi Easy Connect</string>
@@ -497,10 +498,13 @@
 	<string name="receipt_standard_rate">Au taux normal de TVA</string>
 	<string name="receipt_reduced_rate">Au taux réduit de TVA</string>
 	<string name="receipt_average_rate">Au taux moyen de TVA</string>
+	<string name="receipt_special_rate">Au taux particulier de TVA</string>
 	<string name="receipt_untaxed">Sans TVA</string>
 	<string name="receipt_paid_cash">Payé en espèces</string>
 	<string name="receipt_paid_cashless">Payé sans espèces</string>
+	<string name="receipt_date">Date</string>
 	<string name="receipt_type">Type d\'opération</string>
+	<string name="receipt_number">Numéro du ticket</string>
 	<string name="receipt_register_serial">Numéro de série de la caisse</string>
 	<string name="receipt_security_module_serial">Numéro de série du TSE</string>
 	<string name="receipt_transaction_number">Numéro de transaction</string>

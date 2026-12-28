@@ -48,7 +48,8 @@ enum class ParsedContentType(
 	MEDICATION_PLAN(R.string.parsed_type_medication_plan),
 	ESIM(R.string.parsed_type_esim),
 	EASY_CONNECT(R.string.parsed_type_easy_connect),
-	OTP_EXPORT(R.string.parsed_type_otp_export);
+	OTP_EXPORT(R.string.parsed_type_otp_export),
+	AUSTRIAN_RECEIPT(R.string.parsed_type_austrian_receipt);
 }
 
 data class ParsedData(
@@ -235,6 +236,24 @@ fun parseData(
 		return ParsedData(ParsedContentType.GERMAN_RECEIPT, fields)
 	}
 
+	AustrianReceiptParser.parse(text)?.run {
+		fields.addField(R.string.epc_amount, total.withCurrency())
+		fields.addTurnover(R.string.receipt_standard_rate, standard)
+		reduced.forEach {
+			fields.addTurnover(R.string.receipt_reduced_rate, it)
+		}
+		fields.addTurnover(R.string.receipt_special_rate, special)
+		fields.addTurnover(R.string.receipt_untaxed, untaxed)
+		fields.addField(
+			R.string.receipt_date,
+			time.formatDate(DATE_TIME_PATTERN, ::mediumDateTimeFormat)
+		)
+		fields.addField(R.string.receipt_type, type)
+		fields.addField(R.string.receipt_number, number)
+		fields.addField(R.string.receipt_register_serial, registerId)
+		return ParsedData(ParsedContentType.AUSTRIAN_RECEIPT, fields)
+	}
+
 	MedicationPlanParser.parse(text)?.let { plan ->
 		return ParsedData(
 			ParsedContentType.MEDICATION_PLAN,
@@ -378,11 +397,13 @@ private fun MutableList<ParsedField>.addTurnover(
 }
 
 private fun ReceiptTime.format(): String = date?.let {
-	DateFormat.getDateTimeInstance(
-		DateFormat.MEDIUM,
-		DateFormat.MEDIUM
-	).format(it)
+	mediumDateTimeFormat().format(it)
 } ?: text
+
+private fun mediumDateTimeFormat() = DateFormat.getDateTimeInstance(
+	DateFormat.MEDIUM,
+	DateFormat.MEDIUM
+)
 
 private fun MutableList<ParsedField>.addAccount(account: OtpAccount) {
 	account.run {

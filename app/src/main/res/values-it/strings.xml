@@ -348,6 +348,7 @@
 	<string name="parsed_type_gs1_product">Dati GS1 prodotto</string>
 	<string name="parsed_type_boarding_pass">Carta d\'imbarco</string>
 	<string name="parsed_type_german_receipt">Scontrino tedesco</string>
+	<string name="parsed_type_austrian_receipt">Scontrino austriaco</string>
 	<string name="parsed_type_medication_plan">Piano terapeutico</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Dispositivo per Wi-Fi Easy Connect</string>
@@ -381,10 +382,13 @@
 	<string name="receipt_standard_rate">Con aliquota IVA ordinaria</string>
 	<string name="receipt_reduced_rate">Con aliquota IVA ridotta</string>
 	<string name="receipt_average_rate">Con aliquota IVA media</string>
+	<string name="receipt_special_rate">Con aliquota IVA speciale</string>
 	<string name="receipt_untaxed">Senza IVA</string>
 	<string name="receipt_paid_cash">Pagato in contanti</string>
 	<string name="receipt_paid_cashless">Pagato senza contanti</string>
+	<string name="receipt_date">Data</string>
 	<string name="receipt_type">Tipo di operazione</string>
+	<string name="receipt_number">Numero dello scontrino</string>
 	<string name="receipt_register_serial">Numero di serie della cassa</string>
 	<string name="receipt_security_module_serial">Numero di serie della TSE</string>
 	<string name="receipt_transaction_number">Numero di transazione</string>

@@ -461,6 +461,7 @@
 	<string name="parsed_type_gs1_product">GS1 商品資料</string>
 	<string name="parsed_type_boarding_pass">登機證</string>
 	<string name="parsed_type_german_receipt">德國收據</string>
+	<string name="parsed_type_austrian_receipt">奧地利收據</string>
 	<string name="parsed_type_medication_plan">用藥計畫</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 裝置</string>
@@ -494,10 +495,13 @@
 	<string name="receipt_standard_rate">按標準稅率</string>
 	<string name="receipt_reduced_rate">按優惠稅率</string>
 	<string name="receipt_average_rate">按平均稅率</string>
+	<string name="receipt_special_rate">按特別稅率</string>
 	<string name="receipt_untaxed">不含增值稅</string>
 	<string name="receipt_paid_cash">現金支付</string>
 	<string name="receipt_paid_cashless">非現金支付</string>
+	<string name="receipt_date">日期</string>
 	<string name="receipt_type">交易類型</string>
+	<string name="receipt_number">收據編號</string>
 	<string name="receipt_register_serial">收銀機序號</string>
 	<string name="receipt_security_module_serial">TSE 序號</string>
 	<string name="receipt_transaction_number">交易編號</string>

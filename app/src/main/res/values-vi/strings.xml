@@ -461,6 +461,7 @@
 	<string name="parsed_type_gs1_product">Dữ liệu sản phẩm GS1</string>
 	<string name="parsed_type_boarding_pass">Thẻ lên máy bay</string>
 	<string name="parsed_type_german_receipt">Biên lai Đức</string>
+	<string name="parsed_type_austrian_receipt">Biên lai Áo</string>
 	<string name="parsed_type_medication_plan">Kế hoạch dùng thuốc</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Thiết bị Wi-Fi Easy Connect</string>
@@ -494,10 +495,13 @@
 	<string name="receipt_standard_rate">Theo thuế suất VAT thông thường</string>
 	<string name="receipt_reduced_rate">Theo thuế suất VAT giảm</string>
 	<string name="receipt_average_rate">Theo thuế suất VAT trung bình</string>
+	<string name="receipt_special_rate">Theo thuế suất VAT đặc biệt</string>
 	<string name="receipt_untaxed">Không có VAT</string>
 	<string name="receipt_paid_cash">Đã trả bằng tiền mặt</string>
 	<string name="receipt_paid_cashless">Đã trả không dùng tiền mặt</string>
+	<string name="receipt_date">Ngày</string>
 	<string name="receipt_type">Loại giao dịch</string>
+	<string name="receipt_number">Số biên lai</string>
 	<string name="receipt_register_serial">Số sê-ri máy tính tiền</string>
 	<string name="receipt_security_module_serial">Số sê-ri TSE</string>
 	<string name="receipt_transaction_number">Số giao dịch</string>

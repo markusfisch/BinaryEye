@@ -348,6 +348,7 @@
 	<string name="parsed_type_gs1_product">GS1 product data</string>
 	<string name="parsed_type_boarding_pass">Boarding pass</string>
 	<string name="parsed_type_german_receipt">German receipt</string>
+	<string name="parsed_type_austrian_receipt">Austrian receipt</string>
 	<string name="parsed_type_medication_plan">Medication plan</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Device for Wi-Fi Easy Connect</string>
@@ -381,10 +382,13 @@
 	<string name="receipt_standard_rate">At standard VAT rate</string>
 	<string name="receipt_reduced_rate">At reduced VAT rate</string>
 	<string name="receipt_average_rate">At average VAT rate</string>
+	<string name="receipt_special_rate">At special VAT rate</string>
 	<string name="receipt_untaxed">Without VAT</string>
 	<string name="receipt_paid_cash">Paid in cash</string>
 	<string name="receipt_paid_cashless">Paid cashless</string>
+	<string name="receipt_date">Date</string>
 	<string name="receipt_type">Transaction type</string>
+	<string name="receipt_number">Receipt number</string>
 	<string name="receipt_register_serial">Cash register serial number</string>
 	<string name="receipt_security_module_serial">TSE serial number</string>
 	<string name="receipt_transaction_number">Transaction number</string>

@@ -464,6 +464,7 @@
 	<string name="parsed_type_gs1_product">GS1-Produktdaten</string>
 	<string name="parsed_type_boarding_pass">Bordkarte</string>
 	<string name="parsed_type_german_receipt">Kassenbeleg</string>
+	<string name="parsed_type_austrian_receipt">Österreichischer Kassenbeleg</string>
 	<string name="parsed_type_medication_plan">Medikationsplan</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Gerät für Wi-Fi Easy Connect</string>
@@ -497,10 +498,13 @@
 	<string name="receipt_standard_rate">Zum allgemeinen Steuersatz</string>
 	<string name="receipt_reduced_rate">Zum ermäßigten Steuersatz</string>
 	<string name="receipt_average_rate">Zum Durchschnittssatz</string>
+	<string name="receipt_special_rate">Zum besonderen Steuersatz</string>
 	<string name="receipt_untaxed">Ohne Umsatzsteuer</string>
 	<string name="receipt_paid_cash">Bar bezahlt</string>
 	<string name="receipt_paid_cashless">Unbar bezahlt</string>
+	<string name="receipt_date">Datum</string>
 	<string name="receipt_type">Vorgangsart</string>
+	<string name="receipt_number">Belegnummer</string>
 	<string name="receipt_register_serial">Seriennummer der Kasse</string>
 	<string name="receipt_security_module_serial">Seriennummer der TSE</string>
 	<string name="receipt_transaction_number">Transaktionsnummer</string>

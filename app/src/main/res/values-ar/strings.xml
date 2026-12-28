@@ -487,6 +487,7 @@
 	<string name="parsed_type_gs1_product">بيانات المنتج GS1</string>
 	<string name="parsed_type_boarding_pass">بطاقة صعود الطائرة</string>
 	<string name="parsed_type_german_receipt">إيصال ألماني</string>
+	<string name="parsed_type_austrian_receipt">إيصال نمساوي</string>
 	<string name="parsed_type_medication_plan">خطة الأدوية</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">جهاز Wi-Fi Easy Connect</string>
@@ -520,10 +521,13 @@
 	<string name="receipt_standard_rate">بمعدل الضريبة العادي</string>
 	<string name="receipt_reduced_rate">بمعدل الضريبة المخفض</string>
 	<string name="receipt_average_rate">بمعدل الضريبة المتوسط</string>
+	<string name="receipt_special_rate">بمعدل ضريبة خاص</string>
 	<string name="receipt_untaxed">بدون ضريبة</string>
 	<string name="receipt_paid_cash">مدفوع نقدًا</string>
 	<string name="receipt_paid_cashless">مدفوع بدون نقد</string>
+	<string name="receipt_date">التاريخ</string>
 	<string name="receipt_type">نوع العملية</string>
+	<string name="receipt_number">رقم الإيصال</string>
 	<string name="receipt_register_serial">الرقم التسلسلي لآلة تسجيل النقد</string>
 	<string name="receipt_security_module_serial">الرقم التسلسلي لوحدة TSE</string>
 	<string name="receipt_transaction_number">رقم المعاملة</string>

@@ -475,6 +475,7 @@
 	<string name="parsed_type_gs1_product">Dane GS1 produktu</string>
 	<string name="parsed_type_boarding_pass">Karta pokładowa</string>
 	<string name="parsed_type_german_receipt">Niemiecki paragon</string>
+	<string name="parsed_type_austrian_receipt">Austriacki paragon</string>
 	<string name="parsed_type_medication_plan">Plan leczenia farmakologicznego</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Urządzenie Wi-Fi Easy Connect</string>
@@ -508,10 +509,13 @@
 	<string name="receipt_standard_rate">Według podstawowej stawki VAT</string>
 	<string name="receipt_reduced_rate">Według obniżonej stawki VAT</string>
 	<string name="receipt_average_rate">Według średniej stawki VAT</string>
+	<string name="receipt_special_rate">Według specjalnej stawki VAT</string>
 	<string name="receipt_untaxed">Bez VAT</string>
 	<string name="receipt_paid_cash">Zapłacono gotówką</string>
 	<string name="receipt_paid_cashless">Zapłacono bezgotówkowo</string>
+	<string name="receipt_date">Data</string>
 	<string name="receipt_type">Rodzaj operacji</string>
+	<string name="receipt_number">Numer paragonu</string>
 	<string name="receipt_register_serial">Numer seryjny kasy</string>
 	<string name="receipt_security_module_serial">Numer seryjny TSE</string>
 	<string name="receipt_transaction_number">Numer transakcji</string>

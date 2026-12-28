@@ -4,11 +4,7 @@ import android.content.Context
 import de.markusfisch.android.binaryeye.R
 import java.text.DateFormat
 import java.text.DateFormatSymbols
-import java.text.ParseException
-import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 internal fun MedicationPlan.toFields(context: Context): List<ParsedField> {
 	val fields = mutableListOf<ParsedField>()
@@ -36,7 +32,7 @@ internal fun MedicationPlan.toFields(context: Context): List<ParsedField> {
 	patient?.run {
 		fields.addField(
 			R.string.idl_date_of_birth,
-			birthDate?.formatDate("yyyyMMdd") {
+			birthDate?.formatDate(DATE_PATTERN) {
 				DateFormat.getDateInstance(DateFormat.LONG)
 			}
 		)
@@ -54,7 +50,7 @@ internal fun MedicationPlan.toFields(context: Context): List<ParsedField> {
 		)
 		fields.addField(
 			R.string.medication_printed_on,
-			date?.formatDate("yyyy-MM-dd'T'HH:mm:ss") {
+			date?.formatDate(DATE_TIME_PATTERN) {
 				DateFormat.getDateTimeInstance(
 					DateFormat.LONG,
 					DateFormat.SHORT
@@ -115,17 +111,3 @@ private fun dayOfWeek(day: String): String = when (day.toIntOrNull()) {
 	7 -> Calendar.SUNDAY
 	else -> null
 }?.let { DateFormatSymbols.getInstance().weekdays[it] } ?: day
-
-// Dates may be incomplete.
-private fun String.formatDate(
-	pattern: String,
-	format: () -> DateFormat
-): String = parseDate(pattern)?.let { format().format(it) } ?: this
-
-private fun String.parseDate(pattern: String): Date? = try {
-	SimpleDateFormat(pattern, Locale.US).apply {
-		isLenient = false
-	}.parse(this)
-} catch (_: ParseException) {
-	null
-}

@@ -463,6 +463,7 @@
 	<string name="parsed_type_gs1_product">داده‌های GS1 محصول</string>
 	<string name="parsed_type_boarding_pass">کارت پرواز</string>
 	<string name="parsed_type_german_receipt">رسید آلمانی</string>
+	<string name="parsed_type_austrian_receipt">رسید اتریشی</string>
 	<string name="parsed_type_medication_plan">برنامه دارویی</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">دستگاه Wi-Fi Easy Connect</string>
@@ -496,10 +497,13 @@
 	<string name="receipt_standard_rate">با نرخ عادی مالیات</string>
 	<string name="receipt_reduced_rate">با نرخ کاهش‌یافته مالیات</string>
 	<string name="receipt_average_rate">با نرخ میانگین مالیات</string>
+	<string name="receipt_special_rate">با نرخ ویژه مالیات</string>
 	<string name="receipt_untaxed">بدون مالیات</string>
 	<string name="receipt_paid_cash">پرداخت نقدی</string>
 	<string name="receipt_paid_cashless">پرداخت غیرنقدی</string>
+	<string name="receipt_date">تاریخ</string>
 	<string name="receipt_type">نوع عملیات</string>
+	<string name="receipt_number">شماره رسید</string>
 	<string name="receipt_register_serial">شماره سریال صندوق</string>
 	<string name="receipt_security_module_serial">شماره سریال TSE</string>
 	<string name="receipt_transaction_number">شماره تراکنش</string>

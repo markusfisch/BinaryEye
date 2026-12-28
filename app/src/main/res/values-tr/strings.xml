@@ -463,6 +463,7 @@
 	<string name="parsed_type_gs1_product">GS1 ürün verileri</string>
 	<string name="parsed_type_boarding_pass">Biniş kartı</string>
 	<string name="parsed_type_german_receipt">Alman kasa fişi</string>
+	<string name="parsed_type_austrian_receipt">Avusturya kasa fişi</string>
 	<string name="parsed_type_medication_plan">İlaç planı</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect cihazı</string>
@@ -496,10 +497,13 @@
 	<string name="receipt_standard_rate">Genel KDV oranıyla</string>
 	<string name="receipt_reduced_rate">İndirimli KDV oranıyla</string>
 	<string name="receipt_average_rate">Ortalama KDV oranıyla</string>
+	<string name="receipt_special_rate">Özel KDV oranıyla</string>
 	<string name="receipt_untaxed">KDV\'siz</string>
 	<string name="receipt_paid_cash">Nakit ödendi</string>
 	<string name="receipt_paid_cashless">Nakitsiz ödendi</string>
+	<string name="receipt_date">Tarih</string>
 	<string name="receipt_type">İşlem türü</string>
+	<string name="receipt_number">Fiş numarası</string>
 	<string name="receipt_register_serial">Yazarkasa seri numarası</string>
 	<string name="receipt_security_module_serial">TSE seri numarası</string>
 	<string name="receipt_transaction_number">İşlem numarası</string>

@@ -150,7 +150,7 @@ object GermanReceiptParser {
 		s,
 		timeRegex.matchEntire(s)?.let { match ->
 			try {
-				SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
+				SimpleDateFormat(DATE_TIME_PATTERN, Locale.US).apply {
 					timeZone = TimeZone.getTimeZone("UTC")
 					isLenient = false
 				}.parse(match.groupValues[1])

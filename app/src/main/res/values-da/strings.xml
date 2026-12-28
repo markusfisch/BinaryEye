@@ -463,6 +463,7 @@
 	<string name="parsed_type_gs1_product">GS1-produktdata</string>
 	<string name="parsed_type_boarding_pass">Boardingkort</string>
 	<string name="parsed_type_german_receipt">Tysk kvittering</string>
+	<string name="parsed_type_austrian_receipt">Østrigsk kvittering</string>
 	<string name="parsed_type_medication_plan">Medicinplan</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Enhed til Wi-Fi Easy Connect</string>
@@ -496,10 +497,13 @@
 	<string name="receipt_standard_rate">Med normal momssats</string>
 	<string name="receipt_reduced_rate">Med reduceret momssats</string>
 	<string name="receipt_average_rate">Med gennemsnitlig momssats</string>
+	<string name="receipt_special_rate">Med særlig momssats</string>
 	<string name="receipt_untaxed">Uden moms</string>
 	<string name="receipt_paid_cash">Betalt kontant</string>
 	<string name="receipt_paid_cashless">Betalt kontantløst</string>
+	<string name="receipt_date">Dato</string>
 	<string name="receipt_type">Transaktionstype</string>
+	<string name="receipt_number">Kvitteringsnummer</string>
 	<string name="receipt_register_serial">Kasseapparatets serienummer</string>
 	<string name="receipt_security_module_serial">TSE-serienummer</string>
 	<string name="receipt_transaction_number">Transaktionsnummer</string>

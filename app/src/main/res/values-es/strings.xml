@@ -464,6 +464,7 @@
 	<string name="parsed_type_gs1_product">Datos GS1 del producto</string>
 	<string name="parsed_type_boarding_pass">Tarjeta de embarque</string>
 	<string name="parsed_type_german_receipt">Recibo alemán</string>
+	<string name="parsed_type_austrian_receipt">Recibo austriaco</string>
 	<string name="parsed_type_medication_plan">Plan de medicación</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Dispositivo para Wi-Fi Easy Connect</string>
@@ -497,10 +498,13 @@
 	<string name="receipt_standard_rate">Al tipo general de IVA</string>
 	<string name="receipt_reduced_rate">Al tipo reducido de IVA</string>
 	<string name="receipt_average_rate">Al tipo medio de IVA</string>
+	<string name="receipt_special_rate">Al tipo especial de IVA</string>
 	<string name="receipt_untaxed">Sin IVA</string>
 	<string name="receipt_paid_cash">Pagado en efectivo</string>
 	<string name="receipt_paid_cashless">Pagado sin efectivo</string>
+	<string name="receipt_date">Fecha</string>
 	<string name="receipt_type">Tipo de operación</string>
+	<string name="receipt_number">Número de recibo</string>
 	<string name="receipt_register_serial">Número de serie de la caja</string>
 	<string name="receipt_security_module_serial">Número de serie de la TSE</string>
 	<string name="receipt_transaction_number">Número de transacción</string>

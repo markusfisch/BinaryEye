@@ -475,6 +475,7 @@
 	<string name="parsed_type_gs1_product">Дані GS1 про товар</string>
 	<string name="parsed_type_boarding_pass">Посадковий талон</string>
 	<string name="parsed_type_german_receipt">Німецький касовий чек</string>
+	<string name="parsed_type_austrian_receipt">Австрійський касовий чек</string>
 	<string name="parsed_type_medication_plan">План прийому ліків</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Пристрій для Wi-Fi Easy Connect</string>
@@ -508,10 +509,13 @@
 	<string name="receipt_standard_rate">За звичайною ставкою ПДВ</string>
 	<string name="receipt_reduced_rate">За зниженою ставкою ПДВ</string>
 	<string name="receipt_average_rate">За середньою ставкою ПДВ</string>
+	<string name="receipt_special_rate">За особливою ставкою ПДВ</string>
 	<string name="receipt_untaxed">Без ПДВ</string>
 	<string name="receipt_paid_cash">Сплачено готівкою</string>
 	<string name="receipt_paid_cashless">Сплачено безготівково</string>
+	<string name="receipt_date">Дата</string>
 	<string name="receipt_type">Тип операції</string>
+	<string name="receipt_number">Номер чека</string>
 	<string name="receipt_register_serial">Серійний номер каси</string>
 	<string name="receipt_security_module_serial">Серійний номер TSE</string>
 	<string name="receipt_transaction_number">Номер транзакції</string>

@@ -461,6 +461,7 @@
 	<string name="parsed_type_gs1_product">GS1商品データ</string>
 	<string name="parsed_type_boarding_pass">搭乗券</string>
 	<string name="parsed_type_german_receipt">ドイツのレシート</string>
+	<string name="parsed_type_austrian_receipt">オーストリアのレシート</string>
 	<string name="parsed_type_medication_plan">服薬計画</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect対応デバイス</string>
@@ -494,10 +495,13 @@
 	<string name="receipt_standard_rate">標準税率分</string>
 	<string name="receipt_reduced_rate">軽減税率分</string>
 	<string name="receipt_average_rate">平均税率分</string>
+	<string name="receipt_special_rate">特別税率分</string>
 	<string name="receipt_untaxed">非課税分</string>
 	<string name="receipt_paid_cash">現金払い</string>
 	<string name="receipt_paid_cashless">キャッシュレス払い</string>
+	<string name="receipt_date">日付</string>
 	<string name="receipt_type">取引の種類</string>
+	<string name="receipt_number">レシート番号</string>
 	<string name="receipt_register_serial">レジのシリアル番号</string>
 	<string name="receipt_security_module_serial">TSEのシリアル番号</string>
 	<string name="receipt_transaction_number">取引番号</string>

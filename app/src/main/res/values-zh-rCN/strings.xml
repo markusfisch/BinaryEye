@@ -461,6 +461,7 @@
 	<string name="parsed_type_gs1_product">GS1 商品数据</string>
 	<string name="parsed_type_boarding_pass">登机牌</string>
 	<string name="parsed_type_german_receipt">德国收据</string>
+	<string name="parsed_type_austrian_receipt">奥地利收据</string>
 	<string name="parsed_type_medication_plan">用药计划</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 设备</string>
@@ -494,10 +495,13 @@
 	<string name="receipt_standard_rate">按标准税率</string>
 	<string name="receipt_reduced_rate">按优惠税率</string>
 	<string name="receipt_average_rate">按平均税率</string>
+	<string name="receipt_special_rate">按特别税率</string>
 	<string name="receipt_untaxed">不含增值税</string>
 	<string name="receipt_paid_cash">现金支付</string>
 	<string name="receipt_paid_cashless">非现金支付</string>
+	<string name="receipt_date">日期</string>
 	<string name="receipt_type">交易类型</string>
+	<string name="receipt_number">收据编号</string>
 	<string name="receipt_register_serial">收银机序列号</string>
 	<string name="receipt_security_module_serial">TSE 序列号</string>
 	<string name="receipt_transaction_number">交易编号</string>
