@@ -1,5 +1,6 @@
 package de.markusfisch.android.binaryeye.actions
 
+import de.markusfisch.android.binaryeye.actions.esim.EsimAction
 import de.markusfisch.android.binaryeye.actions.fido.FidoAction
 import de.markusfisch.android.binaryeye.actions.geo.GeoAction
 import de.markusfisch.android.binaryeye.actions.mail.MailAction
@@ -21,6 +22,7 @@ object ActionRegistry {
 	private val REGISTRY: Set<Action> = setOf(
 		MailAction,
 		MatMsgAction,
+		EsimAction,
 		FidoAction,
 		GeoAction,
 		OtpauthAction,

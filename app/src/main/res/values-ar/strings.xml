@@ -486,6 +486,7 @@
 	<string name="parsed_type_boarding_pass">بطاقة صعود الطائرة</string>
 	<string name="parsed_type_german_receipt">إيصال ألماني</string>
 	<string name="parsed_type_medication_plan">خطة الأدوية</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">تاريخ انتهاء الصلاحية</string>
 	<string name="gs1_batch">رقم التشغيلة</string>
@@ -538,6 +539,11 @@
 	<string name="medication_creatinine">الكرياتينين</string>
 	<string name="medication_printed_by">طُبع بواسطة</string>
 	<string name="medication_printed_on">تاريخ الطباعة</string>
+	<string name="esim_server">الخادم (SM-DP+)</string>
+	<string name="esim_activation_code">رمز التفعيل</string>
+	<string name="esim_confirmation_code">رمز التأكيد</string>
+	<string name="esim_required">مطلوب، اسأل مزود الخدمة</string>
+	<string name="install_esim">تثبيت eSIM</string>
 	<string name="formatted_json">JSON منسق</string>
 	<string name="dynamic_colors">الألوان الديناميكية</string>
 	<string name="dynamic_colors_summary">استخدام ألوان النظام لسمة التطبيق. يتطلب Android 12 أو أحدث.</string>

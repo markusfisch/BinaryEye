@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">Бордна карта</string>
 	<string name="parsed_type_german_receipt">Немска касова бележка</string>
 	<string name="parsed_type_medication_plan">План за лечение</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок на годност</string>
 	<string name="gs1_batch">Номер на партида</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">Креатинин</string>
 	<string name="medication_printed_by">Отпечатано от</string>
 	<string name="medication_printed_on">Отпечатано на</string>
+	<string name="esim_server">Сървър (SM-DP+)</string>
+	<string name="esim_activation_code">Код за активиране</string>
+	<string name="esim_confirmation_code">Код за потвърждение</string>
+	<string name="esim_required">Задължителен, попитайте оператора</string>
+	<string name="install_esim">Инсталиране на eSIM</string>
 	<string name="formatted_json">Форматиран JSON</string>
 	<string name="dynamic_colors">Динамични цветове</string>
 	<string name="dynamic_colors_summary">Използване на системните цветове за темата на приложението. Изисква Android 12 или по-нова версия.</string>

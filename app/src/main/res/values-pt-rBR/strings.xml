@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">Cartão de embarque</string>
 	<string name="parsed_type_german_receipt">Recibo alemão</string>
 	<string name="parsed_type_medication_plan">Plano de medicação</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Data de validade</string>
 	<string name="gs1_batch">Número do lote</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">Creatinina</string>
 	<string name="medication_printed_by">Impresso por</string>
 	<string name="medication_printed_on">Impresso em</string>
+	<string name="esim_server">Servidor (SM-DP+)</string>
+	<string name="esim_activation_code">Código de ativação</string>
+	<string name="esim_confirmation_code">Código de confirmação</string>
+	<string name="esim_required">Obrigatório, consulte sua operadora</string>
+	<string name="install_esim">Instalar eSIM</string>
 	<string name="formatted_json">JSON formatado</string>
 	<string name="dynamic_colors">Cores dinâmicas</string>
 	<string name="dynamic_colors_summary">Usar as cores do sistema para o tema do aplicativo. Requer Android 12 ou posterior.</string>

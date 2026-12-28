@@ -460,6 +460,7 @@
 	<string name="parsed_type_boarding_pass">Thẻ lên máy bay</string>
 	<string name="parsed_type_german_receipt">Biên lai Đức</string>
 	<string name="parsed_type_medication_plan">Kế hoạch dùng thuốc</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Ngày hết hạn</string>
 	<string name="gs1_batch">Số lô</string>
@@ -512,6 +513,11 @@
 	<string name="medication_creatinine">Creatinine</string>
 	<string name="medication_printed_by">Người in</string>
 	<string name="medication_printed_on">Ngày in</string>
+	<string name="esim_server">Máy chủ (SM-DP+)</string>
+	<string name="esim_activation_code">Mã kích hoạt</string>
+	<string name="esim_confirmation_code">Mã xác nhận</string>
+	<string name="esim_required">Bắt buộc, hãy hỏi nhà mạng của bạn</string>
+	<string name="install_esim">Cài đặt eSIM</string>
 	<string name="formatted_json">JSON đã định dạng</string>
 	<string name="dynamic_colors">Màu động</string>
 	<string name="dynamic_colors_summary">Sử dụng màu hệ thống cho giao diện ứng dụng. Yêu cầu Android 12 trở lên.</string>

@@ -460,6 +460,7 @@
 	<string name="parsed_type_boarding_pass">搭乗券</string>
 	<string name="parsed_type_german_receipt">ドイツのレシート</string>
 	<string name="parsed_type_medication_plan">服薬計画</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有効期限</string>
 	<string name="gs1_batch">ロット番号</string>
@@ -512,6 +513,11 @@
 	<string name="medication_creatinine">クレアチニン</string>
 	<string name="medication_printed_by">印刷者</string>
 	<string name="medication_printed_on">印刷日時</string>
+	<string name="esim_server">サーバー (SM-DP+)</string>
+	<string name="esim_activation_code">アクティベーションコード</string>
+	<string name="esim_confirmation_code">確認コード</string>
+	<string name="esim_required">必要です。通信事業者にお問い合わせください</string>
+	<string name="install_esim">eSIMをインストール</string>
 	<string name="formatted_json">整形済み JSON</string>
 	<string name="dynamic_colors">ダイナミックカラー</string>
 	<string name="dynamic_colors_summary">アプリのテーマにシステムカラーを使用します。Android 12以降が必要です。</string>

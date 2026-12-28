@@ -460,6 +460,7 @@
 	<string name="parsed_type_boarding_pass">登機證</string>
 	<string name="parsed_type_german_receipt">德國收據</string>
 	<string name="parsed_type_medication_plan">用藥計畫</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有效期限</string>
 	<string name="gs1_batch">批號</string>
@@ -512,6 +513,11 @@
 	<string name="medication_creatinine">肌酸酐</string>
 	<string name="medication_printed_by">列印者</string>
 	<string name="medication_printed_on">列印時間</string>
+	<string name="esim_server">伺服器 (SM-DP+)</string>
+	<string name="esim_activation_code">啟用碼</string>
+	<string name="esim_confirmation_code">確認碼</string>
+	<string name="esim_required">必填，請洽詢電信業者</string>
+	<string name="install_esim">安裝 eSIM</string>
 	<string name="formatted_json">格式化的 JSON</string>
 	<string name="dynamic_colors">動態顏色</string>
 	<string name="dynamic_colors_summary">使用系統顏色作為應用程式主題。需要 Android 12 或更新版本。</string>

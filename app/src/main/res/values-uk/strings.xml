@@ -474,6 +474,7 @@
 	<string name="parsed_type_boarding_pass">Посадковий талон</string>
 	<string name="parsed_type_german_receipt">Німецький касовий чек</string>
 	<string name="parsed_type_medication_plan">План прийому ліків</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Термін придатності</string>
 	<string name="gs1_batch">Номер партії</string>
@@ -526,6 +527,11 @@
 	<string name="medication_creatinine">Креатинін</string>
 	<string name="medication_printed_by">Надруковано ким</string>
 	<string name="medication_printed_on">Дата друку</string>
+	<string name="esim_server">Сервер (SM-DP+)</string>
+	<string name="esim_activation_code">Код активації</string>
+	<string name="esim_confirmation_code">Код підтвердження</string>
+	<string name="esim_required">Потрібен, запитайте оператора</string>
+	<string name="install_esim">Встановити eSIM</string>
 	<string name="formatted_json">Відформатований JSON</string>
 	<string name="dynamic_colors">Динамічні кольори</string>
 	<string name="dynamic_colors_summary">Використовувати системні кольори для теми додатку. Потрібен Android 12 або новіший.</string>

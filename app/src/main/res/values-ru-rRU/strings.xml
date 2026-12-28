@@ -474,6 +474,7 @@
 	<string name="parsed_type_boarding_pass">Посадочный талон</string>
 	<string name="parsed_type_german_receipt">Немецкий кассовый чек</string>
 	<string name="parsed_type_medication_plan">План приёма лекарств</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок годности</string>
 	<string name="gs1_batch">Номер партии</string>
@@ -526,6 +527,11 @@
 	<string name="medication_creatinine">Креатинин</string>
 	<string name="medication_printed_by">Распечатано кем</string>
 	<string name="medication_printed_on">Дата печати</string>
+	<string name="esim_server">Сервер (SM-DP+)</string>
+	<string name="esim_activation_code">Код активации</string>
+	<string name="esim_confirmation_code">Код подтверждения</string>
+	<string name="esim_required">Требуется, спросите у оператора</string>
+	<string name="install_esim">Установить eSIM</string>
 	<string name="formatted_json">Отформатированный JSON</string>
 	<string name="dynamic_colors">Динамические цвета</string>
 	<string name="dynamic_colors_summary">Использовать системные цвета для темы приложения. Требуется Android 12 или новее.</string>

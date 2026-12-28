@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">Boardingkort</string>
 	<string name="parsed_type_german_receipt">Tysk kvittering</string>
 	<string name="parsed_type_medication_plan">Medicinplan</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Udløbsdato</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">Kreatinin</string>
 	<string name="medication_printed_by">Udskrevet af</string>
 	<string name="medication_printed_on">Udskrevet den</string>
+	<string name="esim_server">Server (SM-DP+)</string>
+	<string name="esim_activation_code">Aktiveringskode</string>
+	<string name="esim_confirmation_code">Bekræftelseskode</string>
+	<string name="esim_required">Påkrævet, spørg dit teleselskab</string>
+	<string name="install_esim">Installer eSIM</string>
 	<string name="formatted_json">Formatteret JSON</string>
 	<string name="dynamic_colors">Dynamiske farver</string>
 	<string name="dynamic_colors_summary">Brug systemfarver til appens tema. Kræver Android 12 eller nyere.</string>

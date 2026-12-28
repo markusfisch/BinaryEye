@@ -45,7 +45,8 @@ enum class ParsedContentType(
 	GS1_PRODUCT(R.string.parsed_type_gs1_product),
 	BOARDING_PASS(R.string.parsed_type_boarding_pass),
 	GERMAN_RECEIPT(R.string.parsed_type_german_receipt),
-	MEDICATION_PLAN(R.string.parsed_type_medication_plan);
+	MEDICATION_PLAN(R.string.parsed_type_medication_plan),
+	ESIM(R.string.parsed_type_esim);
 }
 
 data class ParsedData(
@@ -237,6 +238,19 @@ fun parseData(
 			ParsedContentType.MEDICATION_PLAN,
 			plan.toFields(context)
 		)
+	}
+
+	EsimParser.parse(text)?.let { esim ->
+		fields.addField(R.string.esim_server, esim.server)
+		fields.addField(R.string.esim_activation_code, esim.matchingId)
+		fields.addField("OID", esim.serverOid)
+		if (esim.needsConfirmationCode) {
+			fields.addField(
+				R.string.esim_confirmation_code,
+				context.getString(R.string.esim_required)
+			)
+		}
+		return ParsedData(ParsedContentType.ESIM, fields)
 	}
 
 	when (resolvedAction) {

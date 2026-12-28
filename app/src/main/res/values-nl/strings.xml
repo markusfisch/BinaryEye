@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">Instapkaart</string>
 	<string name="parsed_type_german_receipt">Duitse kassabon</string>
 	<string name="parsed_type_medication_plan">Medicatieplan</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Vervaldatum</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">Creatinine</string>
 	<string name="medication_printed_by">Afgedrukt door</string>
 	<string name="medication_printed_on">Afgedrukt op</string>
+	<string name="esim_server">Server (SM-DP+)</string>
+	<string name="esim_activation_code">Activeringscode</string>
+	<string name="esim_confirmation_code">Bevestigingscode</string>
+	<string name="esim_required">Vereist, vraag het je provider</string>
+	<string name="install_esim">eSIM installeren</string>
 	<string name="formatted_json">Opgemaakte JSON</string>
 	<string name="dynamic_colors">Dynamische kleuren</string>
 	<string name="dynamic_colors_summary">Systeemkleuren gebruiken voor het app-thema. Vereist Android 12 of hoger.</string>

@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">ჩასხდომის ბარათი</string>
 	<string name="parsed_type_german_receipt">გერმანული ქვითარი</string>
 	<string name="parsed_type_medication_plan">მედიკამენტების გეგმა</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">ვარგისიანობის ვადა</string>
 	<string name="gs1_batch">პარტიის ნომერი</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">კრეატინინი</string>
 	<string name="medication_printed_by">დაბეჭდა</string>
 	<string name="medication_printed_on">დაბეჭდვის თარიღი</string>
+	<string name="esim_server">სერვერი (SM-DP+)</string>
+	<string name="esim_activation_code">აქტივაციის კოდი</string>
+	<string name="esim_confirmation_code">დადასტურების კოდი</string>
+	<string name="esim_required">საჭიროა, ჰკითხეთ ოპერატორს</string>
+	<string name="install_esim">eSIM-ის დაყენება</string>
 	<string name="formatted_json">დაფორმატებული JSON</string>
 	<string name="dynamic_colors">დინამიური ფერები</string>
 	<string name="dynamic_colors_summary">გამოიყენეთ სისტემის ფერები აპლიკაციის თემისთვის. საჭიროა Android 12 ან უფრო ახალი.</string>

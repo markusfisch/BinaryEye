@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">کارت پرواز</string>
 	<string name="parsed_type_german_receipt">رسید آلمانی</string>
 	<string name="parsed_type_medication_plan">برنامه دارویی</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">تاریخ انقضا</string>
 	<string name="gs1_batch">شماره سری ساخت</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">کراتینین</string>
 	<string name="medication_printed_by">چاپ شده توسط</string>
 	<string name="medication_printed_on">تاریخ چاپ</string>
+	<string name="esim_server">سرور (SM-DP+)</string>
+	<string name="esim_activation_code">کد فعال‌سازی</string>
+	<string name="esim_confirmation_code">کد تأیید</string>
+	<string name="esim_required">لازم است، از اپراتور خود بپرسید</string>
+	<string name="install_esim">نصب eSIM</string>
 	<string name="formatted_json">JSON قالب‌بندی‌شده</string>
 	<string name="dynamic_colors">رنگ‌های پویا</string>
 	<string name="dynamic_colors_summary">استفاده از رنگ‌های سیستم برای پوسته برنامه. نیاز به Android 12 یا بالاتر دارد.</string>

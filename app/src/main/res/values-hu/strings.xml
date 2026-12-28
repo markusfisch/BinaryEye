@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">Beszállókártya</string>
 	<string name="parsed_type_german_receipt">Német nyugta</string>
 	<string name="parsed_type_medication_plan">Gyógyszerelési terv</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Lejárati dátum</string>
 	<string name="gs1_batch">Gyártási tételszám</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">Kreatinin</string>
 	<string name="medication_printed_by">Nyomtatta</string>
 	<string name="medication_printed_on">Nyomtatás ideje</string>
+	<string name="esim_server">Kiszolgáló (SM-DP+)</string>
+	<string name="esim_activation_code">Aktiválókód</string>
+	<string name="esim_confirmation_code">Megerősítő kód</string>
+	<string name="esim_required">Szükséges, kérdezze meg a szolgáltatóját</string>
+	<string name="install_esim">eSIM telepítése</string>
 	<string name="formatted_json">Formázott JSON</string>
 	<string name="dynamic_colors">Dinamikus színek</string>
 	<string name="dynamic_colors_summary">Rendszerszínek használata az alkalmazás témájához. Android 12 vagy újabb szükséges.</string>

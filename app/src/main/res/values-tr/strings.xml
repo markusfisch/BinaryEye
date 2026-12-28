@@ -462,6 +462,7 @@
 	<string name="parsed_type_boarding_pass">Biniş kartı</string>
 	<string name="parsed_type_german_receipt">Alman kasa fişi</string>
 	<string name="parsed_type_medication_plan">İlaç planı</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Son kullanma tarihi</string>
 	<string name="gs1_batch">Parti numarası</string>
@@ -514,6 +515,11 @@
 	<string name="medication_creatinine">Kreatinin</string>
 	<string name="medication_printed_by">Yazdıran</string>
 	<string name="medication_printed_on">Yazdırma tarihi</string>
+	<string name="esim_server">Sunucu (SM-DP+)</string>
+	<string name="esim_activation_code">Etkinleştirme kodu</string>
+	<string name="esim_confirmation_code">Onay kodu</string>
+	<string name="esim_required">Gerekli, operatörünüze sorun</string>
+	<string name="install_esim">eSIM yükle</string>
 	<string name="formatted_json">Biçimlendirilmiş JSON</string>
 	<string name="dynamic_colors">Dinamik renkler</string>
 	<string name="dynamic_colors_summary">Uygulama teması için sistem renklerini kullan. Android 12 veya daha yeni gerektirir.</string>

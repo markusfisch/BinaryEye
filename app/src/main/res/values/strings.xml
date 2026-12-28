@@ -347,6 +347,7 @@
 	<string name="parsed_type_boarding_pass">Boarding pass</string>
 	<string name="parsed_type_german_receipt">German receipt</string>
 	<string name="parsed_type_medication_plan">Medication plan</string>
+	<string name="parsed_type_esim">eSIM</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Expiry date</string>
 	<string name="gs1_batch">Batch / lot</string>
@@ -399,6 +400,11 @@
 	<string name="medication_creatinine">Creatinine</string>
 	<string name="medication_printed_by">Printed by</string>
 	<string name="medication_printed_on">Printed on</string>
+	<string name="esim_server">Server (SM-DP+)</string>
+	<string name="esim_activation_code">Activation code</string>
+	<string name="esim_confirmation_code">Confirmation code</string>
+	<string name="esim_required">Required, ask your provider</string>
+	<string name="install_esim">Install eSIM</string>
 	<string name="format_description_aztec">A 2D matrix barcode that can be read without a quiet zone around it. Often used in transport tickets and boarding passes.</string>
 	<string name="format_description_codabar">A linear barcode used in libraries, blood banks, and FedEx air bills since 1972. Encodes numeric digits and a few special characters.</string>
 	<string name="format_description_code39">A variable-length linear barcode encoding uppercase letters, digits, and a few symbols. Widely used in automotive and defense.</string>
