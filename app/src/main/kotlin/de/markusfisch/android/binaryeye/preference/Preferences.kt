@@ -1087,7 +1087,7 @@ class Preferences {
 		private const val DYNAMIC_COLORS = "dynamic_colors"
 		private val DEFAULT_IGNORE_LIST = mutableListOf(
 			IgnoreCode("(?i)^fido:/.*"),
-			IgnoreCode("(?i)^otpauth:/.*"),
+			IgnoreCode("(?i)^otpauth(-migration)?:/.*"),
 		)
 		const val CUSTOM_BEEP_TONE_NAME = "tone_custom_file"
 	}
