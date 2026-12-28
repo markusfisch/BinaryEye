@@ -59,7 +59,7 @@ class PreferencesFragmentTest {
 					"send_scan_kde_connect", "open_immediately",
 					"strip_tracking_params", "show_result_sheet", "show_meta_data", "show_hex_dump",
 					"show_checksum", "show_recreation", "close_automatically",
-					"default_search_url", "product_lookup_url", "open_with_url",
+					"search_targets",
 					"automated_actions", "clear_network_suggestions",
 					"brighten_screen", "custom_locale", "dynamic_colors",
 					"open_source_licenses"

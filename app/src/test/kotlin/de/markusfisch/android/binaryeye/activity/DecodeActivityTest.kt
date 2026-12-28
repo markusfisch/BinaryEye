@@ -35,6 +35,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowDialog
 
 @RunWith(RobolectricTestRunner::class)
 class DecodeActivityTest {
@@ -122,7 +123,8 @@ class DecodeActivityTest {
 
 	@Test
 	fun opensProductPageForGtin() {
-		prefs.productLookupUrl = "https://world.openfoodfacts.org/product/"
+		val original = prefs.searchSettings
+		prefs.searchSettings = original.copy(productDefaultId = "openfacts")
 		try {
 			launch("4006381333931", BarcodeFormat.EAN13) { activity ->
 				assertEquals(
@@ -131,7 +133,28 @@ class DecodeActivityTest {
 				)
 			}
 		} finally {
-			prefs.productLookupUrl = ""
+			prefs.searchSettings = original
+		}
+	}
+
+	@Test
+	fun offersProductDatabaseFirstForProducts() {
+		val database = "Open Facts"
+		val gtin = "4006381333931"
+		fun rows() = ShadowDialog.getLatestDialog()
+			.findViewById<ViewGroup>(R.id.actions).children.toList()
+
+		fun titles() = rows()
+			.mapNotNull { it.findViewById<TextView>(R.id.title)?.text }
+		launch(gtin, BarcodeFormat.EAN13) { activity ->
+			assertEquals(database, titles().first())
+			// Below the headline.
+			rows()[1].performClick()
+			shadowOf(Looper.getMainLooper()).idle()
+			assertEquals(
+				"https://world.openfoodfacts.org/product/$gtin",
+				shadowOf(activity).nextStartedActivity.dataString
+			)
 		}
 	}
 

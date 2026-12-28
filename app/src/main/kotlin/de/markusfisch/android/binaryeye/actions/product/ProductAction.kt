@@ -3,12 +3,16 @@ package de.markusfisch.android.binaryeye.actions.product
 import android.content.Context
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.Action
-import de.markusfisch.android.binaryeye.app.alertDialog
 import de.markusfisch.android.binaryeye.app.prefs
-import de.markusfisch.android.binaryeye.content.openUrl
+import de.markusfisch.android.binaryeye.search.search
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 
-const val PRODUCT_LOOKUP_ASK = "ask"
+internal val productFormats = setOf(
+	BarcodeFormat.EAN8,
+	BarcodeFormat.EAN13,
+	BarcodeFormat.UPCA,
+	BarcodeFormat.UPCE
+).map { it.name }
 
 object ProductAction : Action() {
 	override val iconResId: Int = R.drawable.ic_action_product
@@ -18,7 +22,11 @@ object ProductAction : Action() {
 		canExecuteOn(data, null)
 
 	override fun canExecuteOn(data: ByteArray, format: String?): Boolean =
-		prefs.productLookupUrl.isNotEmpty() && gtinOf(String(data), format) != null
+		// The digits of other codes just may happen to be a GTIN, which
+		// only matters if products are looked up somewhere else.
+		(format in productFormats || prefs.searchSettings.run {
+			productDefaultId != defaultId
+		}) && gtinOf(String(data), format) != null
 
 	override suspend fun execute(context: Context, data: ByteArray) =
 		execute(context, data, null)
@@ -27,30 +35,11 @@ object ProductAction : Action() {
 		context: Context,
 		data: ByteArray,
 		format: String?
-	): Boolean {
-		val gtin = gtinOf(String(data), format) ?: return false
-		val url = when (val lookupUrl = prefs.productLookupUrl) {
-			PRODUCT_LOOKUP_ASK -> pickProductDatabase(context)
-			else -> lookupUrl
-		} ?: return false
-		return context.openUrl(url + gtin)
-	}
-}
-
-private suspend fun pickProductDatabase(context: Context): String? {
-	// Skip "like unknown data" and "always ask".
-	val names = context.resources.getStringArray(
-		R.array.product_lookup_names
-	).drop(2)
-	val urls = context.resources.getStringArray(
-		R.array.product_lookup_values
-	).drop(2)
-	return alertDialog(context) { resume ->
-		setTitle(R.string.product_lookup)
-		setItems(names.toTypedArray()) { _, which ->
-			resume(urls[which])
-		}
-	}
+	): Boolean = context.search(
+		String(data),
+		format,
+		prefs.searchSettings.productDefaultId
+	)
 }
 
 // Returns the GTIN to look up if the content is a GTIN-8, -12, -13 or

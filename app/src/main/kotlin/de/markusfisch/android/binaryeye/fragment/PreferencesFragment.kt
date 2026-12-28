@@ -34,6 +34,7 @@ import de.markusfisch.android.binaryeye.activity.IgnoreCodesActivity
 import de.markusfisch.android.binaryeye.activity.LicensesActivity
 import de.markusfisch.android.binaryeye.activity.NetworkSuggestionsActivity
 import de.markusfisch.android.binaryeye.activity.ProfilesActivity
+import de.markusfisch.android.binaryeye.activity.SearchTargetsActivity
 import de.markusfisch.android.binaryeye.activity.SplashActivity
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.hasBluetoothPermission
@@ -44,6 +45,7 @@ import de.markusfisch.android.binaryeye.camera.defaultCameraEntries
 import de.markusfisch.android.binaryeye.media.beepConfirm
 import de.markusfisch.android.binaryeye.preference.Preferences
 import de.markusfisch.android.binaryeye.preference.UrlPreference
+import de.markusfisch.android.binaryeye.search.SearchKind
 import de.markusfisch.android.binaryeye.view.GroupDecoration
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.systemBarRecyclerViewScrollListener
@@ -124,6 +126,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setDefaultCameras()
 		wireCameraIntent()
 		wireProfiles()
+		wireSearchTargets()
 		wireAutomatedActions()
 		wireIgnoreCodes()
 		setBluetoothResources()
@@ -223,6 +226,16 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 			}
 			isVisible = values.size > 1
 			setSummary(this)
+		}
+	}
+
+	private fun wireSearchTargets() {
+		findPreference<Preference>(SEARCH_TARGETS)?.apply {
+			summary = SearchKind.values().joinToString { getString(it.titleResId) }
+			onPreferenceClickListener = Preference.OnPreferenceClickListener {
+				startActivity(Intent(activity, SearchTargetsActivity::class.java))
+				true
+			}
 		}
 	}
 
@@ -599,6 +612,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		private const val OPEN_IMMEDIATELY = "open_immediately"
 		private const val SEND_SCAN_ACTIVE = "send_scan_active"
 		private const val PROFILE = "profile"
+		private const val SEARCH_TARGETS = "search_targets"
 		private const val AUTOMATED_ACTIONS = "automated_actions"
 		private const val BEEP_TONE_NAME = "beep_tone_name"
 		private const val BEEP_STREAM_NAME = "beep_stream_name"
@@ -623,7 +637,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 			DEFAULT_CAMERA,
 			"beep",
 			"show_meta_data",
-			"default_search_url",
+			SEARCH_TARGETS,
 			CLEAR_NETWORK_SUGGESTIONS,
 			SEND_SCAN_BLUETOOTH,
 			SEND_SCAN_KDE_CONNECT,

@@ -167,21 +167,9 @@
 			android:key="close_automatically"
 			android:title="@string/close_automatically"
 			android:summary="@string/close_automatically_summary"/>
-		<ListPreference
-			android:key="default_search_url"
-			android:title="@string/default_search_engine"
-			android:entries="@array/search_engines_names"
-			android:entryValues="@array/search_engines_values"
-			android:defaultValue=""/>
-		<de.markusfisch.android.binaryeye.preference.UrlPreference
-			android:key="open_with_url"
-			android:title="@string/open_with_url"/>
-		<ListPreference
-			android:key="product_lookup_url"
-			android:title="@string/product_lookup"
-			android:entries="@array/product_lookup_names"
-			android:entryValues="@array/product_lookup_values"
-			android:defaultValue=""/>
+		<Preference
+			android:key="search_targets"
+			android:title="@string/search_targets"/>
 		<Preference
 			android:key="clear_network_suggestions"
 			android:title="@string/clear_network_suggestions"

@@ -1486,11 +1486,8 @@ class CameraActivity : AppCompatActivity() {
 		val profile = prefs.parseProfileImport(text) ?: return false
 		val preview = buildList {
 			add(getString(R.string.profile_import_set_default))
-			if (profile.openWithUrl.isNotEmpty()) {
-				add(getString(R.string.profile_import_open_with, profile.openWithUrl))
-			}
-			if (profile.defaultSearchUrl.isNotEmpty()) {
-				add(getString(R.string.profile_import_search, profile.defaultSearchUrl))
+			profile.searchSettings.links.forEach {
+				add(getString(R.string.profile_import_open_with, it.url))
 			}
 			if (profile.opensImmediately || profile.usesKdeConnect || profile.actions.isNotEmpty()) {
 				add(getString(R.string.profile_import_disabled_options))

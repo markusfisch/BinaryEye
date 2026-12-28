@@ -1,0 +1,35 @@
+<merge
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/list"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:paddingBottom="@dimen/fab_clearance"/>
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:id="@+id/main"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fitsSystemWindows="@bool/fitsSystemWindows">
+		<include layout="@layout/toolbar"/>
+		<androidx.coordinatorlayout.widget.CoordinatorLayout
+			android:id="@+id/inset_layout"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+			<com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+				style="@style/Widget.Material3.ExtendedFloatingActionButton.Icon.Primary"
+				android:id="@+id/list_action"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_gravity="bottom|center_horizontal"
+				android:layout_margin="20dp"
+				android:backgroundTint="?attr/colorPrimary"
+				android:textColor="?attr/colorOnPrimary"
+				android:text="@string/search_link"
+				app:icon="@drawable/ic_action_create"
+				app:iconTint="?attr/colorOnPrimary"/>
+		</androidx.coordinatorlayout.widget.CoordinatorLayout>
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+	<include layout="@layout/navbar"/>
+</merge>

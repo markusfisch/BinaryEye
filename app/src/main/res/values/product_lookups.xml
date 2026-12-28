@@ -1,14 +1,15 @@
 <resources>
+	<string-array name="product_lookup_ids" translatable="false">
+		<item>openfacts</item>
+		<item>barcodelookup</item>
+		<item>eansuche</item>
+	</string-array>
 	<string-array name="product_lookup_names">
-		<item>@string/product_lookup_like_unknown</item>
-		<item>@string/always_ask</item>
 		<item>Open Facts</item>
 		<item>Barcode Lookup</item>
 		<item>EAN-Suche</item>
 	</string-array>
 	<string-array name="product_lookup_values">
-		<item></item>
-		<item>ask</item>
 		<!-- Redirects to Open Beauty, Pet Food or Products Facts if the
 			product is listed there. -->
 		<item>https://world.openfoodfacts.org/product/</item>

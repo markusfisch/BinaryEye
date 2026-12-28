@@ -16,6 +16,7 @@ import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.net.isImageSendType
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.binaryeye.zxingcpp.toBarcodeFormatOrNull
+import de.markusfisch.android.binaryeye.search.SearchSettings
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.json.JSONArray
 import org.json.JSONObject
@@ -207,19 +208,9 @@ class Preferences {
 			apply(CLOSE_AUTOMATICALLY, value)
 			field = value
 		}
-	var defaultSearchUrl = ""
+	var searchSettings = SearchSettings()
 		set(value) {
-			apply(DEFAULT_SEARCH_URL, value)
-			field = value
-		}
-	var productLookupUrl = ""
-		set(value) {
-			apply(PRODUCT_LOOKUP_URL, value)
-			field = value
-		}
-	var openWithUrl: String = ""
-		set(value) {
-			apply(OPEN_WITH_URL, value)
+			preferences.edit { value.write(::putString) }
 			field = value
 		}
 	var sendScanActive = false
@@ -437,9 +428,9 @@ class Preferences {
 		json.put(SHOW_RESULT_SHEET, p, defaults.showResultSheet)
 		json.put(COLLAPSED_SECTIONS, p, defaults.collapsedSections)
 		json.put(CLOSE_AUTOMATICALLY, p, defaults.closeAutomatically)
-		json.put(DEFAULT_SEARCH_URL, p, defaults.defaultSearchUrl)
-		json.put(PRODUCT_LOOKUP_URL, p, defaults.productLookupUrl)
-		json.put(OPEN_WITH_URL, p, defaults.openWithUrl)
+		SearchSettings.read { p.getString(it, null) }.write { key, value ->
+			json.put(key, value)
+		}
 		json.put(SEND_SCAN_ACTIVE, p, defaults.sendScanActive)
 		json.put(SEND_SCAN_URL, p, defaults.sendScanUrl)
 		json.put(SEND_SCAN_TYPE, p, defaults.sendScanType)
@@ -473,10 +464,9 @@ class Preferences {
 				settings.optBoolean(SEND_SCAN_BLUETOOTH) &&
 						BluetoothAdapter.checkBluetoothAddress(it)
 			}
-		val openWithUrl: String = settings.optString(OPEN_WITH_URL, "")
-		val defaultSearchUrl: String = migrateOpenFactsUrl(
-			settings.optString(DEFAULT_SEARCH_URL, "")
-		)
+		val searchSettings = SearchSettings.read { key ->
+			settings.optString(key).takeIf { settings.has(key) }
+		}
 		val opensImmediately: Boolean = settings.optBoolean(OPEN_IMMEDIATELY)
 		val usesKdeConnect: Boolean = settings.optBoolean(SEND_SCAN_KDE_CONNECT)
 		val sendsCameraImages: Boolean = forwardingUrl != null &&
@@ -577,18 +567,7 @@ class Preferences {
 				putBoolean(SHOW_RESULT_SHEET, json)
 				putString(COLLAPSED_SECTIONS, json)
 				putBoolean(CLOSE_AUTOMATICALLY, json)
-				putString(DEFAULT_SEARCH_URL, profile.defaultSearchUrl)
-				// Only accept the predefined product databases.
-				migrateOpenFactsUrl(
-					json.optString(PRODUCT_LOOKUP_URL)
-				).takeIf {
-					it in context.resources.getStringArray(
-						R.array.product_lookup_values
-					)
-				}?.let {
-					putString(PRODUCT_LOOKUP_URL, it)
-				}
-				putString(OPEN_WITH_URL, profile.openWithUrl)
+				profile.searchSettings.write(::putString)
 				profile.forwardingUrl?.takeIf { allowUrlForwarding }?.let {
 					putBoolean(SEND_SCAN_ACTIVE, true)
 					putString(SEND_SCAN_URL, it)
@@ -730,15 +709,7 @@ class Preferences {
 			CLOSE_AUTOMATICALLY,
 			closeAutomatically
 		)
-		preferences.getString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)?.also {
-			defaultSearchUrl = migrateOpenFactsUrl(it)
-		}
-		preferences.getString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)?.also {
-			productLookupUrl = migrateOpenFactsUrl(it)
-		}
-		preferences.getString(OPEN_WITH_URL, defaults.openWithUrl)?.also {
-			openWithUrl = it
-		}
+		searchSettings = SearchSettings.read { preferences.getString(it, null) }
 		sendScanActive = preferences.getBoolean(
 			SEND_SCAN_ACTIVE,
 			defaults.sendScanActive
@@ -945,9 +916,7 @@ class Preferences {
 		putBoolean(SHOW_RECREATION, defaults.showRecreation)
 		putBoolean(SHOW_RESULT_SHEET, defaults.showResultSheet)
 		putBoolean(CLOSE_AUTOMATICALLY, defaults.closeAutomatically)
-		putString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)
-		putString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)
-		putString(OPEN_WITH_URL, defaults.openWithUrl)
+		defaults.searchSettings.write(::putString)
 		putBoolean(SEND_SCAN_ACTIVE, defaults.sendScanActive)
 		putString(SEND_SCAN_URL, defaults.sendScanUrl)
 		putString(SEND_SCAN_TYPE, defaults.sendScanType)
@@ -974,8 +943,10 @@ class Preferences {
 		putBoolean(COPY_IMMEDIATELY, true)
 		putBoolean(SHOW_META_DATA, false)
 		putBoolean(SHOW_HEX_DUMP, false)
-		putString(DEFAULT_SEARCH_URL, SIMPLE_SEARCH_URL)
-		putString(OPEN_WITH_URL, SIMPLE_SEARCH_URL)
+		SearchSettings(
+			defaultId = SearchSettings.GOOGLE,
+			productDefaultId = SearchSettings.GOOGLE
+		).write(::putString)
 		putBoolean(EXPAND_ESCAPE_SEQUENCES, false)
 		putBoolean(BRIGHTEN_SCREEN, true)
 	}
@@ -1034,7 +1005,6 @@ class Preferences {
 		private const val PROFILE = "profile"
 		private const val PROFILE_EXPERT = "builtin:expert"
 		private const val PROFILE_SIMPLE = "builtin:simple"
-		private const val SIMPLE_SEARCH_URL = "https://www.google.com/search?q="
 		private const val BARCODE_FORMATS = "formats"
 		private const val SHOW_CROP_HANDLE = "show_crop_handle"
 		private const val SHOW_CROSSHAIRS = "show_crosshairs"
@@ -1065,9 +1035,6 @@ class Preferences {
 		private const val COLLAPSED_SECTIONS = "collapsed_sections"
 		private const val SECTION_SEPARATOR = ","
 		private const val CLOSE_AUTOMATICALLY = "close_automatically"
-		private const val DEFAULT_SEARCH_URL = "default_search_url"
-		private const val PRODUCT_LOOKUP_URL = "product_lookup_url"
-		private const val OPEN_WITH_URL = "open_with_url"
 		private const val SEND_SCAN_ACTIVE = "send_scan_active"
 		private const val SEND_SCAN_URL = "send_scan_url"
 		private const val SEND_SCAN_TYPE = "send_scan_type"
@@ -1132,21 +1099,3 @@ private fun SharedPreferences.Editor.putFloat(key: String, json: JSONObject) {
 		putFloat(key, json.getDouble(key).toFloat())
 	}
 }
-
-// The Open Facts sites redirect to each other, so there's just one
-// entry for all of them now.
-private fun migrateOpenFactsUrl(url: String): String {
-	for (site in listOf(
-		"openbeautyfacts",
-		"openpetfoodfacts",
-		"openproductsfacts"
-	)) {
-		val host = openFactsHost(site)
-		if (url.startsWith(host)) {
-			return openFactsHost("openfoodfacts") + url.substring(host.length)
-		}
-	}
-	return url
-}
-
-private fun openFactsHost(site: String) = "https://world.$site.org/"

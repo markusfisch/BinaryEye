@@ -6,18 +6,11 @@ import de.markusfisch.android.binaryeye.actions.geo.GeoAction
 import de.markusfisch.android.binaryeye.actions.mail.MailAction
 import de.markusfisch.android.binaryeye.actions.product.ProductAction
 import de.markusfisch.android.binaryeye.actions.product.gtinOf
+import de.markusfisch.android.binaryeye.actions.product.productFormats
 import de.markusfisch.android.binaryeye.actions.sms.SmsAction
 import de.markusfisch.android.binaryeye.actions.tel.TelAction
 import de.markusfisch.android.binaryeye.actions.vtype.FULL_NAME
 import de.markusfisch.android.binaryeye.actions.vtype.STRUCTURED_NAME
-import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
-
-private val productFormats = setOf(
-	BarcodeFormat.EAN8,
-	BarcodeFormat.EAN13,
-	BarcodeFormat.UPCA,
-	BarcodeFormat.UPCE
-).map { it.name }
 
 // What the content is for people. Not every kind has parsed fields, so
 // there are more kinds than there are types of parsed content.
@@ -103,7 +96,6 @@ fun contentKind(
 ): ContentKind = when (type) {
 	ParsedContentType.UNKNOWN -> when {
 		text.isEmpty() -> ContentKind.BINARY
-		// There's only an action for products if a database is set.
 		format in productFormats && gtinOf(text, format) != null ->
 			ContentKind.PRODUCT
 

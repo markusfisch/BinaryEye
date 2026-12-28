@@ -1,0 +1,30 @@
+package de.markusfisch.android.binaryeye.search
+
+import android.content.Context
+import de.markusfisch.android.binaryeye.actions.product.gtinOf
+import de.markusfisch.android.binaryeye.app.pickSearchTarget
+import de.markusfisch.android.binaryeye.content.openUrl
+
+/** Looks up the content with the given target, or asks for one. Returns
+ * true if something was opened. */
+suspend fun Context.search(
+	content: String,
+	format: String?,
+	targetId: String
+): Boolean {
+	val gtin = gtinOf(content, format)
+	val isProduct = gtin != null
+	val targets = searchTargets()
+	val target = targets.findDefault(targetId, isProduct)
+		?: pickSearchTarget(
+			content,
+			targets.filter { it.enabled && (isProduct || !it.productsOnly) }
+		)
+		?: return false
+	return openUrl(
+		target.urlFor(
+			// Databases need the expanded code.
+			gtin?.takeIf { target.productsOnly } ?: content
+		)
+	)
+}

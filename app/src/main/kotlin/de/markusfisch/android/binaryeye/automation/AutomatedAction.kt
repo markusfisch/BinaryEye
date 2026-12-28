@@ -8,6 +8,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
 
+const val RESULT_PLACEHOLDER = "{RESULT}"
+
 data class AutomatedAction(
 	val pattern: String,
 	val type: Type,
@@ -109,7 +111,7 @@ private fun String.buildTemplate(
 ): String {
 	val raw = scan.raw ?: text.toByteArray()
 	return this
-		.replace("{RESULT}", encode(text))
+		.replace(RESULT_PLACEHOLDER, encode(text))
 		.replace("{RESULT_BYTES}", raw.toHexString())
 		.replace("{FORMAT}", encode(scan.format.name))
 		// And support {CODE} from the old ZXing app, too.

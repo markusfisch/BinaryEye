@@ -6,10 +6,11 @@ import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import de.markusfisch.android.binaryeye.R
 
-// Shows neighboring rows of the same group as one card.
+// Shows neighboring rows of the same group as one card. Rows without a
+// group, like headlines, are only aligned with the cards.
 class GroupDecoration(
 	context: Context,
-	private val groups: () -> List<Int>
+	private val groups: () -> List<Int?>
 ) : RecyclerView.ItemDecoration() {
 	private val margin = context.resources.getDimensionPixelSize(R.dimen.group_margin)
 	private val gap = context.resources.getDimensionPixelSize(R.dimen.group_gap)
@@ -23,7 +24,13 @@ class GroupDecoration(
 	) {
 		val groups = groups()
 		val position = parent.getChildAdapterPosition(view)
-		val group = groups.getOrNull(position) ?: return
+		val group = groups.getOrNull(position)
+		if (group == null) {
+			if (position in groups.indices) {
+				outRect.set(margin, 0, margin, 0)
+			}
+			return
+		}
 		val first = group != groups.getOrNull(position - 1)
 		val last = group != groups.getOrNull(position + 1)
 		view.setGroupBackground(first, last)

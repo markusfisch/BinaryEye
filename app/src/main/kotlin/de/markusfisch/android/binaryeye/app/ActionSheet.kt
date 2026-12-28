@@ -66,12 +66,12 @@ fun BottomSheetDialog.expandAtOnce() {
 	behavior.state = BottomSheetBehavior.STATE_EXPANDED
 }
 
-private fun List<View>.joinToGroup() = forEachIndexed { index, view ->
+fun List<View>.joinToGroup() = forEachIndexed { index, view ->
 	view.setGroupBackground(index == 0, index == lastIndex)
 }
 
 // Just a gap between two groups without a title.
-private fun ViewGroup.addHeadline(titleResId: Int?) {
+fun ViewGroup.addHeadline(titleResId: Int?) {
 	if (titleResId == null && isEmpty()) {
 		return
 	}
@@ -86,7 +86,7 @@ private fun ViewGroup.addHeadline(titleResId: Int?) {
 	addView(headline)
 }
 
-private fun ViewGroup.addAction(
+fun ViewGroup.addAction(
 	title: CharSequence?,
 	icon: Drawable?,
 	summary: CharSequence? = null,

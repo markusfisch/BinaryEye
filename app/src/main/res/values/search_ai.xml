@@ -1,0 +1,20 @@
+<resources>
+	<string-array name="search_ai_ids" translatable="false">
+		<item>chatgpt</item>
+		<item>claude</item>
+		<item>perplexity</item>
+		<item>vibe</item>
+	</string-array>
+	<string-array name="search_ai_names" translatable="false">
+		<item>ChatGPT</item>
+		<item>Claude</item>
+		<item>Perplexity</item>
+		<item>Mistral Vibe</item>
+	</string-array>
+	<string-array name="search_ai_values" translatable="false">
+		<item>https://chatgpt.com/?q=</item>
+		<item>https://claude.ai/new?q=</item>
+		<item>https://www.perplexity.ai/search?q=</item>
+		<item>https://chat.mistral.ai/chat?q=</item>
+	</string-array>
+</resources>

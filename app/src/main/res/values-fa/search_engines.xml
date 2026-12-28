@@ -1,6 +1,5 @@
 <resources>
 	<string-array name="search_engines_names">
-		<item>@string/always_ask</item>
 		<item>گوگل</item>
 		<item>Brave Search</item>
 		<item>داک‌داک‌گو</item>
@@ -9,12 +8,8 @@
 		<item>یاندکس</item>
 		<item>ebay</item>
 		<item>Amazon</item>
-		<item>Open Facts</item>
-		<item>Barcode Lookup</item>
-		<item>EAN-Suche</item>
 	</string-array>
 	<string-array name="search_engines_values">
-		<item></item>
 		<item>https://www.google.com/search?q=</item>
 		<item>https://search.brave.com/search?q=</item>
 		<item>https://duckduckgo.com/?q=</item>
@@ -23,10 +18,5 @@
 		<item>https://yandex.com/?q=</item>
 		<item>https://www.ebay.com/sch/i.html?_nkw=</item>
 		<item>https://www.amazon.com/s?k=</item>
-		<!-- Redirects a barcode to Open Beauty, Pet Food or Products
-			Facts if the product is listed there. -->
-		<item>https://world.openfoodfacts.org/cgi/search.pl?search_terms=</item>
-		<item>https://www.barcodelookup.com/</item>
-		<item>https://ean-suche.net/suche?q=</item>
 	</string-array>
 </resources>
