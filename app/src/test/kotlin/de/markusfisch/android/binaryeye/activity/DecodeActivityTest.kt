@@ -13,6 +13,7 @@ import androidx.core.view.descendants
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.Action
 import de.markusfisch.android.binaryeye.actions.search.OpenOrSearchAction
+import de.markusfisch.android.binaryeye.actions.share.ShareAction
 import de.markusfisch.android.binaryeye.actions.tel.TelAction
 import de.markusfisch.android.binaryeye.actions.web.WebAction
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
@@ -297,6 +298,20 @@ class DecodeActivityTest {
 			assertShows("HTTPS://EXAMPLE.COM/PATH", R.string.parsed_type_url, WebAction)
 			assertShows("tel:+49123456", R.string.template_phone, TelAction)
 			assertShows("Other text", R.string.template_text, OpenOrSearchAction)
+		}
+	}
+
+	@Test
+	fun sharesMedicationPlanInsteadOfSearching() {
+		val plan = "<MP v=\"028\"><P g=\"Michaela\" f=\"Musterhausen\"/></MP>"
+		launch(plan) { activity ->
+			// It's opened immediately.
+			val intent = shadowOf(activity).nextStartedActivity
+			assertEquals(Intent.ACTION_SEND, intent.action)
+			assertEquals(plan, intent.getStringExtra(Intent.EXTRA_TEXT))
+			assertFalse(activity.isShown(R.id.action_share))
+			activity.findViewById<TextView>(R.id.content).text = "Other text"
+			assertTrue(activity.isShown(R.id.action_share))
 		}
 	}
 

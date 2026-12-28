@@ -10,10 +10,12 @@ import android.text.style.StyleSpan
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.isVisible
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.ActionRegistry
+import de.markusfisch.android.binaryeye.actions.share.ShareAction
 import de.markusfisch.android.binaryeye.app.expandAtOnce
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.content.ParsedContentType
@@ -116,9 +118,12 @@ class ResultSheetActivity : ContentActivity() {
 			copyToClipboard(textOrHex)
 			maybeFinish()
 		}
-		findViewById<View>(R.id.share).setOnClickListener {
-			shareText(textOrHex)
-			maybeFinish()
+		findViewById<View>(R.id.share).apply {
+			isVisible = isBinary || action !is ShareAction
+			setOnClickListener {
+				shareText(textOrHex)
+				maybeFinish()
+			}
 		}
 		findViewById<View>(R.id.details).setOnClickListener {
 			showsDetails = true

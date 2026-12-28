@@ -27,6 +27,7 @@ import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.ActionRegistry
+import de.markusfisch.android.binaryeye.actions.share.ShareAction
 import de.markusfisch.android.binaryeye.actions.wifi.WifiAction
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.adapter.toFormatDescriptionResId
@@ -430,6 +431,8 @@ class DecodeActivity : ContentActivity() {
 		openButton.setCompoundDrawablesRelativeWithIntrinsicBounds(
 			actionIconResId(isBinary), 0, 0, 0
 		)
+		findViewById<View>(R.id.action_share).isVisible =
+			isBinary || action !is ShareAction
 	}
 
 	private fun updateViews(text: String, bytes: ByteArray) {

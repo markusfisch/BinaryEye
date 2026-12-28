@@ -66,12 +66,13 @@ fun Context.openUri(uri: Uri, silent: Boolean = false): Boolean {
 
 fun String.parseAndNormalizeUri(): Uri = toUri().normalizeScheme()
 
-fun Context.shareText(text: String, mimeType: String = "text/plain") {
-	startIntentOrToast(Intent(Intent.ACTION_SEND).apply {
-		putExtra(Intent.EXTRA_TEXT, text)
-		type = mimeType
-	})
-}
+fun Context.shareText(
+	text: String,
+	mimeType: String = "text/plain"
+): Boolean = startIntentOrToast(Intent(Intent.ACTION_SEND).apply {
+	putExtra(Intent.EXTRA_TEXT, text)
+	type = mimeType
+})
 
 suspend fun <T> Context.shareAsFile(content: T, fileName: String) {
 	val attachment = withContext(Dispatchers.IO) {
