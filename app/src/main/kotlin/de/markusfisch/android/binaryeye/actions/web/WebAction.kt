@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.actions.web
 import android.content.Context
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.Action
+import de.markusfisch.android.binaryeye.content.EmvQrParser
 import de.markusfisch.android.binaryeye.content.openUrl
 
 object WebAction : Action() {
@@ -25,7 +26,9 @@ object WebAction : Action() {
 
 	override fun canExecuteOn(data: ByteArray): Boolean {
 		val url = String(data).trim()
-		return url.matches(colloquialRegex) || url.matches(schemeRegex)
+		// Payment codes may contain something that looks like a host name.
+		return (url.matches(colloquialRegex) || url.matches(schemeRegex)) &&
+				EmvQrParser.parse(url) == null
 	}
 
 	override suspend fun execute(context: Context, data: ByteArray): Boolean {

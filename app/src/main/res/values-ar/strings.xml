@@ -424,6 +424,10 @@
 	<string name="epc_reference">مرجع الحوالة</string>
 	<string name="epc_text">نص الحوالة</string>
 	<string name="epc_information">معلومات</string>
+	<string name="emv_account">حساب المستفيد</string>
+	<string name="emv_currency">العملة</string>
+	<string name="emv_bill_number">رقم الفاتورة</string>
+	<string name="emv_checksum">المجموع الاختباري</string>
 	<string name="idb_verification">التحقق</string>
 	<string name="idb_certificate_reference">مرجع الشهادة</string>
 	<string name="idb_signer_certificate_subject">موضوع شهادة التوقيع</string>
@@ -468,6 +472,7 @@
 	<string name="parsed_type_international_driver_license">رخصة قيادة دولية</string>
 	<string name="parsed_type_digital_seal">ختم رقمي</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">رمز دفع</string>
 	<string name="parsed_type_email">بريد إلكتروني</string>
 	<string name="parsed_type_url">الموقع الإلكتروني</string>
 	<string name="parsed_type_contact_card">بطاقة جهة اتصال</string>

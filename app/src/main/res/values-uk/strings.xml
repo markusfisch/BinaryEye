@@ -416,6 +416,10 @@
 	<string name="epc_reference">Довідка про грошовий переказ</string>
 	<string name="epc_text">Текст переказу</string>
 	<string name="epc_information">Інформація</string>
+	<string name="emv_account">Рахунок отримувача</string>
+	<string name="emv_currency">Валюта</string>
+	<string name="emv_bill_number">Номер рахунку на оплату</string>
+	<string name="emv_checksum">Контрольна сума</string>
 	<string name="idb_verification">Перевірка</string>
 	<string name="idb_certificate_reference">Посилання на Сертифікат</string>
 	<string name="idb_signer_certificate_subject">Суб’єкт сертифіката підписувача</string>
@@ -456,6 +460,7 @@
 	<string name="parsed_type_international_driver_license">Міжнародне водійське посвідчення</string>
 	<string name="parsed_type_digital_seal">Цифрова печатка</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Платіжний код</string>
 	<string name="parsed_type_email">Ел. пошта</string>
 	<string name="parsed_type_url">Вебсайт</string>
 	<string name="parsed_type_contact_card">Картка контакту</string>

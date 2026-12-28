@@ -416,6 +416,10 @@
 	<string name="epc_reference">Справочник по денежному переводу</string>
 	<string name="epc_text">Текст платежа</string>
 	<string name="epc_information">Информация</string>
+	<string name="emv_account">Счёт получателя</string>
+	<string name="emv_currency">Валюта</string>
+	<string name="emv_bill_number">Номер счёта на оплату</string>
+	<string name="emv_checksum">Контрольная сумма</string>
 	<string name="idb_verification">Проверка</string>
 	<string name="idb_certificate_reference">Ссылка на сертификат</string>
 	<string name="idb_signer_certificate_subject">Субъект сертификата подписчика</string>
@@ -456,6 +460,7 @@
 	<string name="parsed_type_international_driver_license">Международное водительское удостоверение</string>
 	<string name="parsed_type_digital_seal">Цифровая печать</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Платёжный код</string>
 	<string name="parsed_type_email">Эл. почта</string>
 	<string name="parsed_type_url">Веб-сайт</string>
 	<string name="parsed_type_contact_card">Карта контакта</string>

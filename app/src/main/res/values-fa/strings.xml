@@ -408,6 +408,10 @@
 	<string name="epc_reference">مرجع پرداخت</string>
 	<string name="epc_text">متن پرداخت</string>
 	<string name="epc_information">اطلاعات</string>
+	<string name="emv_account">حساب گیرنده</string>
+	<string name="emv_currency">واحد پول</string>
+	<string name="emv_bill_number">شماره صورت‌حساب</string>
+	<string name="emv_checksum">چک‌سام</string>
 	<string name="idb_verification">تأیید</string>
 	<string name="idb_certificate_reference">مرجع گواهی</string>
 	<string name="idb_signer_certificate_subject">موضوع گواهی امضا</string>
@@ -444,6 +448,7 @@
 	<string name="parsed_type_international_driver_license">گواهینامه بین‌المللی رانندگی</string>
 	<string name="parsed_type_digital_seal">مهر دیجیتال</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">کد پرداخت</string>
 	<string name="parsed_type_email">ایمیل</string>
 	<string name="parsed_type_url">وب‌سایت</string>
 	<string name="parsed_type_contact_card">کارت مخاطب</string>

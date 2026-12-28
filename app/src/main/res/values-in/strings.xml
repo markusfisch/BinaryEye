@@ -406,6 +406,10 @@
 	<string name="epc_reference">Referensi pembayaran</string>
 	<string name="epc_text">Teks pembayaran</string>
 	<string name="epc_information">Informasi</string>
+	<string name="emv_account">Rekening penerima</string>
+	<string name="emv_currency">Mata uang</string>
+	<string name="emv_bill_number">Nomor tagihan</string>
+	<string name="emv_checksum">Checksum</string>
 	<string name="idb_verification">Verifikasi</string>
 	<string name="idb_certificate_reference">Referensi sertifikat</string>
 	<string name="idb_signer_certificate_subject">Subjek sertifikat penanda tangan</string>
@@ -442,6 +446,7 @@
 	<string name="parsed_type_international_driver_license">Surat Izin Mengemudi Internasional</string>
 	<string name="parsed_type_digital_seal">Segel digital</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Kode pembayaran</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Situs web</string>
 	<string name="parsed_type_contact_card">Kartu kontak</string>

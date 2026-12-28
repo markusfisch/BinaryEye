@@ -31,6 +31,7 @@ enum class ParsedContentType(
 	),
 	DIGITAL_SEAL(R.string.parsed_type_digital_seal),
 	SEPA_EPC_QR(R.string.parsed_type_sepa_epc_qr),
+	EMV_PAYMENT(R.string.parsed_type_emv_payment),
 	EMAIL(R.string.parsed_type_email),
 	URL(R.string.parsed_type_url),
 	OTP(R.string.parsed_type_otp),
@@ -116,6 +117,27 @@ fun parseData(
 			ParsedField(context.epcQrToRes(id), value)
 		})
 		return ParsedData(ParsedContentType.SEPA_EPC_QR, fields)
+	}
+
+	EmvQrParser.parse(text)?.let { payment ->
+		fields.addField(R.string.epc_name, payment.name)
+		fields.addField(R.string.epc_amount, payment.amount)
+		fields.addField(R.string.emv_currency, payment.currency)
+		fields.addField(R.string.contact_city, payment.city)
+		fields.addField(R.string.contact_country, payment.country)
+		payment.accounts.forEach {
+			fields.addField(R.string.emv_account, it)
+		}
+		fields.addField(R.string.emv_bill_number, payment.billNumber)
+		fields.addField(R.string.epc_reference, payment.reference)
+		fields.addField(R.string.epc_purpose, payment.purpose)
+		if (!payment.validChecksum) {
+			fields.addField(
+				R.string.emv_checksum,
+				context.getString(R.string.error_invalid_value)
+			)
+		}
+		return ParsedData(ParsedContentType.EMV_PAYMENT, fields)
 	}
 
 	when (resolvedAction) {

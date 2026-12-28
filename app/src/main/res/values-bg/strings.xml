@@ -408,6 +408,10 @@
 	<string name="epc_reference">Референция за плащане</string>
 	<string name="epc_text">Текст на плащането</string>
 	<string name="epc_information">Информация</string>
+	<string name="emv_account">Сметка на получателя</string>
+	<string name="emv_currency">Валута</string>
+	<string name="emv_bill_number">Номер на сметката</string>
+	<string name="emv_checksum">Контролна сума</string>
 	<string name="idb_verification">Проверка</string>
 	<string name="idb_certificate_reference">Референция на сертификата</string>
 	<string name="idb_signer_certificate_subject">Субект на сертификата за подпис</string>
@@ -444,6 +448,7 @@
 	<string name="parsed_type_international_driver_license">Международна шофьорска книжка</string>
 	<string name="parsed_type_digital_seal">Цифров печат</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Код за плащане</string>
 	<string name="parsed_type_email">Имейл</string>
 	<string name="parsed_type_url">Уебсайт</string>
 	<string name="parsed_type_contact_card">Карта за контакт</string>

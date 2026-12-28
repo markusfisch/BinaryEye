@@ -408,6 +408,10 @@
 	<string name="epc_reference">გადახდის მითითება</string>
 	<string name="epc_text">გადახდის ტექსტი</string>
 	<string name="epc_information">ინფორმაცია</string>
+	<string name="emv_account">მიმღების ანგარიში</string>
+	<string name="emv_currency">ვალუტა</string>
+	<string name="emv_bill_number">ანგარიშ-ფაქტურის ნომერი</string>
+	<string name="emv_checksum">საკონტროლო ჯამი</string>
 	<string name="idb_verification">გადამოწმება</string>
 	<string name="idb_certificate_reference">სერტიფიკატის მითითება</string>
 	<string name="idb_signer_certificate_subject">ხელმომწერის სერტიფიკატის სუბიექტი</string>
@@ -444,6 +448,7 @@
 	<string name="parsed_type_international_driver_license">საერთაშორისო მართვის მოწმობა</string>
 	<string name="parsed_type_digital_seal">ციფრული ბეჭედი</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">გადახდის კოდი</string>
 	<string name="parsed_type_email">ელფოსტა</string>
 	<string name="parsed_type_url">ვებსაიტი</string>
 	<string name="parsed_type_contact_card">საკონტაქტო ბარათი</string>

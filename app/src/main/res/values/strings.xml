@@ -335,6 +335,7 @@
 	<string name="parsed_type_international_driver_license">International Driver License</string>
 	<string name="parsed_type_digital_seal">Digital Seal</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Payment code</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Website</string>
 	<string name="parsed_type_contact_card">Contact Card</string>
@@ -438,6 +439,10 @@
 	<string name="epc_reference">Remittance Reference</string>
 	<string name="epc_text">Remittance Text</string>
 	<string name="epc_information">Information</string>
+	<string name="emv_account">Payee account</string>
+	<string name="emv_currency">Currency</string>
+	<string name="emv_bill_number">Bill number</string>
+	<string name="emv_checksum">Checksum</string>
 	<string name="idb_verification">Verification</string>
 	<string name="idb_certificate_reference">Certificate Reference</string>
 	<string name="idb_signer_certificate_subject">Signer Certificate Subject</string>

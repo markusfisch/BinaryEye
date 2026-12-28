@@ -1,5 +1,6 @@
 package de.markusfisch.android.binaryeye.actions.web
 
+import de.markusfisch.android.binaryeye.content.PIX
 import junit.framework.TestCase.assertEquals
 import org.junit.Test
 
@@ -44,6 +45,11 @@ class WebTest {
 		}
 	}
 
+
+	@Test
+	fun paymentCodeIsNoUrl() {
+		assertEquals(null, resolve(PIX))
+	}
 
 	@Test
 	fun noUrls() {

@@ -341,6 +341,7 @@
 	<string name="parsed_type_international_driver_license">Starptautiska vadītāja apliecība</string>
 	<string name="parsed_type_digital_seal">Digitālais zīmogs</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Maksājuma kods</string>
 	<string name="parsed_type_email">E-pasts</string>
 	<string name="parsed_type_url">Tīmekļa vietne</string>
 	<string name="parsed_type_contact_card">Kontakta kartīte</string>
@@ -444,6 +445,10 @@
 	<string name="epc_reference">Maksājuma atsauce</string>
 	<string name="epc_text">Maksājuma teksts</string>
 	<string name="epc_information">Informācija</string>
+	<string name="emv_account">Saņēmēja konts</string>
+	<string name="emv_currency">Valūta</string>
+	<string name="emv_bill_number">Rēķina numurs</string>
+	<string name="emv_checksum">Kontrolsumma</string>
 	<string name="idb_verification">Verifikācija</string>
 	<string name="idb_certificate_reference">Sertifikāta atsauce</string>
 	<string name="idb_signer_certificate_subject">Parakstītāja sertifikāta subjekts</string>

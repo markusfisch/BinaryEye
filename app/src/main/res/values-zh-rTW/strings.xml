@@ -406,6 +406,10 @@
 	<string name="epc_reference">匯款參考</string>
 	<string name="epc_text">匯款文字</string>
 	<string name="epc_information">資訊</string>
+	<string name="emv_account">收款帳戶</string>
+	<string name="emv_currency">貨幣</string>
+	<string name="emv_bill_number">帳單編號</string>
+	<string name="emv_checksum">檢查碼</string>
 	<string name="idb_verification">驗證</string>
 	<string name="idb_certificate_reference">憑證參照</string>
 	<string name="idb_signer_certificate_subject">簽章憑證主體</string>
@@ -442,6 +446,7 @@
 	<string name="parsed_type_international_driver_license">國際駕駛執照</string>
 	<string name="parsed_type_digital_seal">數位印章</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">付款碼</string>
 	<string name="parsed_type_email">電子郵件</string>
 	<string name="parsed_type_url">網站</string>
 	<string name="parsed_type_contact_card">聯絡人卡片</string>

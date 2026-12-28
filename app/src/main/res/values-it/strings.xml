@@ -335,6 +335,7 @@
 	<string name="parsed_type_international_driver_license">Patente di guida internazionale</string>
 	<string name="parsed_type_digital_seal">Sigillo digitale</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Codice di pagamento</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Sito web</string>
 	<string name="parsed_type_contact_card">Scheda contatto</string>
@@ -438,6 +439,10 @@
 	<string name="epc_reference">Riferimento del pagamento</string>
 	<string name="epc_text">Testo del pagamento</string>
 	<string name="epc_information">Informazioni</string>
+	<string name="emv_account">Conto del beneficiario</string>
+	<string name="emv_currency">Valuta</string>
+	<string name="emv_bill_number">Numero della fattura</string>
+	<string name="emv_checksum">Checksum</string>
 	<string name="idb_verification">Verifica</string>
 	<string name="idb_certificate_reference">Riferimento certificato</string>
 	<string name="idb_signer_certificate_subject">Soggetto certificato firma</string>

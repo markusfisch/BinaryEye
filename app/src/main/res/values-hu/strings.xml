@@ -408,6 +408,10 @@
 	<string name="epc_reference">Átutalási hivatkozás</string>
 	<string name="epc_text">Átutalási szöveg</string>
 	<string name="epc_information">Információ</string>
+	<string name="emv_account">Kedvezményezett számlája</string>
+	<string name="emv_currency">Pénznem</string>
+	<string name="emv_bill_number">Számlaszám</string>
+	<string name="emv_checksum">Ellenőrző összeg</string>
 	<string name="idb_verification">Ellenőrzés</string>
 	<string name="idb_certificate_reference">Tanúsítványhivatkozás</string>
 	<string name="idb_signer_certificate_subject">Az aláíró tanúsítvány tárgya</string>
@@ -444,6 +448,7 @@
 	<string name="parsed_type_international_driver_license">Nemzetközi vezetői engedély</string>
 	<string name="parsed_type_digital_seal">Digitális pecsét</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Fizetési kód</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Weboldal</string>
 	<string name="parsed_type_contact_card">Névjegy</string>

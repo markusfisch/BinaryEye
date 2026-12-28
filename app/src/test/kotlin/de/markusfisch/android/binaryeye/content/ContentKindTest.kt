@@ -21,6 +21,8 @@ class ContentKindTest {
 			Triple("geo:49.4,11.0", matrix, ContentKind.LOCATION),
 			Triple("mailto:me@example.org", matrix, ContentKind.EMAIL),
 			Triple("MATMSG:TO:me@example.org;SUB:Hi;BODY:Hi;;", matrix, ContentKind.EMAIL),
+			// Contains the reversed domain name of the payment network.
+			Triple(PIX, matrix, ContentKind.MERCHANT_PAYMENT),
 			Triple("4006381333931", "EAN13", ContentKind.PRODUCT),
 			// Eight digits that happen to have a valid check digit.
 			Triple("12345670", matrix, ContentKind.TEXT),

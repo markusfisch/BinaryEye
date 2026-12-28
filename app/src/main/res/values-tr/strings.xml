@@ -408,6 +408,10 @@
 	<string name="epc_reference">Ödeme referansı</string>
 	<string name="epc_text">Ödeme metni</string>
 	<string name="epc_information">Bilgi</string>
+	<string name="emv_account">Alıcı hesabı</string>
+	<string name="emv_currency">Para birimi</string>
+	<string name="emv_bill_number">Fatura numarası</string>
+	<string name="emv_checksum">Sağlama toplamı</string>
 	<string name="idb_verification">Doğrulama</string>
 	<string name="idb_certificate_reference">Sertifika Referansı</string>
 	<string name="idb_signer_certificate_subject">İmzalayan Sertifika Konusu</string>
@@ -444,6 +448,7 @@
 	<string name="parsed_type_international_driver_license">Uluslararası sürücü belgesi</string>
 	<string name="parsed_type_digital_seal">Dijital mühür</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Ödeme kodu</string>
 	<string name="parsed_type_email">E-posta</string>
 	<string name="parsed_type_url">Web sitesi</string>
 	<string name="parsed_type_contact_card">Kişi kartı</string>

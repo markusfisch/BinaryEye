@@ -406,6 +406,10 @@
 	<string name="epc_reference">송금 참조</string>
 	<string name="epc_text">송금 텍스트</string>
 	<string name="epc_information">정보</string>
+	<string name="emv_account">수취인 계좌</string>
+	<string name="emv_currency">통화</string>
+	<string name="emv_bill_number">청구서 번호</string>
+	<string name="emv_checksum">체크섬</string>
 	<string name="idb_verification">검증</string>
 	<string name="idb_certificate_reference">인증서 참조</string>
 	<string name="idb_signer_certificate_subject">서명 인증서 주체</string>
@@ -442,6 +446,7 @@
 	<string name="parsed_type_international_driver_license">국제 운전 면허증</string>
 	<string name="parsed_type_digital_seal">디지털 봉인</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">결제 코드</string>
 	<string name="parsed_type_email">이메일</string>
 	<string name="parsed_type_url">웹사이트</string>
 	<string name="parsed_type_contact_card">연락처 카드</string>

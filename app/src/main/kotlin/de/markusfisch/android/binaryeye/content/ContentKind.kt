@@ -34,6 +34,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 	LOCATION(R.string.template_location, R.drawable.ic_action_location),
 	PRODUCT(R.string.content_kind_product, R.drawable.ic_action_product),
 	PAYMENT(R.string.parsed_type_sepa_epc_qr, R.drawable.ic_content_payment),
+	MERCHANT_PAYMENT(
+		R.string.parsed_type_emv_payment,
+		R.drawable.ic_content_payment
+	),
 	OTP(R.string.parsed_type_otp, R.drawable.ic_action_otpauth),
 	MEDICATION(R.string.parsed_type_gs1_data, R.drawable.ic_action_product),
 	POSTAGE(R.string.parsed_type_deutsche_post, R.drawable.ic_action_mail),
@@ -72,6 +76,7 @@ fun contentKind(
 	ParsedContentType.INTERNATIONAL_DRIVER_LICENSE -> ContentKind.DRIVER_LICENSE
 	ParsedContentType.DIGITAL_SEAL -> ContentKind.SEAL
 	ParsedContentType.SEPA_EPC_QR -> ContentKind.PAYMENT
+	ParsedContentType.EMV_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.EMAIL -> ContentKind.EMAIL
 	ParsedContentType.URL -> ContentKind.WEBSITE
 	ParsedContentType.OTP -> ContentKind.OTP

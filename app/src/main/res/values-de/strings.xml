@@ -409,6 +409,10 @@
 	<string name="epc_reference">Verwendungsreferenz</string>
 	<string name="epc_text">Verwendungszweck</string>
 	<string name="epc_information">Informationen</string>
+	<string name="emv_account">Empfängerkonto</string>
+	<string name="emv_currency">Währung</string>
+	<string name="emv_bill_number">Rechnungsnummer</string>
+	<string name="emv_checksum">Prüfsumme</string>
 	<string name="idb_verification">Verifikation</string>
 	<string name="idb_certificate_reference">Zertifikatsreferenz</string>
 	<string name="idb_signer_certificate_subject">Betreff des Signaturzertifikats</string>
@@ -445,6 +449,7 @@
 	<string name="parsed_type_international_driver_license">Internationaler Führerschein</string>
 	<string name="parsed_type_digital_seal">Digitales Siegel</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">Bezahlcode</string>
 	<string name="parsed_type_email">E-Mail</string>
 	<string name="parsed_type_url">Webseite</string>
 	<string name="parsed_type_contact_card">Kontaktkarte</string>

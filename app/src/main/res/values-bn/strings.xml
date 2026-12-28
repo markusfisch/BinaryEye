@@ -408,6 +408,10 @@
 	<string name="epc_reference">রেমিট্যান্স রেফারেন্স</string>
 	<string name="epc_text">রেমিট্যান্স টেক্সট</string>
 	<string name="epc_information">তথ্য</string>
+	<string name="emv_account">প্রাপকের অ্যাকাউন্ট</string>
+	<string name="emv_currency">মুদ্রা</string>
+	<string name="emv_bill_number">বিল নম্বর</string>
+	<string name="emv_checksum">চেকসাম</string>
 	<string name="idb_verification">যাচাইকরণ</string>
 	<string name="idb_certificate_reference">সনদ রেফারেন্স</string>
 	<string name="idb_signer_certificate_subject">স্বাক্ষরকারী সনদের বিষয়</string>
@@ -444,6 +448,7 @@
 	<string name="parsed_type_international_driver_license">আন্তর্জাতিক ড্রাইভার লাইসেন্স</string>
 	<string name="parsed_type_digital_seal">ডিজিটাল সিল</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
+	<string name="parsed_type_emv_payment">পেমেন্ট কোড</string>
 	<string name="parsed_type_email">ইমেইল</string>
 	<string name="parsed_type_url">ওয়েবসাইট</string>
 	<string name="parsed_type_contact_card">কনট্যাক্ট কার্ড</string>
