@@ -1,9 +1,20 @@
 package de.markusfisch.android.binaryeye.widget
 
+import android.text.Layout
+import android.view.View
+import android.widget.TextView
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [33])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HexEditorViewTest {
 	@Test
 	fun formatsEightBytesPerLine() {
@@ -48,5 +59,29 @@ class HexEditorViewTest {
 		assertEquals("ABCDEFGH\nI", hexAscii("414243444546474849"))
 		// An incomplete byte is left out.
 		assertEquals("H", hexAscii("486"))
+	}
+
+	@Test
+	fun alignsLinesOfDigitsInRtl() {
+		// There are no letters in the second line, just digits.
+		val bytes = "Jklmnop:12345678".toByteArray()
+		val editor = HexEditorView(RuntimeEnvironment.getApplication()).apply {
+			layoutDirection = View.LAYOUT_DIRECTION_RTL
+			setBytes(bytes)
+			val any = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+			measure(any, any)
+			layout(0, 0, measuredWidth, measuredHeight)
+		}
+		for (index in 0 until editor.childCount) {
+			val layout = (editor.getChildAt(index) as TextView).layout
+			assertEquals(2, layout.lineCount)
+			for (line in 0 until layout.lineCount) {
+				assertEquals(
+					"Column $index, line $line",
+					Layout.DIR_LEFT_TO_RIGHT,
+					layout.getParagraphDirection(line)
+				)
+			}
+		}
 	}
 }

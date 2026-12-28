@@ -41,6 +41,11 @@ object VTypeParser {
 private const val MECARD = "MECARD:"
 private const val VCARD = "BEGIN:VCARD"
 
+internal const val FULL_NAME = "FN"
+internal const val STRUCTURED_NAME = "N"
+internal const val ORGANIZATION = "ORG"
+internal const val ADDRESS = "ADR"
+
 // A MECARD has the same properties as a vCard but separates them with a
 // semicolon, and the parts of a value with a comma. Returns null if the
 // data isn't a MECARD.
@@ -58,7 +63,7 @@ private fun parseMeCard(data: String): Map<String, List<VTypeProperty>>? {
 		}
 		when {
 			// The last name comes first.
-			name == "N" -> "FN" to VTypeProperty(
+			name == STRUCTURED_NAME -> FULL_NAME to VTypeProperty(
 				emptyList(),
 				(parts.drop(1) + parts.first())
 					.filter { part -> part.isNotEmpty() }
@@ -66,7 +71,7 @@ private fun parseMeCard(data: String): Map<String, List<VTypeProperty>>? {
 			)
 
 			// A complete address has the same parts as in a vCard.
-			name == "ADR" && parts.size == 7 -> name to VTypeProperty(
+			name == ADDRESS && parts.size == 7 -> name to VTypeProperty(
 				emptyList(),
 				parts.joinToString(";"),
 				parts

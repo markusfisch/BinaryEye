@@ -13,12 +13,14 @@ import android.os.Build
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withSave
 import com.google.android.material.color.MaterialColors
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.graphics.getBitmapFromDrawable
+import de.markusfisch.android.binaryeye.view.actionBarSize
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -31,6 +33,17 @@ class DetectorView : View {
 	var cropHandleName: String? = null
 	var onRoiChange: (() -> Unit)? = null
 	var onRoiChanged: (() -> Unit)? = null
+
+	// The corner of the crop window the handle rests in. There, it's out of
+	// the way of the controls.
+	var cropHandleAtEnd = false
+		set(value) {
+			field = value
+			requestLayout()
+		}
+
+	// Draws the handle instead of this view if set.
+	var handleView: View? = null
 
 	private val invalidateRunnable: Runnable = Runnable {
 		coordinatesLast = 0
@@ -68,8 +81,12 @@ class DetectorView : View {
 	private val distToFull: Int
 	private val minMoveThresholdSq: Int
 	private val cornerRadius: Int
-	private val fabHeight: Int
 	private val padding: Int
+	private val homeMargin: Int
+	private val barHeight: Int
+
+	@get:VisibleForTesting
+	internal val handlePosition get() = Point(handlePos)
 
 	private var viewWidth = 0
 	private var viewHeight = 0
@@ -88,8 +105,10 @@ class DetectorView : View {
 		val minMoveThreshold = (8f * dp).roundToInt()
 		minMoveThresholdSq = minMoveThreshold * minMoveThreshold
 		cornerRadius = (8f * dp).roundToInt()
-		fabHeight = (92f * dp).roundToInt()
 		padding = (20f * dp).roundToInt()
+		// From the edge to the center of the light.
+		homeMargin = (44f * dp).roundToInt()
+		barHeight = context.actionBarSize()
 		isSaveEnabled = true
 	}
 
@@ -125,6 +144,9 @@ class DetectorView : View {
 		} else {
 			handlePos.set(cropHandle.x, cropHandle.y)
 			handleActive = handlePos.x > -1
+			// It was in the opposite corner in previous versions, and is
+			// on the other side if the layout direction has changed.
+			moveHandleToCorner()
 		}
 		if (handleActive) {
 			updateClipRect()
@@ -179,6 +201,7 @@ class DetectorView : View {
 				if (handleGrabbed) {
 					snap(x, y)
 					if (handleActive) {
+						moveHandleToCorner()
 						updateClipRect()
 						invalidate()
 					}
@@ -196,6 +219,7 @@ class DetectorView : View {
 						snap(x, y)
 					}
 					if (handleActive) {
+						moveHandleToCorner()
 						updateClipRect()
 						invalidate()
 					}
@@ -213,10 +237,26 @@ class DetectorView : View {
 		val mn = min(center.x, center.y) * .8f
 		handlePos.set(
 			(center.x + mn).roundToInt(),
-			min((center.y + mn).roundToInt(), handleHome.y)
+			max((center.y - mn).roundToInt(), toolbarCenterY())
 		)
+		moveHandleToCorner()
 		handleActive = true
 	}
+
+	// The crop window is always centered, so the handle can be in any corner
+	// without changing the window.
+	private fun moveHandleToCorner() {
+		val dx = abs(handlePos.x - center.x)
+		handlePos.set(
+			center.x + if (isHandleLeft()) -dx else dx,
+			center.y - abs(handlePos.y - center.y)
+		)
+	}
+
+	private fun toolbarCenterY() = paddingTop + barHeight / 2
+
+	private fun isHandleLeft() =
+		cropHandleAtEnd == (layoutDirection == LAYOUT_DIRECTION_RTL)
 
 	private fun snap(x: Int, y: Int) {
 		val cx = clampX(x)
@@ -257,11 +297,21 @@ class DetectorView : View {
 		)
 		minY = padding * 2
 		maxY = viewHeight - minY
+		// Below the light, because the title needs the row of the toolbar.
 		handleHome.set(
-			viewWidth - handleXRadius - paddingRight - padding,
-			viewHeight - handleYRadius - paddingBottom - fabHeight
+			if (layoutDirection == LAYOUT_DIRECTION_RTL) {
+				paddingLeft + homeMargin
+			} else {
+				viewWidth - paddingRight - homeMargin
+			},
+			toolbarCenterY() + handleBitmap.height
 		)
 		updateCropHandlePos()
+	}
+
+	override fun invalidate() {
+		super.invalidate()
+		handleView?.invalidate()
 	}
 
 	override fun onDraw(canvas: Canvas) {
@@ -272,8 +322,8 @@ class DetectorView : View {
 			canvas.drawCrosshairs()
 		}
 		canvas.drawDots()
-		if (prefs.showCropHandle) {
-			canvas.drawHandle()
+		if (handleView == null) {
+			drawHandle(canvas)
 		}
 	}
 
@@ -315,8 +365,11 @@ class DetectorView : View {
 		}
 	}
 
-	private fun Canvas.drawHandle() {
-		drawBitmap(
+	fun drawHandle(canvas: Canvas) {
+		if (!prefs.showCropHandle) {
+			return
+		}
+		canvas.drawBitmap(
 			handleBitmap,
 			(handlePos.x - handleXRadius).toFloat(),
 			(handlePos.y - handleYRadius).toFloat(),

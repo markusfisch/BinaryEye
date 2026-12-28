@@ -47,6 +47,8 @@ class HexEditorView(context: Context, attrs: AttributeSet? = null) :
 			it.includeFontPadding = false
 			it.setPadding(0, 0, 0, 0)
 			it.gravity = Gravity.TOP or Gravity.START
+			// Lines without letters would go from right to left in RTL.
+			it.textDirection = TEXT_DIRECTION_LTR
 		}
 		offsetView.alpha = .6f
 		asciiView.alpha = .6f

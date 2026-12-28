@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">স্বাগতম!</string>
 	<string name="mode_expert">উন্নত</string>
 	<string name="mode_expert_description">আমি পড়া বিষয়বস্তু যাচাই করতে চাই এবং এটি নিজে খুলতে চাই।</string>
 	<string name="mode_simple">সহজ</string>
-	<string name="mode_simple_description">আমি কেবল বারকোড স্ক্যান করতে চাই এবং তা সঙ্গে সঙ্গে খুলতে চাই।</string>
+	<string name="mode_simple_description">আমি কেবল বারকোড স্ক্যান করতে ও খুলতে চাই।</string>
 	<string name="camera_error">ক্যামেরা পাওয়া যাচ্ছে না, পরে চেষ্টা করো</string>
 	<string name="scan_code">সংকেতের পাঠোদ্ধার</string>
 	<string name="compose_barcode">বারকোড বানাও</string>
 	<string name="decode_barcode">বারকোডের পাঠোদ্ধার</string>
 	<string name="content">তথ্য</string>
-	<string name="section_meta">মেটাডেটা</string>
+	<string name="section_meta">তথ্য</string>
 	<string name="binary_data">(বাইনারি তথ্য)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$dটি অক্ষর, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">মধ্যম (~১৫% ঠিককরণ)</string>
 	<string name="error_correction_level_q" formatted="false">বেশি (~২৫% ঠিককরণ)</string>
 	<string name="error_correction_level_h" formatted="false">অনেক বেশি (~৩০% ঠিককরণ)</string>
-	<string name="label">লেবেল</string>
 	<string name="colors">পূর্ববর্তী এবং সৃজনাধীন</string>
 	<string name="colors_black_on_white">সাদা উপরে কালো</string>
 	<string name="colors_white_on_black">কালো উপর সাদা</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">শান্তি জোন যোগ করুন</string>
 	<string name="input_content_here">এখানে তথ্য দাও</string>
 	<string name="unescape">এস্কেপ সিকোয়েন্স প্রসারিত করুন</string>
-	<string name="encode">সংকেতকরণ</string>
 	<string name="error_no_content">তথ্য নেই</string>
 	<string name="error_encoding_barcode">বারকোড বানানো যায়নি</string>
 	<string name="view_barcode">বারকোড দেখো</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">ক্রিয়া যোগ করুন</string>
 	<string name="automated_action_edit">ক্রিয়া সম্পাদনা</string>
 	<string name="automated_action_enabled">কাজটি চালু করুন</string>
-	<string name="automated_action_disabled">%1$s (বন্ধ)</string>
 	<string name="automated_action_regex">রেগেক্স</string>
 	<string name="automated_action_regex_hint">উদাহরণ ^https?://.*</string>
 	<string name="automated_action_regex_required">রেগেক্স প্রয়োজন</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">নথির ধরন</string>
 	<string name="vds_issuing_country">ইস্যুকারী দেশ</string>
 	<string name="vds_signing_date">স্বাক্ষরের তারিখ</string>
-	<string name="section_parsed_data">এনকোড করা ডেটা</string>
-	<string name="section_raw_barcode_content">বারকোড কনটেন্ট</string>
-	<string name="section_raw_barcode_content_editable">বারকোড কনটেন্ট (সম্পাদনাযোগ্য)</string>
-	<string name="section_format_details">ফরম্যাট: %1$s</string>
+	<string name="section_raw_barcode_content">কনটেন্ট</string>
+	<string name="section_raw_barcode_content_editable">কনটেন্ট (সম্পাদনাযোগ্য)</string>
 	<string name="section_hex_dump">হেক্স ডাম্প</string>
 	<plurals name="character_count">
 		<item quantity="one">%d অক্ষর</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">ডিজিটাল সিল</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">ইমেইল</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">ওয়েবসাইট</string>
 	<string name="parsed_type_contact_card">কনট্যাক্ট কার্ড</string>
 	<string name="parsed_type_calendar_event">ক্যালেন্ডার ইভেন্ট</string>
 	<string name="parsed_type_wifi_network">Wi-Fi নেটওয়ার্ক</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">প্রতিটি ক্যামেরা স্ক্যানের সাথে একটি ক্যামেরার ছবিও পাঠানো হয়।</string>
 	<string name="open_source_licenses">ওপেন সোর্স লাইসেন্স</string>
 	<string name="open_source_licenses_summary">এই অ্যাপে ব্যবহৃত লাইব্রেরি</string>
+	<string name="action_create">বানাও</string>
+	<string name="action_image">ছবি</string>
+	<string name="action_more">আরও</string>
+	<string name="action_copy">অনুলিপি</string>
+	<string name="action_details">বিস্তারিত</string>
+	<string name="show_result_sheet">প্রথমে সারাংশ দেখাও</string>
+	<string name="show_result_sheet_summary">স্ক্যানের পরে প্রধান কাজগুলোসহ একটি সংক্ষিপ্ত সারাংশ দেখায়। সরাসরি বিস্তারিত তথ্যে যেতে এটি বন্ধ করো।</string>
+	<string name="open_website">ওয়েবসাইট খুলো</string>
+	<string name="content_kind_product">পণ্য</string>
+	<string name="pinned_scans">পিন করা</string>
+	<string name="action_scan">স্ক্যান</string>
+	<string name="create_question">কোডে কী থাকবে?</string>
+	<string name="create_text_or_link">টেক্সট বা লিংক</string>
+	<string name="create_specific_format">নির্দিষ্ট বারকোড ফরম্যাট</string>
+	<string name="welcome_question">আপনি কীভাবে স্ক্যান করতে চান?</string>
+	<string name="welcome_hint">আপনি পরে যেকোনো সময় এটি পরিবর্তন করতে পারবেন।</string>
+	<string name="action_continue">এগিয়ে যান</string>
+	<string name="error_file_too_large">ফাইলটি বারকোডের জন্য খুব বড়</string>
+	<string name="create_text_or_numbers">টেক্সট বা সংখ্যা</string>
+	<string name="action_file">ফাইল</string>
+	<string name="action_form">ফর্ম</string>
+	<string name="preview_ready">টাইপ করার সাথে সাথে বদলায়। বড় করে দেখতে ট্যাপ করুন।</string>
+	<string name="preview_incomplete">বিষয়বস্তু সম্পূর্ণ হলে এখানে দেখা যাবে।</string>
+	<string name="preview_impossible">এই বিষয়বস্তু এই ফরম্যাটের সাথে মেলে না।</string>
+	<string name="barcode">বারকোড</string>
+	<string name="hint_switch_remove">বদলাতে ট্যাপ করুন, সরাতে চেপে ধরুন।</string>
+	<string name="hint_edit_remove">সম্পাদনা করতে ট্যাপ করুন, সরাতে চেপে ধরুন।</string>
+	<string name="hint_ignore_codes">যেসব কোড কোনো এক্সপ্রেশনের সাথে মেলে সেগুলো সংরক্ষণ করা হয় না।</string>
+	<string name="action_find">খুঁজুন</string>
+	<string name="action_save">সংরক্ষণ</string>
+	<string name="find_code_summary">স্ক্যানার শুধু মিলে যাওয়া কোডগুলো জানাবে।</string>
+	<string name="action_brighter">উজ্জ্বল</string>
+	<string name="action_rotate">ঘোরান</string>
+	<string name="action_free">মুক্ত</string>
+	<string name="action_precise">নিখুঁত</string>
+	<string name="section_parsed_data">অন্তর্ভুক্ত ডেটা</string>
+	<string name="tap_to_copy">কপি করতে ট্যাপ করুন</string>
 </resources>

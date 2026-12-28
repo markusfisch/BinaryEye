@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Добре дошли!</string>
 	<string name="mode_expert">Разширен</string>
 	<string name="mode_expert_description">Искам да проверя прочетеното съдържание и да го отворя ръчно.</string>
 	<string name="mode_simple">Опростен</string>
-	<string name="mode_simple_description">Искам просто да сканирам баркодове и да ги отварям веднага.</string>
+	<string name="mode_simple_description">Искам просто да сканирам баркодове и да ги отварям.</string>
 	<string name="camera_error">Няма достъп до камерата, моля, опитайте отново</string>
 	<string name="scan_code">Сканирайте код</string>
 	<string name="compose_barcode">Създаване на баркод</string>
 	<string name="decode_barcode">Декодиране на баркод</string>
 	<string name="content">Съдържание</string>
-	<string name="section_meta">Метаданни</string>
+	<string name="section_meta">Информация</string>
 	<string name="binary_data">(бинарни данни)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d символ, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Средно (~15% корекция)</string>
 	<string name="error_correction_level_q" formatted="false">Четвъртично (~25% корекция)</string>
 	<string name="error_correction_level_h" formatted="false">Високо (~30% корекция)</string>
-	<string name="label">Етикет</string>
 	<string name="colors">Преден и заден план</string>
 	<string name="colors_black_on_white">Черно на бяло</string>
 	<string name="colors_white_on_black">Бяло на черно</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Добавяне на тиха зона</string>
 	<string name="input_content_here">Въведете съдържание тук</string>
 	<string name="unescape">Разширете последователности за извеждане</string>
-	<string name="encode">КОДИРАНЕ</string>
 	<string name="error_no_content">Липсва съдържание</string>
 	<string name="error_encoding_barcode">Баркодът не може да бъде генериран</string>
 	<string name="view_barcode">Вижте баркода</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">Добавяне на действие</string>
 	<string name="automated_action_edit">Редактиране на действие</string>
 	<string name="automated_action_enabled">Включване на действието</string>
-	<string name="automated_action_disabled">%1$s (изключено)</string>
 	<string name="automated_action_regex">Регулярен израз</string>
 	<string name="automated_action_regex_hint">напр. ^https?://.*</string>
 	<string name="automated_action_regex_required">Регулярен израз е задължителен</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">Тип документ</string>
 	<string name="vds_issuing_country">Издаваща държава</string>
 	<string name="vds_signing_date">Дата на подписване</string>
-	<string name="section_parsed_data">Кодирани данни</string>
-	<string name="section_raw_barcode_content">Съдържание на баркода</string>
-	<string name="section_raw_barcode_content_editable">Съдържание на баркода (редактируемо)</string>
-	<string name="section_format_details">Формат: %1$s</string>
+	<string name="section_raw_barcode_content">Съдържание</string>
+	<string name="section_raw_barcode_content_editable">Съдържание (редактируемо)</string>
 	<string name="section_hex_dump">Шестнадесетичен дъмп</string>
 	<plurals name="character_count">
 		<item quantity="one">%d знак</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">Цифров печат</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">Имейл</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Уебсайт</string>
 	<string name="parsed_type_contact_card">Карта за контакт</string>
 	<string name="parsed_type_calendar_event">Събитие в календара</string>
 	<string name="parsed_type_wifi_network">Wi-Fi мрежа</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">С всяко сканиране с камерата се изпраща и изображение от камерата.</string>
 	<string name="open_source_licenses">Лицензи за отворен код</string>
 	<string name="open_source_licenses_summary">Библиотеки, използвани в това приложение</string>
+	<string name="action_create">Създай</string>
+	<string name="action_image">Снимка</string>
+	<string name="action_more">Още</string>
+	<string name="action_copy">Копирай</string>
+	<string name="action_details">Подробности</string>
+	<string name="show_result_sheet">Първо покажи обобщение</string>
+	<string name="show_result_sheet_summary">Показва кратко обобщение с най-важните действия след сканиране. Изключете, за да преминете направо към подробностите.</string>
+	<string name="open_website">Отваряне на уебсайта</string>
+	<string name="content_kind_product">Продукт</string>
+	<string name="pinned_scans">Закачени</string>
+	<string name="action_scan">Сканиране</string>
+	<string name="create_question">Какво да съдържа кодът?</string>
+	<string name="create_text_or_link">Текст или връзка</string>
+	<string name="create_specific_format">Определен формат на баркод</string>
+	<string name="welcome_question">Как искате да сканирате?</string>
+	<string name="welcome_hint">Можете да промените това по всяко време.</string>
+	<string name="action_continue">Напред</string>
+	<string name="error_file_too_large">Файлът е твърде голям за баркод</string>
+	<string name="create_text_or_numbers">Текст или числа</string>
+	<string name="action_file">Файл</string>
+	<string name="action_form">Формуляр</string>
+	<string name="preview_ready">Променя се, докато пишете. Докоснете, за да го увеличите.</string>
+	<string name="preview_incomplete">Показва се тук, щом съдържанието е пълно.</string>
+	<string name="preview_impossible">Това съдържание не е подходящо за този формат.</string>
+	<string name="barcode">Баркод</string>
+	<string name="hint_switch_remove">Докоснете за превключване, задръжте за премахване.</string>
+	<string name="hint_edit_remove">Докоснете за редактиране, задръжте за премахване.</string>
+	<string name="hint_ignore_codes">Кодове, които съвпадат с някой от изразите, не се запазват.</string>
+	<string name="action_find">Намери</string>
+	<string name="action_save">Запази</string>
+	<string name="find_code_summary">Скенерът ще съобщава само за съвпадащи кодове.</string>
+	<string name="action_brighter">По-ярко</string>
+	<string name="action_rotate">Завърти</string>
+	<string name="action_free">Свободно</string>
+	<string name="action_precise">Точно</string>
+	<string name="section_parsed_data">Съдържащи се данни</string>
+	<string name="tap_to_copy">Докоснете за копиране</string>
 </resources>

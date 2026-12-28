@@ -6,6 +6,10 @@ import android.content.Intent
 import android.provider.ContactsContract
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.IntentAction
+import de.markusfisch.android.binaryeye.actions.vtype.ADDRESS
+import de.markusfisch.android.binaryeye.actions.vtype.FULL_NAME
+import de.markusfisch.android.binaryeye.actions.vtype.ORGANIZATION
+import de.markusfisch.android.binaryeye.actions.vtype.STRUCTURED_NAME
 import de.markusfisch.android.binaryeye.actions.vtype.VTypeParser
 import de.markusfisch.android.binaryeye.actions.vtype.VTypeProperty
 import java.util.Locale
@@ -30,9 +34,9 @@ object VCardAction : IntentAction() {
 
 		return Intent(Intent.ACTION_INSERT_OR_EDIT).apply {
 			type = ContactsContract.Contacts.CONTENT_ITEM_TYPE
-			firstNonBlank("FN")?.also { name ->
+			firstNonBlank(FULL_NAME)?.also { name ->
 				putExtra(ContactsContract.Intents.Insert.NAME, name.value)
-			} ?: firstNonBlank("N")?.also { name ->
+			} ?: firstNonBlank(STRUCTURED_NAME)?.also { name ->
 				putExtra(ContactsContract.Intents.Insert.NAME, name.nameFormat)
 			}
 			info["TEL"]?.filter { it.value.isNotEmpty() }?.forEachIndexed { index, phoneProperty ->
@@ -78,16 +82,16 @@ object VCardAction : IntentAction() {
 				}
 				putExtra(extraMail, mailProperty.value)
 			}
-			firstNonBlank("ORG")?.also { organization ->
+			firstNonBlank(ORGANIZATION)?.also { organization ->
 				putExtra(
 					ContactsContract.Intents.Insert.COMPANY,
-					organization.components.filter { it.isNotBlank() }.joinToString(", ")
+					organization.organizationFormat
 				)
 			}
 			firstNonBlank("TITLE")?.also { jobTitle ->
 				putExtra(ContactsContract.Intents.Insert.JOB_TITLE, jobTitle.value)
 			}
-			info["ADR"]?.forEach { addr ->
+			info[ADDRESS]?.forEach { addr ->
 				addr.firstTypeOrFirstInfo?.also {
 					it.addressType?.also { addressType ->
 						putExtra(ContactsContract.Intents.Insert.POSTAL_TYPE, addressType)
@@ -127,25 +131,6 @@ object VCardAction : IntentAction() {
 			)
 		}
 	}
-
-	private val VTypeProperty.locationFormat: String
-		get() = if (components.size > 7) {
-			value
-		} else {
-			listOf(join(0), join(1), join(2), join(3, 5), join(4, 6))
-				.filter { line -> line.isNotEmpty() }
-				.joinToString("\n")
-		}
-
-	// Prefix, first, additional and last name, suffix.
-	private val VTypeProperty.nameFormat: String
-		get() = join(3, 1, 2, 0, 4)
-
-	// Joins the given parts of a structured value without the empty ones.
-	private fun VTypeProperty.join(vararg parts: Int) = parts
-		.map { components.getOrElse(it) { "" } }
-		.filter { it.isNotBlank() }
-		.joinToString(" ")
 
 	private val String.mailType: Int?
 		get() = when (this.uppercase(Locale.US)) {
@@ -189,3 +174,33 @@ object VCardAction : IntentAction() {
 			else -> null
 		}
 }
+
+// The value of a property for people, without the separators of its parts.
+internal fun VTypeProperty.readableValue(name: String): String = when (name) {
+	STRUCTURED_NAME -> nameFormat
+	ORGANIZATION -> organizationFormat
+	ADDRESS -> locationFormat
+	else -> value
+}
+
+private val VTypeProperty.organizationFormat: String
+	get() = components.filter { it.isNotBlank() }.joinToString(", ")
+
+private val VTypeProperty.locationFormat: String
+	get() = if (components.size > 7) {
+		value
+	} else {
+		listOf(join(0), join(1), join(2), join(3, 5), join(4, 6))
+			.filter { line -> line.isNotEmpty() }
+			.joinToString("\n")
+	}
+
+// Prefix, first, additional and last name, suffix.
+private val VTypeProperty.nameFormat: String
+	get() = join(3, 1, 2, 0, 4)
+
+// Joins the given parts of a structured value without the empty ones.
+private fun VTypeProperty.join(vararg parts: Int) = parts
+	.map { components.getOrElse(it) { "" } }
+	.filter { it.isNotBlank() }
+	.joinToString(" ")

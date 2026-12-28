@@ -13,8 +13,10 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.preference.EditTextPreference
@@ -42,6 +44,7 @@ import de.markusfisch.android.binaryeye.camera.defaultCameraEntries
 import de.markusfisch.android.binaryeye.media.beepConfirm
 import de.markusfisch.android.binaryeye.preference.Preferences
 import de.markusfisch.android.binaryeye.preference.UrlPreference
+import de.markusfisch.android.binaryeye.view.GroupDecoration
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.systemBarRecyclerViewScrollListener
 import de.markusfisch.android.binaryeye.widget.toast
@@ -109,6 +112,13 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 			?.registerOnSharedPreferenceChangeListener(changeListener)
 		setSummaries(preferenceScreen)
 		setIcons()
+		for (i in 0 until preferenceScreen.preferenceCount) {
+			preferenceScreen.getPreference(i).apply {
+				isSingleLineTitle = false
+				// Only the main screen has icons.
+				isIconSpaceReserved = rootKey == null
+			}
+		}
 
 		wireBeepTonePicker()
 		setDefaultCameras()
@@ -126,6 +136,25 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 			findPreference<Preference>(CUSTOM_LOCALE)?.isVisible = false
 		}
+	}
+
+	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+		super.onViewCreated(view, savedInstanceState)
+		setDivider(null)
+		listView.addItemDecoration(GroupDecoration(view.context, ::groupsOfRows))
+	}
+
+	// Hidden preferences may be the first of their group too.
+	private fun groupsOfRows(): List<Int> {
+		var group = 0
+		return (0 until preferenceScreen.preferenceCount)
+			.map { preferenceScreen.getPreference(it) }
+			.mapNotNull {
+				if (it.key in firstOfGroup) {
+					++group
+				}
+				group.takeIf { _ -> it.isVisible }
+			}
 	}
 
 	private fun wireCameraIntent() {
@@ -427,6 +456,10 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		val entryValues = preference.entryValues
 		val count = minOf(entries.size, entryValues.size)
 
+		if (preference.values.containsAll(entryValues.map { it.toString() })) {
+			return getString(R.string.all_formats)
+		}
+
 		for (i in 0 until count) {
 			labelsByValue[entryValues[i].toString()] = entries[i].toString()
 		}
@@ -450,47 +483,6 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setIcon(SCREEN_FORWARDING, R.drawable.ic_action_forward)
 		setIcon(SCREEN_GENERAL, R.drawable.ic_action_preferences)
 		setIcon(OPEN_SOURCE_LICENSES, R.drawable.ic_action_link)
-		setIcon("formats", R.drawable.ic_action_scan)
-		setIcon("show_crop_handle", R.drawable.ic_action_crop)
-		setIcon("show_crosshairs", R.drawable.ic_action_search)
-		setIcon("zoom_by_swiping", R.drawable.ic_action_search)
-		setIcon("auto_rotate", R.drawable.ic_action_down)
-		setIcon("try_harder", R.drawable.ic_action_search)
-		setIcon("bulk_mode", R.drawable.ic_action_bulk_mode)
-		setIcon(DEFAULT_CAMERA, R.drawable.ic_action_switch_camera)
-		setIcon(CAMERA_INTENT, R.drawable.ic_action_switch_camera)
-		setIcon("bulk_mode_delay", R.drawable.ic_action_delay)
-		setIcon("show_toast_in_bulk_mode", R.drawable.ic_action_toast)
-		setIcon("vibrate", R.drawable.ic_action_vibrate)
-		setIcon("beep", R.drawable.ic_action_beep)
-		setIcon(BEEP_TONE_NAME, R.drawable.ic_action_notification_sound)
-		setIcon(BEEP_STREAM_NAME, R.drawable.ic_action_notification_sound)
-		setIcon("use_history", R.drawable.ic_action_history)
-		setIcon("ignore_duplicates_name", R.drawable.ic_action_remove)
-		setIcon(IGNORE_CODES, R.drawable.ic_action_remove)
-		setIcon("copy_immediately", R.drawable.ic_action_copy)
-		setIcon("send_scan_active", R.drawable.ic_action_forward)
-		setIcon("send_scan_url", R.drawable.ic_action_link)
-		setIcon("send_scan_type", R.drawable.ic_action_link)
-		setIcon("send_scan_device_id", R.drawable.ic_label)
-		setIcon(SEND_SCAN_BLUETOOTH, R.drawable.ic_action_bluetooth)
-		setIcon(SEND_SCAN_BLUETOOTH_HOST, R.drawable.ic_action_bluetooth)
-		setIcon(SEND_SCAN_KDE_CONNECT, R.drawable.ic_action_forward)
-		setIcon("open_immediately", R.drawable.ic_action_open)
-		setIcon("strip_tracking_params", R.drawable.ic_action_remove)
-		setIcon("show_meta_data", R.drawable.ic_action_info)
-		setIcon("show_hex_dump", R.drawable.ic_action_info)
-		setIcon("show_checksum", R.drawable.ic_action_info)
-		setIcon("show_recreation", R.drawable.ic_action_scan)
-		setIcon("close_automatically", R.drawable.ic_action_back)
-		setIcon("default_search_url", R.drawable.ic_action_search)
-		setIcon("product_lookup_url", R.drawable.ic_action_product)
-		setIcon("open_with_url", R.drawable.ic_action_link)
-		setIcon(AUTOMATED_ACTIONS, R.drawable.ic_action_create)
-		setIcon(CLEAR_NETWORK_SUGGESTIONS, R.drawable.ic_action_wifi)
-		setIcon("brighten_screen", R.drawable.ic_action_bright)
-		setIcon(CUSTOM_LOCALE, R.drawable.ic_action_preferences)
-		setIcon(DYNAMIC_COLORS, R.drawable.ic_action_preferences)
 	}
 
 	private fun setIcon(key: String, iconResId: Int) {
@@ -620,6 +612,24 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		private const val SEND_SCAN_BLUETOOTH = "send_scan_bluetooth"
 		private const val SEND_SCAN_BLUETOOTH_HOST = "send_scan_bluetooth_host"
 		private const val SEND_SCAN_KDE_CONNECT = "send_scan_kde_connect"
+
+		@VisibleForTesting
+		internal val firstOfGroup = setOf(
+			SCREEN_CAMERA,
+			SCREEN_HISTORY,
+			SCREEN_GENERAL,
+			"show_crop_handle",
+			"auto_rotate",
+			DEFAULT_CAMERA,
+			"beep",
+			"show_meta_data",
+			"default_search_url",
+			CLEAR_NETWORK_SUGGESTIONS,
+			SEND_SCAN_BLUETOOTH,
+			SEND_SCAN_KDE_CONNECT,
+			AUTOMATED_ACTIONS,
+			DYNAMIC_COLORS
+		)
 
 		fun newInstance(rootKey: String) = PreferencesFragment().apply {
 			arguments = Bundle().apply {

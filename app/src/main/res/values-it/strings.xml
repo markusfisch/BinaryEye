@@ -1,19 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="welcome">Benvenuto!</string>
 	<string name="mode_expert">Avanzato</string>
 	<string name="mode_expert_description">Voglio controllare il contenuto letto e aprirlo manualmente.</string>
 	<string name="mode_simple">Semplice</string>
-	<string name="mode_simple_description">Voglio solo scansionare codici a barre e aprirli immediatamente.</string>
+	<string name="mode_simple_description">Voglio solo scansionare codici a barre e aprirli.</string>
 	<string name="camera_error">Impossibile accedere alla fotocamera. Riprova</string>
 	<string name="scan_code">Scansione codice</string>
 	<string name="compose_barcode">Crea codice a barre</string>
 	<string name="decode_barcode">Decodifica codice a barre</string>
 	<string name="content">Contenuto</string>
-	<string name="section_parsed_data">Dati codificati</string>
-	<string name="section_raw_barcode_content">Contenuto codice a barre</string>
-	<string name="section_raw_barcode_content_editable">Contenuto codice a barre (modificabile)</string>
-	<string name="section_format_details">Formato: %1$s</string>
-	<string name="section_meta">Metadati</string>
+	<string name="section_raw_barcode_content">Contenuto</string>
+	<string name="section_raw_barcode_content_editable">Contenuto (modificabile)</string>
+	<string name="section_meta">Informazioni</string>
 	<string name="section_hex_dump">Dump esadecimale</string>
 	<string name="binary_data">(dati binari)</string>
 	<plurals name="barcode_info">
@@ -35,7 +32,6 @@
 	<string name="error_correction_level_m" formatted="false">Medio (correzione ~15%)</string>
 	<string name="error_correction_level_q" formatted="false">Quartile (correzione ~25%)</string>
 	<string name="error_correction_level_h" formatted="false">Alto (correzione ~30%)</string>
-	<string name="label">Etichetta</string>
 	<string name="colors">Colore primo piano/sfondo</string>
 	<string name="colors_black_on_white">Nero su bianco</string>
 	<string name="colors_white_on_black">Bianco su nero</string>
@@ -73,7 +69,6 @@
 	<string name="add_quiet_zone">Aggiungi zona tranquilla</string>
 	<string name="input_content_here">Inserisci qui il contenuto</string>
 	<string name="unescape">Espandi sequenze escape</string>
-	<string name="encode">CODIFICA</string>
 	<string name="error_no_content">Contenuto mancante</string>
 	<string name="error_encoding_barcode">Il codice a barre non può essere generato</string>
 	<string name="view_barcode">Visualizza codice a barre</string>
@@ -125,7 +120,6 @@
 	<string name="profile_import_search">URL ricerca predefinita\n\n%1$s</string>
 	<string name="profile_import_disabled_options">Qualsiasi azione o apertura automatica e inoltro di KDE Connect in questo profilo verrà inizialmente disabilitata.</string>
 	<string name="automated_action_enabled">Abilita azione</string>
-	<string name="automated_action_disabled">%1$s (disabilitata)</string>
 	<string name="current_profile">Profilo: %s</string>
 	<string name="custom_locale">Lingua personalizzata</string>
 	<string name="follow_system_settings">Usa impostazioni di sistema</string>
@@ -342,7 +336,7 @@
 	<string name="parsed_type_digital_seal">Sigillo digitale</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">Email</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Sito web</string>
 	<string name="parsed_type_contact_card">Scheda contatto</string>
 	<string name="parsed_type_calendar_event">Evento calendario</string>
 	<string name="parsed_type_wifi_network">Rete Wi-Fi</string>
@@ -530,4 +524,41 @@
 	<string name="profile_import_forward_images">Con ogni scansione della fotocamera viene inviata anche un\'immagine della fotocamera.</string>
 	<string name="open_source_licenses">Licenze open source</string>
 	<string name="open_source_licenses_summary">Librerie usate in questa app</string>
+	<string name="action_create">Crea</string>
+	<string name="action_image">Immagine</string>
+	<string name="action_more">Altro</string>
+	<string name="action_copy">Copia</string>
+	<string name="action_details">Dettagli</string>
+	<string name="show_result_sheet">Mostra prima il riepilogo</string>
+	<string name="show_result_sheet_summary">Mostra un breve riepilogo con le azioni più importanti dopo la scansione. Disattiva per passare direttamente ai dettagli.</string>
+	<string name="open_website">Apri sito web</string>
+	<string name="content_kind_product">Prodotto</string>
+	<string name="pinned_scans">Fissati</string>
+	<string name="action_scan">Scansiona</string>
+	<string name="create_question">Cosa deve contenere il codice?</string>
+	<string name="create_text_or_link">Testo o link</string>
+	<string name="create_specific_format">Formato di codice specifico</string>
+	<string name="welcome_question">Come vuoi scansionare?</string>
+	<string name="welcome_hint">Puoi cambiarlo in qualsiasi momento.</string>
+	<string name="action_continue">Continua</string>
+	<string name="error_file_too_large">Il file è troppo grande per un codice</string>
+	<string name="create_text_or_numbers">Testo o numeri</string>
+	<string name="action_file">File</string>
+	<string name="action_form">Modulo</string>
+	<string name="preview_ready">Cambia mentre si scrive. Tocca per vederlo in grande.</string>
+	<string name="preview_incomplete">Appare qui quando il contenuto è completo.</string>
+	<string name="preview_impossible">Questo contenuto non è adatto a questo formato.</string>
+	<string name="barcode">Codice</string>
+	<string name="hint_switch_remove">Tocca per cambiare, tieni premuto per rimuovere.</string>
+	<string name="hint_edit_remove">Tocca per modificare, tieni premuto per rimuovere.</string>
+	<string name="hint_ignore_codes">I codici che corrispondono a un\'espressione non vengono salvati.</string>
+	<string name="action_find">Trova</string>
+	<string name="action_save">Salva</string>
+	<string name="find_code_summary">Lo scanner segnalerà solo i codici corrispondenti.</string>
+	<string name="action_brighter">Chiaro</string>
+	<string name="action_rotate">Ruota</string>
+	<string name="action_free">Libero</string>
+	<string name="action_precise">Preciso</string>
+	<string name="section_parsed_data">Dati contenuti</string>
+	<string name="tap_to_copy">Tocca per copiare</string>
 </resources>

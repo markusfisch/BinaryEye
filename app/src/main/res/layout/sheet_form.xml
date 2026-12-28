@@ -1,0 +1,44 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:id="@+id/form"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical">
+	<com.google.android.material.bottomsheet.BottomSheetDragHandleView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"/>
+	<!-- Shrinks above the keyboard, so the button is always visible. -->
+	<androidx.core.widget.NestedScrollView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_weight="1">
+		<LinearLayout
+			android:id="@+id/fields"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:paddingEnd="16dp"
+			android:paddingStart="16dp">
+			<TextView
+				android:id="@+id/title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="16dp"
+				android:layout_marginEnd="4dp"
+				android:layout_marginStart="4dp"
+				android:textAppearance="?attr/textAppearanceTitleLarge"/>
+		</LinearLayout>
+	</androidx.core.widget.NestedScrollView>
+	<com.google.android.material.button.MaterialButton
+		style="@style/Widget.Material3.Button.Icon"
+		android:id="@+id/submit"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginBottom="16dp"
+		android:layout_marginEnd="16dp"
+		android:layout_marginStart="16dp"
+		android:layout_marginTop="8dp"
+		android:minHeight="56dp"
+		app:iconGravity="textStart"/>
+</LinearLayout>

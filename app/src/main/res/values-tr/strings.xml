@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Hoş geldiniz!</string>
 	<string name="mode_expert">Gelişmiş</string>
 	<string name="mode_expert_description">Okunan içeriği kontrol etmek ve manuel olarak açmak istiyorum.</string>
 	<string name="mode_simple">Basit</string>
-	<string name="mode_simple_description">Barkodları taramak ve hemen açmak istiyorum.</string>
+	<string name="mode_simple_description">Sadece barkodları taramak ve açmak istiyorum.</string>
 	<string name="camera_error">Kameraya erişilemiyor, lütfen yeniden deneyin</string>
 	<string name="scan_code">Kod tara</string>
 	<string name="compose_barcode">Barkod oluştur</string>
 	<string name="decode_barcode">Barkod çöz</string>
 	<string name="content">İçerik</string>
-	<string name="section_meta">Meta veri</string>
+	<string name="section_meta">Bilgiler</string>
 	<string name="binary_data">(ikili veri)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d karakter, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Orta (~%15 düzeltim)</string>
 	<string name="error_correction_level_q" formatted="false">Dörtte Bir (~%25 düzeltim)</string>
 	<string name="error_correction_level_h" formatted="false">Yüksek (~%30 düzeltim)</string>
-	<string name="label">Etiket</string>
 	<string name="colors">Ön ve arka plan</string>
 	<string name="colors_black_on_white">Beyaz üzerine siyah</string>
 	<string name="colors_white_on_black">Siyah üzerine beyaz</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Sessiz bölge ekle</string>
 	<string name="input_content_here">İçeriği buraya gir</string>
 	<string name="unescape">Kaçış dizilerini genişlet</string>
-	<string name="encode">KODLA</string>
 	<string name="error_no_content">İçerik eksik</string>
 	<string name="error_encoding_barcode">Barkod oluşturulamadı</string>
 	<string name="view_barcode">Barkodu gör</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">Eylem ekle</string>
 	<string name="automated_action_edit">Eylemi düzenle</string>
 	<string name="automated_action_enabled">Eylemi etkinleştir</string>
-	<string name="automated_action_disabled">%1$s (devre dışı)</string>
 	<string name="automated_action_regex">Düzenli ifade</string>
 	<string name="automated_action_regex_hint">örn. ^https?://.*</string>
 	<string name="automated_action_regex_required">Düzenli ifade gerekli</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">Belge türü</string>
 	<string name="vds_issuing_country">Düzenleyen ülke</string>
 	<string name="vds_signing_date">İmza tarihi</string>
-	<string name="section_parsed_data">Kodlanmış veriler</string>
-	<string name="section_raw_barcode_content">Barkod içeriği</string>
-	<string name="section_raw_barcode_content_editable">Barkod içeriği (düzenlenebilir)</string>
-	<string name="section_format_details">Biçim: %1$s</string>
+	<string name="section_raw_barcode_content">İçerik</string>
+	<string name="section_raw_barcode_content_editable">İçerik (düzenlenebilir)</string>
 	<string name="section_hex_dump">Onaltılık döküm</string>
 	<plurals name="character_count">
 		<item quantity="one">%d karakter</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">Dijital mühür</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-posta</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Web sitesi</string>
 	<string name="parsed_type_contact_card">Kişi kartı</string>
 	<string name="parsed_type_calendar_event">Takvim etkinliği</string>
 	<string name="parsed_type_wifi_network">Wi-Fi ağı</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">Her kamera taramasıyla birlikte bir kamera görüntüsü de gönderilir.</string>
 	<string name="open_source_licenses">Açık kaynak lisansları</string>
 	<string name="open_source_licenses_summary">Bu uygulamada kullanılan kütüphaneler</string>
+	<string name="action_create">Oluştur</string>
+	<string name="action_image">Resim</string>
+	<string name="action_more">Diğer</string>
+	<string name="action_copy">Kopyala</string>
+	<string name="action_details">Ayrıntılar</string>
+	<string name="show_result_sheet">Önce özeti göster</string>
+	<string name="show_result_sheet_summary">Taramadan sonra en önemli işlemlerle kısa bir özet gösterir. Doğrudan ayrıntılara gitmek için kapatın.</string>
+	<string name="open_website">Siteyi aç</string>
+	<string name="content_kind_product">Ürün</string>
+	<string name="pinned_scans">Sabitlenenler</string>
+	<string name="action_scan">Tara</string>
+	<string name="create_question">Kod ne içersin?</string>
+	<string name="create_text_or_link">Metin veya bağlantı</string>
+	<string name="create_specific_format">Belirli bir barkod biçimi</string>
+	<string name="welcome_question">Nasıl taramak istersiniz?</string>
+	<string name="welcome_hint">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz.</string>
+	<string name="action_continue">Devam</string>
+	<string name="error_file_too_large">Dosya bir barkod için çok büyük</string>
+	<string name="create_text_or_numbers">Metin veya sayılar</string>
+	<string name="action_file">Dosya</string>
+	<string name="action_form">Form</string>
+	<string name="preview_ready">Yazarken değişir. Büyük göstermek için dokunun.</string>
+	<string name="preview_incomplete">İçerik tamamlandığında burada görünür.</string>
+	<string name="preview_impossible">Bu içerik bu biçime uygun değil.</string>
+	<string name="barcode">Barkod</string>
+	<string name="hint_switch_remove">Değiştirmek için dokunun, kaldırmak için basılı tutun.</string>
+	<string name="hint_edit_remove">Düzenlemek için dokunun, kaldırmak için basılı tutun.</string>
+	<string name="hint_ignore_codes">Bir ifadeyle eşleşen kodlar kaydedilmez.</string>
+	<string name="action_find">Bul</string>
+	<string name="action_save">Kaydet</string>
+	<string name="find_code_summary">Tarayıcı yalnızca eşleşen kodları bildirir.</string>
+	<string name="action_brighter">Parlak</string>
+	<string name="action_rotate">Döndür</string>
+	<string name="action_free">Serbest</string>
+	<string name="action_precise">Hassas</string>
+	<string name="section_parsed_data">İçerdiği veriler</string>
+	<string name="tap_to_copy">Kopyalamak için dokunun</string>
 </resources>

@@ -5,22 +5,21 @@ import android.net.wifi.WifiManager
 import android.net.wifi.WifiNetworkSuggestion
 import android.os.Build
 import android.os.Bundle
-import android.view.View
-import android.widget.ArrayAdapter
+import android.widget.ImageView
 import android.widget.ListView
 import androidx.annotation.RequiresApi
 import androidx.core.util.size
+import androidx.core.view.isVisible
 import de.markusfisch.android.binaryeye.R
-import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
-import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
+import de.markusfisch.android.binaryeye.adapter.CardListAdapter
+import de.markusfisch.android.binaryeye.adapter.CardRow
 import de.markusfisch.android.binaryeye.widget.toast
 
-class NetworkSuggestionsActivity : AbstractBaseActivity() {
+class NetworkSuggestionsActivity : AbstractListActivity() {
 	@RequiresApi(Build.VERSION_CODES.R)
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
-		setScreenContentView(R.layout.activity_network_suggestions)
-		setTitle(R.string.network_suggestions)
+		setListContentView(R.string.network_suggestions)
 
 		val wm = applicationContext.getSystemService(
 			Context.WIFI_SERVICE
@@ -29,25 +28,33 @@ class NetworkSuggestionsActivity : AbstractBaseActivity() {
 			finish()
 			return
 		}
-		val suggestionArrayAdapter = ArrayAdapter(
+		val suggestionArrayAdapter = CardListAdapter(
 			this,
-			android.R.layout.simple_list_item_checked,
 			wm.networkSuggestions.map {
 				Suggestion(
 					it.ssid ?: it.toString(),
 					it
 				)
+			}.toMutableList(),
+			rowFor = { CardRow(R.drawable.ic_action_wifi, it.label) },
+			bind = { view, _ ->
+				view.findViewById<ImageView>(R.id.choice).isVisible = true
 			}
 		)
 
-		val listView = findViewById<ListView>(R.id.suggestions)
-		listView.emptyView = findViewById(R.id.no_suggestions)
-		listView.adapter = suggestionArrayAdapter
-		listView.setOnScrollListener(systemBarListViewScrollListener)
-		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(bottom = false)
-		listView.setPaddingFromWindowInsets()
-
-		findViewById<View>(R.id.remove).setOnClickListener {
+		listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE
+		setList(
+			suggestionArrayAdapter,
+			getString(R.string.clear_network_suggestions_summary),
+			R.string.clear_network_suggestions_nothing_to_remove
+		)
+		if (suggestionArrayAdapter.isEmpty) {
+			return
+		}
+		setListAction(
+			R.string.remove_suggestion,
+			R.drawable.ic_action_remove
+		) {
 			val removeList = ArrayList<WifiNetworkSuggestion>()
 			val removeFromAdapter = ArrayList<Suggestion>()
 			val checked = listView.checkedItemPositions

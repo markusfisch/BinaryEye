@@ -9,13 +9,18 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.net.Uri
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
+import androidx.core.view.doOnLayout
+import androidx.core.view.isVisible
+import androidx.core.widget.TextViewCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -41,10 +46,12 @@ import de.markusfisch.android.binaryeye.net.isExternalBrowserSendType
 import de.markusfisch.android.binaryeye.view.colorSystemAndToolBars
 import de.markusfisch.android.binaryeye.view.initBars
 import de.markusfisch.android.binaryeye.view.scanFeedback
-import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.view.setTopBarPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.view.wrapTitle
 import de.markusfisch.android.binaryeye.widget.CropImageView
 import de.markusfisch.android.binaryeye.widget.DetectorView
 import de.markusfisch.android.binaryeye.widget.ResultMarkersView
+import de.markusfisch.android.binaryeye.widget.ToolbarFadeView
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
@@ -59,6 +66,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.math.IEEErem
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -67,15 +76,17 @@ class PickActivity : AppCompatActivity() {
 	private val formats = prefs.barcodeFormats.toFormatSet()
 	private var scanJob: Job? = null
 	private val scanLock = Mutex()
+	private var scanCrop: Crop? = null
 	private var detailCrop: Crop? = null
-	private var detailScanItem: MenuItem? = null
+	private var openWhenDone = false
+	private var detailScanButton: View? = null
 	private var importedImage: ImportedImage? = null
 
 	private var cropImageView: CropImageView? = null
 	private var detectorView: DetectorView? = null
 	private var detailProgress: View? = null
 	private var markersView: ResultMarkersView? = null
-	private var freeRotationItem: MenuItem? = null
+	private var freeRotationButton: TextView? = null
 	private var found: Found? = null
 	private var snackbar: Snackbar? = null
 	private val tapDown = PointF()
@@ -96,13 +107,28 @@ class PickActivity : AppCompatActivity() {
 		setTitle(R.string.pick_code_to_scan)
 
 		initBars()
+		findViewById<Toolbar>(R.id.toolbar).apply {
+			wrapTitle()
+			// Next to the way back.
+			setContentInsetsRelative(
+				contentInsetStart + resources.getDimensionPixelSize(R.dimen.back_space),
+				contentInsetEnd
+			)
+		}
+		findViewById<View>(R.id.top_controls).setTopBarPaddingFromWindowInsets()
+		initActions()
 		supportFragmentManager.addOnBackStackChangedListener {
 			colorSystemAndToolBars(this@PickActivity)
 		}
 
 		detectorView = (findViewById(R.id.detector_view) as DetectorView).apply {
-			setPaddingFromWindowInsets()
+			setTopBarPaddingFromWindowInsets()
+			// The way back is on the other side.
+			cropHandleAtEnd = true
 			cropHandleName = "picker_crop_handle"
+			this@PickActivity.findViewById<ToolbarFadeView>(
+				R.id.toolbar_fade
+			).keepClear = roi
 		}
 		detailProgress = findViewById(R.id.detail_progress)
 		markersView = findViewById(R.id.result_markers)
@@ -140,6 +166,10 @@ class PickActivity : AppCompatActivity() {
 					minWidth / 2f,
 					max(bitmap.width, bitmap.height).toFloat()
 				)
+				// The crop is known after the layout of its view only.
+				detectorView?.apply {
+					doOnLayout { fitIntoCrop(roi) }
+				}
 			}
 			setImageBitmap(bitmap)
 			requestLayout()
@@ -150,10 +180,6 @@ class PickActivity : AppCompatActivity() {
 		}
 		detectorView?.onRoiChanged = {
 			scanWithinBounds()
-		}
-
-		findViewById<View>(R.id.scan).setOnClickListener {
-			showResult()
 		}
 	}
 
@@ -239,7 +265,7 @@ class PickActivity : AppCompatActivity() {
 			Snackbar.LENGTH_INDEFINITE
 		).setAction(R.string.open) {
 			openResult(r)
-		}.setAnchorView(R.id.scan).setTextMaxLines(4).also { it.show() }
+		}.setAnchorView(R.id.pick_actions).setTextMaxLines(4).also { it.show() }
 	}
 
 	private fun clearMarkers() {
@@ -251,7 +277,7 @@ class PickActivity : AppCompatActivity() {
 	private fun isOverControls(windowX: Float, windowY: Float): Boolean {
 		val rect = Rect()
 		val location = IntArray(2)
-		return listOf(R.id.toolbar, R.id.scan).any { id ->
+		return listOf(R.id.back, R.id.pick_actions).any { id ->
 			val view = findViewById<View>(id) ?: return@any false
 			view.getLocationInWindow(location)
 			rect.set(
@@ -264,29 +290,19 @@ class PickActivity : AppCompatActivity() {
 		}
 	}
 
-	private data class Crop(
-		val roi: Rect,
-		val image: RectF,
-		val rotation: Float,
-		val pivotX: Float,
-		val pivotY: Float
-	)
-
 	private fun DetectorView.currentCrop(): Crop? {
 		val civ = cropImageView ?: return null
 		val image = civ.mappedRect ?: return null
 		return Crop(
 			if (roi.width() < 1) civ.getBoundsRect() else Rect(roi),
 			RectF(image),
-			civ.imageRotation,
-			civ.pivotX,
-			civ.pivotY
+			civ.imageRotation
 		)
 	}
 
 	private fun updateDetailScanItem() {
 		val crop = detectorView?.currentCrop()
-		detailScanItem?.isVisible = crop != null && canScanDetail(crop)
+		detailScanButton?.isVisible = crop != null && canScanDetail(crop)
 	}
 
 	private fun canScanDetail(crop: Crop): Boolean {
@@ -304,16 +320,18 @@ class PickActivity : AppCompatActivity() {
 		val crop = dv.currentCrop() ?: return
 		updateDetailScanItem()
 		if (detail) {
-			if (!canScanDetail(crop) || (detailCrop == crop && scanJob?.isActive == true)) return
-		} else if (detailCrop == crop) {
+			if (!canScanDetail(crop) || (crop.isSameAs(detailCrop) && isScanning(crop))) return
+		} else if (crop.isSameAs(detailCrop) || isScanning(crop)) {
 			// A delayed preview callback must not supersede a scan of the same selection.
 			return
 		}
 		scanJob?.cancel()
+		scanCrop = crop
+		openWhenDone = false
 		detailCrop = if (detail) crop else null
-		detailScanItem?.isEnabled = !detail
+		detailScanButton?.isEnabled = !detail
 		detailProgress?.visibility = if (detail) View.VISIBLE else View.GONE
-		val previous = found?.takeIf { detail && it.crop == crop }
+		val previous = found?.takeIf { detail && it.crop.isSameAs(crop) }
 		found = previous
 		if (previous == null) {
 			clearMarkers()
@@ -328,7 +346,7 @@ class PickActivity : AppCompatActivity() {
 						val bitmap = if (detail) {
 							image.decodeRegion(roi, crop.rotation)
 						} else {
-							image.preview.crop(roi, crop.rotation, crop.pivotX, crop.pivotY)
+							image.preview.crop(roi, crop.rotation)
 						}
 						if (bitmap == null) {
 							loadFailed = detail
@@ -349,7 +367,10 @@ class PickActivity : AppCompatActivity() {
 						}
 					}
 				}
-				if (isFinishing || crop != dv.currentCrop()) return@launch
+				if (isFinishing || !crop.isSameAs(dv.currentCrop())) return@launch
+				// Don't open anything if the app is no longer in front.
+				val open = openWhenDone &&
+						lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 				if (decoded != null &&
 					// Keep the preview's results if it found more.
 					decoded.first.size >= (previous?.results?.size ?: 0)
@@ -362,19 +383,25 @@ class PickActivity : AppCompatActivity() {
 					}
 					// A single barcode needs no choice.
 					val selected = if (results.size == 1) 0 else -1
-					found = Found(crop, results, markers, selected)
+					val f = Found(crop, results, markers, selected)
+					found = f
 					snackbar?.dismiss()
 					markersView?.setMarkers(markers, selected)
 					scanFeedback()
+					if (open) {
+						openFound(f)
+					}
 				} else if (loadFailed) {
 					applicationContext.toast(R.string.error_loading_detail)
 				} else if (detail && previous == null) {
 					// Keep quiet if the preview already found a barcode here.
 					applicationContext.toast(R.string.no_barcode_found)
+				} else if (open) {
+					scanDetailAndOpen(crop)
 				}
 			} finally {
 				if (detailCrop === crop) {
-					detailScanItem?.isEnabled = true
+					detailScanButton?.isEnabled = true
 					detailProgress?.visibility = View.GONE
 				}
 			}
@@ -428,49 +455,41 @@ class PickActivity : AppCompatActivity() {
 		releaseToneGenerators()
 	}
 
-	override fun onCreateOptionsMenu(menu: Menu): Boolean {
-		menuInflater.inflate(R.menu.activity_pick, menu)
-		detailScanItem = menu.findItem(R.id.scan_detail).apply {
-			isEnabled = detailCrop == null || scanJob?.isActive != true
+	private fun initActions() {
+		fun <T : View> onClick(id: Int, action: () -> Unit): T =
+			findViewById<T>(id).apply { setOnClickListener { action() } }
+		onClick<View>(R.id.back, ::finish)
+		onClick<View>(R.id.rotate, ::rotateClockwise)
+		freeRotationButton = onClick(R.id.toggle_free) {
+			prefs.freeRotation = prefs.freeRotation xor true
+			cropImageView?.freeRotation = prefs.freeRotation
+			updateFreeRotationButton()
 		}
-		updateDetailScanItem()
-		freeRotationItem = menu.findItem(R.id.toggle_free).apply {
-			updateFreeRotationIcon()
+		updateFreeRotationButton()
+		detailScanButton = onClick(R.id.scan_detail) {
+			scanWithinBounds(detail = true)
 		}
-		return true
+		onClick<View>(R.id.scan, ::showResult)
 	}
 
-	override fun onOptionsItemSelected(item: MenuItem): Boolean {
-		return when (item.itemId) {
-			R.id.scan_detail -> {
-				scanWithinBounds(detail = true)
-				true
-			}
-
-			R.id.rotate -> {
-				rotateClockwise()
-				true
-			}
-
-			R.id.toggle_free -> {
-				prefs.freeRotation = prefs.freeRotation xor true
-				cropImageView?.freeRotation = prefs.freeRotation
-				freeRotationItem?.updateFreeRotationIcon()
-				true
-			}
-
-			else -> super.onOptionsItemSelected(item)
+	private fun updateFreeRotationButton() {
+		freeRotationButton?.apply {
+			isSelected = prefs.freeRotation
+			setCompoundDrawablesRelativeWithIntrinsicBounds(
+				0,
+				if (prefs.freeRotation) {
+					R.drawable.ic_action_rotation_unlocked
+				} else {
+					R.drawable.ic_action_rotation_locked
+				},
+				0,
+				0
+			)
+			TextViewCompat.setCompoundDrawableTintList(
+				this,
+				ContextCompat.getColorStateList(context, R.color.control)
+			)
 		}
-	}
-
-	private fun MenuItem.updateFreeRotationIcon() {
-		setIcon(
-			if (prefs.freeRotation) {
-				R.drawable.ic_action_rotation_unlocked
-			} else {
-				R.drawable.ic_action_rotation_locked
-			}
-		)
 	}
 
 	private fun rotateClockwise() {
@@ -478,12 +497,40 @@ class PickActivity : AppCompatActivity() {
 		civ.imageRotation = (civ.imageRotation + 90) % 360
 	}
 
+	private fun isScanning(crop: Crop) =
+		crop.isSameAs(scanCrop) && scanJob?.isActive == true
+
 	private fun showResult() {
-		val f = found?.takeIf { it.crop == detectorView?.currentCrop() }
+		val crop = detectorView?.currentCrop()
+		val f = found?.takeIf { it.crop.isSameAs(crop) }
 		when {
-			f == null -> applicationContext.toast(R.string.no_barcode_found)
-			f.selected in f.results.indices -> openResult(f.results[f.selected])
-			else -> pickResult(f)
+			f != null -> openFound(f)
+			crop == null -> applicationContext.toast(R.string.no_barcode_found)
+			isScanning(crop) -> openWhenDone = true
+			crop.isSameAs(scanCrop) -> scanDetailAndOpen(crop)
+			else -> {
+				// The image has just been moved.
+				scanWithinBounds()
+				openWhenDone = true
+			}
+		}
+	}
+
+	// The preview may be too coarse for a small barcode.
+	private fun scanDetailAndOpen(crop: Crop) {
+		if (crop.isSameAs(detailCrop) || !canScanDetail(crop)) {
+			applicationContext.toast(R.string.no_barcode_found)
+			return
+		}
+		scanWithinBounds(detail = true)
+		openWhenDone = true
+	}
+
+	private fun openFound(f: Found) {
+		if (f.selected in f.results.indices) {
+			openResult(f.results[f.selected])
+		} else {
+			pickResult(f)
 		}
 	}
 
@@ -503,21 +550,38 @@ class PickActivity : AppCompatActivity() {
 	}
 
 	private fun openResult(r: Result) {
+		// The sheet would open above the camera, not above the image.
+		fun open() {
+			showResult(r, showSheet = false)
+			finish()
+		}
 		// Keep this activity alive while permission is requested, so the
 		// pending scan can be forwarded before finishing.
 		if (prefs.sendScanActive &&
 			prefs.sendScanUrl.isNotEmpty() &&
 			!isExternalBrowserSendType(prefs.sendScanType)
 		) {
-			withLocalNetworkPermission {
-				showResult(r)
-				finish()
-			}
+			withLocalNetworkPermission { open() }
 			return
 		}
-		showResult(r)
-		finish()
+		open()
 	}
+}
+
+internal data class Crop(
+	val roi: Rect,
+	val image: RectF,
+	val rotation: Float
+) {
+	// Every layout calculates the image anew, what may turn 180 into -180
+	// degrees and move the image by a fraction of a pixel.
+	fun isSameAs(other: Crop?) = other != null &&
+			roi == other.roi &&
+			abs(image.left - other.image.left) < 1f &&
+			abs(image.top - other.image.top) < 1f &&
+			abs(image.right - other.image.right) < 1f &&
+			abs(image.bottom - other.image.bottom) < 1f &&
+			abs((rotation - other.rotation).IEEErem(360f)) < .1f
 }
 
 private const val MAX_SYMBOLS = 32

@@ -6,22 +6,34 @@ import de.markusfisch.android.binaryeye.actions.Action
 import de.markusfisch.android.binaryeye.content.openUrl
 
 object WebAction : Action() {
+	private const val PREFIX = "URL:"
+
+	// QR codes often have upper case links because those need less space.
 	private val colloquialRegex =
-		"^(URL:[ ]*)*(http[s]*://)*[A-Za-z0-9.-]{3,}\\.[A-Za-z]{2,}[^ \t\r\n]*$".toRegex()
+		"^($PREFIX[ ]*)*(http[s]*://)*[A-Za-z0-9.-]{3,}\\.[A-Za-z]{2,}[^ \t\r\n]*$"
+			.toRegex(RegexOption.IGNORE_CASE)
+
+	// With a scheme, it's a link even if the host isn't a domain name but
+	// an IP address or the name of a machine in the local network.
+	private val schemeRegex = "^($PREFIX[ ]*)?https?://[^/ \t\r\n][^ \t\r\n]*$"
+		.toRegex(RegexOption.IGNORE_CASE)
+
+	private val startsWithScheme = "^[a-z][a-z0-9+.-]*://".toRegex(RegexOption.IGNORE_CASE)
 
 	override val iconResId: Int = R.drawable.ic_action_open
-	override val titleResId: Int = R.string.open_url
+	override val titleResId: Int = R.string.open_website
 
 	override fun canExecuteOn(data: ByteArray): Boolean {
-		return String(data).trim().matches(colloquialRegex)
+		val url = String(data).trim()
+		return url.matches(colloquialRegex) || url.matches(schemeRegex)
 	}
 
 	override suspend fun execute(context: Context, data: ByteArray): Boolean {
 		var url = String(data).trim()
-		if (url.startsWith("URL:")) {
-			url = url.substring(4).trim()
+		if (url.startsWith(PREFIX, ignoreCase = true)) {
+			url = url.substring(PREFIX.length).trim()
 		}
-		if (!url.startsWith("http") && !url.startsWith("ftp")) {
+		if (!url.contains(startsWithScheme)) {
 			url = "http://${url}"
 		}
 		return context.openUrl(url)

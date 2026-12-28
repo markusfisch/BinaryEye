@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Bem-vindo!</string>
 	<string name="mode_expert">Avançado</string>
 	<string name="mode_expert_description">Quero verificar o conteúdo lido e abri-lo manualmente.</string>
 	<string name="mode_simple">Simples</string>
-	<string name="mode_simple_description">Quero apenas ler códigos de barras e abri-los imediatamente.</string>
+	<string name="mode_simple_description">Quero apenas ler códigos de barras e abri-los.</string>
 	<string name="camera_error">Não foi possível acessar a câmera, tente novamente</string>
 	<string name="scan_code">Escanear código</string>
 	<string name="compose_barcode">Compor código de barras</string>
 	<string name="decode_barcode">Decodificar código de barras</string>
 	<string name="content">Conteúdo</string>
-	<string name="section_meta">Metadados</string>
+	<string name="section_meta">Informações</string>
 	<string name="binary_data">(dados em binário)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d caractere, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Médio (~15% de correção)</string>
 	<string name="error_correction_level_q" formatted="false">Quarto (~25% de correção)</string>
 	<string name="error_correction_level_h" formatted="false">Alto (~30% de correção)</string>
-	<string name="label">Etiqueta</string>
 	<string name="colors">Primeiro e segundo plano</string>
 	<string name="colors_black_on_white">Preto no branco</string>
 	<string name="colors_white_on_black">Branco no preto</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Adicionar zona tranquila</string>
 	<string name="input_content_here">Digite algum conteúdo aqui</string>
 	<string name="unescape">Expandir sequências de escape</string>
-	<string name="encode">CODIFICAR</string>
 	<string name="error_no_content">Conteúdo faltando</string>
 	<string name="error_encoding_barcode">Código de barras não pode ser gerado</string>
 	<string name="view_barcode">Ver código de barras</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">Adicionar ação</string>
 	<string name="automated_action_edit">Editar ação</string>
 	<string name="automated_action_enabled">Ativar ação</string>
-	<string name="automated_action_disabled">%1$s (desativada)</string>
 	<string name="automated_action_regex">Expressão regular</string>
 	<string name="automated_action_regex_hint">ex.: ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex obrigatório</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">Tipo de documento</string>
 	<string name="vds_issuing_country">País emissor</string>
 	<string name="vds_signing_date">Data da assinatura</string>
-	<string name="section_parsed_data">Dados codificados</string>
-	<string name="section_raw_barcode_content">Conteúdo do código de barras</string>
-	<string name="section_raw_barcode_content_editable">Conteúdo do código de barras (editável)</string>
-	<string name="section_format_details">Formato: %1$s</string>
+	<string name="section_raw_barcode_content">Conteúdo</string>
+	<string name="section_raw_barcode_content_editable">Conteúdo (editável)</string>
 	<string name="section_hex_dump">Dump hexadecimal</string>
 	<plurals name="character_count">
 		<item quantity="one">%d caractere</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">Selo digital</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-mail</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Site</string>
 	<string name="parsed_type_contact_card">Cartão de contato</string>
 	<string name="parsed_type_calendar_event">Evento do calendário</string>
 	<string name="parsed_type_wifi_network">Rede Wi-Fi</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">Com cada leitura da câmera também é enviada uma imagem da câmera.</string>
 	<string name="open_source_licenses">Licenças de código aberto</string>
 	<string name="open_source_licenses_summary">Bibliotecas usadas neste aplicativo</string>
+	<string name="action_create">Criar</string>
+	<string name="action_image">Imagem</string>
+	<string name="action_more">Mais</string>
+	<string name="action_copy">Copiar</string>
+	<string name="action_details">Detalhes</string>
+	<string name="show_result_sheet">Mostrar o resumo primeiro</string>
+	<string name="show_result_sheet_summary">Mostra um breve resumo com as ações mais importantes após a leitura. Desative para ir direto aos detalhes.</string>
+	<string name="open_website">Abrir site</string>
+	<string name="content_kind_product">Produto</string>
+	<string name="pinned_scans">Fixados</string>
+	<string name="action_scan">Digitalizar</string>
+	<string name="create_question">O que o código deve conter?</string>
+	<string name="create_text_or_link">Texto ou link</string>
+	<string name="create_specific_format">Formato de código específico</string>
+	<string name="welcome_question">Como você quer digitalizar?</string>
+	<string name="welcome_hint">Você pode mudar isso depois a qualquer momento.</string>
+	<string name="action_continue">Continuar</string>
+	<string name="error_file_too_large">O arquivo é grande demais para um código</string>
+	<string name="create_text_or_numbers">Texto ou números</string>
+	<string name="action_file">Arquivo</string>
+	<string name="action_form">Formulário</string>
+	<string name="preview_ready">Muda enquanto você digita. Toque para ver ampliado.</string>
+	<string name="preview_incomplete">Aparece aqui quando o conteúdo estiver completo.</string>
+	<string name="preview_impossible">Este conteúdo não é adequado para este formato.</string>
+	<string name="barcode">Código</string>
+	<string name="hint_switch_remove">Toque para alternar, mantenha pressionado para remover.</string>
+	<string name="hint_edit_remove">Toque para editar, mantenha pressionado para remover.</string>
+	<string name="hint_ignore_codes">Códigos que correspondem a uma expressão não são salvos.</string>
+	<string name="action_find">Buscar</string>
+	<string name="action_save">Salvar</string>
+	<string name="find_code_summary">O leitor só avisará sobre códigos correspondentes.</string>
+	<string name="action_brighter">Brilho</string>
+	<string name="action_rotate">Girar</string>
+	<string name="action_free">Livre</string>
+	<string name="action_precise">Preciso</string>
+	<string name="section_parsed_data">Dados contidos</string>
+	<string name="tap_to_copy">Toque para copiar</string>
 </resources>

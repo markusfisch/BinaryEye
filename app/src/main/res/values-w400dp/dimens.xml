@@ -1,0 +1,4 @@
+<resources>
+	<dimen name="barcode_action_width">54dp</dimen>
+	<dimen name="barcode_primary_action_width">120dp</dimen>
+</resources>

@@ -10,32 +10,98 @@
 		android:id="@+id/detector_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"/>
+	<include layout="@layout/toolbar_fade"/>
 	<androidx.coordinatorlayout.widget.CoordinatorLayout
 		android:id="@+id/main"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:fitsSystemWindows="@bool/fitsSystemWindows">
-		<include layout="@layout/toolbar"/>
-		<SeekBar
-			android:id="@+id/zoom"
+		<!-- Next to the light. -->
+		<include
+			layout="@layout/toolbar"
 			android:layout_width="match_parent"
+			android:layout_height="?attr/actionBarSize"
+			android:layout_marginEnd="@dimen/top_control_space"/>
+		<LinearLayout
+			style="@style/ScanControls"
+			android:id="@+id/scan_controls">
+			<de.markusfisch.android.binaryeye.widget.ZoomView
+				style="@style/ZoomControls"
+				android:id="@+id/zoom"/>
+			<!-- The insets are already applied to the parent. -->
+			<com.google.android.material.floatingtoolbar.FloatingToolbarLayout
+				style="@style/Widget.Material3.FloatingToolbar.Vibrant"
+				android:id="@+id/scan_actions"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				app:marginBottomSystemWindowInsets="false"
+				app:marginLeftSystemWindowInsets="false"
+				app:marginRightSystemWindowInsets="false">
+				<LinearLayout
+					style="@style/FloatingToolbarContent">
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ScanAction"
+						android:id="@+id/action_history"
+						android:contentDescription="@string/history"
+						android:text="@string/shortcut_history"
+						app:drawableTopCompat="@drawable/ic_action_history"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ScanAction"
+						android:id="@+id/action_create"
+						android:contentDescription="@string/compose_barcode"
+						android:text="@string/action_create"
+						app:drawableTopCompat="@drawable/ic_action_create"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ScanAction"
+						android:id="@+id/action_image"
+						android:contentDescription="@string/pick_image_file"
+						android:text="@string/action_image"
+						app:drawableTopCompat="@drawable/ic_action_image"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ScanAction"
+						android:id="@+id/action_more"
+						android:text="@string/action_more"
+						app:drawableTopCompat="@drawable/ic_action_more"/>
+				</LinearLayout>
+			</com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
+		</LinearLayout>
+		<!-- Keeps the button clear of the toolbar. -->
+		<FrameLayout
+			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:layout_gravity="bottom|start"
-			android:layout_marginBottom="16dp"
-			android:layout_marginEnd="88dp"
-			android:layout_marginStart="16dp"
-			android:padding="24dp"/>
-		<com.google.android.material.floatingactionbutton.FloatingActionButton
-			style="@style/FAB"
-			android:id="@+id/flash"
-			android:contentDescription="@string/toggle_flash"
-			android:src="@drawable/ic_action_flash"/>
-		<com.google.android.material.floatingactionbutton.FloatingActionButton
-			style="@style/FAB"
-			android:id="@+id/cancel_sequence"
-			android:layout_marginBottom="@dimen/fab_clearance"
-			android:contentDescription="@string/cancel_sequence"
-			android:src="@drawable/ic_action_remove"
-			android:visibility="gone"/>
+			android:layout_gravity="bottom|end"
+			android:clipChildren="false"
+			android:clipToPadding="false"
+			android:paddingBottom="132dp">
+			<com.google.android.material.floatingactionbutton.FloatingActionButton
+				style="@style/FAB"
+				android:id="@+id/cancel_sequence"
+				android:contentDescription="@string/cancel_sequence"
+				android:src="@drawable/ic_action_remove"
+				android:visibility="gone"/>
+		</FrameLayout>
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+	<!-- In the row of the toolbar, but always in the same place. -->
+	<FrameLayout
+		android:id="@+id/top_controls"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+		<FrameLayout
+			android:layout_width="wrap_content"
+			android:layout_height="?attr/actionBarSize"
+			android:layout_gravity="top|end">
+			<androidx.appcompat.widget.AppCompatImageButton
+				style="@style/TopControl"
+				android:id="@+id/flash"
+				android:layout_marginEnd="16dp"
+				android:layout_marginStart="8dp"
+				android:contentDescription="@string/toggle_flash"
+				android:src="@drawable/ic_action_flash"/>
+		</FrameLayout>
+	</FrameLayout>
+	<!-- On top of the controls because it takes precedence over them. -->
+	<de.markusfisch.android.binaryeye.widget.CropHandleView
+		android:id="@+id/crop_handle_view"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"/>
 </merge>

@@ -1,0 +1,22 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<group android:id="@+id/group_files">
+		<item
+			android:id="@+id/share_as_file"
+			android:icon="@drawable/ic_action_share"
+			android:title="@string/share_file"/>
+		<item
+			android:id="@+id/export_history"
+			android:icon="@drawable/ic_action_export"
+			android:title="@string/export_to_file"/>
+		<item
+			android:id="@+id/import_history"
+			android:title="@string/import_from_file"
+			android:icon="@drawable/ic_action_pick_file"/>
+	</group>
+	<group android:id="@+id/group_remove">
+		<item
+			android:id="@+id/clear"
+			android:icon="@drawable/ic_action_remove"
+			android:title="@string/clear_history"/>
+	</group>
+</menu>

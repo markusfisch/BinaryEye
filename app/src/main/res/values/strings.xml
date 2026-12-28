@@ -1,19 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="welcome">Welcome!</string>
 	<string name="mode_expert">Advanced</string>
 	<string name="mode_expert_description">I would like to check the read content and open it manually.</string>
 	<string name="mode_simple">Simple</string>
-	<string name="mode_simple_description">I just want to read barcodes and have them opened immediately.</string>
+	<string name="mode_simple_description">I just want to read barcodes and open them.</string>
 	<string name="camera_error">Can\'t access camera, please try again</string>
 	<string name="scan_code">Scan code</string>
 	<string name="compose_barcode">Compose barcode</string>
 	<string name="decode_barcode">Decode barcode</string>
 	<string name="content">Content</string>
-	<string name="section_parsed_data">Encoded Data</string>
-	<string name="section_raw_barcode_content">Barcode content</string>
-	<string name="section_raw_barcode_content_editable">Barcode content (editable)</string>
-	<string name="section_format_details">Format: %1$s</string>
-	<string name="section_meta">Meta data</string>
+	<string name="section_raw_barcode_content">Content</string>
+	<string name="section_raw_barcode_content_editable">Content (editable)</string>
+	<string name="section_meta">Information</string>
 	<string name="section_hex_dump">Hex dump</string>
 	<string name="binary_data">(binary data)</string>
 	<plurals name="barcode_info">
@@ -35,7 +32,6 @@
 	<string name="error_correction_level_m" formatted="false">Medium (~15&#37; correction)</string>
 	<string name="error_correction_level_q" formatted="false">Quartile (~25&#37; correction)</string>
 	<string name="error_correction_level_h" formatted="false">High (~30&#37; correction)</string>
-	<string name="label">Label</string>
 	<string name="colors">Fore and background</string>
 	<string name="colors_black_on_white">Black on white</string>
 	<string name="colors_white_on_black">White on black</string>
@@ -73,7 +69,6 @@
 	<string name="add_quiet_zone">Add quiet zone</string>
 	<string name="input_content_here">Input content here</string>
 	<string name="unescape">Expand escape sequences</string>
-	<string name="encode">ENCODE</string>
 	<string name="error_no_content">Missing content</string>
 	<string name="error_encoding_barcode">Barcode cannot be generated</string>
 	<string name="view_barcode">View barcode</string>
@@ -125,7 +120,6 @@
 	<string name="profile_import_search">Default search URL\n\n%1$s</string>
 	<string name="profile_import_disabled_options">Any automatic actions, automatic opening and KDE Connect forwarding in this profile will start disabled.</string>
 	<string name="automated_action_enabled">Enable action</string>
-	<string name="automated_action_disabled">%1$s (disabled)</string>
 	<string name="current_profile">Profile: %s</string>
 	<string name="custom_locale">Custom language</string>
 	<string name="follow_system_settings">Follow system settings</string>
@@ -342,7 +336,7 @@
 	<string name="parsed_type_digital_seal">Digital Seal</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">Email</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Website</string>
 	<string name="parsed_type_contact_card">Contact Card</string>
 	<string name="parsed_type_calendar_event">Calendar Event</string>
 	<string name="parsed_type_wifi_network">Wi-Fi network</string>
@@ -530,4 +524,42 @@
 	<string name="profile_import_forward_images">A camera image is also sent with every camera scan.</string>
 	<string name="open_source_licenses">Open source licenses</string>
 	<string name="open_source_licenses_summary">Libraries used in this app</string>
+	<string name="action_create">Create</string>
+	<string name="action_image">Image</string>
+	<string name="zoom_ratio" translatable="false">%1$s×</string>
+	<string name="action_more">More</string>
+	<string name="action_copy">Copy</string>
+	<string name="action_details">Details</string>
+	<string name="show_result_sheet">Show summary first</string>
+	<string name="show_result_sheet_summary">Show a short summary with the most important actions after scanning. Turn this off to go straight to the details.</string>
+	<string name="open_website">Open website</string>
+	<string name="content_kind_product">Product</string>
+	<string name="pinned_scans">Pinned</string>
+	<string name="action_scan">Scan</string>
+	<string name="create_question">What should the code contain?</string>
+	<string name="create_text_or_link">Text or link</string>
+	<string name="create_specific_format">Specific barcode format</string>
+	<string name="welcome_question">How would you like to scan?</string>
+	<string name="welcome_hint">You can change this at any time later.</string>
+	<string name="action_continue">Continue</string>
+	<string name="error_file_too_large">The file is too large for a barcode</string>
+	<string name="create_text_or_numbers">Text or numbers</string>
+	<string name="action_file">File</string>
+	<string name="action_form">Form</string>
+	<string name="preview_ready">Changes as you type. Tap to show it large.</string>
+	<string name="preview_incomplete">Appears here once the content is complete.</string>
+	<string name="preview_impossible">This content does not fit this format.</string>
+	<string name="barcode">Barcode</string>
+	<string name="hint_switch_remove">Tap to switch, long press to remove.</string>
+	<string name="hint_edit_remove">Tap to edit, long press to remove.</string>
+	<string name="hint_ignore_codes">Codes that match an expression are not saved.</string>
+	<string name="action_find">Find</string>
+	<string name="action_save">Save</string>
+	<string name="find_code_summary">The scanner will only report codes that match.</string>
+	<string name="action_brighter">Brighter</string>
+	<string name="action_rotate">Rotate</string>
+	<string name="action_free">Free</string>
+	<string name="action_precise">Precise</string>
+	<string name="section_parsed_data">Contained data</string>
+	<string name="tap_to_copy">Tap to copy</string>
 </resources>

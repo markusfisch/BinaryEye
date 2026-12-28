@@ -1,6 +1,5 @@
 <ScrollView
 	xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
@@ -15,44 +14,91 @@
 		<LinearLayout
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
-			android:gravity="bottom"
-			android:padding="24dp"
 			android:orientation="vertical"
+			android:padding="24dp"
 			tools:ignore="UselessParent">
 			<TextView
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:layout_marginBottom="32dp"
-				android:drawablePadding="16dp"
-				android:gravity="center"
-				android:text="@string/welcome"
-				android:textAppearance="?android:attr/textAppearanceLarge"
-				app:drawableTopCompat="@drawable/logo"/>
-
+				android:layout_marginBottom="12dp"
+				android:layout_marginTop="24dp"
+				android:text="@string/welcome_question"
+				android:textAppearance="?attr/textAppearanceHeadlineMedium"/>
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="24dp"
+				android:text="@string/welcome_hint"
+				android:textAppearance="?attr/textAppearanceBodyLarge"
+				android:textColor="?attr/colorOnSurfaceVariant"/>
 			<LinearLayout
-				style="@style/WelcomeButton"
-				android:id="@+id/expert"
-				android:layout_marginBottom="16dp"
-				android:orientation="vertical">
-				<TextView
-					style="@style/WelcomeButtonText"
-					android:text="@string/mode_expert"/>
-				<TextView
-					style="@style/WelcomeButtonSubText"
-					android:text="@string/mode_expert_description"/>
+				style="@style/Choice"
+				android:id="@+id/simple">
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="16dp"
+					android:layout_weight="1"
+					android:orientation="vertical">
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginBottom="4dp"
+						android:text="@string/mode_simple"
+						android:textAppearance="?attr/textAppearanceTitleLarge"/>
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:text="@string/mode_simple_description"
+						android:textAppearance="?attr/textAppearanceBodyMedium"
+						android:textColor="?attr/colorOnSurfaceVariant"/>
+				</LinearLayout>
+				<ImageView
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:duplicateParentState="true"
+					android:importantForAccessibility="no"
+					android:src="@drawable/ic_choice"/>
 			</LinearLayout>
-
 			<LinearLayout
-				style="@style/WelcomeButton"
-				android:id="@+id/simple"
-				android:orientation="vertical">
-				<TextView
-					style="@style/WelcomeButtonText"
-					android:text="@string/mode_simple"/>
-				<TextView
-					style="@style/WelcomeButtonSubText"
-					android:text="@string/mode_simple_description"/>
+				style="@style/Choice"
+				android:id="@+id/expert">
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="16dp"
+					android:layout_weight="1"
+					android:orientation="vertical">
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginBottom="4dp"
+						android:text="@string/mode_expert"
+						android:textAppearance="?attr/textAppearanceTitleLarge"/>
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:text="@string/mode_expert_description"
+						android:textAppearance="?attr/textAppearanceBodyMedium"
+						android:textColor="?attr/colorOnSurfaceVariant"/>
+				</LinearLayout>
+				<ImageView
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:duplicateParentState="true"
+					android:importantForAccessibility="no"
+					android:src="@drawable/ic_choice"/>
 			</LinearLayout>
+			<Space
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:layout_weight="1"/>
+			<com.google.android.material.button.MaterialButton
+				android:id="@+id/action_continue"
+				android:layout_width="match_parent"
+				android:layout_height="64dp"
+				android:layout_marginTop="12dp"
+				android:text="@string/action_continue"/>
 		</LinearLayout>
 	</FrameLayout>
 </ScrollView>

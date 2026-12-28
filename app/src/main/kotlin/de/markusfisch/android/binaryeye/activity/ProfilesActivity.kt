@@ -1,41 +1,39 @@
 package de.markusfisch.android.binaryeye.activity
 
-import android.content.Context
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.EditText
-import android.widget.ListView
-import android.widget.TextView
+import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.adapter.CardListAdapter
+import de.markusfisch.android.binaryeye.adapter.CardRow
 import de.markusfisch.android.binaryeye.app.canPinProfileShortcuts
 import de.markusfisch.android.binaryeye.app.disableProfileShortcut
 import de.markusfisch.android.binaryeye.app.pinProfileShortcut
 import de.markusfisch.android.binaryeye.app.prefs
-import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
-import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 
-class ProfilesActivity : AbstractBaseActivity() {
+class ProfilesActivity : AbstractListActivity() {
 	private val profiles = ArrayList<ProfileItem>()
 
-	private lateinit var adapter: ProfilesAdapter
+	private lateinit var adapter: CardListAdapter<ProfileItem>
 
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
-		setScreenContentView(R.layout.activity_profiles)
-		setTitle(R.string.profile)
+		setListContentView(R.string.profile)
 
 		refreshProfiles()
 
-		val listView = findViewById<ListView>(R.id.profiles)
-		listView.emptyView = findViewById(R.id.no_profiles)
-		adapter = ProfilesAdapter(this, profiles)
-		listView.adapter = adapter
-		listView.setOnScrollListener(systemBarListViewScrollListener)
+		adapter = CardListAdapter(
+			this,
+			profiles,
+			R.layout.row_profile,
+			::rowFor,
+			::bindButtons
+		)
+		setList(adapter, getString(R.string.hint_switch_remove))
 		listView.setOnItemClickListener { _, _, position, _ ->
 			selectProfile(position)
 		}
@@ -43,13 +41,45 @@ class ProfilesActivity : AbstractBaseActivity() {
 			confirmRemoveProfile(position)
 			true
 		}
+		setListAction(
+			R.string.profile_add,
+			R.drawable.ic_action_create,
+			::addProfile
+		)
+	}
 
-		findViewById<View>(R.id.add).setOnClickListener {
-			addProfile()
+	private fun rowFor(item: ProfileItem): CardRow {
+		val isCurrent = item.name == prefs.profile
+		return CardRow(
+			if (isCurrent) {
+				R.drawable.ic_choice_selected
+			} else {
+				R.drawable.ic_choice_unselected
+			},
+			item.label,
+			if (isCurrent) getString(R.string.profile_current) else null
+		)
+	}
+
+	private fun bindButtons(view: View, item: ProfileItem) {
+		view.findViewById<View>(R.id.pin_shortcut).apply {
+			isVisible = canPinProfileShortcuts()
+			setOnClickListener {
+				if (!pinProfileShortcut(item.name)) {
+					toast(R.string.profile_shortcut_failed)
+				}
+			}
 		}
-
-		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(bottom = false)
-		listView.setPaddingFromWindowInsets()
+		view.findViewById<View>(R.id.share_qr).setOnClickListener {
+			startActivity(
+				BarcodeActivity.newIntent(
+					this,
+					prefs.toJson(this, item.name),
+					BarcodeFormat.QRCode,
+					addQuietZone = true
+				)
+			)
+		}
 	}
 
 	private fun refreshProfiles() {
@@ -110,80 +140,6 @@ class ProfilesActivity : AbstractBaseActivity() {
 			}
 			.setNegativeButton(android.R.string.cancel) { _, _ -> }
 			.show()
-	}
-
-	private class ProfilesAdapter(
-		context: Context,
-		private val items: List<ProfileItem>
-	) : ArrayAdapter<ProfileItem>(
-		context,
-		R.layout.row_profile,
-		R.id.title,
-		items
-	) {
-		override fun getView(
-			position: Int,
-			convertView: View?,
-			parent: ViewGroup
-		): View {
-			val view = super.getView(position, convertView, parent)
-			val item = items[position]
-			val isCurrent = item.name == prefs.profile
-			getViewHolder(view).apply {
-				current = item
-				title.text = item.label
-				if (isCurrent) {
-					subtitle.text = context.getString(R.string.profile_current)
-					subtitle.visibility = View.VISIBLE
-				} else {
-					subtitle.text = ""
-					subtitle.visibility = View.GONE
-				}
-			}
-			return view
-		}
-
-		private fun getViewHolder(
-			view: View
-		): ViewHolder = view.tag as ViewHolder? ?: ViewHolder(
-			view.findViewById(R.id.title),
-			view.findViewById(R.id.subtitle),
-			view.findViewById(R.id.share_qr),
-			view.findViewById(R.id.pin_shortcut),
-		).also { holder ->
-			holder.pinShortcut.visibility = if (context.canPinProfileShortcuts()) {
-				View.VISIBLE
-			} else {
-				View.GONE
-			}
-			holder.pinShortcut.setOnClickListener {
-				val item = holder.current ?: return@setOnClickListener
-				if (!context.pinProfileShortcut(item.name)) {
-					context.toast(R.string.profile_shortcut_failed)
-				}
-			}
-			holder.shareQr.setOnClickListener {
-				val item = holder.current ?: return@setOnClickListener
-				context.startActivity(
-					BarcodeActivity.newIntent(
-						context,
-						prefs.toJson(context, item.name),
-						BarcodeFormat.QRCode,
-						addQuietZone = true
-					)
-				)
-			}
-			view.tag = holder
-		}
-
-		private class ViewHolder(
-			val title: TextView,
-			val subtitle: TextView,
-			val shareQr: View,
-			val pinShortcut: View,
-		) {
-			var current: ProfileItem? = null
-		}
 	}
 }
 

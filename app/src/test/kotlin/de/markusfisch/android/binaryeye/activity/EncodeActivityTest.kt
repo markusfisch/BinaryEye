@@ -2,6 +2,7 @@ package de.markusfisch.android.binaryeye.activity
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Looper
 import android.view.View
@@ -10,12 +11,15 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
+import android.widget.TextView
+import androidx.core.view.isVisible
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.content.Barcode
 import de.markusfisch.android.binaryeye.content.ContentTemplate
-import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
+import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -27,8 +31,9 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
-import org.robolectric.fakes.RoboMenuItem
+import org.robolectric.shadows.ShadowToast
 import java.io.File
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 class EncodeActivityTest {
@@ -60,6 +65,56 @@ class EncodeActivityTest {
 				BarcodeFormat.DataMatrix.name,
 				shadowOf(activity).nextStartedActivity.getStringExtra("format")
 			)
+		}
+	}
+
+	@Test
+	fun asksForContentFirst() {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+			fun activity() = controller.get()
+			fun isFormVisible(): Boolean {
+				shadowOf(Looper.getMainLooper()).idle()
+				val formVisible = activity().findViewById<View>(R.id.scroll_view).isVisible
+				assertEquals(!formVisible, activity().findViewById<View>(R.id.picker_view).isVisible)
+				assertEquals(formVisible, activity().findViewById<View>(R.id.encode).isShown)
+				return formVisible
+			}
+			assertFalse(isFormVisible())
+			controller.recreate()
+			assertFalse(isFormVisible())
+
+			val wifi = ContentTemplate.WIFI
+			val tiles = arrayListOf<View>()
+			activity().findViewById<View>(R.id.picker).findViewsWithText(
+				tiles,
+				activity().getString(wifi.titleResId),
+				View.FIND_VIEWS_WITH_TEXT
+			)
+			(tiles.single().parent as View).performClick()
+			assertTrue(isFormVisible())
+			controller.recreate()
+			assertTrue(isFormVisible())
+			assertEquals(
+				wifi.ordinal,
+				activity().findViewById<Spinner>(R.id.template).selectedItemPosition
+			)
+
+			activity().onBackPressedDispatcher.onBackPressed()
+			assertFalse(isFormVisible())
+			assertFalse(activity().isFinishing)
+			activity().onBackPressedDispatcher.onBackPressed()
+			assertTrue(activity().isFinishing)
+		}
+	}
+
+	@Test
+	fun opensFormForGivenContent() {
+		val intent = EncodeActivity.newIntent(RuntimeEnvironment.getApplication(), "Test")
+		Robolectric.buildActivity(EncodeActivity::class.java, intent).setup().use {
+			val activity = it.get()
+			assertTrue(activity.findViewById<View>(R.id.scroll_view).isVisible)
+			activity.onBackPressedDispatcher.onBackPressed()
+			assertTrue(activity.isFinishing)
 		}
 	}
 
@@ -161,6 +216,59 @@ class EncodeActivityTest {
 	}
 
 	@Test
+	fun importsTextFileAsEditableText() {
+		val text = "First line\nSecond \\ line"
+		importFile(text.toByteArray()) { activity ->
+			val content = activity.findViewById<EditText>(R.id.content)
+			assertTrue(activity.findViewById<View>(R.id.scroll_view).isVisible)
+			assertTrue(content.isEnabled)
+			assertEquals(text, content.text.toString())
+			activity.findViewById<View>(R.id.encode).performClick()
+			shadowOf(Looper.getMainLooper()).idle()
+			assertEquals(
+				text,
+				shadowOf(activity).nextStartedActivity.getStringExtra("content_text")
+			)
+		}
+	}
+
+	@Test
+	fun tellsWhenFileIsTooLarge() {
+		importFile(ByteArray(4097)) { activity ->
+			assertTrue(activity.findViewById<View>(R.id.picker_view).isVisible)
+			assertEquals(
+				activity.getString(R.string.error_file_too_large),
+				ShadowToast.getTextOfLatestToast()
+			)
+		}
+	}
+
+	// Picks a file on the start page and waits until it's shown or refused.
+	private fun importFile(bytes: ByteArray, block: (EncodeActivity) -> Unit) {
+		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
+			val activity = controller.get()
+			val file = File(activity.cacheDir, "import.txt").apply { writeBytes(bytes) }
+			val shadow = shadowOf(activity)
+			ShadowToast.reset()
+			activity.findViewById<View>(R.id.pick_file).performClick()
+			shadow.receiveResult(
+				shadow.nextStartedActivityForResult.intent,
+				Activity.RESULT_OK,
+				Intent().setData(Uri.fromFile(file))
+			)
+			val deadline = System.nanoTime() + 3_000_000_000L
+			while (activity.findViewById<View>(R.id.picker_view).isVisible &&
+				ShadowToast.getLatestToast() == null &&
+				System.nanoTime() < deadline
+			) {
+				shadowOf(Looper.getMainLooper()).idle()
+				Thread.sleep(10)
+			}
+			block(activity)
+		}
+	}
+
+	@Test
 	fun keepsImportedBytesAfterRecreation() {
 		Robolectric.buildActivity(EncodeActivity::class.java).setup().use { controller ->
 			val activity = controller.get()
@@ -168,7 +276,7 @@ class EncodeActivityTest {
 			val file = File(activity.cacheDir, "import.bin").apply { writeBytes(bytes) }
 			val main = shadowOf(Looper.getMainLooper())
 			val shadow = shadowOf(activity)
-			activity.onOptionsItemSelected(RoboMenuItem(R.id.pick_file))
+			activity.findViewById<View>(R.id.pick_file).performClick()
 			val request = shadow.nextStartedActivityForResult.intent
 			shadow.receiveResult(request, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file)))
 
@@ -251,7 +359,7 @@ class EncodeActivityTest {
 			form.editTexts()[0].setText("Jane")
 			form.editTexts()[2].setText("ACME, Inc.")
 
-			activity.onOptionsItemSelected(RoboMenuItem(R.id.edit_as_text))
+			activity.findViewById<View>(R.id.edit_as_text).performClick()
 			main.idle()
 
 			assertEquals(ContentTemplate.TEXT.ordinal, templateView.selectedItemPosition)
@@ -273,7 +381,7 @@ class EncodeActivityTest {
 			val main = shadowOf(Looper.getMainLooper())
 			val activity = controller.get()
 			main.idle()
-			activity.onOptionsItemSelected(RoboMenuItem(R.id.edit_as_form))
+			activity.findViewById<View>(R.id.edit_as_form).performClick()
 			main.idle()
 
 			assertEquals(
@@ -283,6 +391,71 @@ class EncodeActivityTest {
 			val fields = activity.findViewById<LinearLayout>(R.id.template_form).editTexts()
 			assertEquals("Jane", fields[0].text.toString())
 			assertEquals("Doe", fields[1].text.toString())
+		}
+	}
+
+	@Test
+	fun previewsBarcodeWhileTyping() {
+		val encoded = mutableListOf<Barcode<*>>()
+		val original = EncodeActivity.encodePreview
+		EncodeActivity.encodePreview = { barcode, size ->
+			// Like the encoder, which refuses letters.
+			if (barcode.format == BarcodeFormat.EAN13 &&
+				barcode.textOrHex().any { !it.isDigit() }
+			) {
+				throw IllegalArgumentException()
+			}
+			encoded.add(barcode)
+			val height = if (barcode.format == BarcodeFormat.QRCode) size else size / 3
+			Bitmap.createBitmap(size, height, Bitmap.Config.ARGB_8888)
+		}
+		val intent = EncodeActivity.newIntent(
+			RuntimeEnvironment.getApplication(),
+			"",
+			BarcodeFormat.QRCode.name
+		)
+		try {
+			Robolectric.buildActivity(EncodeActivity::class.java, intent).setup().use {
+				val activity = it.get()
+				val content = activity.findViewById<EditText>(R.id.content)
+				val card = activity.findViewById<LinearLayout>(R.id.preview_card)
+				val formatView = activity.findViewById<Spinner>(R.id.format)
+				val ean = formatView.formatNames().indexOf(BarcodeFormat.EAN13.prettyName())
+				fun waitFor(stateResId: Int, orientation: Int) {
+					val state = activity.findViewById<TextView>(R.id.preview_state)
+					val expected = activity.getString(stateResId)
+					val deadline = System.nanoTime() + 3_000_000_000L
+					while ((state.text.toString() != expected ||
+								card.orientation != orientation) &&
+						System.nanoTime() < deadline
+					) {
+						shadowOf(Looper.getMainLooper()).idleFor(200, TimeUnit.MILLISECONDS)
+						Thread.sleep(10)
+					}
+					assertEquals(expected, state.text.toString())
+					assertEquals(orientation, card.orientation)
+				}
+
+				waitFor(R.string.preview_incomplete, LinearLayout.HORIZONTAL)
+				content.setText("Test")
+				waitFor(R.string.preview_ready, LinearLayout.HORIZONTAL)
+				assertEquals("Test", encoded.last().content)
+
+				formatView.setSelection(ean)
+				waitFor(R.string.preview_impossible, LinearLayout.HORIZONTAL)
+				val number = "4006381333931"
+				content.setText(number)
+				waitFor(R.string.preview_ready, LinearLayout.VERTICAL)
+
+				// The preview is what gets created.
+				card.performClick()
+				shadowOf(Looper.getMainLooper()).idle()
+				val created = shadowOf(activity).nextStartedActivity
+				assertEquals(number, created.getStringExtra("content_text"))
+				assertEquals(encoded.last().format.name, created.getStringExtra("format"))
+			}
+		} finally {
+			EncodeActivity.encodePreview = original
 		}
 	}
 

@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Vítejte!</string>
 	<string name="mode_expert">Pokročilý</string>
 	<string name="mode_expert_description">Chci zkontrolovat načtený obsah a otevřít jej ručně.</string>
 	<string name="mode_simple">Jednoduchý</string>
-	<string name="mode_simple_description">Chci jen skenovat čárové kódy a okamžitě je otevírat.</string>
+	<string name="mode_simple_description">Chci jen skenovat čárové kódy a otevírat je.</string>
 	<string name="camera_error">Nepodařilo se otevřít fotoaparát, prosím zkuste to znovu</string>
 	<string name="scan_code">Naskenovat kód</string>
 	<string name="compose_barcode">Vytvořit čárový kód</string>
 	<string name="decode_barcode">Dekódovat čárový kód</string>
 	<string name="content">Obsah</string>
-	<string name="section_meta">Metadata</string>
+	<string name="section_meta">Informace</string>
 	<string name="binary_data">(binární data)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d znak, %1$s</item>
@@ -23,7 +22,6 @@
 	<string name="error_correction_level_m" formatted="false">Střední (~15% korekce)</string>
 	<string name="error_correction_level_q" formatted="false">Čtvrtinový (~25% korekce)</string>
 	<string name="error_correction_level_h" formatted="false">Vysoký (~30% korekce)</string>
-	<string name="label">Štítek</string>
 	<string name="colors">Popředí a pozadí</string>
 	<string name="colors_black_on_white">Černá na bílé</string>
 	<string name="colors_white_on_black">Bílá na černé</string>
@@ -61,7 +59,6 @@
 	<string name="add_quiet_zone">Přidat tichou zónu</string>
 	<string name="input_content_here">Sem vložte obsah</string>
 	<string name="unescape">Rozšířit escape sekvence</string>
-	<string name="encode">ZAKÓDOVAT</string>
 	<string name="error_no_content">Chybí obsah</string>
 	<string name="error_encoding_barcode">Nepodařilo se vygenerovat čárový kód</string>
 	<string name="view_barcode">Zobrazit čárový kód</string>
@@ -195,7 +192,6 @@
 	<string name="automated_action_add">Přidat akci</string>
 	<string name="automated_action_edit">Upravit akci</string>
 	<string name="automated_action_enabled">Povolit akci</string>
-	<string name="automated_action_disabled">%1$s (vypnuto)</string>
 	<string name="automated_action_regex">Regulární výraz</string>
 	<string name="automated_action_regex_hint">např. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regulární výraz je povinný</string>
@@ -437,10 +433,8 @@
 	<string name="vds_document_type">Typ dokumentu</string>
 	<string name="vds_issuing_country">Vydávající země</string>
 	<string name="vds_signing_date">Datum podpisu</string>
-	<string name="section_parsed_data">Kódovaná data</string>
-	<string name="section_raw_barcode_content">Obsah čárového kódu</string>
-	<string name="section_raw_barcode_content_editable">Obsah čárového kódu (upravitelné)</string>
-	<string name="section_format_details">Formát: %1$s</string>
+	<string name="section_raw_barcode_content">Obsah</string>
+	<string name="section_raw_barcode_content_editable">Obsah (upravitelné)</string>
 	<string name="section_hex_dump">Hexadecimální výpis</string>
 	<plurals name="character_count">
 		<item quantity="one">%d znak</item>
@@ -463,7 +457,7 @@
 	<string name="parsed_type_digital_seal">Digitální pečeť</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-mail</string>
-	<string name="parsed_type_url">Adresa URL</string>
+	<string name="parsed_type_url">Webová stránka</string>
 	<string name="parsed_type_contact_card">Kontaktní karta</string>
 	<string name="parsed_type_calendar_event">Událost kalendáře</string>
 	<string name="parsed_type_wifi_network">Síť Wi-Fi</string>
@@ -543,4 +537,41 @@
 	<string name="profile_import_forward_images">S každým skenem z fotoaparátu se odešle i snímek z fotoaparátu.</string>
 	<string name="open_source_licenses">Licence open source</string>
 	<string name="open_source_licenses_summary">Knihovny použité v této aplikaci</string>
+	<string name="action_create">Vytvořit</string>
+	<string name="action_image">Obrázek</string>
+	<string name="action_more">Více</string>
+	<string name="action_copy">Kopírovat</string>
+	<string name="action_details">Podrobnosti</string>
+	<string name="show_result_sheet">Nejprve zobrazit souhrn</string>
+	<string name="show_result_sheet_summary">Po naskenování zobrazí krátký souhrn s nejdůležitějšími akcemi. Vypnutím přejdete rovnou na podrobnosti.</string>
+	<string name="open_website">Otevřít stránku</string>
+	<string name="content_kind_product">Produkt</string>
+	<string name="pinned_scans">Připnuté</string>
+	<string name="action_scan">Skenovat</string>
+	<string name="create_question">Co má kód obsahovat?</string>
+	<string name="create_text_or_link">Text nebo odkaz</string>
+	<string name="create_specific_format">Konkrétní formát čárového kódu</string>
+	<string name="welcome_question">Jak chcete skenovat?</string>
+	<string name="welcome_hint">Později to můžete kdykoli změnit.</string>
+	<string name="action_continue">Pokračovat</string>
+	<string name="error_file_too_large">Soubor je pro čárový kód příliš velký</string>
+	<string name="create_text_or_numbers">Text nebo čísla</string>
+	<string name="action_file">Soubor</string>
+	<string name="action_form">Formulář</string>
+	<string name="preview_ready">Mění se při psaní. Klepnutím se zobrazí velký.</string>
+	<string name="preview_incomplete">Zobrazí se zde, jakmile bude obsah úplný.</string>
+	<string name="preview_impossible">Tento obsah se do tohoto formátu nehodí.</string>
+	<string name="barcode">Čárový kód</string>
+	<string name="hint_switch_remove">Klepnutím přepnete, podržením odeberete.</string>
+	<string name="hint_edit_remove">Klepnutím upravíte, podržením odeberete.</string>
+	<string name="hint_ignore_codes">Kódy odpovídající některému výrazu se neukládají.</string>
+	<string name="action_find">Najít</string>
+	<string name="action_save">Uložit</string>
+	<string name="find_code_summary">Skener bude hlásit jen odpovídající kódy.</string>
+	<string name="action_brighter">Jasněji</string>
+	<string name="action_rotate">Otočit</string>
+	<string name="action_free">Volně</string>
+	<string name="action_precise">Přesně</string>
+	<string name="section_parsed_data">Obsažená data</string>
+	<string name="tap_to_copy">Klepnutím zkopírujete</string>
 </resources>

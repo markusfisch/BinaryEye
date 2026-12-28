@@ -1,8 +1,8 @@
 package de.markusfisch.android.binaryeye.activity
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Matrix
 import android.graphics.Rect
@@ -15,12 +15,11 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.widget.EditText
-import android.widget.SeekBar
 import android.widget.Spinner
-import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.Toolbar
 import androidx.camera.core.Camera
 import androidx.camera.core.FocusMeteringAction
@@ -39,6 +38,8 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.view.children
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
@@ -47,6 +48,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.adapter.setupFormatSpinner
+import de.markusfisch.android.binaryeye.app.ActionSheetOptions
+import de.markusfisch.android.binaryeye.app.FormAction
 import de.markusfisch.android.binaryeye.app.PERMISSION_CAMERA
 import de.markusfisch.android.binaryeye.app.applyLocale
 import de.markusfisch.android.binaryeye.app.db
@@ -54,6 +57,8 @@ import de.markusfisch.android.binaryeye.app.hasBluetoothPermission
 import de.markusfisch.android.binaryeye.app.hasCameraPermission
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.app.shortcutProfile
+import de.markusfisch.android.binaryeye.app.showActionSheet
+import de.markusfisch.android.binaryeye.app.showFormSheet
 import de.markusfisch.android.binaryeye.automation.buildUrl
 import de.markusfisch.android.binaryeye.automation.runAutomatedActions
 import de.markusfisch.android.binaryeye.bluetooth.sendBluetoothAsync
@@ -92,8 +97,13 @@ import de.markusfisch.android.binaryeye.text.toRegexOrNull
 import de.markusfisch.android.binaryeye.view.errorFeedback
 import de.markusfisch.android.binaryeye.view.initBars
 import de.markusfisch.android.binaryeye.view.scanFeedback
-import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.view.setTopBarPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.view.textView
+import de.markusfisch.android.binaryeye.view.wrapTitle
+import de.markusfisch.android.binaryeye.widget.CropHandleView
 import de.markusfisch.android.binaryeye.widget.DetectorView
+import de.markusfisch.android.binaryeye.widget.ToolbarFadeView
+import de.markusfisch.android.binaryeye.widget.ZoomView
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
 import de.markusfisch.android.binaryeye.zxingcpp.toBarcodeFormatOrNull
@@ -112,9 +122,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
-import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.roundToInt
 
 class CameraActivity : AppCompatActivity() {
 	private val analyzerExecutor: ExecutorService =
@@ -129,8 +137,8 @@ class CameraActivity : AppCompatActivity() {
 
 	private lateinit var cameraView: PreviewView
 	private lateinit var detectorView: DetectorView
-	private lateinit var zoomBar: SeekBar
-	private lateinit var flashFab: FloatingActionButton
+	private lateinit var zoomView: ZoomView
+	private lateinit var flashButton: View
 	private lateinit var cancelSequenceFab: FloatingActionButton
 
 	private var cameraProvider: ProcessCameraProvider? = null
@@ -203,6 +211,10 @@ class CameraActivity : AppCompatActivity() {
 		val horizontalCrosshairY: Float
 	)
 
+	private val torchObserver = Observer<Int> {
+		flashButton.isSelected = it == TorchState.ON
+	}
+
 	override fun onRequestPermissionsResult(
 		requestCode: Int,
 		permissions: Array<String>,
@@ -262,13 +274,17 @@ class CameraActivity : AppCompatActivity() {
 
 		cameraView = findViewById(R.id.camera_view)
 		detectorView = findViewById(R.id.detector_view)
-		zoomBar = findViewById(R.id.zoom)
-		flashFab = findViewById(R.id.flash)
+		findViewById<CropHandleView>(R.id.crop_handle_view).detectorView = detectorView
+		findViewById<ToolbarFadeView>(R.id.toolbar_fade).keepClear = detectorView.roi
+		zoomView = findViewById(R.id.zoom)
+		flashButton = findViewById(R.id.flash)
 		cancelSequenceFab = findViewById(R.id.cancel_sequence)
 
 		initPreviewView()
-		initZoomBar()
+		initZoom()
 		initDetectorView()
+		initScanActions()
+		initFlash()
 		cancelSequenceFab.setOnClickListener {
 			cancelActiveSequence()
 		}
@@ -363,7 +379,7 @@ class CameraActivity : AppCompatActivity() {
 			return false
 		}
 		shouldStoreSettings = false
-		zoomBar.progress = INITIAL_ZOOM
+		zoomView.ratio = ZoomView.MIN_RATIO
 		currentProfile = prefs.profile
 		recreate()
 		return true
@@ -391,6 +407,11 @@ class CameraActivity : AppCompatActivity() {
 	}
 
 	private fun updateTitle() {
+		updateTitleText()
+		findViewById<Toolbar>(R.id.toolbar).wrapTitle()
+	}
+
+	private fun updateTitleText() {
 		activeSequence?.let { sequence ->
 			title = getString(
 				R.string.read_sequence,
@@ -449,13 +470,11 @@ class CameraActivity : AppCompatActivity() {
 
 	private fun showReturnTarget(label: String?) {
 		supportActionBar?.subtitle = label
+		findViewById<Toolbar>(R.id.toolbar).wrapTitle()
 		if (label == null) {
 			return
 		}
-		// Toolbar doesn't give access to its subtitle view.
-		val view = findViewById<Toolbar>(R.id.toolbar).children
-			.filterIsInstance<TextView>()
-			.lastOrNull { it.text.toString() == label } ?: return
+		val view = findViewById<Toolbar>(R.id.toolbar).textView(label) ?: return
 		// The end of a host name tells who owns it.
 		view.ellipsize = TextUtils.TruncateAt.START
 		val size = view.textSize.toInt()
@@ -558,13 +577,13 @@ class CameraActivity : AppCompatActivity() {
 	}
 
 	private fun storeSettings() {
-		storeZoomBarSettings()
+		storeZoom()
 		detectorView.storeCropHandlePos()
 	}
 
 	override fun onRestoreInstanceState(savedState: Bundle) {
 		super.onRestoreInstanceState(savedState)
-		zoomBar.progress = savedState.getInt(ZOOM_LEVEL)
+		zoomView.ratio = savedState.getFloat(ZOOM_RATIO, zoomView.ratio)
 		selectedCamera = savedState.getString(SELECTED_CAMERA, selectedCamera)
 		bulkMode = savedState.getBoolean(BULK_MODE)
 		restrictFormat = savedState.getString(RESTRICT_FORMAT)
@@ -573,7 +592,7 @@ class CameraActivity : AppCompatActivity() {
 
 	override fun onSaveInstanceState(outState: Bundle) {
 		outState.putBundle(CALLBACK_STATE, callbackSession.saveState())
-		outState.putInt(ZOOM_LEVEL, zoomBar.progress)
+		outState.putFloat(ZOOM_RATIO, zoomView.ratio)
 		outState.putString(SELECTED_CAMERA, selectedCamera)
 		outState.putBoolean(BULK_MODE, bulkMode)
 		outState.putString(RESTRICT_FORMAT, restrictFormat)
@@ -590,21 +609,59 @@ class CameraActivity : AppCompatActivity() {
 		return super.dispatchTouchEvent(ev)
 	}
 
-	override fun onCreateOptionsMenu(menu: Menu): Boolean {
+	private fun initScanActions() {
+		mapOf(
+			R.id.action_history to R.id.history,
+			R.id.action_create to R.id.create,
+			R.id.action_image to R.id.pick_file
+		).forEach { (buttonId, itemId) ->
+			findViewById<View>(buttonId).setOnClickListener {
+				onOptionsItemSelected(createActions().findItem(itemId))
+			}
+		}
+		findViewById<View>(R.id.action_more).setOnClickListener {
+			showActionSheet(
+				createActions().children
+					.filter { it.itemId !in toolbarActions }
+					.toList(),
+				ActionSheetOptions(
+					headlines = mapOf(
+						R.id.group_scan to R.string.settings_camera,
+						R.id.group_app to R.string.settings_general
+					),
+					summaries = mapOf(
+						R.id.restrict_format to (
+								restrictFormat?.prettifyFormatName()
+									?: getString(R.string.all_formats)
+								),
+						R.id.find_code to (
+								searchTerm?.toString()
+									?: getString(R.string.find_code_hint)
+								),
+						R.id.profile to prefs.profileLabel(this, prefs.profile)
+					)
+				)
+			) { onOptionsItemSelected(it) }
+		}
+	}
+
+	private fun createActions(): Menu {
+		val menu = PopupMenu(this, cameraView).menu
 		menuInflater.inflate(R.menu.activity_camera, menu)
 		menu.findItem(R.id.bulk_mode).isChecked = bulkMode
 		menu.findItem(R.id.bulk_mode).isEnabled = !continuousScan
+		return menu
+	}
+
+	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		if (continuousScan) {
 			menu.add(Menu.NONE, DONE, Menu.NONE, R.string.finish_scanning)
 				.apply {
 					isEnabled = callbackSession.state.value != ContinuousScanSession.State.SENDING
+					setIcon(R.drawable.ic_action_done)
 					setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
 				}
 		}
-		menu.findItem(R.id.profile).title = getString(
-			R.string.current_profile,
-			prefs.profileLabel(this, prefs.profile)
-		)
 		return true
 	}
 
@@ -645,7 +702,6 @@ class CameraActivity : AppCompatActivity() {
 
 			R.id.bulk_mode -> {
 				bulkMode = bulkMode xor true
-				item.isChecked = bulkMode
 				ignoreNext = null
 				true
 			}
@@ -714,40 +770,37 @@ class CameraActivity : AppCompatActivity() {
 		}
 	}
 
-	// Dialogs do not have a parent view.
-	@SuppressLint("InflateParams")
 	private fun askForSearchTerm() {
-		val view = layoutInflater.inflate(R.layout.dialog_search_term, null)
-		val editText = view.findViewById<EditText>(R.id.term)
-		val formatView = view.findViewById<Spinner>(R.id.format)
-		val values = setupFormatSpinner(formatView)
-		searchTerm?.let {
-			editText.setText(it.toString())
-		}
-		formatView.setSelection(
-			values.indexOf(restrictFormat ?: "").coerceAtLeast(0)
-		)
-		MaterialAlertDialogBuilder(this)
-			.setView(view)
-			.setPositiveButton(android.R.string.ok) { _, _ ->
-				val term = editText.text.toString().trim()
+		showFormSheet(
+			R.string.find_code,
+			R.layout.dialog_search_term,
+			FormAction.FIND
+		) { view ->
+			val editText = view.findViewById<EditText>(R.id.term)
+			val formatView = view.findViewById<Spinner>(R.id.format)
+			val values = setupFormatSpinner(formatView)
+			searchTerm?.let {
+				editText.setText(it.toString())
+			}
+			formatView.setSelection(
+				values.indexOf(restrictFormat ?: "").coerceAtLeast(0)
+			)
+			fun find(): Boolean {
 				restrictFormat = values[formatView.selectedItemPosition].ifEmpty {
 					null
 				}
-				if (!term.isEmpty()) {
-					searchTerm = term.toSearchTerm()
-				} else {
-					searchTerm = null
-				}
+				searchTerm = editText.text.toString().trim().ifEmpty {
+					null
+				}?.toSearchTerm()
 				ignoreNext = null
 				ignoreMismatch = null
 				updateHintsAndTitle()
+				return true
 			}
-			.setNegativeButton(android.R.string.cancel) { _, _ ->
-				// do not change anything on cancel
-			}
-			.show()
+			::find
+		}
 	}
+
 
 	private fun openReadme() {
 		val intent = Intent(
@@ -852,7 +905,7 @@ class CameraActivity : AppCompatActivity() {
 		cameraView.setOnTouchListener(object : View.OnTouchListener {
 			var downY = -1f
 			var offset = -1f
-			var progress = 0
+			var ratio = ZoomView.MIN_RATIO
 			var hasSwiped = false
 
 			override fun onTouch(v: View?, event: MotionEvent?): Boolean {
@@ -862,7 +915,7 @@ class CameraActivity : AppCompatActivity() {
 					MotionEvent.ACTION_DOWN -> {
 						downY = pos
 						offset = pos
-						progress = zoomBar.progress
+						ratio = min(zoomView.ratio, zoomView.maxRatio)
 						hasSwiped = false
 						return true
 					}
@@ -871,13 +924,16 @@ class CameraActivity : AppCompatActivity() {
 						if (prefs.zoomBySwiping) {
 							v ?: return false
 							val dist = offset - pos
-							val maxValue = zoomBar.max
-							val change = maxValue /
-									v.height.toFloat() * 2f * dist
-							zoomBar.progress = min(
-								maxValue,
-								max(progress + change.roundToInt(), 0)
-							)
+							val minRatio = ZoomView.MIN_RATIO
+							val maxRatio = zoomView.maxRatio
+							// Doesn't touch the ratio without a camera.
+							if (maxRatio > minRatio) {
+								val change = (maxRatio - minRatio) /
+										v.height.toFloat() * 2f * dist
+								zoomView.ratio = (ratio + change)
+									.coerceIn(minRatio, maxRatio)
+								applyZoom()
+							}
 							if (abs(pos - downY) > touchSlop) {
 								hasSwiped = true
 							}
@@ -908,49 +964,44 @@ class CameraActivity : AppCompatActivity() {
 		})
 	}
 
-	private fun initZoomBar() {
-		zoomBar.max = 100
-		zoomBar.progress = INITIAL_ZOOM
-		restoreZoomBarSettings()
-		zoomBar.setOnSeekBarChangeListener(object :
-			SeekBar.OnSeekBarChangeListener {
-			override fun onProgressChanged(
-				seekBar: SeekBar,
-				progress: Int,
-				fromUser: Boolean
-			) {
-				applyZoom(progress)
-			}
-
-			override fun onStartTrackingTouch(seekBar: SeekBar) {
-			}
-
-			override fun onStopTrackingTouch(seekBar: SeekBar) {
-				storeZoomBarSettings()
-			}
-		})
-	}
-
-	private fun storeZoomBarSettings() {
-		prefs.preferences.edit {
-			putInt(ZOOM_LEVEL, zoomBar.progress)
+	private fun initZoom() {
+		restoreZoom()
+		zoomView.onZoom = {
+			applyZoom()
+			storeZoom()
 		}
 	}
 
-	private fun applyZoom(progress: Int) {
-		val camera = camera ?: return
-		val maxRatio = camera.cameraInfo.zoomState.value
-			?.maxZoomRatio ?: return
-		camera.cameraControl.setZoomRatio(
-			1f + progress / 100f * (maxRatio - 1f)
+	private fun restoreZoom() {
+		zoomView.ratio = prefs.preferences.getFloat(
+			ZOOM_RATIO,
+			zoomView.ratio
 		)
 	}
 
-	private fun restoreZoomBarSettings() {
-		zoomBar.progress = prefs.preferences.getInt(
-			ZOOM_LEVEL,
-			zoomBar.progress
-		)
+	private fun storeZoom() {
+		val preferences = prefs.preferences
+		// Not converted before there was a camera.
+		if (!preferences.contains(ZOOM_PERCENT)) {
+			preferences.edit {
+				putFloat(ZOOM_RATIO, zoomView.ratio)
+			}
+		}
+	}
+
+	private fun applyZoom() {
+		val ratio = min(zoomView.ratio, zoomView.maxRatio)
+		camera?.cameraControl?.setZoomRatio(ratio)
+	}
+
+	private fun initFlash() {
+		flashButton.setOnClickListener { toggleTorchMode() }
+		if (!packageManager.hasSystemFeature(
+				PackageManager.FEATURE_CAMERA_FLASH
+			)
+		) {
+			flashButton.visibility = View.GONE
+		}
 	}
 
 	private fun initDetectorView() {
@@ -961,14 +1012,18 @@ class CameraActivity : AppCompatActivity() {
 			decoding = true
 			updateCameraViewSnapshot()
 		}
-		detectorView.setPaddingFromWindowInsets()
+		detectorView.setTopBarPaddingFromWindowInsets()
+		findViewById<View>(R.id.top_controls).setTopBarPaddingFromWindowInsets()
 		detectorView.cropHandleName = "camera_crop_handle"
 	}
 
 	private fun bindCameraUseCases() {
 		val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 		cameraProviderFuture.addListener({
-			if (isDestroyed) {
+			// When the activity was paused in the meantime, nothing would
+			// unbind the camera and CameraX would leak the preview view.
+			// The camera is bound again in `onResume()`.
+			if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
 				return@addListener
 			}
 			val provider = try {
@@ -1036,8 +1091,8 @@ class CameraActivity : AppCompatActivity() {
 				decoding = true
 				useLocalAverage = false
 				updateZoomState()
-				applyZoom(zoomBar.progress)
-				updateFlashFab(camera?.cameraInfo?.hasFlashUnit() ?: false)
+				applyZoom()
+				updateFlash()
 				updateCameraViewSnapshot()
 			} catch (_: Exception) {
 				camera = null
@@ -1271,13 +1326,11 @@ class CameraActivity : AppCompatActivity() {
 	}
 
 	private fun updateZoomState() {
-		zoomBar.visibility = if (
-			camera?.cameraInfo?.zoomState?.value != null
-		) {
-			View.VISIBLE
-		} else {
-			View.GONE
+		val maxRatio = camera?.cameraInfo?.zoomState?.value?.maxZoomRatio
+		if (maxRatio != null && prefs.preferences.convertZoom(maxRatio)) {
+			restoreZoom()
 		}
+		zoomView.maxRatio = maxRatio ?: ZoomView.MIN_RATIO
 	}
 
 	private fun updateCameraViewSnapshot() {
@@ -1331,14 +1384,11 @@ class CameraActivity : AppCompatActivity() {
 		)
 	}
 
-	private fun updateFlashFab(available: Boolean) {
-		if (available) {
-			flashFab.setImageResource(R.drawable.ic_action_flash)
-			flashFab.setOnClickListener { toggleTorchMode() }
-		} else {
-			flashFab.setImageResource(R.drawable.ic_action_create)
-			flashFab.setOnClickListener { createBarcode() }
-		}
+	private fun updateFlash() {
+		val info = camera?.cameraInfo
+		// Keep its place, so the other actions stay where they are.
+		flashButton.isEnabled = info?.hasFlashUnit() ?: false
+		info?.torchState?.observe(this, torchObserver)
 	}
 
 	private fun toggleTorchMode() {
@@ -1520,17 +1570,41 @@ class CameraActivity : AppCompatActivity() {
 
 	companion object {
 		private const val DONE = -1
+
+		// These have their own buttons.
+		private val toolbarActions = setOf(
+			R.id.history,
+			R.id.create,
+			R.id.pick_file
+		)
+
 		private const val MAX_SHARED_TEXT_LENGTH = 64 * 1024
 		private const val CALLBACK_STATE = "callback_state"
 		private const val PICK_FILE_RESULT_CODE = 1
-		private const val INITIAL_ZOOM = 0
 		private const val MAX_SYMBOLS_PER_FRAME = 32
-		private const val ZOOM_LEVEL = "zoom"
 		private const val SELECTED_CAMERA = "selected_camera"
 		private const val BULK_MODE = "bulk_mode"
 		private const val RESTRICT_FORMAT = "restrict_format"
 		private const val SEARCH_TERM = "search_term"
 	}
+}
+
+internal const val ZOOM_RATIO = "zoom_ratio"
+
+// What was stored by the zoom bar.
+internal const val ZOOM_PERCENT = "zoom"
+
+// The percentage depends on the camera, so it can't be converted without.
+internal fun SharedPreferences.convertZoom(maxRatio: Float): Boolean {
+	if (!contains(ZOOM_PERCENT)) {
+		return false
+	}
+	val percent = getInt(ZOOM_PERCENT, 0)
+	edit {
+		putFloat(ZOOM_RATIO, 1f + percent / 100f * (maxRatio - 1f))
+		remove(ZOOM_PERCENT)
+	}
+	return true
 }
 
 // Unknown names are skipped.
@@ -1541,7 +1615,13 @@ fun Set<String>.toFormatSet(): Set<BarcodeFormat> = mapNotNull {
 fun FragmentActivity.showResult(
 	result: Result,
 	bulkMode: Boolean = false,
-) = showResult(result.toScan(), result.resultText, bulkMode)
+	showSheet: Boolean = true,
+) = showResult(
+	result.toScan(),
+	result.resultText,
+	bulkMode,
+	showSheet = showSheet
+)
 
 internal fun FragmentActivity.showResult(
 	scan: Scan,
@@ -1549,6 +1629,7 @@ internal fun FragmentActivity.showResult(
 	bulkMode: Boolean = false,
 	replayScans: List<Scan> = emptyList(),
 	scanImage: kotlin.Result<ByteArray>? = null,
+	showSheet: Boolean = true,
 ) {
 	if (prefs.copyImmediately) {
 		copyToClipboard(text)
@@ -1618,14 +1699,17 @@ internal fun FragmentActivity.showResult(
 		return
 	}
 	if (!bulkMode) {
-		startActivity(
-			DecodeActivity.newIntent(
-				this,
-				scan,
-				showWhenLocked = true,
-				replayScans = replayScans
-			)
+		val intent = DecodeActivity.newIntent(
+			this,
+			scan,
+			showWhenLocked = true,
+			replayScans = replayScans
 		)
+		// Skip the sheet if the content should open immediately.
+		if (showSheet && prefs.showResultSheet && !prefs.openImmediately) {
+			intent.setClass(this, ResultSheetActivity::class.java)
+		}
+		startActivity(intent)
 	}
 }
 

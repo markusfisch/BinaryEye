@@ -1,0 +1,3 @@
+<resources>
+	<integer name="content_picker_columns">2</integer>
+</resources>

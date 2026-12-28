@@ -1,6 +1,7 @@
 package de.markusfisch.android.binaryeye.fragment
 
 import android.os.Looper
+import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import de.markusfisch.android.binaryeye.R
@@ -8,6 +9,7 @@ import de.markusfisch.android.binaryeye.activity.PreferencesActivity
 import de.markusfisch.android.binaryeye.app.prefs
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,7 +57,7 @@ class PreferencesFragmentTest {
 					"send_scan_url", "send_scan_type", "send_scan_device_id",
 					"send_scan_bluetooth", "send_scan_bluetooth_host",
 					"send_scan_kde_connect", "open_immediately",
-					"strip_tracking_params", "show_meta_data", "show_hex_dump",
+					"strip_tracking_params", "show_result_sheet", "show_meta_data", "show_hex_dump",
 					"show_checksum", "show_recreation", "close_automatically",
 					"default_search_url", "product_lookup_url", "open_with_url",
 					"automated_actions", "clear_network_suggestions",
@@ -97,6 +99,16 @@ class PreferencesFragmentTest {
 			activity.onSupportNavigateUp()
 			shadowOf(Looper.getMainLooper()).idle()
 			assertEquals("preferences", activity.fragment().preferenceScreen.key)
+		}
+	}
+
+	@Test
+	fun startsGroupsWithExistingSettings() {
+		launch { activity ->
+			val screen = activity.fragment().preferenceScreen
+			for (key in PreferencesFragment.firstOfGroup) {
+				assertNotNull(key, screen.findPreference<Preference>(key))
+			}
 		}
 	}
 

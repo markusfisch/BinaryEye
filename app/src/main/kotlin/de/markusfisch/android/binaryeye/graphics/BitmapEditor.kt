@@ -108,13 +108,8 @@ private fun calculateInSampleSize(
 	return inSampleSize
 }
 
-fun Bitmap.crop(
-	rect: RectF,
-	rotation: Float,
-	pivotX: Float,
-	pivotY: Float
-) = try {
-	val b = rotate(rotation, pivotX, pivotY)
+fun Bitmap.crop(rect: RectF, rotation: Float) = try {
+	val b = rotate(rotation)
 	val w = b.width
 	val h = b.height
 	val x = max(0, (rect.left * w).roundToInt())
@@ -132,11 +127,7 @@ fun Bitmap.crop(
 	null
 }
 
-private fun Bitmap.rotate(
-	rotation: Float,
-	pivotX: Float,
-	pivotY: Float
-): Bitmap = if (rotation % 360f != 0f) {
+private fun Bitmap.rotate(rotation: Float): Bitmap = if (rotation % 360f != 0f) {
 	Bitmap.createBitmap(
 		this,
 		0,
@@ -144,7 +135,7 @@ private fun Bitmap.rotate(
 		width,
 		height,
 		Matrix().apply {
-			setRotate(rotation, pivotX, pivotY)
+			setRotate(rotation)
 		},
 		true
 	)

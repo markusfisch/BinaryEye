@@ -4,23 +4,30 @@ import android.content.Intent
 import android.graphics.Matrix
 import android.graphics.Rect
 import android.net.Uri
+import android.os.Looper
 import android.text.TextUtils
+import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.children
+import com.google.android.material.materialswitch.MaterialSwitch
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.graphics.FrameMetrics
-import de.markusfisch.android.binaryeye.graphics.setFrameRoi
 import de.markusfisch.android.binaryeye.graphics.mapViewYToFrame
+import de.markusfisch.android.binaryeye.graphics.setFrameRoi
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowDialog
 
 @RunWith(RobolectricTestRunner::class)
 class CameraActivityTest {
@@ -40,7 +47,12 @@ class CameraActivityTest {
 		Robolectric.buildActivity(CameraActivity::class.java, link).setup().use {
 			val activity = it.get()
 			val toolbar = activity.findViewById<Toolbar>(R.id.toolbar)
+			fun assertTitle(titleResId: Int) = assertEquals(
+				activity.getString(titleResId),
+				toolbar.title
+			)
 			assertEquals(host, toolbar.subtitle)
+			assertTitle(R.string.scan_code)
 			val view = toolbar.children.filterIsInstance<TextView>()
 				.single { child -> child.text.toString() == host }
 			assertEquals(TextUtils.TruncateAt.START, view.ellipsize)
@@ -59,6 +71,13 @@ class CameraActivityTest {
 
 			it.pause().newIntent(Intent(Intent.ACTION_MAIN)).resume()
 			assertEquals(null, toolbar.subtitle)
+			assertTitle(R.string.scan_code)
+			assertEquals(
+				2,
+				toolbar.children.filterIsInstance<TextView>()
+					.single { child -> child.text == toolbar.title }
+					.maxLines
+			)
 		}
 	}
 
@@ -66,6 +85,65 @@ class CameraActivityTest {
 		Intent.ACTION_VIEW,
 		Uri.parse("binaryeye://scan?ret=${Uri.encode(ret)}$parameters")
 	)
+
+	@Test
+	fun offersEveryActionInSheet() {
+		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
+			val activity = it.get()
+			assertEquals(
+				listOf(
+					R.string.switch_camera,
+					R.string.bulk_mode,
+					R.string.restrict_format,
+					R.string.find_code,
+					R.string.profile,
+					R.string.preferences,
+					R.string.info
+				).map(activity::getString),
+				activity.openActionSheet().titles()
+			)
+		}
+	}
+
+	@Test
+	fun togglesBulkModeInSheet() {
+		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
+			val activity = it.get()
+			fun bulkRow() = activity.openActionSheet().rows().first { row ->
+				row.title() == activity.getString(R.string.bulk_mode)
+			}
+
+			fun View.isOn() = findViewById<MaterialSwitch>(R.id.checked).isChecked
+			val row = bulkRow()
+			assertEquals(false, row.isOn())
+			row.performClick()
+			assertEquals(true, bulkRow().isOn())
+		}
+	}
+
+	@Test
+	fun convertsZoomOfZoomBar() {
+		val preferences = prefs.preferences
+		preferences.edit().putInt(ZOOM_PERCENT, 50).remove(ZOOM_RATIO).commit()
+		assertTrue(preferences.convertZoom(9f))
+		assertEquals(5f, preferences.getFloat(ZOOM_RATIO, 0f))
+		assertFalse(preferences.convertZoom(9f))
+		preferences.edit().remove(ZOOM_RATIO).commit()
+	}
+
+	private fun CameraActivity.openActionSheet(): ViewGroup {
+		findViewById<View>(R.id.action_more).performClick()
+		shadowOf(Looper.getMainLooper()).idle()
+		return ShadowDialog.getLatestDialog().findViewById(R.id.actions)
+	}
+
+	private fun ViewGroup.rows() = children.filter { it is ViewGroup }
+
+	private fun ViewGroup.titles() = rows().map { it.title() }.toList()
+
+	private fun View.title() = findViewById<TextView>(R.id.title).text.toString()
 
 	@Test
 	fun mapViewYToFrameInvertsScaleAndTranslate() {

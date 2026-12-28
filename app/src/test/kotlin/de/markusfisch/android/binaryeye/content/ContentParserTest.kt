@@ -2,6 +2,10 @@ package de.markusfisch.android.binaryeye.content
 
 import android.content.Context
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.actions.vtype.ADDRESS
+import de.markusfisch.android.binaryeye.actions.vtype.FULL_NAME
+import de.markusfisch.android.binaryeye.actions.vtype.ORGANIZATION
+import de.markusfisch.android.binaryeye.actions.vtype.STRUCTURED_NAME
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -72,6 +76,63 @@ class ContentParserTest {
 		assertEquals(ParsedContentType.CONTACT_CARD, parsed.type)
 		assertEquals("ACME, Inc.", parsed.fields.first { it.key == "ORG" }.value)
 		assertEquals(phone, parsed.fields.first { it.key == "TEL" }.value)
+	}
+
+	private val phone = "TEL:511"
+
+	private fun parseVCard(vararg properties: String): ParsedData {
+		val vCard = "BEGIN:VCARD\nVERSION:3.0\n" +
+				properties.joinToString("\n") + "\nEND:VCARD"
+		return parseData(context, vCard, vCard.toByteArray(), qrCode)
+	}
+
+	private fun assertName(name: String?, parsed: ParsedData) {
+		assertEquals(name, parsed.name()?.toString())
+		if (name != null) {
+			assertEquals(name, parsed.getContentPreview("", ByteArray(0)))
+		}
+	}
+
+	@Test
+	fun showsNoTechnicalPropertiesOfVCard() {
+		assertEquals(
+			listOf(FULL_NAME, phone.substringBefore(":")),
+			parseVCard("$FULL_NAME:John Doe", phone).fields.map { it.key }
+		)
+	}
+
+	@Test
+	fun namesContacts() {
+		val fullName = "John Doe"
+		val structured = "$STRUCTURED_NAME:Doe;Jane;;Dr.;"
+		assertName(fullName, parseVCard(phone, structured, "$FULL_NAME:$fullName"))
+		assertName("Dr. Jane Doe", parseVCard(phone, "$FULL_NAME:", structured))
+		assertName(fullName, parseVCard("$FULL_NAME:$fullName", "$FULL_NAME:Johnny"))
+	}
+
+	@Test
+	fun showsReadableAddressAndCompany() {
+		val street = "Heidestr. 17"
+		val city = "Berlin"
+		val postalCode = "10115"
+		val country = "DE"
+		val company = "ACME"
+		val department = "Sales"
+		assertEquals(
+			listOf("$street\n$city $postalCode\n$country", "$company, $department"),
+			parseVCard(
+				"$ADDRESS;TYPE=WORK:;;$street;$city;;$postalCode;$country",
+				"$ORGANIZATION:$company;$department"
+			).fields.map { it.value }
+		)
+	}
+
+	@Test
+	fun previewsFirstPropertyOfContactWithoutName() {
+		val company = "ACME"
+		val parsed = parseVCard("$ORGANIZATION:$company", phone)
+		assertName(null, parsed)
+		assertEquals(company, parsed.getContentPreview("", ByteArray(0)))
 	}
 
 	@Test

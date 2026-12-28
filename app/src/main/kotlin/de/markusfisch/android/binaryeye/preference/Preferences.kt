@@ -190,6 +190,18 @@ class Preferences {
 			apply(SHOW_RECREATION, value)
 			field = value
 		}
+	var showResultSheet = true
+		set(value) {
+			apply(SHOW_RESULT_SHEET, value)
+			field = value
+		}
+
+	// Comma separated because profiles are exported as plain values.
+	private var collapsedSections = ""
+		set(value) {
+			apply(COLLAPSED_SECTIONS, value)
+			field = value
+		}
 	var closeAutomatically = false
 		set(value) {
 			apply(CLOSE_AUTOMATICALLY, value)
@@ -422,6 +434,8 @@ class Preferences {
 		json.put(SHOW_HEX_DUMP, p, defaults.showHexDump)
 		json.put(SHOW_CHECKSUM, p, defaults.showChecksum)
 		json.put(SHOW_RECREATION, p, defaults.showRecreation)
+		json.put(SHOW_RESULT_SHEET, p, defaults.showResultSheet)
+		json.put(COLLAPSED_SECTIONS, p, defaults.collapsedSections)
 		json.put(CLOSE_AUTOMATICALLY, p, defaults.closeAutomatically)
 		json.put(DEFAULT_SEARCH_URL, p, defaults.defaultSearchUrl)
 		json.put(PRODUCT_LOOKUP_URL, p, defaults.productLookupUrl)
@@ -560,6 +574,8 @@ class Preferences {
 				putBoolean(SHOW_HEX_DUMP, json)
 				putString(SHOW_CHECKSUM, json)
 				putBoolean(SHOW_RECREATION, json)
+				putBoolean(SHOW_RESULT_SHEET, json)
+				putString(COLLAPSED_SECTIONS, json)
 				putBoolean(CLOSE_AUTOMATICALLY, json)
 				putString(DEFAULT_SEARCH_URL, profile.defaultSearchUrl)
 				// Only accept the predefined product databases.
@@ -704,6 +720,12 @@ class Preferences {
 			showChecksum = it
 		}
 		showRecreation = preferences.getBoolean(SHOW_RECREATION, showRecreation)
+		showResultSheet = preferences.getBoolean(
+			SHOW_RESULT_SHEET,
+			defaults.showResultSheet
+		)
+		collapsedSections = preferences.getString(COLLAPSED_SECTIONS, null)
+			?: defaults.collapsedSections
 		closeAutomatically = preferences.getBoolean(
 			CLOSE_AUTOMATICALLY,
 			closeAutomatically
@@ -783,6 +805,16 @@ class Preferences {
 	fun setIgnoreCodes(patterns: List<IgnoreCode>) {
 		ignoreCodes = patterns.toMutableList()
 		apply(IGNORE_CODES, ignoreCodesToJsonArray(patterns))
+	}
+
+	fun isSectionCollapsed(section: String) =
+		section in collapsedSections.split(SECTION_SEPARATOR)
+
+	fun setSectionCollapsed(section: String, collapsed: Boolean) {
+		val others = collapsedSections.split(SECTION_SEPARATOR)
+			.filter { it.isNotEmpty() && it != section }
+		collapsedSections = (if (collapsed) others + section else others)
+			.joinToString(SECTION_SEPARATOR)
 	}
 
 	fun shouldIgnoreHistoryContent(content: String, format: String): Boolean =
@@ -911,6 +943,7 @@ class Preferences {
 		putBoolean(SHOW_HEX_DUMP, defaults.showHexDump)
 		putString(SHOW_CHECKSUM, defaults.showChecksum)
 		putBoolean(SHOW_RECREATION, defaults.showRecreation)
+		putBoolean(SHOW_RESULT_SHEET, defaults.showResultSheet)
 		putBoolean(CLOSE_AUTOMATICALLY, defaults.closeAutomatically)
 		putString(DEFAULT_SEARCH_URL, defaults.defaultSearchUrl)
 		putString(PRODUCT_LOOKUP_URL, defaults.productLookupUrl)
@@ -939,7 +972,6 @@ class Preferences {
 		putBoolean(ZOOM_BY_SWIPING, false)
 		putBoolean(BEEP, true)
 		putBoolean(COPY_IMMEDIATELY, true)
-		putBoolean(OPEN_IMMEDIATELY, true)
 		putBoolean(SHOW_META_DATA, false)
 		putBoolean(SHOW_HEX_DUMP, false)
 		putString(DEFAULT_SEARCH_URL, SIMPLE_SEARCH_URL)
@@ -1029,6 +1061,9 @@ class Preferences {
 		private const val SHOW_HEX_DUMP = "show_hex_dump"
 		private const val SHOW_CHECKSUM = "show_checksum"
 		private const val SHOW_RECREATION = "show_recreation"
+		private const val SHOW_RESULT_SHEET = "show_result_sheet"
+		private const val COLLAPSED_SECTIONS = "collapsed_sections"
+		private const val SECTION_SEPARATOR = ","
 		private const val CLOSE_AUTOMATICALLY = "close_automatically"
 		private const val DEFAULT_SEARCH_URL = "default_search_url"
 		private const val PRODUCT_LOOKUP_URL = "product_lookup_url"

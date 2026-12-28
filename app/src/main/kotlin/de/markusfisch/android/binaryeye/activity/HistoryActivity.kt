@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.activity
 import android.annotation.SuppressLint
 import android.app.SearchManager
 import android.content.Context
+import android.content.Intent
 import android.database.Cursor
 import android.database.sqlite.SQLiteException
 import android.graphics.Color
@@ -18,10 +19,13 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.EditText
 import android.widget.ListView
+import android.widget.Space
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.view.ActionMode
+import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.SwitchCompat
+import androidx.core.view.children
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
@@ -30,6 +34,7 @@ import de.markusfisch.android.binaryeye.app.alertDialog
 import de.markusfisch.android.binaryeye.app.db
 import de.markusfisch.android.binaryeye.app.hasWritePermission
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.app.showActionSheet
 import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.shareAsFile
 import de.markusfisch.android.binaryeye.content.shareText
@@ -41,6 +46,7 @@ import de.markusfisch.android.binaryeye.database.exportJson
 import de.markusfisch.android.binaryeye.io.askForFileName
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.view.lockStatusBarColor
+import de.markusfisch.android.binaryeye.view.selectionColorAttr
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
 import de.markusfisch.android.binaryeye.view.unlockStatusBarColor
@@ -53,10 +59,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
+// Like disabled content in Material Design.
+private const val DISABLED_ALPHA = .38f
+
 class HistoryActivity : AbstractBaseActivity() {
 	private lateinit var useHistorySwitch: SwitchCompat
 	private lateinit var listView: ListView
-	private lateinit var fab: View
+	private lateinit var shareButton: View
+	private lateinit var moreButton: View
+	private lateinit var scanButton: View
 	private lateinit var progressView: View
 
 	private val parentJob = Job()
@@ -84,7 +95,7 @@ class HistoryActivity : AbstractBaseActivity() {
 				@Suppress("DEPRECATION")
 				ac.window.statusBarColor = MaterialColors.getColor(
 					ac,
-					com.google.android.material.R.attr.colorSecondaryContainer,
+					selectionColorAttr,
 					Color.TRANSPARENT
 				)
 			}
@@ -150,9 +161,6 @@ class HistoryActivity : AbstractBaseActivity() {
 	private var actionMode: ActionMode? = null
 	private var filter: String? = null
 	private var searchMenuItem: MenuItem? = null
-	private var clearListMenuItem: MenuItem? = null
-	private var exportHistoryMenuItem: MenuItem? = null
-	private var shareAsFileMenuItem: MenuItem? = null
 
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
@@ -178,15 +186,23 @@ class HistoryActivity : AbstractBaseActivity() {
 				actionMode = delegate.startSupportActionMode(
 					actionModeCallback
 				)
+				updateActions()
 			}
 			true
 		}
 		listView.setOnScrollListener(systemBarListViewScrollListener)
 
-		fab = findViewById(R.id.share)
-		fab.setOnClickListener { v ->
-			v.context.pickListSeparatorAndShare(false)
-		}
+		// Keeps the last scan clear of the toolbar.
+		listView.addFooterView(
+			Space(this).apply {
+				minimumHeight = resources.getDimensionPixelSize(
+					R.dimen.fab_clearance
+				)
+			},
+			null,
+			false
+		)
+		initActions()
 
 		progressView = findViewById(R.id.progress_view)
 
@@ -217,15 +233,46 @@ class HistoryActivity : AbstractBaseActivity() {
 			initSearchView(this)
 			isVisible = visible
 		}
-		exportHistoryMenuItem = menu.findItem(R.id.export_history)?.apply {
-			isVisible = visible
+	}
+
+	private fun initActions() {
+		shareButton = findViewById(R.id.action_share)
+		shareButton.setOnClickListener {
+			pickListSeparatorAndShare(false)
 		}
-		shareAsFileMenuItem = menu.findItem(R.id.share_as_file)?.apply {
-			isVisible = visible
+		moreButton = findViewById(R.id.action_more)
+		moreButton.setOnClickListener {
+			val menu = PopupMenu(this, it).menu
+			menuInflater.inflate(R.menu.history_actions, menu)
+			for (id in listOf(R.id.share_as_file, R.id.export_history, R.id.clear)) {
+				menu.findItem(id).isEnabled = hasScans()
+			}
+			showActionSheet(menu.children.toList()) { item ->
+				onOptionsItemSelected(item)
+			}
 		}
-		clearListMenuItem = menu.findItem(R.id.clear)?.apply {
-			isVisible = visible
+		scanButton = findViewById(R.id.action_scan)
+		scanButton.setOnClickListener {
+			// Usually opened from the camera screen, but not always.
+			if (isTaskRoot) {
+				startActivity(Intent(this, CameraActivity::class.java))
+			}
+			finish()
 		}
+	}
+
+	private fun hasScans() = (scansAdapter?.count ?: 0) > 0
+
+	private fun updateActions() {
+		shareButton.setAvailable(hasScans())
+		// Only sharing applies to the selection.
+		moreButton.setAvailable(actionMode == null)
+		scanButton.setAvailable(actionMode == null)
+	}
+
+	private fun View.setAvailable(available: Boolean) {
+		isEnabled = available
+		alpha = if (available) 1f else DISABLED_ALPHA
 	}
 
 	private fun initSearchView(item: MenuItem) {
@@ -328,8 +375,6 @@ class HistoryActivity : AbstractBaseActivity() {
 				invalidateOptionsMenu()
 			}
 		}
-		enableMenuItems(hasScans)
-		fab.visibility = if (hasScans) View.VISIBLE else View.GONE
 
 		// Keep the selection when the list is reloaded, for example when
 		// the user comes back from another app.
@@ -350,15 +395,10 @@ class HistoryActivity : AbstractBaseActivity() {
 			}
 		}
 		listView.adapter = scansAdapter
+		updateActions()
 		listViewState?.also {
 			listView.onRestoreInstanceState(it)
 		}
-	}
-
-	private fun enableMenuItems(enabled: Boolean) {
-		clearListMenuItem?.isEnabled = enabled
-		exportHistoryMenuItem?.isEnabled = enabled
-		shareAsFileMenuItem?.isEnabled = enabled
 	}
 
 	private fun closeActionMode() {
@@ -366,6 +406,7 @@ class HistoryActivity : AbstractBaseActivity() {
 		scansAdapter?.clearSelection()
 		actionMode?.finish()
 		actionMode = null
+		updateActions()
 		scansAdapter?.notifyDataSetChanged()
 	}
 

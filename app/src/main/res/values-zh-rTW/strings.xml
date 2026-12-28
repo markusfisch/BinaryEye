@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">歡迎！</string>
 	<string name="mode_expert">進階</string>
 	<string name="mode_expert_description">我想檢查讀取的內容並手動開啟。</string>
 	<string name="mode_simple">簡單</string>
-	<string name="mode_simple_description">我只想掃描條碼並立即開啟。</string>
+	<string name="mode_simple_description">我只想掃描條碼並開啟。</string>
 	<string name="camera_error">無法開啟相機，請再試一次</string>
 	<string name="scan_code">掃描條碼</string>
 	<string name="compose_barcode">製作條碼</string>
 	<string name="decode_barcode">解析條碼</string>
 	<string name="content">内容</string>
-	<string name="section_meta">中繼資料</string>
+	<string name="section_meta">資訊</string>
 	<string name="binary_data">(二進位資料)</string>
 	<plurals name="barcode_info">
 		<item quantity="other">%2$d 個字元，%1$s</item>
@@ -20,7 +19,6 @@
 	<string name="error_correction_level_m" formatted="false">中 (~15% 準確度)</string>
 	<string name="error_correction_level_q" formatted="false">較高 (~25% 準確度)</string>
 	<string name="error_correction_level_h" formatted="false">高 (~30% 準確度)</string>
-	<string name="label">名稱</string>
 	<string name="colors">前景與背景</string>
 	<string name="colors_black_on_white">白底黑字</string>
 	<string name="colors_white_on_black">黑底白字</string>
@@ -58,7 +56,6 @@
 	<string name="add_quiet_zone">加上空白邊界</string>
 	<string name="input_content_here">請在這裡輸入內容</string>
 	<string name="unescape">展開逸出序列</string>
-	<string name="encode">編碼</string>
 	<string name="error_no_content">缺少內容</string>
 	<string name="error_encoding_barcode">無法產生條碼</string>
 	<string name="view_barcode">檢視條碼</string>
@@ -185,7 +182,6 @@
 	<string name="automated_action_add">新增操作</string>
 	<string name="automated_action_edit">編輯操作</string>
 	<string name="automated_action_enabled">啟用動作</string>
-	<string name="automated_action_disabled">%1$s (已停用)</string>
 	<string name="automated_action_regex">正則表達式</string>
 	<string name="automated_action_regex_hint">例如 ^https?://.*</string>
 	<string name="automated_action_regex_required">需要正則表達式</string>
@@ -427,10 +423,8 @@
 	<string name="vds_document_type">文件類型</string>
 	<string name="vds_issuing_country">簽發國家</string>
 	<string name="vds_signing_date">簽署日期</string>
-	<string name="section_parsed_data">編碼資料</string>
-	<string name="section_raw_barcode_content">條碼內容</string>
-	<string name="section_raw_barcode_content_editable">條碼內容（可編輯）</string>
-	<string name="section_format_details">格式：%1$s</string>
+	<string name="section_raw_barcode_content">內容</string>
+	<string name="section_raw_barcode_content_editable">內容（可編輯）</string>
 	<string name="section_hex_dump">十六進位傾印</string>
 	<plurals name="character_count">
 		<item quantity="one">%d 個字元</item>
@@ -449,7 +443,7 @@
 	<string name="parsed_type_digital_seal">數位印章</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">電子郵件</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">網站</string>
 	<string name="parsed_type_contact_card">聯絡人卡片</string>
 	<string name="parsed_type_calendar_event">行事曆事件</string>
 	<string name="parsed_type_wifi_network">Wi-Fi 網路</string>
@@ -529,4 +523,41 @@
 	<string name="profile_import_forward_images">每次相機掃描時也會傳送一張相機影像。</string>
 	<string name="open_source_licenses">開放原始碼授權</string>
 	<string name="open_source_licenses_summary">此應用程式使用的程式庫</string>
+	<string name="action_create">製作</string>
+	<string name="action_image">圖片</string>
+	<string name="action_more">更多</string>
+	<string name="action_copy">複製</string>
+	<string name="action_details">詳細資料</string>
+	<string name="show_result_sheet">先顯示摘要</string>
+	<string name="show_result_sheet_summary">掃描後顯示包含主要操作的簡短摘要。關閉後會直接進入詳細資料。</string>
+	<string name="open_website">開啟網站</string>
+	<string name="content_kind_product">商品</string>
+	<string name="pinned_scans">已釘選</string>
+	<string name="action_scan">掃描</string>
+	<string name="create_question">條碼要包含什麼內容？</string>
+	<string name="create_text_or_link">文字或連結</string>
+	<string name="create_specific_format">指定條碼格式</string>
+	<string name="welcome_question">您想如何掃描？</string>
+	<string name="welcome_hint">您之後可以隨時更改。</string>
+	<string name="action_continue">繼續</string>
+	<string name="error_file_too_large">檔案太大，無法產生條碼</string>
+	<string name="create_text_or_numbers">文字或數字</string>
+	<string name="action_file">檔案</string>
+	<string name="action_form">表單</string>
+	<string name="preview_ready">隨輸入變化。輕觸即可放大顯示。</string>
+	<string name="preview_incomplete">內容完整後會顯示在此處。</string>
+	<string name="preview_impossible">此內容不適合此格式。</string>
+	<string name="barcode">條碼</string>
+	<string name="hint_switch_remove">輕觸切換，長按移除。</string>
+	<string name="hint_edit_remove">輕觸編輯，長按移除。</string>
+	<string name="hint_ignore_codes">符合運算式的條碼不會儲存。</string>
+	<string name="action_find">尋找</string>
+	<string name="action_save">儲存</string>
+	<string name="find_code_summary">掃描器只會回報符合的條碼。</string>
+	<string name="action_brighter">調亮</string>
+	<string name="action_rotate">旋轉</string>
+	<string name="action_free">自由</string>
+	<string name="action_precise">精確</string>
+	<string name="section_parsed_data">包含的資料</string>
+	<string name="tap_to_copy">輕觸即可複製</string>
 </resources>

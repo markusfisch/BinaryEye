@@ -1,45 +1,46 @@
 package de.markusfisch.android.binaryeye.activity
 
-import android.app.Dialog
 import android.os.Bundle
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.EditText
-import android.widget.ListView
 import android.widget.Spinner
-import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.adapter.CardListAdapter
+import de.markusfisch.android.binaryeye.adapter.CardRow
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.adapter.setupFormatSpinner
+import de.markusfisch.android.binaryeye.app.FormAction
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.app.showFormSheet
 import de.markusfisch.android.binaryeye.preference.IgnoreCode
-import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
-import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
 import de.markusfisch.android.binaryeye.widget.toast
 
-class IgnoreCodesActivity : AbstractBaseActivity() {
+class IgnoreCodesActivity : AbstractListActivity() {
 	private val patterns = ArrayList<IgnoreCode>()
 
-	private lateinit var adapter: PatternsAdapter
+	private lateinit var adapter: CardListAdapter<IgnoreCode>
 
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
-		setScreenContentView(R.layout.activity_ignore_codes)
-		setTitle(R.string.ignore_codes)
+		setListContentView(R.string.ignore_codes)
 
 		patterns.addAll(prefs.ignoreCodes)
 
-		val listView = findViewById<ListView>(R.id.actions)
-		listView.emptyView = findViewById(R.id.no_actions)
-		findViewById<TextView>(R.id.no_actions).setText(
+		adapter = CardListAdapter(this, patterns, rowFor = {
+			CardRow(
+				R.drawable.ic_section_hex,
+				it.pattern,
+				it.format?.prettifyFormatName() ?: getString(R.string.all_formats)
+			)
+		})
+		setList(
+			adapter,
+			listOf(
+				R.string.hint_ignore_codes,
+				R.string.hint_edit_remove
+			).joinToString(" ", transform = ::getString),
 			R.string.ignore_codes_empty
 		)
-		adapter = PatternsAdapter(patterns)
-		listView.adapter = adapter
-		listView.setOnScrollListener(systemBarListViewScrollListener)
 		listView.setOnItemClickListener { _, _, position, _ ->
 			editPattern(position)
 		}
@@ -47,67 +48,51 @@ class IgnoreCodesActivity : AbstractBaseActivity() {
 			confirmRemovePattern(position)
 			true
 		}
-
-		findViewById<View>(R.id.add).apply {
-			contentDescription = getString(R.string.ignore_code_add)
-			setOnClickListener {
-				editPattern(null)
-			}
+		setListAction(
+			R.string.ignore_code_add,
+			R.drawable.ic_action_create
+		) {
+			editPattern(null)
 		}
-
-		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(bottom = false)
-		listView.setPaddingFromWindowInsets()
 	}
 
 	private fun editPattern(position: Int?) {
 		val pattern = position?.let { patterns[it] }
-		val view = layoutInflater.inflate(R.layout.dialog_ignore_code, null)
-		val regexView = view.findViewById<EditText>(R.id.regex)
-		val formatView = view.findViewById<Spinner>(R.id.format)
-		val values = setupFormatSpinner(formatView)
-		if (pattern != null) {
-			regexView.setText(pattern.pattern)
-			regexView.setSelection(pattern.pattern.length)
-			formatView.setSelection(
-				values.indexOf(pattern.format ?: "").coerceAtLeast(0)
-			)
-		} else {
-			formatView.setSelection(0)
-		}
-
-		val dialog = MaterialAlertDialogBuilder(this)
-			.setTitle(
-				if (pattern == null) {
-					R.string.ignore_code_add
-				} else {
-					R.string.ignore_code_edit
-				}
-			)
-			.setView(view)
-			.setPositiveButton(android.R.string.ok, null)
-			.setNegativeButton(android.R.string.cancel) { _, _ -> }
-			.create()
-
-		dialog.setOnShowListener {
-			dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-				addOrUpdatePattern(position, regexView, formatView, values, dialog)
+		showFormSheet(
+			if (pattern == null) {
+				R.string.ignore_code_add
+			} else {
+				R.string.ignore_code_edit
+			},
+			R.layout.dialog_ignore_code,
+			FormAction.SAVE
+		) { view ->
+			val regexView = view.findViewById<EditText>(R.id.regex)
+			val formatView = view.findViewById<Spinner>(R.id.format)
+			val values = setupFormatSpinner(formatView)
+			if (pattern != null) {
+				regexView.setText(pattern.pattern)
+				regexView.setSelection(pattern.pattern.length)
+				formatView.setSelection(
+					values.indexOf(pattern.format ?: "").coerceAtLeast(0)
+				)
+			}
+			return@showFormSheet {
+				addOrUpdatePattern(position, regexView, formatView, values)
 			}
 		}
-
-		dialog.show()
 	}
 
 	private fun addOrUpdatePattern(
 		position: Int?,
 		regexView: EditText,
 		formatView: Spinner,
-		values: List<String>,
-		dialog: Dialog,
-	) {
+		values: List<String>
+	): Boolean {
 		val pattern = regexView.text.toString().trim()
 		if (pattern.isEmpty()) {
 			regexView.error = getString(R.string.ignore_code_regex_required)
-			return
+			return false
 		}
 		try {
 			Regex(pattern)
@@ -117,7 +102,7 @@ class IgnoreCodesActivity : AbstractBaseActivity() {
 			)
 			regexView.error = message
 			toast(message)
-			return
+			return false
 		}
 		val item = IgnoreCode(
 			pattern = pattern,
@@ -130,7 +115,7 @@ class IgnoreCodesActivity : AbstractBaseActivity() {
 		}
 		prefs.setIgnoreCodes(patterns)
 		adapter.notifyDataSetChanged()
-		dialog.dismiss()
+		return true
 	}
 
 	private fun confirmRemovePattern(position: Int) {
@@ -143,30 +128,5 @@ class IgnoreCodesActivity : AbstractBaseActivity() {
 			}
 			.setNegativeButton(android.R.string.cancel) { _, _ -> }
 			.show()
-	}
-
-	private inner class PatternsAdapter(
-		items: List<IgnoreCode>
-	) : ArrayAdapter<IgnoreCode>(
-		this,
-		android.R.layout.simple_list_item_2,
-		android.R.id.text1,
-		items
-	) {
-		override fun getView(
-			position: Int,
-			convertView: View?,
-			parent: ViewGroup
-		): View {
-			val view = super.getView(position, convertView, parent)
-			val item = patterns[position]
-			val title = view.findViewById<TextView>(android.R.id.text1)
-			val subtitle = view.findViewById<TextView>(android.R.id.text2)
-			title.text = item.pattern
-			subtitle.text = item.format?.prettifyFormatName() ?: getString(
-				R.string.all_formats
-			)
-			return view
-		}
 	}
 }

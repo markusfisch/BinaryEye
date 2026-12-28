@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">ようこそ！</string>
 	<string name="mode_expert">上級</string>
 	<string name="mode_expert_description">読み取った内容を確認し、手動で開きたい。</string>
 	<string name="mode_simple">簡単</string>
-	<string name="mode_simple_description">バーコードをスキャンしてすぐに開きたい。</string>
+	<string name="mode_simple_description">バーコードをスキャンして開きたいだけです。</string>
 	<string name="camera_error">カメラに接続できませんでした。再試行してください。</string>
 	<string name="scan_code">バーコードをスキャン</string>
 	<string name="compose_barcode">バーコードを作成</string>
 	<string name="decode_barcode">バーコードを復号</string>
 	<string name="content">内容</string>
-	<string name="section_meta">メタデータ</string>
+	<string name="section_meta">情報</string>
 	<string name="binary_data">(バイナリデータ)</string>
 	<plurals name="barcode_info">
 		<item quantity="other">%2$d 文字, %1$s</item>
@@ -20,7 +19,6 @@
 	<string name="error_correction_level_m" formatted="false">中 (~15% の正確性)</string>
 	<string name="error_correction_level_q" formatted="false">高 (~25% の正確性)</string>
 	<string name="error_correction_level_h" formatted="false">最高 (~30% の正確性)</string>
-	<string name="label">ラベル</string>
 	<string name="colors">背面と前面</string>
 	<string name="colors_black_on_white">白地に黒色</string>
 	<string name="colors_white_on_black">黒地に白色</string>
@@ -58,7 +56,6 @@
 	<string name="add_quiet_zone">外側に余白（クワイエットゾーン）を追加する</string>
 	<string name="input_content_here">ここに内容を入力</string>
 	<string name="unescape">エスケープシーケンスを展開する</string>
-	<string name="encode">エンコード</string>
 	<string name="error_no_content">内容が指定されていません</string>
 	<string name="error_encoding_barcode">バーコードを作成できませんでした</string>
 	<string name="view_barcode">バーコードを確認</string>
@@ -185,7 +182,6 @@
 	<string name="automated_action_add">アクションを追加</string>
 	<string name="automated_action_edit">アクションを編集</string>
 	<string name="automated_action_enabled">アクションを有効にする</string>
-	<string name="automated_action_disabled">%1$s (無効)</string>
 	<string name="automated_action_regex">正規表現</string>
 	<string name="automated_action_regex_hint">例: ^https?://.*</string>
 	<string name="automated_action_regex_required">正規表現が必要です</string>
@@ -427,10 +423,8 @@
 	<string name="vds_document_type">文書の種類</string>
 	<string name="vds_issuing_country">発行国</string>
 	<string name="vds_signing_date">署名日</string>
-	<string name="section_parsed_data">エンコードデータ</string>
-	<string name="section_raw_barcode_content">バーコード内容</string>
-	<string name="section_raw_barcode_content_editable">バーコード内容（編集可）</string>
-	<string name="section_format_details">形式: %1$s</string>
+	<string name="section_raw_barcode_content">内容</string>
+	<string name="section_raw_barcode_content_editable">内容（編集可）</string>
 	<string name="section_hex_dump">16進ダンプ</string>
 	<plurals name="character_count">
 		<item quantity="one">%d 文字</item>
@@ -449,7 +443,7 @@
 	<string name="parsed_type_digital_seal">デジタルシール</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">メール</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">ウェブサイト</string>
 	<string name="parsed_type_contact_card">連絡先カード</string>
 	<string name="parsed_type_calendar_event">カレンダーイベント</string>
 	<string name="parsed_type_wifi_network">Wi-Fi ネットワーク</string>
@@ -529,4 +523,41 @@
 	<string name="profile_import_forward_images">カメラでスキャンするたびに、カメラ画像も送信されます。</string>
 	<string name="open_source_licenses">オープンソースライセンス</string>
 	<string name="open_source_licenses_summary">このアプリで使用しているライブラリ</string>
+	<string name="action_create">作成</string>
+	<string name="action_image">画像</string>
+	<string name="action_more">その他</string>
+	<string name="action_copy">コピー</string>
+	<string name="action_details">詳細</string>
+	<string name="show_result_sheet">最初に概要を表示</string>
+	<string name="show_result_sheet_summary">スキャン後に、主な操作を含む短い概要を表示します。オフにすると詳細を直接表示します。</string>
+	<string name="open_website">サイトを開く</string>
+	<string name="content_kind_product">商品</string>
+	<string name="pinned_scans">固定済み</string>
+	<string name="action_scan">スキャン</string>
+	<string name="create_question">コードに何を入れますか？</string>
+	<string name="create_text_or_link">テキストまたはリンク</string>
+	<string name="create_specific_format">特定のバーコード形式</string>
+	<string name="welcome_question">どのようにスキャンしますか？</string>
+	<string name="welcome_hint">これは後でいつでも変更できます。</string>
+	<string name="action_continue">続ける</string>
+	<string name="error_file_too_large">ファイルが大きすぎてバーコードにできません</string>
+	<string name="create_text_or_numbers">テキストまたは数字</string>
+	<string name="action_file">ファイル</string>
+	<string name="action_form">フォーム</string>
+	<string name="preview_ready">入力に合わせて変わります。タップすると大きく表示します。</string>
+	<string name="preview_incomplete">内容がそろうとここに表示されます。</string>
+	<string name="preview_impossible">この内容はこの形式では表せません。</string>
+	<string name="barcode">バーコード</string>
+	<string name="hint_switch_remove">タップで切り替え、長押しで削除します。</string>
+	<string name="hint_edit_remove">タップで編集、長押しで削除します。</string>
+	<string name="hint_ignore_codes">いずれかの式に一致するコードは保存されません。</string>
+	<string name="action_find">検索</string>
+	<string name="action_save">保存</string>
+	<string name="find_code_summary">一致するコードだけが通知されます。</string>
+	<string name="action_brighter">明るく</string>
+	<string name="action_rotate">回転</string>
+	<string name="action_free">自由</string>
+	<string name="action_precise">精密</string>
+	<string name="section_parsed_data">含まれるデータ</string>
+	<string name="tap_to_copy">タップしてコピー</string>
 </resources>

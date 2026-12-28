@@ -67,6 +67,38 @@ class WebTest {
 			assertEquals(null, resolve(url))
 		}
 	}
+
+	@Test
+	fun acceptAnyHostWithScheme() {
+		listOf(
+			"http://192.168.0.1/login",
+			"https://10.0.0.1:8443",
+			"http://[::1]/",
+			"http://localhost:8080/path",
+			"http://fritz/"
+		).forEach { assertEquals(it, resolve(it)) }
+	}
+
+	@Test
+	fun acceptUpperCaseScheme() {
+		listOf(
+			"HTTPS://EXAMPLE.COM",
+			"HTTP://EXAMPLE.COM/PATH?A=B",
+			"Https://example.com",
+			"HTTP://192.168.0.1/LOGIN",
+			"url:HTTPS://EXAMPLE.COM"
+		).forEach { assertEquals(it, resolve(it)) }
+	}
+
+	@Test
+	fun rejectSchemeWithoutHost() {
+		listOf(
+			"http://",
+			"http:///path",
+			"http://192.168.0.1 and more",
+			"192.168.0.1"
+		).forEach { assertEquals(null, resolve(it)) }
+	}
 }
 
 private fun resolve(s: String) = if (

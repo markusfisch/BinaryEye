@@ -306,4 +306,46 @@ class PreferencesTest {
 			assertEquals(url, prefs.defaultSearchUrl)
 		}
 	}
+
+	@Test
+	fun exportsCollapsedSectionsAndResultSheet() {
+		val original = "sections"
+		val copy = "sections_copy"
+		val collapsed = "hex"
+		val expanded = "content"
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		assertTrue(prefs.addProfile(context, original))
+		prefs.load(context, original)
+		assertTrue(prefs.showResultSheet)
+		assertFalse(prefs.isSectionCollapsed(collapsed))
+
+		prefs.showResultSheet = false
+		prefs.setSectionCollapsed(expanded, true)
+		prefs.setSectionCollapsed(collapsed, true)
+		prefs.setSectionCollapsed(expanded, false)
+		val profile = checkNotNull(prefs.parseProfileImport(
+			prefs.toJson(context, original).replace("\"$original\"", "\"$copy\"")
+		))
+		assertTrue(prefs.importProfile(context, profile))
+
+		// Must not carry over to another profile.
+		prefs.load(context, null)
+		assertTrue(prefs.showResultSheet)
+		assertFalse(prefs.isSectionCollapsed(collapsed))
+
+		prefs.load(context, copy)
+		assertFalse(prefs.showResultSheet)
+		assertTrue(prefs.isSectionCollapsed(collapsed))
+		assertFalse(prefs.isSectionCollapsed(expanded))
+	}
+
+	@Test
+	fun simpleProfileShowsSheetInsteadOfOpeningImmediately() {
+		val context = RuntimeEnvironment.getApplication()
+		val prefs = Preferences().apply { init(context) }
+		prefs.loadSimpleProfile(context)
+		assertTrue(prefs.showResultSheet)
+		assertFalse(prefs.openImmediately)
+	}
 }

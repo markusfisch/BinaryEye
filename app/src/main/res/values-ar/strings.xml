@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="welcome">مرحبًا!</string>
 	<string name="mode_expert">متقدم</string>
 	<string name="mode_expert_description">أود التحقق من المحتوى المقروء وفتحه يدويًا.</string>
 	<string name="mode_simple">بسيط</string>
-	<string name="mode_simple_description">أريد فقط قراءة الباركود وفتحه فورًا.</string>
+	<string name="mode_simple_description">أريد فقط قراءة الباركود وفتحه.</string>
 	<string name="camera_error">يتعذر الوصول إلى الكاميرا، يرجى المحاولة مرة أخرى</string>
 	<string name="scan_code">مسح الرمز</string>
-	<string name="compose_barcode">إنشاء رمز Bardcode</string>
+	<string name="compose_barcode">إنشاء رمز Barcode</string>
 	<string name="decode_barcode">فك رمز Barcode</string>
 	<string name="content">المحتوى</string>
-	<string name="section_meta">البيانات الوصفية</string>
+	<string name="section_meta">معلومات</string>
 	<string name="binary_data">(بيانات ثنائية)</string>
 	<plurals name="barcode_info">
 		<item quantity="zero">%2$d حروف، %1$s</item>
@@ -25,7 +24,6 @@
 	<string name="error_correction_level_m" formatted="false">متوسط (~15% تصحيح)</string>
 	<string name="error_correction_level_q" formatted="false">ربع (~25% تصحيح)</string>
 	<string name="error_correction_level_h" formatted="false">مرتفع (~30% تصحيح)</string>
-	<string name="label">العنوان</string>
 	<string name="colors">المقدمة والخلفية</string>
 	<string name="colors_black_on_white">أسود على خلفية بيضاء</string>
 	<string name="colors_white_on_black">أبيض على خلفية سوداء</string>
@@ -63,7 +61,6 @@
 	<string name="add_quiet_zone">إضافة منطقة هادئة</string>
 	<string name="input_content_here">أدخل المحتوى هنا</string>
 	<string name="unescape">توسيع رموز الهروب (escape sequences)</string>
-	<string name="encode">ترميز</string>
 	<string name="error_no_content">المحتوى مفقود</string>
 	<string name="error_encoding_barcode">لا يمكن إنشاء رمز Barcode</string>
 	<string name="view_barcode">عرض رمز Barcode</string>
@@ -203,7 +200,6 @@
 	<string name="automated_action_add">إضافة إجراء</string>
 	<string name="automated_action_edit">تعديل الإجراء</string>
 	<string name="automated_action_enabled">تفعيل الإجراء</string>
-	<string name="automated_action_disabled">%1$s (معطل)</string>
 	<string name="automated_action_regex">تعبير نمطي</string>
 	<string name="automated_action_regex_hint">مثل ^https?://.*</string>
 	<string name="automated_action_regex_required">التعبير النمطي مطلوب</string>
@@ -445,10 +441,8 @@
 	<string name="vds_document_type">نوع المستند</string>
 	<string name="vds_issuing_country">بلد الإصدار</string>
 	<string name="vds_signing_date">تاريخ التوقيع</string>
-	<string name="section_parsed_data">البيانات المرمزة</string>
-	<string name="section_raw_barcode_content">محتوى الباركود</string>
-	<string name="section_raw_barcode_content_editable">محتوى الباركود (قابل للتحرير)</string>
-	<string name="section_format_details">التنسيق: %1$s</string>
+	<string name="section_raw_barcode_content">المحتوى</string>
+	<string name="section_raw_barcode_content_editable">المحتوى (قابل للتحرير)</string>
 	<string name="section_hex_dump">تفريغ سداسي عشري</string>
 	<plurals name="character_count">
 		<item quantity="zero">%d أحرف</item>
@@ -475,7 +469,7 @@
 	<string name="parsed_type_digital_seal">ختم رقمي</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">بريد إلكتروني</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">الموقع الإلكتروني</string>
 	<string name="parsed_type_contact_card">بطاقة جهة اتصال</string>
 	<string name="parsed_type_calendar_event">حدث تقويمي</string>
 	<string name="parsed_type_wifi_network">شبكة واي فاي</string>
@@ -555,4 +549,41 @@
 	<string name="profile_import_forward_images">تُرسل أيضًا صورة من الكاميرا مع كل عملية مسح بالكاميرا.</string>
 	<string name="open_source_licenses">تراخيص المصادر المفتوحة</string>
 	<string name="open_source_licenses_summary">المكتبات المستخدمة في هذا التطبيق</string>
+	<string name="action_create">إنشاء</string>
+	<string name="action_image">صورة</string>
+	<string name="action_more">المزيد</string>
+	<string name="action_copy">نسخ</string>
+	<string name="action_details">التفاصيل</string>
+	<string name="show_result_sheet">عرض الملخص أولاً</string>
+	<string name="show_result_sheet_summary">عرض ملخص قصير مع أهم الإجراءات بعد المسح. أوقف هذا الخيار للانتقال مباشرة إلى التفاصيل.</string>
+	<string name="open_website">فتح الموقع</string>
+	<string name="content_kind_product">منتج</string>
+	<string name="pinned_scans">مثبّت</string>
+	<string name="action_scan">مسح</string>
+	<string name="create_question">ماذا يجب أن يحتوي الرمز؟</string>
+	<string name="create_text_or_link">نص أو رابط</string>
+	<string name="create_specific_format">تنسيق باركود محدد</string>
+	<string name="welcome_question">كيف تريد المسح؟</string>
+	<string name="welcome_hint">يمكنك تغيير ذلك في أي وقت لاحقًا.</string>
+	<string name="action_continue">متابعة</string>
+	<string name="error_file_too_large">الملف كبير جدًا بالنسبة لباركود</string>
+	<string name="create_text_or_numbers">نص أو أرقام</string>
+	<string name="action_file">ملف</string>
+	<string name="action_form">نموذج</string>
+	<string name="preview_ready">يتغير أثناء الكتابة. اضغط لعرضه بحجم كبير.</string>
+	<string name="preview_incomplete">يظهر هنا بمجرد اكتمال المحتوى.</string>
+	<string name="preview_impossible">هذا المحتوى لا يناسب هذا التنسيق.</string>
+	<string name="barcode">الباركود</string>
+	<string name="hint_switch_remove">اضغط للتبديل، واضغط مطولاً للإزالة.</string>
+	<string name="hint_edit_remove">اضغط للتعديل، واضغط مطولاً للإزالة.</string>
+	<string name="hint_ignore_codes">لا تُحفظ الرموز التي تطابق أحد هذه التعبيرات.</string>
+	<string name="action_find">بحث</string>
+	<string name="action_save">حفظ</string>
+	<string name="find_code_summary">سيُبلِغ الماسح فقط عن الرموز المطابقة.</string>
+	<string name="action_brighter">أسطع</string>
+	<string name="action_rotate">تدوير</string>
+	<string name="action_free">حر</string>
+	<string name="action_precise">دقيق</string>
+	<string name="section_parsed_data">البيانات المضمَّنة</string>
+	<string name="tap_to_copy">اضغط للنسخ</string>
 </resources>

@@ -1,5 +1,27 @@
 <resources>
 	<dimen name="button_padding">8dp</dimen>
-	<!-- FAB size (56dp) plus its margin (20dp) and some room to breathe. -->
-	<dimen name="fab_clearance">88dp</dimen>
+	<!-- Height of the floating toolbar with its margin and some room to
+		breathe, which is enough for a FAB too. -->
+	<!-- Keeps the end of the content clear of the toolbar and its fade. -->
+	<dimen name="fab_clearance">144dp</dimen>
+	<dimen name="toolbar_fade">48dp</dimen>
+	<!-- The fade mustn't cover the barcode. -->
+	<dimen name="barcode_clearance">104dp</dimen>
+	<dimen name="barcode_toolbar_fade">12dp</dimen>
+	<dimen name="toolbar_action_width">54dp</dimen>
+	<dimen name="scan_action_width">66dp</dimen>
+	<!-- For the crop handle and the light at the top. -->
+	<dimen name="top_control_space">68dp</dimen>
+	<dimen name="back_space">64dp</dimen>
+	<dimen name="toolbar_primary_action_width">108dp</dimen>
+	<dimen name="group_corner">20dp</dimen>
+	<dimen name="group_inner_corner">4dp</dimen>
+	<dimen name="group_space">12dp</dimen>
+	<dimen name="group_margin">16dp</dimen>
+	<dimen name="group_gap">2dp</dimen>
+	<dimen name="preview_size">104dp</dimen>
+	<dimen name="preview_gap">16dp</dimen>
+	<dimen name="tile_gap">4dp</dimen>
+	<dimen name="barcode_action_width">42dp</dimen>
+	<dimen name="barcode_primary_action_width">96dp</dimen>
 </resources>

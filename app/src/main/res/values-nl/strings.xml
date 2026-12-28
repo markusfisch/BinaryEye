@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Welkom!</string>
 	<string name="mode_expert">Geavanceerd</string>
 	<string name="mode_expert_description">Ik wil de gelezen inhoud controleren en handmatig openen.</string>
 	<string name="mode_simple">Eenvoudig</string>
-	<string name="mode_simple_description">Ik wil gewoon barcodes scannen en direct openen.</string>
+	<string name="mode_simple_description">Ik wil gewoon barcodes scannen en openen.</string>
 	<string name="camera_error">Geen toegang tot camera, probeer opnieuw.</string>
 	<string name="scan_code">Scan een code</string>
 	<string name="compose_barcode">Barcode scannen</string>
 	<string name="decode_barcode">Barcode decoderen</string>
 	<string name="content">Inhoud</string>
-	<string name="section_meta">Metagegevens</string>
+	<string name="section_meta">Informatie</string>
 	<string name="binary_data">(binaire data)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d teken, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Middelhoog (~15% correction)</string>
 	<string name="error_correction_level_q" formatted="false">Kwartiel (~25% correction)</string>
 	<string name="error_correction_level_h" formatted="false">Hoog (~30% correction)</string>
-	<string name="label">Label</string>
 	<string name="colors">Voor- en achtergrond</string>
 	<string name="colors_black_on_white">Zwart op wit</string>
 	<string name="colors_white_on_black">Wit op zwart</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Voeg stille zone toe</string>
 	<string name="input_content_here">Voer hier de inhoud in</string>
 	<string name="unescape">Escape-reeksen uitbreiden</string>
-	<string name="encode">Coderen</string>
 	<string name="error_no_content">Inhoud ontbreekt</string>
 	<string name="error_encoding_barcode">Kan geen barcode aanmaken</string>
 	<string name="view_barcode">Barcode bekijken</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">Actie toevoegen</string>
 	<string name="automated_action_edit">Actie bewerken</string>
 	<string name="automated_action_enabled">Actie inschakelen</string>
-	<string name="automated_action_disabled">%1$s (uitgeschakeld)</string>
 	<string name="automated_action_regex">Reguliere expressie</string>
 	<string name="automated_action_regex_hint">bijv. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex vereist</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">Documenttype</string>
 	<string name="vds_issuing_country">Uitgevend land</string>
 	<string name="vds_signing_date">Ondertekeningsdatum</string>
-	<string name="section_parsed_data">Gecodeerde gegevens</string>
-	<string name="section_raw_barcode_content">Barcode-inhoud</string>
-	<string name="section_raw_barcode_content_editable">Barcode-inhoud (bewerkbaar)</string>
-	<string name="section_format_details">Formaat: %1$s</string>
+	<string name="section_raw_barcode_content">Inhoud</string>
+	<string name="section_raw_barcode_content_editable">Inhoud (bewerkbaar)</string>
 	<string name="section_hex_dump">Hexdump</string>
 	<plurals name="character_count">
 		<item quantity="one">%d teken</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">Digitaal zegel</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-mail</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Website</string>
 	<string name="parsed_type_contact_card">Contactkaart</string>
 	<string name="parsed_type_calendar_event">Agenda-afspraak</string>
 	<string name="parsed_type_wifi_network">Wi-Fi-netwerk</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">Bij elke camerascan wordt ook een camerabeeld verzonden.</string>
 	<string name="open_source_licenses">Opensourcelicenties</string>
 	<string name="open_source_licenses_summary">Bibliotheken die in deze app worden gebruikt</string>
+	<string name="action_create">Maken</string>
+	<string name="action_image">Afbeelding</string>
+	<string name="action_more">Meer</string>
+	<string name="action_copy">Kopiëren</string>
+	<string name="action_details">Details</string>
+	<string name="show_result_sheet">Eerst samenvatting tonen</string>
+	<string name="show_result_sheet_summary">Toont na het scannen een korte samenvatting met de belangrijkste acties. Schakel dit uit om direct naar de details te gaan.</string>
+	<string name="open_website">Website openen</string>
+	<string name="content_kind_product">Product</string>
+	<string name="pinned_scans">Vastgemaakt</string>
+	<string name="action_scan">Scannen</string>
+	<string name="create_question">Wat moet de code bevatten?</string>
+	<string name="create_text_or_link">Tekst of link</string>
+	<string name="create_specific_format">Specifiek barcodeformaat</string>
+	<string name="welcome_question">Hoe wil je scannen?</string>
+	<string name="welcome_hint">Je kunt dit later altijd wijzigen.</string>
+	<string name="action_continue">Doorgaan</string>
+	<string name="error_file_too_large">Het bestand is te groot voor een barcode</string>
+	<string name="create_text_or_numbers">Tekst of cijfers</string>
+	<string name="action_file">Bestand</string>
+	<string name="action_form">Formulier</string>
+	<string name="preview_ready">Verandert tijdens het typen. Tik om groot te tonen.</string>
+	<string name="preview_incomplete">Verschijnt hier zodra de inhoud volledig is.</string>
+	<string name="preview_impossible">Deze inhoud past niet bij dit formaat.</string>
+	<string name="barcode">Barcode</string>
+	<string name="hint_switch_remove">Tik om te wisselen, houd ingedrukt om te verwijderen.</string>
+	<string name="hint_edit_remove">Tik om te bewerken, houd ingedrukt om te verwijderen.</string>
+	<string name="hint_ignore_codes">Codes die met een expressie overeenkomen, worden niet opgeslagen.</string>
+	<string name="action_find">Zoeken</string>
+	<string name="action_save">Opslaan</string>
+	<string name="find_code_summary">De scanner meldt alleen nog codes die overeenkomen.</string>
+	<string name="action_brighter">Helder</string>
+	<string name="action_rotate">Draaien</string>
+	<string name="action_free">Vrij</string>
+	<string name="action_precise">Precies</string>
+	<string name="section_parsed_data">Opgenomen gegevens</string>
+	<string name="tap_to_copy">Tik om te kopiëren</string>
 </resources>

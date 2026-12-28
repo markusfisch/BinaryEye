@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">환영합니다!</string>
 	<string name="mode_expert">고급</string>
 	<string name="mode_expert_description">읽은 내용을 확인하고 수동으로 열고 싶습니다.</string>
 	<string name="mode_simple">간단</string>
-	<string name="mode_simple_description">바코드를 스캔하고 즉시 열고 싶습니다.</string>
+	<string name="mode_simple_description">바코드를 스캔하고 열기만 하면 됩니다.</string>
 	<string name="camera_error">카메라를 접근할 수 없습니다. 다시 시도하세요</string>
 	<string name="scan_code">코드 스캔</string>
 	<string name="compose_barcode">바코드 작성</string>
 	<string name="decode_barcode">바코드 디코딩</string>
 	<string name="content">내용</string>
-	<string name="section_meta">메타데이터</string>
+	<string name="section_meta">정보</string>
 	<string name="binary_data">(이진 데이터)</string>
 	<plurals name="barcode_info">
 		<item quantity="other">%2$d자, %1$s</item>
@@ -20,7 +19,6 @@
 	<string name="error_correction_level_m" formatted="false">중간 (~15% 정정)</string>
 	<string name="error_correction_level_q" formatted="false">사분위 (~25% 정정)</string>
 	<string name="error_correction_level_h" formatted="false">높음 (~30% 정정)</string>
-	<string name="label">라벨</string>
 	<string name="colors">전경과 배경</string>
 	<string name="colors_black_on_white">흰색에 검정색</string>
 	<string name="colors_white_on_black">흰색 글자 검정색 배경</string>
@@ -58,7 +56,6 @@
 	<string name="add_quiet_zone">조용한 지역 추가</string>
 	<string name="input_content_here">여기에 내용을 입력하세요</string>
 	<string name="unescape">이스케이프 시퀀스 확장</string>
-	<string name="encode">인코딩</string>
 	<string name="error_no_content">내용이 없습니다</string>
 	<string name="error_encoding_barcode">바코드를 생성할 수 없습니다</string>
 	<string name="view_barcode">보기 바코드</string>
@@ -185,7 +182,6 @@
 	<string name="automated_action_add">작업 추가</string>
 	<string name="automated_action_edit">작업 편집</string>
 	<string name="automated_action_enabled">작업 사용</string>
-	<string name="automated_action_disabled">%1$s (사용 안 함)</string>
 	<string name="automated_action_regex">정규식</string>
 	<string name="automated_action_regex_hint">예: ^https?://.*</string>
 	<string name="automated_action_regex_required">정규식이 필요합니다</string>
@@ -427,10 +423,8 @@
 	<string name="vds_document_type">문서 유형</string>
 	<string name="vds_issuing_country">발행 국가</string>
 	<string name="vds_signing_date">서명 날짜</string>
-	<string name="section_parsed_data">인코딩된 데이터</string>
-	<string name="section_raw_barcode_content">바코드 내용</string>
-	<string name="section_raw_barcode_content_editable">바코드 내용(편집 가능)</string>
-	<string name="section_format_details">형식: %1$s</string>
+	<string name="section_raw_barcode_content">내용</string>
+	<string name="section_raw_barcode_content_editable">내용(편집 가능)</string>
 	<string name="section_hex_dump">16진 덤프</string>
 	<plurals name="character_count">
 		<item quantity="one">%d자</item>
@@ -449,7 +443,7 @@
 	<string name="parsed_type_digital_seal">디지털 봉인</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">이메일</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">웹사이트</string>
 	<string name="parsed_type_contact_card">연락처 카드</string>
 	<string name="parsed_type_calendar_event">캘린더 이벤트</string>
 	<string name="parsed_type_wifi_network">Wi-Fi 네트워크</string>
@@ -529,4 +523,41 @@
 	<string name="profile_import_forward_images">카메라로 스캔할 때마다 카메라 이미지도 함께 전송됩니다.</string>
 	<string name="open_source_licenses">오픈소스 라이선스</string>
 	<string name="open_source_licenses_summary">이 앱에서 사용하는 라이브러리</string>
+	<string name="action_create">만들기</string>
+	<string name="action_image">이미지</string>
+	<string name="action_more">더보기</string>
+	<string name="action_copy">복사</string>
+	<string name="action_details">세부정보</string>
+	<string name="show_result_sheet">요약 먼저 표시</string>
+	<string name="show_result_sheet_summary">스캔 후 주요 작업이 포함된 간단한 요약을 표시합니다. 끄면 바로 세부정보로 이동합니다.</string>
+	<string name="open_website">웹사이트 열기</string>
+	<string name="content_kind_product">제품</string>
+	<string name="pinned_scans">고정됨</string>
+	<string name="action_scan">스캔</string>
+	<string name="create_question">코드에 무엇을 담을까요?</string>
+	<string name="create_text_or_link">텍스트 또는 링크</string>
+	<string name="create_specific_format">특정 바코드 형식</string>
+	<string name="welcome_question">어떻게 스캔하시겠어요?</string>
+	<string name="welcome_hint">나중에 언제든지 바꿀 수 있습니다.</string>
+	<string name="action_continue">계속</string>
+	<string name="error_file_too_large">파일이 바코드로 만들기에 너무 큽니다</string>
+	<string name="create_text_or_numbers">텍스트 또는 숫자</string>
+	<string name="action_file">파일</string>
+	<string name="action_form">양식</string>
+	<string name="preview_ready">입력하는 대로 바뀝니다. 탭하면 크게 표시됩니다.</string>
+	<string name="preview_incomplete">내용이 완성되면 여기에 표시됩니다.</string>
+	<string name="preview_impossible">이 내용은 이 형식에 맞지 않습니다.</string>
+	<string name="barcode">바코드</string>
+	<string name="hint_switch_remove">탭하면 전환, 길게 누르면 삭제됩니다.</string>
+	<string name="hint_edit_remove">탭하면 편집, 길게 누르면 삭제됩니다.</string>
+	<string name="hint_ignore_codes">식과 일치하는 코드는 저장되지 않습니다.</string>
+	<string name="action_find">찾기</string>
+	<string name="action_save">저장</string>
+	<string name="find_code_summary">스캐너가 일치하는 코드만 알려 줍니다.</string>
+	<string name="action_brighter">밝게</string>
+	<string name="action_rotate">회전</string>
+	<string name="action_free">자유</string>
+	<string name="action_precise">정밀</string>
+	<string name="section_parsed_data">포함된 데이터</string>
+	<string name="tap_to_copy">탭하여 복사</string>
 </resources>

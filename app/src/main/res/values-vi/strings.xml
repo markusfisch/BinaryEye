@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Chào mừng!</string>
 	<string name="mode_expert">Nâng cao</string>
 	<string name="mode_expert_description">Tôi muốn kiểm tra nội dung đã đọc và mở nó theo cách thủ công.</string>
 	<string name="mode_simple">Đơn giản</string>
-	<string name="mode_simple_description">Tôi chỉ muốn quét mã vạch và mở ngay lập tức.</string>
+	<string name="mode_simple_description">Tôi chỉ muốn quét mã vạch và mở chúng.</string>
 	<string name="camera_error">Không thể mở camera, hãy thử lại</string>
 	<string name="scan_code">Quét mã</string>
 	<string name="compose_barcode">Tạo mã vạch</string>
 	<string name="decode_barcode">Giải mã vạch</string>
 	<string name="content">Nội dung</string>
-	<string name="section_meta">Siêu dữ liệu</string>
+	<string name="section_meta">Thông tin</string>
 	<string name="binary_data">(thông tin dạng nhị phân)</string>
 	<plurals name="barcode_info">
 		<item quantity="other">%2$d ký tự, %1$s</item>
@@ -20,7 +19,6 @@
 	<string name="error_correction_level_m" formatted="false">Trung bình (sửa ~15%)</string>
 	<string name="error_correction_level_q" formatted="false">Một phần tư (sửa ~25%)</string>
 	<string name="error_correction_level_h" formatted="false">Cao (sửa ~30%)</string>
-	<string name="label">Nhãn</string>
 	<string name="colors">Màu nền và màu chữ</string>
 	<string name="colors_black_on_white">Đen trên trắng</string>
 	<string name="colors_white_on_black">Trắng trên đen</string>
@@ -58,7 +56,6 @@
 	<string name="add_quiet_zone">Thêm vùng yên tĩnh</string>
 	<string name="input_content_here">Nhập nội dung vào đây</string>
 	<string name="unescape">Mở rộng chuỗi thoát</string>
-	<string name="encode">MÃ HOÁ</string>
 	<string name="error_no_content">Thiếu nội dung</string>
 	<string name="error_encoding_barcode">Không thể tạo ra mã vạch</string>
 	<string name="view_barcode">Xem mã vạch</string>
@@ -185,7 +182,6 @@
 	<string name="automated_action_add">Thêm hành động</string>
 	<string name="automated_action_edit">Chỉnh sửa hành động</string>
 	<string name="automated_action_enabled">Bật thao tác</string>
-	<string name="automated_action_disabled">%1$s (đã tắt)</string>
 	<string name="automated_action_regex">Biểu thức chính quy</string>
 	<string name="automated_action_regex_hint">ví dụ ^https?://.*</string>
 	<string name="automated_action_regex_required">Cần biểu thức chính quy</string>
@@ -427,10 +423,8 @@
 	<string name="vds_document_type">Loại tài liệu</string>
 	<string name="vds_issuing_country">Quốc gia cấp</string>
 	<string name="vds_signing_date">Ngày ký</string>
-	<string name="section_parsed_data">Dữ liệu đã mã hóa</string>
-	<string name="section_raw_barcode_content">Nội dung mã vạch</string>
-	<string name="section_raw_barcode_content_editable">Nội dung mã vạch (có thể chỉnh sửa)</string>
-	<string name="section_format_details">Định dạng: %1$s</string>
+	<string name="section_raw_barcode_content">Nội dung</string>
+	<string name="section_raw_barcode_content_editable">Nội dung (có thể chỉnh sửa)</string>
 	<string name="section_hex_dump">Bản dump hệ thập lục phân</string>
 	<plurals name="character_count">
 		<item quantity="one">%d ký tự</item>
@@ -449,7 +443,7 @@
 	<string name="parsed_type_digital_seal">Dấu số</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">Email</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Trang web</string>
 	<string name="parsed_type_contact_card">Thẻ liên hệ</string>
 	<string name="parsed_type_calendar_event">Sự kiện lịch</string>
 	<string name="parsed_type_wifi_network">Mạng Wi-Fi</string>
@@ -529,4 +523,41 @@
 	<string name="profile_import_forward_images">Mỗi lần quét bằng máy ảnh cũng gửi kèm một ảnh từ máy ảnh.</string>
 	<string name="open_source_licenses">Giấy phép nguồn mở</string>
 	<string name="open_source_licenses_summary">Các thư viện được dùng trong ứng dụng này</string>
+	<string name="action_create">Tạo</string>
+	<string name="action_image">Hình ảnh</string>
+	<string name="action_more">Thêm</string>
+	<string name="action_copy">Sao chép</string>
+	<string name="action_details">Chi tiết</string>
+	<string name="show_result_sheet">Hiện tóm tắt trước</string>
+	<string name="show_result_sheet_summary">Hiện bản tóm tắt ngắn với các thao tác quan trọng nhất sau khi quét. Tắt để chuyển thẳng đến phần chi tiết.</string>
+	<string name="open_website">Mở trang web</string>
+	<string name="content_kind_product">Sản phẩm</string>
+	<string name="pinned_scans">Đã ghim</string>
+	<string name="action_scan">Quét</string>
+	<string name="create_question">Mã sẽ chứa gì?</string>
+	<string name="create_text_or_link">Văn bản hoặc liên kết</string>
+	<string name="create_specific_format">Định dạng mã vạch cụ thể</string>
+	<string name="welcome_question">Bạn muốn quét như thế nào?</string>
+	<string name="welcome_hint">Bạn có thể thay đổi điều này bất cứ lúc nào.</string>
+	<string name="action_continue">Tiếp tục</string>
+	<string name="error_file_too_large">Tệp quá lớn cho một mã vạch</string>
+	<string name="create_text_or_numbers">Văn bản hoặc số</string>
+	<string name="action_file">Tệp</string>
+	<string name="action_form">Biểu mẫu</string>
+	<string name="preview_ready">Thay đổi khi bạn nhập. Chạm để xem lớn.</string>
+	<string name="preview_incomplete">Xuất hiện tại đây khi nội dung đầy đủ.</string>
+	<string name="preview_impossible">Nội dung này không phù hợp với định dạng này.</string>
+	<string name="barcode">Mã vạch</string>
+	<string name="hint_switch_remove">Chạm để chuyển, giữ để xóa.</string>
+	<string name="hint_edit_remove">Chạm để sửa, giữ để xóa.</string>
+	<string name="hint_ignore_codes">Các mã khớp với một biểu thức sẽ không được lưu.</string>
+	<string name="action_find">Tìm</string>
+	<string name="action_save">Lưu</string>
+	<string name="find_code_summary">Trình quét chỉ báo các mã khớp.</string>
+	<string name="action_brighter">Sáng</string>
+	<string name="action_rotate">Xoay</string>
+	<string name="action_free">Tự do</string>
+	<string name="action_precise">Kỹ</string>
+	<string name="section_parsed_data">Dữ liệu chứa trong mã</string>
+	<string name="tap_to_copy">Chạm để sao chép</string>
 </resources>

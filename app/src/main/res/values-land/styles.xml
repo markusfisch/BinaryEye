@@ -1,0 +1,9 @@
+<resources>
+	<!-- There's enough space for the zoom next to the toolbar. -->
+	<style name="ScanControls" parent="BaseScanControls">
+		<item name="android:orientation">horizontal</item>
+	</style>
+	<style name="ZoomControls" parent="BaseZoomControls">
+		<item name="android:layout_marginEnd">8dp</item>
+	</style>
+</resources>

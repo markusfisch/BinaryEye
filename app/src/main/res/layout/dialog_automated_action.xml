@@ -1,90 +1,81 @@
-<ScrollView
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content">
+<merge
+	xmlns:android="http://schemas.android.com/apk/res/android">
 	<LinearLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:orientation="vertical"
-		android:padding="16dp">
+		style="@style/Field">
 		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
+			style="@style/FieldLabel"
 			android:text="@string/automated_action_regex"/>
 		<EditText
+			style="@style/FieldInput"
 			android:id="@+id/regex"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
 			android:hint="@string/automated_action_regex_hint"
+			android:importantForAutofill="no"
 			android:inputType="text"/>
+	</LinearLayout>
+	<LinearLayout
+		style="@style/Field">
 		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:paddingTop="12dp"
+			style="@style/FieldLabel"
 			android:text="@string/format"/>
 		<Spinner
-			android:id="@+id/format"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"/>
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:paddingTop="12dp"
-			android:text="@string/automated_action_type"/>
-		<RadioGroup
-			android:id="@+id/action_type"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content">
-			<RadioButton
-				android:id="@+id/action_type_intent"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:text="@string/automated_action_type_intent"/>
-			<RadioButton
-				android:id="@+id/action_type_custom_intent"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:text="@string/automated_action_type_custom_intent"/>
-		</RadioGroup>
-		<LinearLayout
-			android:id="@+id/url_section"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:orientation="vertical">
-			<TextView
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:paddingTop="8dp"
-				android:text="@string/automated_action_url_template"/>
-			<EditText
-				android:id="@+id/url_template"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:hint="@string/automated_action_url_hint"
-				android:inputType="textUri"/>
-		</LinearLayout>
-		<LinearLayout
-			android:id="@+id/intent_section"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:orientation="vertical"
-			android:visibility="gone">
-			<TextView
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:paddingTop="8dp"
-				android:text="@string/automated_action_intent_uri_template"/>
-			<EditText
-				android:id="@+id/intent_uri_template"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:hint="@string/automated_action_intent_uri_hint"
-				android:inputType="textUri"/>
-		</LinearLayout>
-		<CheckBox
-			android:id="@+id/action_enabled"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="@string/automated_action_enabled"/>
+			style="@style/FieldSpinner"
+			android:id="@+id/format"/>
 	</LinearLayout>
-</ScrollView>
+	<RadioGroup
+		android:id="@+id/action_type"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginBottom="8dp"
+		android:contentDescription="@string/automated_action_type">
+		<RadioButton
+			android:id="@+id/action_type_intent"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:minHeight="48dp"
+			android:text="@string/automated_action_type_intent"
+			android:textAppearance="?attr/textAppearanceBodyLarge"/>
+		<RadioButton
+			android:id="@+id/action_type_custom_intent"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:minHeight="48dp"
+			android:text="@string/automated_action_type_custom_intent"
+			android:textAppearance="?attr/textAppearanceBodyLarge"/>
+	</RadioGroup>
+	<LinearLayout
+		style="@style/Field"
+		android:id="@+id/url_section">
+		<TextView
+			style="@style/FieldLabel"
+			android:text="@string/automated_action_url_template"/>
+		<EditText
+			style="@style/FieldInput"
+			android:id="@+id/url_template"
+			android:hint="@string/automated_action_url_hint"
+			android:importantForAutofill="no"
+			android:inputType="textUri"/>
+	</LinearLayout>
+	<LinearLayout
+		style="@style/Field"
+		android:id="@+id/intent_section"
+		android:visibility="gone">
+		<TextView
+			style="@style/FieldLabel"
+			android:text="@string/automated_action_intent_uri_template"/>
+		<EditText
+			style="@style/FieldInput"
+			android:id="@+id/intent_uri_template"
+			android:hint="@string/automated_action_intent_uri_hint"
+			android:importantForAutofill="no"
+			android:inputType="textUri"/>
+	</LinearLayout>
+	<com.google.android.material.materialswitch.MaterialSwitch
+		android:id="@+id/action_enabled"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:minHeight="56dp"
+		android:paddingEnd="4dp"
+		android:paddingStart="4dp"
+		android:text="@string/automated_action_enabled"
+		android:textAppearance="?attr/textAppearanceBodyLarge"/>
+</merge>

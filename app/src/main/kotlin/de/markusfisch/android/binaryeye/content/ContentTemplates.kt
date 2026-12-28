@@ -38,7 +38,7 @@ enum class ContentTemplate(
 	val titleResId: Int,
 	val fields: List<TemplateField>
 ) {
-	TEXT(R.string.template_text, emptyList()) {
+	TEXT(R.string.create_text_or_numbers, emptyList()) {
 		override fun build(
 			values: Map<String, String>,
 			timeZone: TimeZone

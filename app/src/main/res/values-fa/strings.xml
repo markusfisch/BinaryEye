@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">خوش آمدید!</string>
 	<string name="mode_expert">پیشرفته</string>
 	<string name="mode_expert_description">می‌خواهم محتوای خوانده شده را بررسی کرده و به صورت دستی باز کنم.</string>
 	<string name="mode_simple">ساده</string>
-	<string name="mode_simple_description">فقط می‌خواهم بارکدها را اسکن کنم و فوراً باز شوند.</string>
+	<string name="mode_simple_description">فقط می‌خواهم بارکدها را اسکن و باز کنم.</string>
 	<string name="camera_error">نمی‌توان به دوربین دسترسی داشت، لطفاً دوباره تلاش کنید</string>
 	<string name="scan_code">پویش کد</string>
 	<string name="compose_barcode">ایجاد بارکد</string>
 	<string name="decode_barcode">رمزگشایی بارکد</string>
 	<string name="content">محتویات</string>
-	<string name="section_meta">فراداده</string>
+	<string name="section_meta">اطلاعات</string>
 	<string name="binary_data">(دادهٔ دودویی)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d نویسه، %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">متوسط (⁦~۱۵٪⁩ تصحیح)</string>
 	<string name="error_correction_level_q" formatted="false">یک‌چهارم (⁦~۲۵٪⁩ تصحیح)</string>
 	<string name="error_correction_level_h" formatted="false">زیاد (⁦~۳۰٪⁩ تصحیح)</string>
-	<string name="label">برچسب</string>
 	<string name="colors">پس زمینه و پیش زمینه</string>
 	<string name="colors_black_on_white">سیاه روی سفید</string>
 	<string name="colors_white_on_black">سفید روی سیاه</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">اضافه کردن حوزه ساکت</string>
 	<string name="input_content_here">محتویات ورودی را اینجا بنویسید</string>
 	<string name="unescape">توسیع دنباله‌های فراری</string>
-	<string name="encode">رمزگذاری</string>
 	<string name="error_no_content">محتویاتی نیست</string>
 	<string name="error_encoding_barcode">بارکد نمی‌تواند ایجاد شود</string>
 	<string name="view_barcode">نمایش بارکد</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">افزودن اقدام</string>
 	<string name="automated_action_edit">ویرایش اقدام</string>
 	<string name="automated_action_enabled">فعال کردن عملیات</string>
-	<string name="automated_action_disabled">%1$s (غیرفعال)</string>
 	<string name="automated_action_regex">عبارت منظم</string>
 	<string name="automated_action_regex_hint">مثلاً ^https?://.*</string>
 	<string name="automated_action_regex_required">عبارت منظم لازم است</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">نوع سند</string>
 	<string name="vds_issuing_country">کشور صادرکننده</string>
 	<string name="vds_signing_date">تاریخ امضا</string>
-	<string name="section_parsed_data">داده‌های کدگذاری‌شده</string>
-	<string name="section_raw_barcode_content">محتوای بارکد</string>
-	<string name="section_raw_barcode_content_editable">محتوای بارکد (قابل ویرایش)</string>
-	<string name="section_format_details">قالب: %1$s</string>
+	<string name="section_raw_barcode_content">محتوا</string>
+	<string name="section_raw_barcode_content_editable">محتوا (قابل ویرایش)</string>
 	<string name="section_hex_dump">خروجی هگز</string>
 	<plurals name="character_count">
 		<item quantity="one">%d نویسه</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">مهر دیجیتال</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">ایمیل</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">وب‌سایت</string>
 	<string name="parsed_type_contact_card">کارت مخاطب</string>
 	<string name="parsed_type_calendar_event">رویداد تقویم</string>
 	<string name="parsed_type_wifi_network">شبکه Wi-Fi</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">با هر اسکن دوربین، یک تصویر دوربین نیز ارسال می‌شود.</string>
 	<string name="open_source_licenses">مجوزهای متن‌باز</string>
 	<string name="open_source_licenses_summary">کتابخانه‌های استفاده‌شده در این برنامه</string>
+	<string name="action_create">ایجاد</string>
+	<string name="action_image">تصویر</string>
+	<string name="action_more">بیشتر</string>
+	<string name="action_copy">رونوشت</string>
+	<string name="action_details">جزئیات</string>
+	<string name="show_result_sheet">ابتدا نمایش خلاصه</string>
+	<string name="show_result_sheet_summary">پس از اسکن، خلاصه‌ای کوتاه با مهم‌ترین کنش‌ها نمایش داده می‌شود. برای رفتن مستقیم به جزئیات، آن را خاموش کنید.</string>
+	<string name="open_website">باز کردن وب‌سایت</string>
+	<string name="content_kind_product">محصول</string>
+	<string name="pinned_scans">سنجاق‌شده</string>
+	<string name="action_scan">پویش</string>
+	<string name="create_question">کد باید شامل چه چیزی باشد؟</string>
+	<string name="create_text_or_link">متن یا پیوند</string>
+	<string name="create_specific_format">قالب بارکد مشخص</string>
+	<string name="welcome_question">چگونه می‌خواهید پویش کنید؟</string>
+	<string name="welcome_hint">بعداً هر زمان می‌توانید آن را تغییر دهید.</string>
+	<string name="action_continue">ادامه</string>
+	<string name="error_file_too_large">فایل برای بارکد بیش از حد بزرگ است</string>
+	<string name="create_text_or_numbers">متن یا اعداد</string>
+	<string name="action_file">پرونده</string>
+	<string name="action_form">فرم</string>
+	<string name="preview_ready">هنگام نوشتن تغییر می‌کند. برای نمایش بزرگ ضربه بزنید.</string>
+	<string name="preview_incomplete">پس از کامل شدن محتوا اینجا نمایش داده می‌شود.</string>
+	<string name="preview_impossible">این محتوا با این قالب سازگار نیست.</string>
+	<string name="barcode">بارکد</string>
+	<string name="hint_switch_remove">برای تغییر ضربه بزنید، برای حذف نگه دارید.</string>
+	<string name="hint_edit_remove">برای ویرایش ضربه بزنید، برای حذف نگه دارید.</string>
+	<string name="hint_ignore_codes">کدهایی که با یکی از عبارت‌ها مطابقت دارند ذخیره نمی‌شوند.</string>
+	<string name="action_find">یافتن</string>
+	<string name="action_save">ذخیره</string>
+	<string name="find_code_summary">اسکنر فقط کدهای مطابق را اعلام می‌کند.</string>
+	<string name="action_brighter">روشن‌تر</string>
+	<string name="action_rotate">چرخش</string>
+	<string name="action_free">آزاد</string>
+	<string name="action_precise">دقیق</string>
+	<string name="section_parsed_data">داده‌های موجود</string>
+	<string name="tap_to_copy">برای کپی ضربه بزنید</string>
 </resources>

@@ -1,12 +1,15 @@
 package de.markusfisch.android.binaryeye.view
 
+import android.content.Context
 import android.graphics.Rect
 import android.os.Build
+import android.util.TypedValue
 import android.view.View
 import android.view.WindowInsets
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 
 private var toolbarHeight = 0
 fun setPaddingFromWindowInsets(
@@ -45,24 +48,38 @@ fun setPaddingFromWindowInsets(
 	}
 }
 
-fun View.setPaddingFromWindowInsets(bottom: Boolean = true) {
+// Makes room for what is typed.
+fun View.hideWhileKeyboardIsOpen(windowInsets: WindowInsetsCompat) {
+	isVisible = !windowInsets.isVisible(WindowInsetsCompat.Type.ime())
+}
+
+fun View.setPaddingFromWindowInsets(
+	bottom: Boolean = true,
+	onInsets: (WindowInsetsCompat) -> Unit = {}
+) {
 	doOnApplyWindowInsets { v, insets, windowInsets ->
 		if (!bottom) {
-			// On SDK 35+ the window is edge-to-edge and the parent isn't
-			// resized for the soft keyboard, so lift this view by the IME
-			// inset (above the navigation bar) here. On older versions the
-			// parent's fitsSystemWindows already shrinks this view above the
-			// keyboard, so adding the IME inset again would lift it twice.
-			insets.bottom = if (
-				Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
-			) {
-				getImeBottomInsetWithoutSystemBars(windowInsets)
-			} else {
-				0
-			}
+			insets.bottom = getImeBottomInsetToApply(windowInsets)
 		}
 		v.setPadding(insets)
+		onInsets(windowInsets)
 	}
+}
+
+// For what is in the row of the toolbar, but not in the toolbar.
+fun View.setTopBarPaddingFromWindowInsets() {
+	doOnApplyWindowInsets { v, _, windowInsets ->
+		val insets = windowInsets.getInsets(
+			WindowInsetsCompat.Type.systemBars() or
+					WindowInsetsCompat.Type.displayCutout()
+		)
+		v.setPadding(insets.left, insets.top, insets.right, 0)
+	}
+}
+
+fun Context.actionBarSize(): Int = TypedValue().let {
+	theme.resolveAttribute(androidx.appcompat.R.attr.actionBarSize, it, true)
+	TypedValue.complexToDimensionPixelSize(it.data, resources.displayMetrics)
 }
 
 // A slight variation of the idea from Google's Chris Banes to avoid
@@ -87,6 +104,18 @@ private fun insetsWithToolbar(insets: WindowInsetsCompat? = null) = Rect(
 	insets?.systemWindowInsetRight ?: 0,
 	insets?.systemWindowInsetBottom ?: 0
 )
+
+// On SDK 35+ the window is edge-to-edge and the parent isn't resized for
+// the soft keyboard, so views need to be lifted by the IME inset (above
+// the navigation bar). On older versions the window already shrinks above
+// the keyboard, so adding the IME inset again would lift them twice.
+private fun getImeBottomInsetToApply(insets: WindowInsetsCompat) = if (
+	Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+) {
+	getImeBottomInsetWithoutSystemBars(insets)
+} else {
+	0
+}
 
 private fun getImeBottomInsetWithoutSystemBars(insets: WindowInsetsCompat) =
 	(insets.getInsets(WindowInsetsCompat.Type.ime()).bottom -

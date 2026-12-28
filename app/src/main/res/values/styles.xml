@@ -5,33 +5,41 @@
 		<item name="android:navigationBarColor">@android:color/transparent</item>
 		<item name="colorPrimary">@color/legacy_accent</item>
 		<item name="colorOnPrimary">@color/legacy_surface</item>
-		<item name="colorPrimaryContainer">@color/legacy_accent_dark</item>
-		<item name="colorOnPrimaryContainer">@color/legacy_on_dark</item>
+		<item name="colorPrimaryContainer">@color/legacy_accent_container</item>
+		<item name="colorOnPrimaryContainer">@color/legacy_on_accent_container</item>
 		<item name="colorSecondary">@color/legacy_accent</item>
-		<item name="colorOnSecondary">@color/legacy_on_dark</item>
+		<item name="colorOnSecondary">@color/legacy_surface</item>
 		<item name="colorSecondaryContainer">@color/legacy_accent</item>
-		<item name="colorOnSecondaryContainer">@color/legacy_on_dark</item>
+		<item name="colorOnSecondaryContainer">@color/legacy_surface</item>
 		<item name="colorTertiary">@color/legacy_accent_dark</item>
-		<item name="colorOnTertiary">@color/legacy_on_dark</item>
+		<item name="colorOnTertiary">@color/legacy_surface</item>
 		<item name="colorTertiaryContainer">@color/legacy_accent_dark</item>
-		<item name="colorOnTertiaryContainer">@color/legacy_on_dark</item>
+		<item name="colorOnTertiaryContainer">@color/legacy_surface</item>
 		<item name="colorSurface">@color/legacy_surface</item>
 		<item name="colorOnSurface">@color/legacy_on_dark</item>
 		<item name="colorSurfaceVariant">@color/legacy_surface_variant</item>
 		<item name="colorOnSurfaceVariant">@color/legacy_on_dark_secondary</item>
+		<item name="colorSurfaceContainerLow">@color/legacy_surface_low</item>
 		<item name="colorSurfaceContainer">@color/legacy_surface_variant</item>
 		<item name="colorSurfaceContainerHigh">@color/legacy_surface_variant</item>
+		<item name="colorSurfaceContainerHighest">@color/legacy_surface_highest</item>
 		<item name="colorOutlineVariant">@color/legacy_outline</item>
 		<item name="colorControlNormal">@color/legacy_on_dark</item>
 		<item name="actionBarStyle">@style/AppToolbar</item>
 		<item name="windowActionModeOverlay">true</item>
-		<item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+		<item name="preferenceTheme">@style/PreferenceTheme</item>
 	</style>
 <style name="AppToolbar" parent="Widget.Material3.Toolbar">
 		<item name="android:background">@android:color/transparent</item>
 		<item name="background">@android:color/transparent</item>
 		<item name="titleTextColor">?attr/colorOnSurface</item>
 		<item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+	</style>
+	<style name="PreferenceTheme" parent="PreferenceThemeOverlay.v14.Material">
+		<item name="switchPreferenceCompatStyle">@style/SwitchPreference</item>
+	</style>
+	<style name="SwitchPreference" parent="Preference.SwitchPreferenceCompat.Material">
+		<item name="android:widgetLayout">@layout/preference_switch</item>
 	</style>
 	<style name="SecondaryText" parent="@android:style/Widget.TextView">
 		<item name="android:textSize">12sp</item>
@@ -47,33 +55,240 @@
 		<item name="android:paddingRight">@dimen/button_padding</item>
 		<item name="android:maxLines">1</item>
 	</style>
-	<style name="WelcomeButton" parent="Button">
-		<item name="android:layout_width">match_parent</item>
-		<item name="android:layout_height">wrap_content</item>
-		<item name="android:background">@drawable/button_welcome</item>
-		<item name="android:padding">24dp</item>
-	</style>
-	<style name="WelcomeButtonText">
-		<item name="android:layout_width">match_parent</item>
-		<item name="android:layout_height">wrap_content</item>
-		<item name="android:layout_marginBottom">8dp</item>
-		<item name="android:gravity">center</item>
-		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
-		<item name="android:textStyle">bold</item>
-		<item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
-	</style>
-	<style name="WelcomeButtonSubText">
-		<item name="android:layout_width">match_parent</item>
-		<item name="android:layout_height">wrap_content</item>
-		<item name="android:gravity">center</item>
-		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
-		<item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
+	<style name="Choice" parent="Card">
+		<item name="android:layout_marginBottom">12dp</item>
+		<item name="android:background">@drawable/background_choice</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:orientation">horizontal</item>
+		<item name="android:padding">20dp</item>
 	</style>
 	<style name="Spinner">
 		<item name="android:layout_width">match_parent</item>
 		<item name="android:layout_height">wrap_content</item>
 		<item name="android:paddingTop">4dp</item>
 		<item name="android:paddingBottom">4dp</item>
+	</style>
+	<style name="FloatingToolbar" parent="Widget.Material3.FloatingToolbar.Vibrant">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_gravity">bottom|center_horizontal</item>
+		<item name="android:layout_marginBottom">16dp</item>
+		<!-- The insets are already applied to the parent. -->
+		<item name="marginBottomSystemWindowInsets">false</item>
+		<item name="marginLeftSystemWindowInsets">false</item>
+		<item name="marginRightSystemWindowInsets">false</item>
+	</style>
+	<style name="FloatingToolbarContent" parent="">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_gravity">center</item>
+		<item name="android:baselineAligned">false</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:orientation">horizontal</item>
+		<item name="android:paddingStart">8dp</item>
+		<item name="android:paddingEnd">8dp</item>
+	</style>
+	<!-- What most people want to do, so it stands out. -->
+	<style name="ToolbarPrimaryAction" parent="ToolbarAction">
+		<item name="android:layout_width">@dimen/toolbar_primary_action_width</item>
+		<item name="android:layout_height">56dp</item>
+		<item name="android:layout_marginStart">8dp</item>
+		<item name="android:background">@drawable/background_primary_action</item>
+		<item name="android:drawablePadding">8dp</item>
+		<item name="android:gravity">start|center_vertical</item>
+		<item name="android:maxLines">2</item>
+		<item name="android:paddingStart">14dp</item>
+		<item name="android:paddingEnd">12dp</item>
+		<item name="android:paddingTop">4dp</item>
+		<item name="android:paddingBottom">4dp</item>
+		<item name="android:textColor">?attr/colorOnPrimary</item>
+		<item name="drawableTint">?attr/colorOnPrimary</item>
+		<item name="android:textStyle">bold</item>
+		<item name="autoSizeMaxTextSize">14sp</item>
+	</style>
+	<style name="Card" parent="">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:orientation">vertical</item>
+	</style>
+	<style name="SectionBody" parent="Card">
+		<item name="android:paddingBottom">16dp</item>
+		<item name="android:paddingStart">16dp</item>
+		<item name="android:paddingEnd">16dp</item>
+	</style>
+	<style name="BaseScanControls" parent="">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_gravity">bottom|center_horizontal</item>
+		<item name="android:baselineAligned">false</item>
+		<item name="android:clipChildren">false</item>
+		<item name="android:clipToPadding">false</item>
+		<item name="android:gravity">center</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">16dp</item>
+	</style>
+	<style name="ScanControls" parent="BaseScanControls">
+		<item name="android:orientation">vertical</item>
+	</style>
+	<style name="BaseZoomControls" parent="">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:background">@drawable/background_zoom</item>
+		<item name="android:padding">4dp</item>
+	</style>
+	<style name="ZoomControls" parent="BaseZoomControls">
+		<item name="android:layout_marginBottom">12dp</item>
+	</style>
+	<style name="ZoomButton" parent="@android:style/Widget.Button">
+		<item name="android:background">@drawable/background_control</item>
+		<item name="android:minWidth">48dp</item>
+		<item name="android:minHeight">48dp</item>
+		<item name="android:padding">4dp</item>
+		<item name="android:gravity">center</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:textColor">@color/control</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textStyle">bold</item>
+	</style>
+	<!-- Round buttons over the picture. -->
+	<style name="TopControl" parent="">
+		<item name="android:layout_width">48dp</item>
+		<item name="android:layout_height">48dp</item>
+		<item name="android:layout_gravity">center</item>
+		<item name="android:background">@drawable/background_light</item>
+		<item name="android:elevation">4dp</item>
+		<item name="tint">@color/light</item>
+	</style>
+	<style name="ToolbarAction" parent="@android:style/Widget.Button">
+		<item name="android:layout_width">@dimen/toolbar_action_width</item>
+		<item name="android:layout_height">60dp</item>
+		<item name="android:background">@drawable/background_control</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:minHeight">0dp</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">6dp</item>
+		<item name="android:paddingStart">1dp</item>
+		<item name="android:paddingEnd">1dp</item>
+		<item name="android:gravity">center</item>
+		<item name="android:includeFontPadding">false</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:textColor">@color/control</item>
+		<item name="drawableTint">@color/control</item>
+		<item name="android:textSize">12sp</item>
+		<item name="autoSizeTextType">uniform</item>
+		<item name="autoSizeMinTextSize">8sp</item>
+		<item name="autoSizeMaxTextSize">12sp</item>
+	</style>
+	<style name="SectionSummary" parent="TextAppearance.Material3.BodyMedium">
+		<item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+	</style>
+	<style name="GroupHeadline" parent="@android:style/Widget.TextView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:paddingTop">16dp</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:paddingStart">4dp</item>
+		<item name="android:paddingEnd">4dp</item>
+		<item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+		<item name="android:textColor">?attr/colorPrimary</item>
+	</style>
+	<style name="SectionHeadline" parent="@android:style/Widget.TextView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:background">?attr/selectableItemBackground</item>
+		<item name="android:drawablePadding">16dp</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:minHeight">56dp</item>
+		<item name="android:paddingStart">16dp</item>
+		<item name="android:paddingEnd">16dp</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+		<item name="android:textColor">?attr/colorOnSurface</item>
+	</style>
+	<style name="AppTheme.Translucent">
+		<item name="android:windowBackground">@android:color/transparent</item>
+		<item name="android:windowIsTranslucent">true</item>
+		<item name="android:windowAnimationStyle">@null</item>
+	</style>
+	<!-- There are more of these than in other toolbars. -->
+	<style name="BarcodeAction" parent="ToolbarAction">
+		<item name="android:layout_width">@dimen/barcode_action_width</item>
+	</style>
+	<style name="BarcodePrimaryAction" parent="ToolbarPrimaryAction">
+		<item name="android:layout_width">@dimen/barcode_primary_action_width</item>
+	</style>
+	<style name="ScanAction" parent="ToolbarAction">
+		<item name="android:layout_width">@dimen/scan_action_width</item>
+	</style>
+	<!-- A label with an input below. The states are from the input. -->
+	<style name="Field" parent="Card">
+		<item name="android:layout_marginBottom">8dp</item>
+		<item name="android:addStatesFromChildren">true</item>
+		<item name="android:background">@drawable/background_field</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:minHeight">60dp</item>
+		<item name="android:paddingStart">16dp</item>
+		<item name="android:paddingEnd">16dp</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
+	</style>
+	<style name="FieldInput" parent="@android:style/Widget.EditText">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:background">@null</item>
+		<item name="android:padding">0dp</item>
+		<item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+	</style>
+	<!-- Keeps the arrow of the default background. -->
+	<style name="FieldSpinner" parent="@android:style/Widget.Material.Spinner">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:paddingStart">0dp</item>
+		<item name="android:paddingEnd">0dp</item>
+	</style>
+	<style name="FieldLabel" parent="@android:style/Widget.TextView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:textAppearance">?attr/textAppearanceBodySmall</item>
+		<item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+	</style>
+	<!-- A setting that is picked from a list. -->
+	<style name="SettingRow" parent="Card">
+		<item name="android:layout_marginBottom">@dimen/group_gap</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:minHeight">64dp</item>
+		<item name="android:orientation">horizontal</item>
+		<item name="android:paddingStart">16dp</item>
+		<item name="android:paddingEnd">16dp</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
+	</style>
+	<style name="SettingIcon" parent="">
+		<item name="android:layout_width">24dp</item>
+		<item name="android:layout_height">24dp</item>
+		<item name="android:layout_marginEnd">16dp</item>
+	</style>
+	<style name="SettingChevron" parent="">
+		<item name="android:layout_width">24dp</item>
+		<item name="android:layout_height">24dp</item>
+		<item name="android:layout_marginStart">8dp</item>
+		<item name="srcCompat">@drawable/ic_action_expand</item>
+	</style>
+	<style name="SettingTexts" parent="">
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_weight">1</item>
+		<item name="android:orientation">vertical</item>
+	</style>
+	<style name="SettingSpinner" parent="">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:background">@null</item>
+		<item name="android:paddingStart">0dp</item>
+		<item name="android:paddingEnd">0dp</item>
 	</style>
 	<style name="FAB" parent="Widget.Design.FloatingActionButton">
 		<!-- Silence nonsense warning about setting a custom background. -->

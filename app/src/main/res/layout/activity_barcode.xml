@@ -1,9 +1,12 @@
-<merge xmlns:android="http://schemas.android.com/apk/res/android">
+<merge
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
 	<de.markusfisch.android.binaryeye.widget.ConfinedScalingImageView
 		android:id="@+id/barcode"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:contentDescription="@string/view_barcode"/>
+	<include layout="@layout/toolbar_fade"/>
 	<androidx.coordinatorlayout.widget.CoordinatorLayout
 		android:id="@+id/main"
 		android:layout_width="match_parent"
@@ -14,11 +17,41 @@
 			android:id="@+id/inset_layout"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent">
-			<com.google.android.material.floatingactionbutton.FloatingActionButton
-				style="@style/FAB"
-				android:id="@+id/share"
-				android:contentDescription="@string/share"
-				android:src="@drawable/ic_action_share"/>
+			<com.google.android.material.floatingtoolbar.FloatingToolbarLayout
+				style="@style/FloatingToolbar"
+				android:id="@+id/barcode_actions">
+				<LinearLayout
+					style="@style/FloatingToolbarContent">
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/BarcodeAction"
+						android:id="@+id/copy_to_clipboard"
+						android:contentDescription="@string/copy_to_clipboard"
+						android:text="@string/action_copy"
+						app:drawableTopCompat="@drawable/ic_action_copy"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/BarcodeAction"
+						android:id="@+id/export_to_file"
+						android:contentDescription="@string/export_to_file"
+						android:text="@string/action_file"
+						app:drawableTopCompat="@drawable/ic_action_save"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/BarcodeAction"
+						android:id="@+id/brighten_screen"
+						android:contentDescription="@string/brighten_screen"
+						android:text="@string/action_brighter"
+						app:drawableTopCompat="@drawable/ic_action_bright"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/BarcodeAction"
+						android:id="@+id/action_more"
+						android:text="@string/action_more"
+						app:drawableTopCompat="@drawable/ic_action_more"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/BarcodePrimaryAction"
+						android:id="@+id/share"
+						android:text="@string/share"
+						app:drawableStartCompat="@drawable/ic_action_share"/>
+				</LinearLayout>
+			</com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
 		</androidx.coordinatorlayout.widget.CoordinatorLayout>
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 	<include layout="@layout/navbar"/>

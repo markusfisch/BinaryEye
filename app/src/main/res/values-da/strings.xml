@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Velkommen!</string>
 	<string name="mode_expert">Avanceret</string>
 	<string name="mode_expert_description">Jeg vil kontrollere det læste indhold og åbne det manuelt.</string>
 	<string name="mode_simple">Simpel</string>
-	<string name="mode_simple_description">Jeg vil bare scanne stregkoder og få dem åbnet med det samme.</string>
+	<string name="mode_simple_description">Jeg vil bare scanne stregkoder og åbne dem.</string>
 	<string name="camera_error">Kan ikke få adgang til kamera, prøv igen</string>
 	<string name="scan_code">Scan kode</string>
 	<string name="compose_barcode">Opret stregkode</string>
 	<string name="decode_barcode">Afkod stregkode</string>
 	<string name="content">Indhold</string>
-	<string name="section_meta">Metadata</string>
+	<string name="section_meta">Information</string>
 	<string name="binary_data">(binære data)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d karakter, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Medium (~15% korrigering)</string>
 	<string name="error_correction_level_q" formatted="false">Kvartil (~25% korrigering)</string>
 	<string name="error_correction_level_h" formatted="false">Høj (~30% korrigering)</string>
-	<string name="label">Mærke</string>
 	<string name="colors">For- og baggrund</string>
 	<string name="colors_black_on_white">Sort på hvidt</string>
 	<string name="colors_white_on_black">Hvid på sort</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Tilføj stille zone</string>
 	<string name="input_content_here">Indtast indhold her</string>
 	<string name="unescape">Udvid escape-sekvenser</string>
-	<string name="encode">INDKOD</string>
 	<string name="error_no_content">Manglende indhold</string>
 	<string name="error_encoding_barcode">Stregkode kan ikke genereres</string>
 	<string name="view_barcode">Vis stregkode</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">Tilføj handling</string>
 	<string name="automated_action_edit">Rediger handling</string>
 	<string name="automated_action_enabled">Aktivér handling</string>
-	<string name="automated_action_disabled">%1$s (deaktiveret)</string>
 	<string name="automated_action_regex">Regulært udtryk</string>
 	<string name="automated_action_regex_hint">f.eks. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex påkrævet</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">Dokumenttype</string>
 	<string name="vds_issuing_country">Udstedende land</string>
 	<string name="vds_signing_date">Signeringsdato</string>
-	<string name="section_parsed_data">Kodede data</string>
-	<string name="section_raw_barcode_content">Stregkodeindhold</string>
-	<string name="section_raw_barcode_content_editable">Stregkodeindhold (redigerbart)</string>
-	<string name="section_format_details">Format: %1$s</string>
+	<string name="section_raw_barcode_content">Indhold</string>
+	<string name="section_raw_barcode_content_editable">Indhold (redigerbart)</string>
 	<string name="section_hex_dump">Hex-dump</string>
 	<plurals name="character_count">
 		<item quantity="one">%d tegn</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">Digitalt segl</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-mail</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Websted</string>
 	<string name="parsed_type_contact_card">Kontaktkort</string>
 	<string name="parsed_type_calendar_event">Kalenderbegivenhed</string>
 	<string name="parsed_type_wifi_network">Wi-Fi-netværk</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">Et kamerabillede sendes også med hver kamerascanning.</string>
 	<string name="open_source_licenses">Open source-licenser</string>
 	<string name="open_source_licenses_summary">Biblioteker brugt i denne app</string>
+	<string name="action_create">Opret</string>
+	<string name="action_image">Billede</string>
+	<string name="action_more">Mere</string>
+	<string name="action_copy">Kopiér</string>
+	<string name="action_details">Detaljer</string>
+	<string name="show_result_sheet">Vis oversigt først</string>
+	<string name="show_result_sheet_summary">Viser en kort oversigt med de vigtigste handlinger efter scanning. Slå fra for at gå direkte til detaljerne.</string>
+	<string name="open_website">Åbn websted</string>
+	<string name="content_kind_product">Produkt</string>
+	<string name="pinned_scans">Fastgjort</string>
+	<string name="action_scan">Scan</string>
+	<string name="create_question">Hvad skal koden indeholde?</string>
+	<string name="create_text_or_link">Tekst eller link</string>
+	<string name="create_specific_format">Bestemt stregkodeformat</string>
+	<string name="welcome_question">Hvordan vil du scanne?</string>
+	<string name="welcome_hint">Du kan altid ændre det senere.</string>
+	<string name="action_continue">Fortsæt</string>
+	<string name="error_file_too_large">Filen er for stor til en stregkode</string>
+	<string name="create_text_or_numbers">Tekst eller tal</string>
+	<string name="action_file">Fil</string>
+	<string name="action_form">Formular</string>
+	<string name="preview_ready">Ændrer sig, mens du skriver. Tryk for at vise den stort.</string>
+	<string name="preview_incomplete">Vises her, når indholdet er udfyldt.</string>
+	<string name="preview_impossible">Dette indhold passer ikke til dette format.</string>
+	<string name="barcode">Stregkode</string>
+	<string name="hint_switch_remove">Tryk for at skifte, hold nede for at fjerne.</string>
+	<string name="hint_edit_remove">Tryk for at redigere, hold nede for at fjerne.</string>
+	<string name="hint_ignore_codes">Koder, der matcher et af udtrykkene, gemmes ikke.</string>
+	<string name="action_find">Find</string>
+	<string name="action_save">Gem</string>
+	<string name="find_code_summary">Scanneren melder kun om koder, der matcher.</string>
+	<string name="action_brighter">Lysere</string>
+	<string name="action_rotate">Rotér</string>
+	<string name="action_free">Frit</string>
+	<string name="action_precise">Præcis</string>
+	<string name="section_parsed_data">Indeholdte data</string>
+	<string name="tap_to_copy">Tryk for at kopiere</string>
 </resources>

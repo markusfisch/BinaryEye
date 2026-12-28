@@ -159,6 +159,10 @@
 			android:name=".activity.DecodeActivity"
 			android:exported="false"/>
 		<activity
+			android:name=".activity.ResultSheetActivity"
+			android:theme="@style/AppTheme.Translucent"
+			android:exported="false"/>
+		<activity
 			android:name=".activity.BarcodeActivity"
 			android:exported="false"/>
 		<activity

@@ -2,6 +2,7 @@ package de.markusfisch.android.binaryeye.adapter
 
 import android.content.Context
 import android.database.Cursor
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,14 +13,19 @@ import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.actions.ActionRegistry
 import de.markusfisch.android.binaryeye.content.Gs1MedicationParser
 import de.markusfisch.android.binaryeye.content.ParsedContentType
+import de.markusfisch.android.binaryeye.content.contentKind
 import de.markusfisch.android.binaryeye.content.getContentPreview
 import de.markusfisch.android.binaryeye.content.parsedContentTypeFromName
 import de.markusfisch.android.binaryeye.database.Database
+import de.markusfisch.android.binaryeye.database.contentBytes
+import de.markusfisch.android.binaryeye.view.setGroupBackground
 import java.text.DateFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 class ScansAdapter(
@@ -125,7 +131,7 @@ class ScansAdapter(
 			cursor.getString(contentTypeIndex)
 		)
 		val text = cursor.getString(textIndex)
-		val raw = cursor.getBlob(rawIndex) ?: ByteArray(0)
+		val raw = contentBytes(text.orEmpty(), cursor.getBlob(rawIndex))
 		val medication = if (storedContentType == ParsedContentType.UNKNOWN ||
 			storedContentType == ParsedContentType.GS1_DATA
 		) {
@@ -139,18 +145,41 @@ class ScansAdapter(
 			storedContentType
 		}
 		getViewHolder(view).apply {
-			val dateTime = formatDateTime(cursor.getString(timeIndex))
+			val group = cursor.group()
+			val first = group != cursor.groupAt(cursor.position - 1)
+			val last = group != cursor.groupAt(cursor.position + 1)
+			headlineView.visibility = if (first) View.VISIBLE else View.GONE
+			headlineView.text = if (pinned) {
+				context.getString(R.string.pinned_scans)
+			} else {
+				formatDay(group)
+			}
+			cardView.setGroupBackground(first, last)
+			// The day is in the headline, but not for pinned scans.
+			val dateTime = formatDateTime(cursor.getString(timeIndex), pinned)
 			val quantity = if (quantityIndex > -1) cursor.getInt(quantityIndex) else 1
 			metaView.text = if (quantity > 1) {
 				context.getString(R.string.scan_quantity, dateTime, quantity)
 			} else {
 				dateTime
 			}
-			formatView.text = format.prettifyFormatName().withContentType(
-				context,
-				contentType
+			val kind = contentKind(
+				contentType,
+				// Only decides if there's no type.
+				if (contentType == ParsedContentType.UNKNOWN) {
+					ActionRegistry.getAction(text.orEmpty().toByteArray(), format)
+				} else {
+					ActionRegistry.DEFAULT_ACTION
+				},
+				text.orEmpty(),
+				format
 			)
-			formatIconView.setImageResource(format.toBarcodeIcon())
+			formatView.text = context.getString(
+				R.string.scan_meta_data,
+				context.getString(kind.titleResId),
+				format.prettifyFormatName()
+			)
+			kindIconView.setImageResource(kind.iconResId)
 			val name = cursor.getString(nameIndex)
 			var icon = 0
 			contentView.text = when {
@@ -162,7 +191,8 @@ class ScansAdapter(
 				medication != null -> medication.gtin
 
 				text.isNullOrEmpty() ||
-						contentType == ParsedContentType.GS1_DATA ->
+						contentType == ParsedContentType.GS1_DATA ||
+						contentType == ParsedContentType.CONTACT_CARD ->
 					getContentPreview(
 						context,
 						text ?: "",
@@ -202,6 +232,20 @@ class ScansAdapter(
 		}
 	}
 
+	// Pinned scans come first, all others are grouped by day.
+	private fun Cursor.group(): String = if (getInt(pinnedIndex) != 0) {
+		PINNED
+	} else {
+		getString(timeIndex).take(DAY_LENGTH)
+	}
+
+	private fun Cursor.groupAt(neighbor: Int): String? {
+		val current = position
+		val group = if (moveToPosition(neighbor)) group() else null
+		moveToPosition(current)
+		return group
+	}
+
 	private fun View.select(selected: Boolean) {
 		isActivated = selected
 		refreshDrawableState()
@@ -210,7 +254,9 @@ class ScansAdapter(
 	private fun getViewHolder(
 		view: View
 	): ViewHolder = view.tag as ViewHolder? ?: ViewHolder(
-		view.findViewById(R.id.format_icon),
+		view.findViewById(R.id.group_headline),
+		view.findViewById(R.id.card),
+		view.findViewById(R.id.kind_icon),
 		view.findViewById(R.id.meta),
 		view.findViewById(R.id.format),
 		view.findViewById(R.id.content),
@@ -220,12 +266,19 @@ class ScansAdapter(
 	}
 
 	private data class ViewHolder(
-		val formatIconView: ImageView,
+		val headlineView: TextView,
+		val cardView: View,
+		val kindIconView: ImageView,
 		val metaView: TextView,
 		val formatView: TextView,
 		val contentView: TextView,
 		val pinView: ImageButton
 	)
+
+	companion object {
+		private const val PINNED = "pinned"
+		private const val DAY_LENGTH = DAY_PATTERN.length
+	}
 }
 
 private val formatWordBoundary =
@@ -244,7 +297,7 @@ fun Context.setupFormatSpinner(spinner: Spinner): List<String> {
 	}
 	spinner.adapter = ArrayAdapter(
 		this,
-		android.R.layout.simple_spinner_item,
+		R.layout.spinner_field,
 		names
 	).apply {
 		setDropDownViewResource(
@@ -256,19 +309,6 @@ fun Context.setupFormatSpinner(spinner: Spinner): List<String> {
 
 fun String.prettifyFormatName() = replace("_", " ")
 	.replace(formatWordBoundary, " ")
-
-private fun String.withContentType(
-	context: Context,
-	type: ParsedContentType
-) = if (type == ParsedContentType.UNKNOWN) {
-	this
-} else {
-	context.getString(
-		R.string.scan_meta_data,
-		this,
-		context.getString(type.resId)
-	)
-}
 
 fun String.toFormatDescriptionResId(): Int = when (this) {
 	"Aztec" -> R.string.format_description_aztec
@@ -305,31 +345,35 @@ fun String.toFormatDescriptionResId(): Int = when (this) {
 	else -> 0
 }
 
-private fun String?.toBarcodeIcon(): Int = when (this) {
-	"QRCode",
-	"RMQRCode" -> R.drawable.ic_barcode_qr_code
+private const val DAY_PATTERN = "yyyy-MM-dd"
 
-	"MicroQRCode" -> R.drawable.ic_barcode_micro_qr
-
-	"Aztec" -> R.drawable.ic_barcode_aztec
-	"DataMatrix",
-	"MaxiCode" -> R.drawable.ic_barcode_data_matrix
-
-	"PDF417" -> R.drawable.ic_barcode_pdf417
-
-	else -> R.drawable.ic_barcode_linear
+private fun parseDate(date: String, pattern: String): Date? = try {
+	SimpleDateFormat(pattern, Locale.US).parse(date)
+} catch (_: ParseException) {
+	null
 }
 
-private fun formatDateTime(rfc: String): String {
-	try {
-		SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).parse(rfc)?.let {
-			return DateFormat.getDateTimeInstance(
-				DateFormat.LONG,
-				DateFormat.SHORT
-			).format(it)
-		}
-	} catch (_: ParseException) {
-		// Ignore and fall through.
+private fun formatDay(day: String): String {
+	// Noon, so adding a day also works when the clocks change.
+	val noon = parseDate("$day 12", "$DAY_PATTERN HH")?.time ?: return day
+	val isRecent = DateUtils.isToday(noon) ||
+			DateUtils.isToday(noon + DateUtils.DAY_IN_MILLIS)
+	return if (isRecent) {
+		DateUtils.getRelativeTimeSpanString(
+			noon,
+			System.currentTimeMillis(),
+			DateUtils.DAY_IN_MILLIS
+		).toString().replaceFirstChar { it.titlecase() }
+	} else {
+		DateFormat.getDateInstance(DateFormat.LONG).format(noon)
 	}
-	return rfc
+}
+
+private fun formatDateTime(rfc: String, withDay: Boolean): String {
+	val date = parseDate(rfc, "$DAY_PATTERN HH:mm:ss") ?: return rfc
+	return if (withDay) {
+		DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+	} else {
+		DateFormat.getTimeInstance(DateFormat.SHORT)
+	}.format(date)
 }

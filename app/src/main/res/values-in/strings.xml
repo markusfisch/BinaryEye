@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Selamat datang!</string>
 	<string name="mode_expert">Lanjutan</string>
 	<string name="mode_expert_description">Saya ingin memeriksa konten yang dibaca dan membukanya secara manual.</string>
 	<string name="mode_simple">Sederhana</string>
-	<string name="mode_simple_description">Saya hanya ingin memindai kode batang dan langsung membukanya.</string>
+	<string name="mode_simple_description">Saya hanya ingin memindai kode batang dan membukanya.</string>
 	<string name="camera_error">Tidak bisa mengakses kamera, silakan coba lagi</string>
 	<string name="scan_code">Pindai kode</string>
 	<string name="compose_barcode">Buat barcode</string>
 	<string name="decode_barcode">Dekode barcode</string>
 	<string name="content">Konten</string>
-	<string name="section_meta">Metadata</string>
+	<string name="section_meta">Informasi</string>
 	<string name="binary_data">(data biner)</string>
 	<plurals name="barcode_info">
 		<item quantity="other">%1$s, %2$d karakter</item>
@@ -20,7 +19,6 @@
 	<string name="error_correction_level_m" formatted="false">Medium (~15% koreksi)</string>
 	<string name="error_correction_level_q" formatted="false">Kuartil (~25% koreksi)</string>
 	<string name="error_correction_level_h" formatted="false">Tinggi (~30% koreksi)</string>
-	<string name="label">Etiqueta</string>
 	<string name="colors">Muka dan latar belakang</string>
 	<string name="colors_black_on_white">Hitam di atas putih</string>
 	<string name="colors_white_on_black">Putih di atas hitam</string>
@@ -58,7 +56,6 @@
 	<string name="add_quiet_zone">Dodaj cichą strefę</string>
 	<string name="input_content_here">Masukkan konten di sini</string>
 	<string name="unescape">Escapar secuencias de escape</string>
-	<string name="encode">ENKODE</string>
 	<string name="error_no_content">Tidak ada konten</string>
 	<string name="error_encoding_barcode">Barcode tidak bisa dibuat</string>
 	<string name="view_barcode">Lihat barcode</string>
@@ -185,7 +182,6 @@
 	<string name="automated_action_add">Tambah tindakan</string>
 	<string name="automated_action_edit">Edit tindakan</string>
 	<string name="automated_action_enabled">Aktifkan tindakan</string>
-	<string name="automated_action_disabled">%1$s (dinonaktifkan)</string>
 	<string name="automated_action_regex">Regex</string>
 	<string name="automated_action_regex_hint">mis. ^https?://.*</string>
 	<string name="automated_action_regex_required">Regex wajib diisi</string>
@@ -427,10 +423,8 @@
 	<string name="vds_document_type">Jenis dokumen</string>
 	<string name="vds_issuing_country">Negara penerbit</string>
 	<string name="vds_signing_date">Tanggal penandatanganan</string>
-	<string name="section_parsed_data">Data terenkode</string>
-	<string name="section_raw_barcode_content">Konten barcode</string>
-	<string name="section_raw_barcode_content_editable">Konten barcode (dapat diedit)</string>
-	<string name="section_format_details">Format: %1$s</string>
+	<string name="section_raw_barcode_content">Konten</string>
+	<string name="section_raw_barcode_content_editable">Konten (dapat diedit)</string>
 	<string name="section_hex_dump">Dump heksadesimal</string>
 	<plurals name="character_count">
 		<item quantity="one">%d karakter</item>
@@ -449,7 +443,7 @@
 	<string name="parsed_type_digital_seal">Segel digital</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">Email</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Situs web</string>
 	<string name="parsed_type_contact_card">Kartu kontak</string>
 	<string name="parsed_type_calendar_event">Acara kalender</string>
 	<string name="parsed_type_wifi_network">Jaringan Wi-Fi</string>
@@ -529,4 +523,41 @@
 	<string name="profile_import_forward_images">Gambar kamera juga dikirim bersama setiap pemindaian kamera.</string>
 	<string name="open_source_licenses">Lisensi sumber terbuka</string>
 	<string name="open_source_licenses_summary">Pustaka yang digunakan dalam aplikasi ini</string>
+	<string name="action_create">Buat</string>
+	<string name="action_image">Gambar</string>
+	<string name="action_more">Lainnya</string>
+	<string name="action_copy">Salin</string>
+	<string name="action_details">Detail</string>
+	<string name="show_result_sheet">Tampilkan ringkasan dahulu</string>
+	<string name="show_result_sheet_summary">Menampilkan ringkasan singkat dengan tindakan terpenting setelah memindai. Nonaktifkan untuk langsung membuka detail.</string>
+	<string name="open_website">Buka situs web</string>
+	<string name="content_kind_product">Produk</string>
+	<string name="pinned_scans">Disematkan</string>
+	<string name="action_scan">Pindai</string>
+	<string name="create_question">Apa isi kode ini?</string>
+	<string name="create_text_or_link">Teks atau tautan</string>
+	<string name="create_specific_format">Format barcode tertentu</string>
+	<string name="welcome_question">Bagaimana Anda ingin memindai?</string>
+	<string name="welcome_hint">Anda dapat mengubahnya kapan saja nanti.</string>
+	<string name="action_continue">Lanjutkan</string>
+	<string name="error_file_too_large">Berkas terlalu besar untuk barcode</string>
+	<string name="create_text_or_numbers">Teks atau angka</string>
+	<string name="action_file">Berkas</string>
+	<string name="action_form">Formulir</string>
+	<string name="preview_ready">Berubah saat Anda mengetik. Ketuk untuk memperbesar.</string>
+	<string name="preview_incomplete">Muncul di sini setelah isinya lengkap.</string>
+	<string name="preview_impossible">Isi ini tidak cocok dengan format ini.</string>
+	<string name="barcode">Barcode</string>
+	<string name="hint_switch_remove">Ketuk untuk beralih, tahan untuk menghapus.</string>
+	<string name="hint_edit_remove">Ketuk untuk mengedit, tahan untuk menghapus.</string>
+	<string name="hint_ignore_codes">Kode yang cocok dengan salah satu ekspresi tidak disimpan.</string>
+	<string name="action_find">Cari</string>
+	<string name="action_save">Simpan</string>
+	<string name="find_code_summary">Pemindai hanya akan melaporkan kode yang cocok.</string>
+	<string name="action_brighter">Terang</string>
+	<string name="action_rotate">Putar</string>
+	<string name="action_free">Bebas</string>
+	<string name="action_precise">Teliti</string>
+	<string name="section_parsed_data">Data yang terkandung</string>
+	<string name="tap_to_copy">Ketuk untuk menyalin</string>
 </resources>

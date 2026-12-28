@@ -4,7 +4,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.TextView
+import androidx.core.view.children
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.database.Scan
@@ -23,6 +26,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.fakes.RoboMenuItem
+import org.robolectric.shadows.ShadowDialog
 
 @RunWith(RobolectricTestRunner::class)
 class DecodeHexEditTest {
@@ -214,6 +218,60 @@ class DecodeHexEditTest {
 		) { activity ->
 			assertTrue(activity.content().isEnabled)
 			assertEquals(text, activity.content().text.toString())
+		}
+	}
+
+	@Test
+	fun remembersCollapsedSection() {
+		val scan = Scan("Hi", null, BarcodeFormat.QRCode)
+		fun DecodeActivity.section() = findViewById<View>(R.id.hex_section)
+		fun DecodeActivity.toggle() =
+			findViewById<View>(R.id.hex_headline).performClick()
+
+		launch(scan) { activity ->
+			assertEquals(View.VISIBLE, activity.section().visibility)
+			activity.toggle()
+			assertEquals(View.GONE, activity.section().visibility)
+		}
+		launch(scan) { activity ->
+			assertEquals(View.GONE, activity.section().visibility)
+			// Content stays in sync while it's hidden.
+			activity.content().setText("Hey")
+			assertEquals("48 65 79", activity.hex().text.toString())
+			activity.toggle()
+			assertEquals(View.VISIBLE, activity.section().visibility)
+		}
+		launch(scan) { activity ->
+			assertEquals(View.VISIBLE, activity.section().visibility)
+		}
+	}
+
+	@Test
+	fun offersActionsInToolbarAndSheet() {
+		launch(Scan("WIFI:S:Guests;T:WPA;P:secret;;", null, BarcodeFormat.QRCode)) { activity ->
+			fun titles(): List<String> {
+				activity.findViewById<View>(R.id.action_more).performClick()
+				shadowOf(Looper.getMainLooper()).idle()
+				return ShadowDialog.getLatestDialog()
+					.findViewById<ViewGroup>(R.id.actions)
+					.children
+					.mapNotNull { it.findViewById<TextView>(R.id.title)?.text?.toString() }
+					.toList()
+			}
+
+			val copyPassword = activity.getString(R.string.copy_password)
+			val others = listOf(
+				R.string.copy_hex,
+				R.string.copy_as_deeplink,
+				R.string.share_file,
+				R.string.compose_barcode
+			).map(activity::getString)
+			assertEquals(listOf(copyPassword) + others, titles())
+
+			// The kind follows the edited content.
+			activity.content().setText("Hey")
+			assertEquals(activity.getString(R.string.template_text), activity.title)
+			assertEquals(others, titles())
 		}
 	}
 }

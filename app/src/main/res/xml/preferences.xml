@@ -119,6 +119,11 @@
 		android:title="@string/settings_display">
 		<androidx.preference.SwitchPreferenceCompat
 			android:defaultValue="true"
+			android:key="show_result_sheet"
+			android:title="@string/show_result_sheet"
+			android:summary="@string/show_result_sheet_summary"/>
+		<androidx.preference.SwitchPreferenceCompat
+			android:defaultValue="true"
 			android:key="show_meta_data"
 			android:title="@string/show_meta_data"
 			android:summary="@string/show_meta_data_summary"/>

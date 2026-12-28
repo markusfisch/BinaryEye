@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Witamy!</string>
 	<string name="mode_expert">Zaawansowany</string>
 	<string name="mode_expert_description">Chcę sprawdzić odczytaną treść i otworzyć ją ręcznie.</string>
 	<string name="mode_simple">Prosty</string>
-	<string name="mode_simple_description">Chcę tylko skanować kody kreskowe i otwierać je natychmiast.</string>
+	<string name="mode_simple_description">Chcę tylko skanować kody kreskowe i je otwierać.</string>
 	<string name="open_url">Otwórz URL</string>
 	<string name="content">Zawartość</string>
-	<string name="section_meta">Metadane</string>
+	<string name="section_meta">Informacje</string>
 	<string name="copied_to_clipboard">Skopiowano do schowka</string>
 	<string name="copy_to_clipboard">Skopiuj do schowka</string>
 	<string name="copy_as_deeplink">Kopiuj jako link bezpośredni</string>
@@ -58,7 +57,6 @@
 	<string name="error_correction_level_m" formatted="false">Średni (~15% korekcji)</string>
 	<string name="error_correction_level_q" formatted="false">Kwartyl (~25% korekcji)</string>
 	<string name="error_correction_level_h" formatted="false">Wysoki (~30% korekcji)</string>
-	<string name="label">Etykieta</string>
 	<string name="colors">Przód i tło</string>
 	<string name="colors_black_on_white">Czarny na białym</string>
 	<string name="colors_white_on_black">Biały na czarnym</string>
@@ -210,7 +208,6 @@
 	<string name="automated_action_add">Dodaj akcję</string>
 	<string name="automated_action_edit">Edytuj akcję</string>
 	<string name="automated_action_enabled">Włącz działanie</string>
-	<string name="automated_action_disabled">%1$s (wyłączone)</string>
 	<string name="automated_action_regex">Wyrażenie regularne</string>
 	<string name="automated_action_regex_hint">np. ^https?://.*</string>
 	<string name="automated_action_regex_required">Wyrażenie regularne jest wymagane</string>
@@ -283,7 +280,6 @@
 	<string name="qr_version_and_modules">%1$s (%2$d modułów)</string>
 	<string name="qr_data_mask">Maska danych</string>
 	<string name="gtin_country">Możliwy kraj produkcji</string>
-	<string name="encode">ZAKODUJ</string>
 	<string name="error_no_content">Brak zawartości</string>
 	<string name="try_harder">Zoptymalizuj czytnik pod kątem dokładności, a nie prędkości</string>
 	<string name="try_harder_summary">Włącz tę opcję w przypadku bardzo trudnych do odczytania kodów. Wpłynie na wydajność.</string>
@@ -437,10 +433,8 @@
 	<string name="vds_document_type">Typ dokumentu</string>
 	<string name="vds_issuing_country">Kraj wydający</string>
 	<string name="vds_signing_date">Data podpisu</string>
-	<string name="section_parsed_data">Zakodowane dane</string>
-	<string name="section_raw_barcode_content">Zawartość kodu kreskowego</string>
-	<string name="section_raw_barcode_content_editable">Zawartość kodu kreskowego (edytowalna)</string>
-	<string name="section_format_details">Format: %1$s</string>
+	<string name="section_raw_barcode_content">Zawartość</string>
+	<string name="section_raw_barcode_content_editable">Zawartość (edytowalna)</string>
 	<string name="section_hex_dump">Zrzut szesnastkowy</string>
 	<plurals name="character_count">
 		<item quantity="one">%d znak</item>
@@ -463,7 +457,7 @@
 	<string name="parsed_type_digital_seal">Pieczęć cyfrowa</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-mail</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Strona internetowa</string>
 	<string name="parsed_type_contact_card">Karta kontaktu</string>
 	<string name="parsed_type_calendar_event">Wydarzenie kalendarza</string>
 	<string name="parsed_type_wifi_network">Sieć Wi-Fi</string>
@@ -543,4 +537,41 @@
 	<string name="profile_import_forward_images">Z każdym skanem z aparatu wysyłany jest też obraz z aparatu.</string>
 	<string name="open_source_licenses">Licencje open source</string>
 	<string name="open_source_licenses_summary">Biblioteki użyte w tej aplikacji</string>
+	<string name="action_create">Utwórz</string>
+	<string name="action_image">Obraz</string>
+	<string name="action_more">Więcej</string>
+	<string name="action_copy">Kopiuj</string>
+	<string name="action_details">Szczegóły</string>
+	<string name="show_result_sheet">Najpierw pokaż podsumowanie</string>
+	<string name="show_result_sheet_summary">Po zeskanowaniu pokazuje krótkie podsumowanie z najważniejszymi działaniami. Wyłącz, aby przejść od razu do szczegółów.</string>
+	<string name="open_website">Otwórz stronę</string>
+	<string name="content_kind_product">Produkt</string>
+	<string name="pinned_scans">Przypięte</string>
+	<string name="action_scan">Skanuj</string>
+	<string name="create_question">Co ma zawierać kod?</string>
+	<string name="create_text_or_link">Tekst lub link</string>
+	<string name="create_specific_format">Konkretny format kodu</string>
+	<string name="welcome_question">Jak chcesz skanować?</string>
+	<string name="welcome_hint">Możesz to później zmienić w dowolnej chwili.</string>
+	<string name="action_continue">Dalej</string>
+	<string name="error_file_too_large">Plik jest za duży na kod kreskowy</string>
+	<string name="create_text_or_numbers">Tekst lub cyfry</string>
+	<string name="action_file">Plik</string>
+	<string name="action_form">Formularz</string>
+	<string name="preview_ready">Zmienia się podczas pisania. Dotknij, aby powiększyć.</string>
+	<string name="preview_incomplete">Pojawi się tutaj, gdy treść będzie kompletna.</string>
+	<string name="preview_impossible">Ta treść nie pasuje do tego formatu.</string>
+	<string name="barcode">Kod</string>
+	<string name="hint_switch_remove">Dotknij, aby przełączyć, przytrzymaj, aby usunąć.</string>
+	<string name="hint_edit_remove">Dotknij, aby edytować, przytrzymaj, aby usunąć.</string>
+	<string name="hint_ignore_codes">Kody pasujące do wyrażenia nie są zapisywane.</string>
+	<string name="action_find">Szukaj</string>
+	<string name="action_save">Zapisz</string>
+	<string name="find_code_summary">Skaner zgłosi tylko pasujące kody.</string>
+	<string name="action_brighter">Jaśniej</string>
+	<string name="action_rotate">Obróć</string>
+	<string name="action_free">Dowolnie</string>
+	<string name="action_precise">Dokładnie</string>
+	<string name="section_parsed_data">Zawarte dane</string>
+	<string name="tap_to_copy">Dotknij, aby skopiować</string>
 </resources>

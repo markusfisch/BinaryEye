@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Willkommen!</string>
 	<string name="mode_expert">Erweitert</string>
 	<string name="mode_expert_description">Ich möchte den gelesenen Inhalt überprüfen und manuell öffnen.</string>
 	<string name="mode_simple">Einfach</string>
-	<string name="mode_simple_description">Ich möchte nur Barcodes scannen und sie sofort öffnen.</string>
+	<string name="mode_simple_description">Ich möchte nur Barcodes scannen und öffnen.</string>
 	<string name="camera_error">Auf die Kamera kann nicht zugegriffen werden, bitte versuche es nochmal</string>
 	<string name="scan_code">Code scannen</string>
 	<string name="compose_barcode">Barcode erstellen</string>
 	<string name="decode_barcode">Barcode dekodieren</string>
 	<string name="content">Inhalt</string>
-	<string name="section_meta">Metadaten</string>
+	<string name="section_meta">Informationen</string>
 	<string name="binary_data">(Binäre Daten)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d Zeichen, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Medium (~15% wiederherstellbar)</string>
 	<string name="error_correction_level_q" formatted="false">Quartile (~25% wiederherstellbar)</string>
 	<string name="error_correction_level_h" formatted="false">High (~30% wiederherstellbar)</string>
-	<string name="label">Bezeichnung</string>
 	<string name="colors">Vor und Hintergrund</string>
 	<string name="colors_black_on_white">Schwarz auf Weiß</string>
 	<string name="colors_white_on_black">Weiß auf Schwarz</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Ruhezone hinzufügen</string>
 	<string name="input_content_here">Gib den Inhalt hier ein</string>
 	<string name="unescape">Escape-Sequenzen interpretieren</string>
-	<string name="encode">KODIEREN</string>
 	<string name="error_no_content">Fehlender Inhalt</string>
 	<string name="error_encoding_barcode">Barcode kann nicht generiert werden</string>
 	<string name="view_barcode">Barcode ansehen</string>
@@ -111,7 +108,6 @@
 	<string name="profile_import_search">Standard-Such-URL\n\n%1$s</string>
 	<string name="profile_import_disabled_options">Automatische Aktionen, automatisches Öffnen und Weiterleitung über KDE Connect sind nach dem Import deaktiviert.</string>
 	<string name="automated_action_enabled">Aktion aktivieren</string>
-	<string name="automated_action_disabled">%1$s (deaktiviert)</string>
 	<string name="current_profile">Profil: %s</string>
 	<string name="custom_locale">Spracheinstellung</string>
 	<string name="follow_system_settings">Systemeinstellung übernehmen</string>
@@ -239,7 +235,7 @@
 	<string name="edit_label">Bezeichnung ändern</string>
 	<string name="remove_scan">Code löschen</string>
 	<string name="enter_name">Geben Sie eine Bezeichnung für den Code ein</string>
-	<string name="enter_name_hint">Bezeichung des Codes</string>
+	<string name="enter_name_hint">Bezeichnung des Codes</string>
 	<string name="no_barcode_found">Kein Barcode gefunden</string>
 	<string name="pick_list_separator">Wie sollen die Einträge getrennt werden?</string>
 	<string name="separator_line_break">Zeilenumbruch</string>
@@ -430,10 +426,8 @@
 	<string name="vds_document_type">Dokumenttyp</string>
 	<string name="vds_issuing_country">Ausstellendes Land</string>
 	<string name="vds_signing_date">Signaturdatum</string>
-	<string name="section_parsed_data">Codierte Daten</string>
-	<string name="section_raw_barcode_content">Barcode-Inhalt</string>
-	<string name="section_raw_barcode_content_editable">Barcode-Inhalt (bearbeitbar)</string>
-	<string name="section_format_details">Format: %1$s</string>
+	<string name="section_raw_barcode_content">Inhalt</string>
+	<string name="section_raw_barcode_content_editable">Inhalt (bearbeitbar)</string>
 	<string name="section_hex_dump">Hexdump</string>
 	<plurals name="character_count">
 		<item quantity="one">%d Zeichen</item>
@@ -452,7 +446,7 @@
 	<string name="parsed_type_digital_seal">Digitales Siegel</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-Mail</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Webseite</string>
 	<string name="parsed_type_contact_card">Kontaktkarte</string>
 	<string name="parsed_type_calendar_event">Kalenderereignis</string>
 	<string name="parsed_type_wifi_network">WLAN-Netzwerk</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">Mit jedem Kamerascan wird auch ein Kamerabild gesendet.</string>
 	<string name="open_source_licenses">Open-Source-Lizenzen</string>
 	<string name="open_source_licenses_summary">In dieser App verwendete Bibliotheken</string>
+	<string name="action_create">Erstellen</string>
+	<string name="action_image">Bild</string>
+	<string name="action_more">Mehr</string>
+	<string name="action_copy">Kopieren</string>
+	<string name="action_details">Details</string>
+	<string name="show_result_sheet">Zuerst Zusammenfassung zeigen</string>
+	<string name="show_result_sheet_summary">Nach dem Scannen eine kurze Zusammenfassung mit den wichtigsten Aktionen zeigen. Ausschalten, um direkt zu den Details zu gelangen.</string>
+	<string name="open_website">Webseite öffnen</string>
+	<string name="content_kind_product">Produkt</string>
+	<string name="pinned_scans">Angeheftet</string>
+	<string name="action_scan">Scannen</string>
+	<string name="create_question">Was soll der Code enthalten?</string>
+	<string name="create_text_or_link">Text oder Link</string>
+	<string name="create_specific_format">Bestimmtes Barcode-Format</string>
+	<string name="welcome_question">Wie möchtest Du scannen?</string>
+	<string name="welcome_hint">Du kannst das später jederzeit ändern.</string>
+	<string name="action_continue">Weiter</string>
+	<string name="error_file_too_large">Die Datei ist zu groß für einen Barcode</string>
+	<string name="create_text_or_numbers">Text oder Zahlen</string>
+	<string name="action_file">Datei</string>
+	<string name="action_form">Formular</string>
+	<string name="preview_ready">Ändert sich beim Tippen. Antippen zeigt ihn groß.</string>
+	<string name="preview_incomplete">Erscheint hier, sobald der Inhalt vollständig ist.</string>
+	<string name="preview_impossible">Dieser Inhalt passt nicht zu diesem Format.</string>
+	<string name="barcode">Barcode</string>
+	<string name="hint_switch_remove">Antippen zum Wechseln, gedrückt halten zum Entfernen.</string>
+	<string name="hint_edit_remove">Antippen zum Bearbeiten, gedrückt halten zum Entfernen.</string>
+	<string name="hint_ignore_codes">Codes, auf die ein Ausdruck passt, werden nicht gespeichert.</string>
+	<string name="action_find">Finden</string>
+	<string name="action_save">Speichern</string>
+	<string name="find_code_summary">Der Scanner meldet nur noch Codes, auf die das zutrifft.</string>
+	<string name="action_brighter">Heller</string>
+	<string name="action_rotate">Drehen</string>
+	<string name="action_free">Frei</string>
+	<string name="action_precise">Genau</string>
+	<string name="section_parsed_data">Enthaltene Daten</string>
+	<string name="tap_to_copy">Zum Kopieren antippen</string>
 </resources>

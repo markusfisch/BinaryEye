@@ -7,19 +7,20 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.os.Build
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.children
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.db
 import de.markusfisch.android.binaryeye.app.hasWritePermission
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.app.showActionSheet
 import de.markusfisch.android.binaryeye.content.Barcode
 import de.markusfisch.android.binaryeye.content.BarcodeColors
 import de.markusfisch.android.binaryeye.content.BitMatrixBarcode
@@ -37,6 +38,7 @@ import de.markusfisch.android.binaryeye.os.setScreenBrightness
 import de.markusfisch.android.binaryeye.view.doOnApplyWindowInsets
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.ConfinedScalingImageView
+import de.markusfisch.android.binaryeye.widget.ToolbarFadeView
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.binaryeye.zxingcpp.readOrNull
 import de.markusfisch.android.zxingcpp.ZxingCpp
@@ -66,14 +68,14 @@ class BarcodeActivity : AbstractBaseActivity() {
 	private lateinit var barcode: Barcode<*>
 
 	private var contentView: View? = null
-	private var addToHistoryItem: MenuItem? = null
-	private var brightenScreenItem: MenuItem? = null
+	private var brightenScreenButton: View? = null
+	private var addedToHistory = false
 	private var currentBrightness = -1f
+	private var initialScale = 0f
 
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
 		setScreenContentView(R.layout.activity_barcode)
-		setTitle(R.string.view_barcode)
 		contentView = findViewById(android.R.id.content)
 
 		// Make `imageView` available for `onPause()`.
@@ -96,16 +98,11 @@ class BarcodeActivity : AbstractBaseActivity() {
 			return
 		}
 
+		title = barcode.format.name.prettifyFormatName()
 		imageView.setImageBitmap(bitmap)
 		imageView.runAfterLayout = {
-			val scale = prefs.previewScale
-			if (scale > 0) {
-				imageView.setScale(
-					scale,
-					bitmap.width / 2f,
-					bitmap.height / 2f
-				)
-			}
+			imageView.restoreScale(prefs.previewScale)
+			initialScale = imageView.getScale()
 
 			imageView.minWidth = min(
 				imageView.minWidth / 2f,
@@ -113,16 +110,16 @@ class BarcodeActivity : AbstractBaseActivity() {
 			)
 		}
 
-		findViewById<View>(R.id.share).setOnClickListener {
-			it.context?.apply {
-				pickFileType(R.string.share_as) { fileType ->
-					shareAs(fileType)
-				}
-			}
-		}
+		initActions()
 
+		findViewById<ToolbarFadeView>(R.id.toolbar_fade).fadeHeight =
+			resources.getDimensionPixelSize(R.dimen.barcode_toolbar_fade)
 		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(bottom = false)
 		imageView.doOnApplyWindowInsets { _, insets, _ ->
+			// Center the barcode above the actions.
+			insets.bottom += resources.getDimensionPixelSize(
+				R.dimen.barcode_clearance
+			)
 			imageView.insets.set(insets)
 		}
 	}
@@ -164,7 +161,7 @@ class BarcodeActivity : AbstractBaseActivity() {
 	override fun onResume() {
 		super.onResume()
 		if (prefs.brightenScreen) {
-			// Post to make sure brightenScreenItem is initialized.
+			// Post to make sure the screen is shown.
 			contentView?.postDelayed({
 				brightenScreen()
 			}, 500)
@@ -176,8 +173,11 @@ class BarcodeActivity : AbstractBaseActivity() {
 		if (currentBrightness > -1f) {
 			restoreScreenBrightness()
 		}
-		if (imageView.isInBounds()) {
-			prefs.previewScale = imageView.getScale()
+		// Keep the saved scale unless it was changed here because the
+		// initial scale may just be what fits this barcode and screen.
+		val scale = imageView.getScale()
+		if (scale != initialScale && imageView.isInBounds()) {
+			prefs.previewScale = scale
 		}
 	}
 
@@ -186,55 +186,51 @@ class BarcodeActivity : AbstractBaseActivity() {
 		parentJob.cancel()
 	}
 
-	override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-		inflater.inflate(R.menu.fragment_barcode, menu)
-		addToHistoryItem = menu.findItem(R.id.add_to_history)
-		brightenScreenItem = menu.findItem(R.id.brighten_screen)
+	private fun initActions() {
+		fun onClick(id: Int, action: () -> Unit) = findViewById<View>(id).apply {
+			setOnClickListener { action() }
+		}
+		onClick(R.id.copy_to_clipboard) { copyToClipboard(barcode.text()) }
+		onClick(R.id.export_to_file, ::export)
+		brightenScreenButton = onClick(R.id.brighten_screen, ::toggleBrightness)
+		onClick(R.id.action_more, ::showMore)
+		onClick(R.id.share) {
+			pickFileType(R.string.share_as) { shareAs(it) }
+		}
 	}
 
-	override fun onOptionsItemSelected(item: MenuItem): Boolean {
-		return when (item.itemId) {
-			R.id.add_to_history -> {
-				addToHistory()
-				true
+	private fun export() = pickFileType(R.string.export_as) { fileType ->
+		when (fileType) {
+			FileType.PNG,
+			FileType.JPG -> askForSize { size ->
+				askForFileNameAndSave(fileType, size)
 			}
 
-			R.id.copy_to_clipboard -> {
-				copyToClipboard(barcode.text())
-				true
+			else -> askForFileNameAndSave(fileType, 0)
+		}
+	}
+
+	private fun toggleBrightness() {
+		prefs.brightenScreen = if (currentBrightness > -1f) {
+			restoreScreenBrightness()
+			false
+		} else {
+			brightenScreen()
+			true
+		}
+	}
+
+	private fun showMore() {
+		val menu = PopupMenu(this, imageView).menu
+		menuInflater.inflate(R.menu.barcode_actions, menu)
+		val items = menu.children.filterNot {
+			it.itemId == R.id.add_to_history && addedToHistory
+		}.toList()
+		showActionSheet(items) { item ->
+			when (item.itemId) {
+				R.id.add_to_history -> addToHistory()
+				R.id.copy_as_deeplink -> copyToClipboard(deeplinkToCopy())
 			}
-
-			R.id.copy_as_deeplink -> {
-				copyToClipboard(deeplinkToCopy())
-				true
-			}
-
-			R.id.export_to_file -> {
-				pickFileType(R.string.export_as) { fileType ->
-					when (fileType) {
-						FileType.PNG,
-						FileType.JPG -> askForSize { size ->
-							askForFileNameAndSave(fileType, size)
-						}
-
-						else -> askForFileNameAndSave(fileType, 0)
-					}
-				}
-				true
-			}
-
-			R.id.brighten_screen -> {
-				prefs.brightenScreen = if (currentBrightness > -1f) {
-					restoreScreenBrightness()
-					false
-				} else {
-					brightenScreen()
-					true
-				}
-				true
-			}
-
-			else -> super.onOptionsItemSelected(item)
 		}
 	}
 
@@ -384,7 +380,7 @@ class BarcodeActivity : AbstractBaseActivity() {
 			withContext(Dispatchers.Main) {
 				when (result) {
 					AddToHistoryResult.ADDED -> {
-						addToHistoryItem?.isVisible = false
+						addedToHistory = true
 						toast(R.string.added_to_history)
 					}
 
@@ -449,14 +445,14 @@ class BarcodeActivity : AbstractBaseActivity() {
 		}
 		currentBrightness = getScreenBrightness()
 		setScreenBrightness(1f)
-		brightenScreenItem?.isChecked = true
+		brightenScreenButton?.isSelected = true
 	}
 
 	private fun restoreScreenBrightness() {
 		if (currentBrightness > -1f) {
 			setScreenBrightness(currentBrightness)
 			currentBrightness = -1f
-			brightenScreenItem?.isChecked = false
+			brightenScreenButton?.isSelected = false
 		}
 	}
 
@@ -550,6 +546,16 @@ class BarcodeActivity : AbstractBaseActivity() {
 			putInt(EC_LEVEL, ecLevel)
 			putBoolean(ADD_QUIET_ZONE, addQuietZone)
 		}
+	}
+}
+
+internal fun ConfinedScalingImageView.restoreScale(scale: Float) {
+	val width = drawable.intrinsicWidth.toFloat()
+	val height = drawable.intrinsicHeight.toFloat()
+	// A larger scale would exceed the bounds. The image fits them already.
+	val fit = min(bounds.width() / width, bounds.height() / height)
+	if (scale > 0f && scale < fit) {
+		setScale(scale, width / 2f, height / 2f)
 	}
 }
 

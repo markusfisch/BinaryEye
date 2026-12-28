@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">¡Bienvenido!</string>
 	<string name="mode_expert">Avanzado</string>
 	<string name="mode_expert_description">Quiero verificar el contenido leído y abrirlo manualmente.</string>
 	<string name="mode_simple">Sencillo</string>
-	<string name="mode_simple_description">Solo quiero escanear códigos de barras y abrirlos de inmediato.</string>
+	<string name="mode_simple_description">Solo quiero escanear códigos de barras y abrirlos.</string>
 	<string name="camera_error">No se puede acceder a la cámara, por favor, inténtelo de nuevo</string>
 	<string name="scan_code">Escanear código</string>
 	<string name="compose_barcode">Componer código</string>
 	<string name="decode_barcode">Decodificar código de barras</string>
 	<string name="content">Contenido</string>
-	<string name="section_meta">Metadatos</string>
+	<string name="section_meta">Información</string>
 	<string name="binary_data">(datos binarios)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d carácter, %1$s</item>
@@ -22,7 +21,6 @@
 	<string name="error_correction_level_m" formatted="false">Medio (~15% de correción)</string>
 	<string name="error_correction_level_q" formatted="false">Cuartil (~25% de correción)</string>
 	<string name="error_correction_level_h" formatted="false">Alto (~30% de correción)</string>
-	<string name="label">Etiqueta</string>
 	<string name="colors">Color frontal y fondo</string>
 	<string name="colors_black_on_white">Negro sobre blanco</string>
 	<string name="colors_white_on_black">Blanco sobre negro</string>
@@ -60,7 +58,6 @@
 	<string name="add_quiet_zone">Agregar zona tranquila</string>
 	<string name="input_content_here">Introduzca el contenido aquí</string>
 	<string name="unescape">Expandir secuencia de escape</string>
-	<string name="encode">CODIFICAR</string>
 	<string name="error_no_content">Contenido no disponible</string>
 	<string name="error_encoding_barcode">No se pudo generar el código de barras</string>
 	<string name="view_barcode">Ver código de barras</string>
@@ -188,7 +185,6 @@
 	<string name="automated_action_add">Añadir acción</string>
 	<string name="automated_action_edit">Editar acción</string>
 	<string name="automated_action_enabled">Activar acción</string>
-	<string name="automated_action_disabled">%1$s (desactivada)</string>
 	<string name="automated_action_regex">Expresión regular</string>
 	<string name="automated_action_regex_hint">p. ej. ^https?://.*</string>
 	<string name="automated_action_regex_required">Se requiere expresión regular</string>
@@ -430,10 +426,8 @@
 	<string name="vds_document_type">Tipo de documento</string>
 	<string name="vds_issuing_country">País emisor</string>
 	<string name="vds_signing_date">Fecha de firma</string>
-	<string name="section_parsed_data">Datos codificados</string>
-	<string name="section_raw_barcode_content">Contenido del código de barras</string>
-	<string name="section_raw_barcode_content_editable">Contenido del código de barras (editable)</string>
-	<string name="section_format_details">Formato: %1$s</string>
+	<string name="section_raw_barcode_content">Contenido</string>
+	<string name="section_raw_barcode_content_editable">Contenido (editable)</string>
 	<string name="section_hex_dump">Volcado hexadecimal</string>
 	<plurals name="character_count">
 		<item quantity="one">%d carácter</item>
@@ -452,7 +446,7 @@
 	<string name="parsed_type_digital_seal">Sello digital</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">Correo electrónico</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Sitio web</string>
 	<string name="parsed_type_contact_card">Tarjeta de contacto</string>
 	<string name="parsed_type_calendar_event">Evento del calendario</string>
 	<string name="parsed_type_wifi_network">Red Wi-Fi</string>
@@ -532,4 +526,41 @@
 	<string name="profile_import_forward_images">Con cada escaneo de la cámara también se envía una imagen de la cámara.</string>
 	<string name="open_source_licenses">Licencias de código abierto</string>
 	<string name="open_source_licenses_summary">Bibliotecas usadas en esta aplicación</string>
+	<string name="action_create">Crear</string>
+	<string name="action_image">Imagen</string>
+	<string name="action_more">Más</string>
+	<string name="action_copy">Copiar</string>
+	<string name="action_details">Detalles</string>
+	<string name="show_result_sheet">Mostrar primero el resumen</string>
+	<string name="show_result_sheet_summary">Muestra un breve resumen con las acciones más importantes tras escanear. Desactívalo para ir directamente a los detalles.</string>
+	<string name="open_website">Abrir sitio web</string>
+	<string name="content_kind_product">Producto</string>
+	<string name="pinned_scans">Fijados</string>
+	<string name="action_scan">Escanear</string>
+	<string name="create_question">¿Qué debe contener el código?</string>
+	<string name="create_text_or_link">Texto o enlace</string>
+	<string name="create_specific_format">Formato de código concreto</string>
+	<string name="welcome_question">¿Cómo quieres escanear?</string>
+	<string name="welcome_hint">Puedes cambiarlo más tarde en cualquier momento.</string>
+	<string name="action_continue">Continuar</string>
+	<string name="error_file_too_large">El archivo es demasiado grande para un código</string>
+	<string name="create_text_or_numbers">Texto o números</string>
+	<string name="action_file">Archivo</string>
+	<string name="action_form">Formulario</string>
+	<string name="preview_ready">Cambia mientras escribe. Toque para verlo en grande.</string>
+	<string name="preview_incomplete">Aparece aquí cuando el contenido esté completo.</string>
+	<string name="preview_impossible">Este contenido no es apto para este formato.</string>
+	<string name="barcode">Código</string>
+	<string name="hint_switch_remove">Toque para cambiar, mantenga pulsado para eliminar.</string>
+	<string name="hint_edit_remove">Toque para editar, mantenga pulsado para eliminar.</string>
+	<string name="hint_ignore_codes">Los códigos que coinciden con una expresión no se guardan.</string>
+	<string name="action_find">Buscar</string>
+	<string name="action_save">Guardar</string>
+	<string name="find_code_summary">El escáner solo avisará de los códigos que coincidan.</string>
+	<string name="action_brighter">Brillo</string>
+	<string name="action_rotate">Girar</string>
+	<string name="action_free">Libre</string>
+	<string name="action_precise">Preciso</string>
+	<string name="section_parsed_data">Datos contenidos</string>
+	<string name="tap_to_copy">Toca para copiar</string>
 </resources>

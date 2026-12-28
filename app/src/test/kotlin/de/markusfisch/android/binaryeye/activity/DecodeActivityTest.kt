@@ -3,10 +3,22 @@ package de.markusfisch.android.binaryeye.activity
 import android.content.Intent
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
+import android.widget.TableLayout
 import android.widget.TextView
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.children
+import androidx.core.view.descendants
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.actions.Action
+import de.markusfisch.android.binaryeye.actions.search.OpenOrSearchAction
+import de.markusfisch.android.binaryeye.actions.tel.TelAction
+import de.markusfisch.android.binaryeye.actions.web.WebAction
+import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.database.Scan
+import de.markusfisch.android.binaryeye.view.hideWhileKeyboardIsOpen
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -140,6 +152,170 @@ class DecodeActivityTest {
 			}
 		} finally {
 			prefs.closeAutomatically = false
+		}
+	}
+
+	private fun DecodeActivity.isShown(id: Int) = findViewById<View>(id).isShown
+
+	private fun DecodeActivity.textsIn(id: Int) = findViewById<ViewGroup>(id)
+		.descendants.filterIsInstance<TextView>().map { it.text.toString() }.toList()
+
+	@Test
+	fun showsParsedDataWithoutRepeatingTheType() {
+		val ssid = "Guests"
+		launch("WIFI:S:$ssid;T:WPA;P:secret;;") { activity ->
+			val texts = activity.textsIn(R.id.data_card)
+			assertTrue(activity.isShown(R.id.data_card))
+			assertEquals(
+				listOf(R.string.section_parsed_data, R.string.tap_to_copy)
+					.map(activity::getString),
+				texts.first().lines()
+			)
+			assertEquals(1, texts.count { it == ssid })
+			assertEquals(activity.getString(R.string.parsed_type_wifi_network), activity.title)
+			assertFalse(activity.title in texts)
+		}
+	}
+
+	@Test
+	fun showsOnlyChecksumForPlainTextWithoutMetaData() {
+		val checksum = prefs.showChecksum
+		prefs.showChecksum = "CRC4"
+		prefs.showMetaData = false
+		try {
+			launch("Just text") { activity ->
+				assertFalse(activity.isShown(R.id.data_card))
+				val crc = activity.getString(R.string.crc4)
+				assertTrue(activity.textsIn(R.id.meta).any { it.startsWith(crc) })
+			}
+		} finally {
+			prefs.showChecksum = checksum
+			prefs.showMetaData = true
+		}
+	}
+
+	@Test
+	fun keepsParsedDataWhileEditing() {
+		val content = "WIFI:S:Guests;T:WPA;P:secret;;"
+		launch(content) { activity ->
+			val view = activity.findViewById<TextView>(R.id.content)
+			view.text = "WIF"
+			shadowOf(Looper.getMainLooper()).idle()
+			assertTrue(activity.isShown(R.id.data_card))
+			view.text = content
+			shadowOf(Looper.getMainLooper()).idle()
+			assertTrue(activity.isShown(R.id.data_card))
+		}
+	}
+
+	@Test
+	fun hidesActionsWhileKeyboardIsOpen() {
+		launch("Just text") { activity ->
+			fun actionsShownAbove(keyboardHeight: Int): Boolean {
+				activity.findViewById<View>(R.id.content_actions).hideWhileKeyboardIsOpen(
+					WindowInsetsCompat.Builder().setInsets(
+						WindowInsetsCompat.Type.ime(),
+						Insets.of(0, 0, 0, keyboardHeight)
+					).build()
+				)
+				return activity.isShown(R.id.content_actions)
+			}
+			assertFalse(actionsShownAbove(500))
+			assertTrue(actionsShownAbove(0))
+		}
+	}
+
+	@Test
+	fun showsFormatAboveInformation() {
+		launch("Just text", BarcodeFormat.QRCode) { activity ->
+			assertEquals(
+				listOf(
+					BarcodeFormat.QRCode.name.prettifyFormatName(),
+					activity.getString(R.string.section_meta)
+				),
+				activity.findViewById<TextView>(R.id.meta_headline).text.lines()
+			)
+		}
+	}
+
+	@Test
+	fun opensContentUnlessItWasClosedAndIsParsed() {
+		val text = "Just text"
+		val parsed = "WIFI:S:Guests;T:WPA;P:secret;;"
+		launch(parsed) { activity ->
+			assertTrue(activity.isShown(R.id.content))
+			activity.findViewById<View>(R.id.content_headline).performClick()
+			assertFalse(activity.isShown(R.id.content))
+		}
+		try {
+			launch(text) { activity ->
+				assertTrue(activity.isShown(R.id.content))
+			}
+			// Opening it for the text didn't change what is remembered.
+			launch(parsed) { activity ->
+				assertFalse(activity.isShown(R.id.content))
+				activity.findViewById<View>(R.id.content_headline).performClick()
+				assertTrue(activity.isShown(R.id.content))
+			}
+		} finally {
+			prefs.setSectionCollapsed("content", false)
+		}
+	}
+
+	@Test
+	fun showsAndCopiesWholeChecksum() {
+		val checksum = prefs.showChecksum
+		prefs.showChecksum = "SHA256"
+		try {
+			launch("Just text") { activity ->
+				val meta = activity.findViewById<TableLayout>(R.id.meta)
+				val value = (meta.children.last() as ViewGroup).children.last() as TextView
+				assertTrue(value.text.matches(Regex("[0-9a-fA-F]{64}")))
+				assertTrue(meta.isColumnShrinkable(1))
+			}
+		} finally {
+			prefs.showChecksum = checksum
+		}
+	}
+
+	@Test
+	fun followsEditedContent() {
+		launch("Just text") { activity ->
+			fun assertShows(content: String, titleResId: Int, action: Action) {
+				activity.findViewById<TextView>(R.id.content).text = content
+				shadowOf(Looper.getMainLooper()).idle()
+				assertEquals(activity.getString(titleResId), activity.title)
+				assertEquals(
+					activity.getString(action.titleResId),
+					activity.findViewById<TextView>(R.id.open).text.toString()
+				)
+			}
+			assertFalse(activity.isShown(R.id.data_card))
+			assertShows("https://example.com/path", R.string.parsed_type_url, WebAction)
+			assertTrue(activity.isShown(R.id.data_card))
+			assertShows("http://192.168.0.1/login", R.string.parsed_type_url, WebAction)
+			assertShows("HTTPS://EXAMPLE.COM/PATH", R.string.parsed_type_url, WebAction)
+			assertShows("tel:+49123456", R.string.template_phone, TelAction)
+			assertShows("Other text", R.string.template_text, OpenOrSearchAction)
+		}
+	}
+
+	@Test
+	fun opensLinksWithScheme() {
+		val host = "ftp.example.com"
+		val redirect = "example.com/?to=https://example.org"
+		launch("Just text") { activity ->
+			mapOf(
+				"HTTPS://EXAMPLE.COM/PATH" to "https://EXAMPLE.COM/PATH",
+				"url:HTTPS://EXAMPLE.COM" to "https://EXAMPLE.COM",
+				host to "http://$host",
+				redirect to "http://$redirect"
+			).forEach { (content, opened) ->
+				activity.findViewById<TextView>(R.id.content).text = content
+				activity.findViewById<View>(R.id.open).performClick()
+				shadowOf(Looper.getMainLooper()).idle()
+				assertEquals(opened, shadowOf(activity).nextStartedActivity?.dataString)
+			}
 		}
 	}
 }

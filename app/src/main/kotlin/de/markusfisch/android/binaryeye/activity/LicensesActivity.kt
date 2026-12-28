@@ -1,49 +1,26 @@
 package de.markusfisch.android.binaryeye.activity
 
 import android.os.Bundle
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ArrayAdapter
-import android.widget.ListView
-import android.widget.TextView
 import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.adapter.CardListAdapter
+import de.markusfisch.android.binaryeye.adapter.CardRow
 import de.markusfisch.android.binaryeye.content.openUrl
-import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
-import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
 
-class LicensesActivity : AbstractBaseActivity() {
+class LicensesActivity : AbstractListActivity() {
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
-		setScreenContentView(R.layout.activity_licenses)
-		setTitle(R.string.open_source_licenses)
-
-		val listView = findViewById<ListView>(R.id.libraries)
-		listView.adapter = LibrariesAdapter()
-		listView.setOnScrollListener(systemBarListViewScrollListener)
+		setListContentView(R.string.open_source_licenses)
+		setList(
+			CardListAdapter(this, libraries, rowFor = {
+				CardRow(
+					R.drawable.ic_section_hex,
+					it.name,
+					"${it.license}\n${it.url.removePrefix("https://")}"
+				)
+			})
+		)
 		listView.setOnItemClickListener { _, _, position, _ ->
 			openUrl(libraries[position].url)
-		}
-		listView.setPaddingFromWindowInsets()
-	}
-
-	private inner class LibrariesAdapter : ArrayAdapter<Library>(
-		this,
-		R.layout.row_library,
-		R.id.name,
-		libraries
-	) {
-		override fun getView(
-			position: Int,
-			convertView: View?,
-			parent: ViewGroup
-		): View {
-			val view = super.getView(position, convertView, parent)
-			val library = libraries[position]
-			view.findViewById<TextView>(R.id.name).text = library.name
-			view.findViewById<TextView>(R.id.license).text = library.license
-			view.findViewById<TextView>(R.id.url).text =
-				library.url.removePrefix("https://")
-			return view
 		}
 	}
 }

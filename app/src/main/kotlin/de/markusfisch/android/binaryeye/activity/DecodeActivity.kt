@@ -1,26 +1,17 @@
 package de.markusfisch.android.binaryeye.activity
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.content.res.Resources
-import android.graphics.Typeface
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.provider.DocumentsContract
-import android.provider.Settings
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.TextWatcher
-import android.text.style.StyleSpan
+import android.text.style.TextAppearanceSpan
 import android.text.style.TypefaceSpan
 import android.view.Menu
-import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.widget.EditText
@@ -29,28 +20,26 @@ import android.widget.LinearLayout
 import android.widget.TableLayout
 import android.widget.TableRow
 import android.widget.TextView
-import androidx.core.widget.TextViewCompat
+import androidx.appcompat.widget.AppCompatButton
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.children
+import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.ActionRegistry
-import de.markusfisch.android.binaryeye.actions.wifi.ADD_WIFI_NETWORK_REQUEST
 import de.markusfisch.android.binaryeye.actions.wifi.WifiAction
 import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.adapter.toFormatDescriptionResId
 import de.markusfisch.android.binaryeye.app.db
-import de.markusfisch.android.binaryeye.app.hasLocationPermission
-import de.markusfisch.android.binaryeye.app.hasWritePermission
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.app.showActionSheet
 import de.markusfisch.android.binaryeye.content.ContentBarcode
 import de.markusfisch.android.binaryeye.content.ParsedContentType
 import de.markusfisch.android.binaryeye.content.ReplayScans
-import de.markusfisch.android.binaryeye.content.UrlCheck
-import de.markusfisch.android.binaryeye.content.UrlWarning
 import de.markusfisch.android.binaryeye.content.addField
 import de.markusfisch.android.binaryeye.content.checkUrl
+import de.markusfisch.android.binaryeye.content.contentKind
 import de.markusfisch.android.binaryeye.content.copyToClipboard
-import de.markusfisch.android.binaryeye.content.openUrl
 import de.markusfisch.android.binaryeye.content.parseData
 import de.markusfisch.android.binaryeye.content.shareAsFile
 import de.markusfisch.android.binaryeye.content.shareText
@@ -60,66 +49,52 @@ import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.database.contentBytes
 import de.markusfisch.android.binaryeye.database.toBundle
 import de.markusfisch.android.binaryeye.database.toScan
-import de.markusfisch.android.binaryeye.io.askForFileName
-import de.markusfisch.android.binaryeye.io.toSaveResult
-import de.markusfisch.android.binaryeye.io.writeExternalFile
 import de.markusfisch.android.binaryeye.net.createEncodeDeeplink
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.text.toTextOrNull
 import de.markusfisch.android.binaryeye.view.hideSoftKeyboard
+import de.markusfisch.android.binaryeye.view.hideWhileKeyboardIsOpen
+import de.markusfisch.android.binaryeye.view.initSection
+import de.markusfisch.android.binaryeye.view.setGroupBackground
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.widget.formatHexDigits
 import de.markusfisch.android.binaryeye.widget.toHexDigits
 import de.markusfisch.android.binaryeye.widget.toast
 import de.markusfisch.android.zxingcpp.ZxingCpp
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
 import java.security.MessageDigest
 import kotlin.math.roundToInt
 import de.markusfisch.android.binaryeye.content.ParsedField as Field
 
-class DecodeActivity : AbstractBaseActivity() {
-	private lateinit var labelHeadlineView: TextView
+class DecodeActivity : ContentActivity() {
 	private lateinit var contentView: EditText
 	private lateinit var contentHeadlineView: TextView
-	private lateinit var characterCountView: TextView
-	private lateinit var dataHeadlineView: TextView
-	private lateinit var formatHeadlineView: TextView
+	private lateinit var dataCard: View
 	private lateinit var dataView: LinearLayout
 	private lateinit var metaHeadlineView: TextView
 	private lateinit var metaView: TableLayout
+	private lateinit var dataHeadlineView: TextView
 	private lateinit var hexHeadlineView: TextView
 	private lateinit var hexView: HexEditorView
 	private lateinit var hexScrollView: View
 	private lateinit var formatDescriptionView: TextView
+	private lateinit var recreationHeadlineView: TextView
 	private lateinit var recreationView: ImageView
 	private lateinit var labelView: EditText
-	private lateinit var fab: FloatingActionButton
+	private lateinit var openButton: AppCompatButton
+	private lateinit var labelCard: View
 	private lateinit var urlWarningView: TextView
 	private lateinit var scan: Scan
-	private lateinit var format: String
 	private var replayScans: List<Scan> = emptyList()
 	private var replayJob: Job? = null
 	private var replayIndex = 0
 
-	private val parentJob = Job()
-	private val scope: CoroutineScope = CoroutineScope(
-		Dispatchers.Main + parentJob
-	)
-	private val dp: Float
-		get() = resources.displayMetrics.density
 	private val content: String
 		get() = contentView.text.toString()
 
-	private var closeAutomatically = false
-	private var action = ActionRegistry.DEFAULT_ACTION
-	private var actionExecuted = false
 	private var isBinary = false
 	private var originalBytes: ByteArray = ByteArray(0)
 
@@ -133,46 +108,12 @@ class DecodeActivity : AbstractBaseActivity() {
 	private var label: String? = null
 	private var recreationSize = 0
 
-	override fun onActivityResult(
-		requestCode: Int,
-		resultCode: Int,
-		resultData: Intent?
-	) {
-		super.onActivityResult(requestCode, resultCode, resultData)
-		when (requestCode) {
-			ADD_WIFI_NETWORK_REQUEST -> {
-				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && resultCode == Activity.RESULT_OK) {
-					val status = resultData?.getIntegerArrayListExtra(
-						Settings.EXTRA_WIFI_NETWORK_RESULT_LIST
-					)?.singleOrNull()
-					when (status) {
-						Settings.ADD_WIFI_RESULT_SUCCESS -> {
-							toast(R.string.wifi_added)
-							maybeFinish()
-						}
-
-						Settings.ADD_WIFI_RESULT_ALREADY_EXISTS -> Unit
-						else -> toast(R.string.wifi_config_failed)
-					}
-				}
-			}
-
-			OPEN_DOCUMENT -> {
-				if (resultCode == Activity.RESULT_OK) {
-					val uri = resultData?.data ?: return
-					openPickedFile(uri)
-				}
-			}
-		}
-	}
-
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
 		if (intent.getBooleanExtra(SHOW_WHEN_LOCKED, false)) {
 			showWhenLocked()
 		}
 		setScreenContentView(R.layout.activity_decode)
-		setTitle(R.string.content)
 
 		val justScanned = intent.hasExtra(DECODED) || intent.hasExtra(DECODED_SCAN)
 		closeAutomatically = prefs.closeAutomatically && justScanned
@@ -187,67 +128,65 @@ class DecodeActivity : AbstractBaseActivity() {
 		format = scan.format.name
 		recreationSize = (200f * dp).roundToInt()
 
-		labelHeadlineView = findViewById(R.id.label_headline)
+		labelCard = findViewById(R.id.label_card)
 		contentView = findViewById(R.id.content)
 		// The edited bytes are restored below. Android would restore
 		// the text only, which is a folded preview for binary content.
 		contentView.isSaveEnabled = false
 		contentHeadlineView = findViewById(R.id.content_headline)
-		characterCountView = findViewById(R.id.character_count)
-		dataHeadlineView = findViewById(R.id.data_headline)
-		formatHeadlineView = findViewById(R.id.format_headline)
+		dataCard = findViewById(R.id.data_card)
 		dataView = findViewById(R.id.data)
 		metaHeadlineView = findViewById(R.id.meta_headline)
 		metaView = findViewById(R.id.meta)
+		dataHeadlineView = findViewById(R.id.data_headline)
+		dataHeadlineView.setHeadline(
+			getString(R.string.section_parsed_data),
+			getString(R.string.tap_to_copy)
+		)
 		hexHeadlineView = findViewById(R.id.hex_headline)
 		hexView = findViewById(R.id.hex)
 		hexScrollView = findViewById(R.id.hex_scroll)
 		formatDescriptionView = findViewById(R.id.format_description)
+		recreationHeadlineView = findViewById(R.id.recreation_headline)
 		recreationView = findViewById(R.id.recreation)
 		labelView = findViewById(R.id.label)
-		fab = findViewById(R.id.open)
+		openButton = findViewById(R.id.open)
 		urlWarningView = findViewById(R.id.url_warning)
 
-		updateContentHeadline()
+		val openContent = initSections()
+		initActions()
 
-		if (prefs.showMetaData) {
-			val descResId = format.toFormatDescriptionResId()
-			formatHeadlineView.text = getString(
-				R.string.section_format_details,
-				format.prettifyFormatName()
-			)
-			formatHeadlineView.visibility = View.VISIBLE
-			if (descResId != 0) {
-				formatDescriptionView.setText(descResId)
-			} else {
-				formatDescriptionView.visibility = View.GONE
-			}
-			metaView.fillMetaView(scan)
+		val descResId = format.toFormatDescriptionResId()
+		if (prefs.showMetaData && descResId != 0) {
+			formatDescriptionView.setText(descResId)
 		} else {
-			formatHeadlineView.visibility = View.GONE
 			formatDescriptionView.visibility = View.GONE
-			metaHeadlineView.visibility = View.GONE
-			metaView.visibility = View.GONE
 		}
 
 		if (scan.id > 0) {
-			labelHeadlineView.visibility = View.VISIBLE
 			scan.label?.let {
 				labelView.setText(it)
 				label = it
 			}
 		} else {
-			labelHeadlineView.visibility = View.GONE
-			labelView.visibility = View.GONE
+			labelCard.visibility = View.GONE
 		}
 
-		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(bottom = false)
+		val actions = findViewById<View>(R.id.content_actions)
+		findViewById<View>(R.id.inset_layout).setPaddingFromWindowInsets(
+			bottom = false,
+			onInsets = actions::hideWhileKeyboardIsOpen
+		)
 		findViewById<View>(R.id.scroll_view).setPaddingFromWindowInsets()
 
 		// Open the content only once, not again when the screen is
 		// recreated, for example after rotating the device.
-		initContentAndFab(justScanned && state == null)
-		updateViewsAndFab(scan.text, originalBytes)
+		initContentAndAction(justScanned && state == null)
+		updateViewsAndAction(scan.text, originalBytes)
+		// Otherwise, there would be nothing that shows the content.
+		if (!dataCard.isVisible) {
+			openContent()
+		}
 		state?.getByteArray(CURRENT_BYTES)?.let { bytes ->
 			if (!bytes.contentEquals(originalBytes)) {
 				// Don't classify the bytes again, because edited text
@@ -256,10 +195,64 @@ class DecodeActivity : AbstractBaseActivity() {
 				showContent(bytes, state.getString(CURRENT_TEXT))
 			}
 		}
-		// The icon only changes with the action, so set the first one.
-		if (!isBinary) {
-			fab.setImageResource(action.iconResId)
+	}
+
+	private fun initSections(): () -> Unit {
+		listOf(
+			Triple(recreationHeadlineView, R.id.recreation_section, SECTION_RECREATION),
+			Triple(hexHeadlineView, R.id.hex_section, SECTION_HEX),
+			Triple(metaHeadlineView, R.id.meta_section, SECTION_META)
+		).forEach { (headline, bodyId, section) ->
+			headline.initSection(findViewById(bodyId), section)
 		}
+		return contentHeadlineView.initSection(
+			findViewById(R.id.content_section),
+			SECTION_CONTENT
+		)
+	}
+
+	// Shows the visible sections as one card.
+	private fun updateCards() {
+		dataCard.setGroupBackground(first = true, last = true)
+		labelCard.setGroupBackground(first = true, last = true)
+		val cards = listOf(
+			recreationHeadlineView to R.id.recreation_card,
+			contentHeadlineView to R.id.content_card,
+			hexHeadlineView to R.id.hex_card,
+			metaHeadlineView to R.id.meta_card
+		).map { (headline, cardId) ->
+			findViewById<View>(cardId).apply {
+				visibility = headline.visibility
+			}
+		}
+		cards.setGroupBackground()
+	}
+
+	private fun initActions() {
+		mapOf(
+			R.id.action_copy to R.id.copy_to_clipboard,
+			R.id.action_share to R.id.share
+		).forEach { (buttonId, itemId) ->
+			findViewById<View>(buttonId).setOnClickListener {
+				onOptionsItemSelected(createActions().findItem(itemId))
+			}
+		}
+		findViewById<View>(R.id.action_more).setOnClickListener {
+			hideSoftKeyboard(contentView)
+			showActionSheet(
+				createActions().children
+					.filter { it.isVisible && it.itemId !in toolbarActions }
+					.toList()
+			) { onOptionsItemSelected(it) }
+		}
+	}
+
+	private fun createActions(): Menu {
+		val menu = PopupMenu(this, openButton).menu
+		menuInflater.inflate(R.menu.fragment_decode, menu)
+		menu.findItem(R.id.remove).isVisible = scan.id > 0L
+		menu.findItem(R.id.copy_password).isVisible = action is WifiAction
+		return menu
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -293,23 +286,19 @@ class DecodeActivity : AbstractBaseActivity() {
 				label = newLabel
 			}
 		}
-		if (actionExecuted) {
-			maybeFinish()
-		}
 	}
 
 	override fun onDestroy() {
 		super.onDestroy()
-		parentJob.cancel()
 		// Keep the parts while the screen is only recreated.
 		if (isFinishing) {
 			ReplayScans.remove(intent?.getStringExtra(SEQUENCE_SCANS))
 		}
 	}
 
-	private fun initContentAndFab(mayOpenImmediately: Boolean) {
+	private fun initContentAndAction(mayOpenImmediately: Boolean) {
 		hexView.onBytesChanged = { bytes -> onHexChanged(bytes) }
-		fab.setOnClickListener {
+		openButton.setOnClickListener {
 			if (!hasCompleteBytes()) {
 				return@setOnClickListener
 			}
@@ -326,7 +315,7 @@ class DecodeActivity : AbstractBaseActivity() {
 				}
 				val text = s?.toString() ?: ""
 				currentBytes = text.toByteArray()
-				updateViewsAndFab(text, currentBytes)
+				updateViewsAndAction(text, currentBytes)
 			}
 
 			override fun beforeTextChanged(
@@ -347,7 +336,6 @@ class DecodeActivity : AbstractBaseActivity() {
 		if (isBinary) {
 			contentView.setText(String(originalBytes).foldNonAlNum())
 			contentView.isEnabled = false
-			fab.setImageResource(R.drawable.ic_action_save)
 		} else {
 			contentView.setText(scan.text)
 		}
@@ -382,7 +370,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		syncing = true
 		contentView.setText(text ?: String(bytes).foldNonAlNum())
 		syncing = false
-		updateViewsAndFab(text ?: "", bytes)
+		updateViewsAndAction(text ?: "", bytes)
 	}
 
 	private fun setBinary(binary: Boolean) {
@@ -391,20 +379,32 @@ class DecodeActivity : AbstractBaseActivity() {
 		}
 		isBinary = binary
 		contentView.isEnabled = !binary
-		updateContentHeadline()
-		fab.setImageResource(
-			if (binary) R.drawable.ic_action_save else action.iconResId
+	}
+
+	private fun updateContentHeadline(size: String) {
+		contentHeadlineView.setHeadline(
+			getString(
+				if (isBinary) {
+					R.string.section_raw_barcode_content
+				} else {
+					R.string.section_raw_barcode_content_editable
+				}
+			),
+			size
 		)
 	}
 
-	private fun updateContentHeadline() {
-		contentHeadlineView.setText(
-			if (isBinary) {
-				R.string.section_raw_barcode_content
-			} else {
-				R.string.section_raw_barcode_content_editable
-			}
-		)
+	private fun TextView.setHeadline(title: String, summary: String) {
+		text = SpannableStringBuilder(title).apply {
+			append("\n")
+			append(summary)
+			setSpan(
+				TextAppearanceSpan(this@DecodeActivity, R.style.SectionSummary),
+				title.length,
+				length,
+				Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+			)
+		}
 	}
 
 	private fun isUnmodified(
@@ -416,49 +416,31 @@ class DecodeActivity : AbstractBaseActivity() {
 		text == scan.text
 	}
 
-	private fun updateViewsAndFab(text: String, bytes: ByteArray? = null) {
+	private fun updateViewsAndAction(text: String, bytes: ByteArray? = null) {
 		val b = bytes ?: text.toByteArray()
-		resolveActionAndUpdateFab(contentBytes(text, b))
+		resolveAction(contentBytes(text, b))
 		updateViews(text, b)
 	}
 
-	private fun resolveActionAndUpdateFab(bytes: ByteArray) {
-		val tooltipText = if (isBinary) {
-			getString(R.string.save_in_downloads)
-		} else {
-			val prevAction = action
-			if (!prevAction.canExecuteOn(bytes, format)) {
-				action = ActionRegistry.getAction(bytes, format)
-			}
-			if (prevAction !== action) {
-				fab.setImageResource(action.iconResId)
-			}
-			getString(action.titleResId)
+	private fun resolveAction(bytes: ByteArray) {
+		if (!isBinary && !action.canExecuteOn(bytes, format)) {
+			action = ActionRegistry.getAction(bytes, format)
 		}
-		// Screen readers announce what the button does now, not the
-		// description from the layout.
-		fab.contentDescription = tooltipText
-		// Run this for the initial action too.
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-			fab.setOnLongClickListener { v ->
-				v.context.toast(tooltipText)
-				true
-			}
-		} else {
-			fab.tooltipText = tooltipText
-		}
+		openButton.setText(actionTitleResId(isBinary))
+		openButton.setCompoundDrawablesRelativeWithIntrinsicBounds(
+			actionIconResId(isBinary), 0, 0, 0
+		)
 	}
 
 	private fun updateViews(text: String, bytes: ByteArray) {
 		updateUrlWarning(text)
 		dataView.fillDataView(text, bytes, text != scan.text)
+		metaView.fillMetaView(scan, bytes)
 		val unmodified = isUnmodified(text, bytes)
-		characterCountView.text = resources.contentSize(
-			text,
-			bytes,
-			isBinary,
-			!unmodified
+		updateContentHeadline(
+			resources.contentSize(text, bytes, isBinary, !unmodified)
 		)
+		recreationHeadlineView.showIf(prefs.showRecreation) {}
 		recreationView.showIf(prefs.showRecreation) { v ->
 			val content = if (isBinary) {
 				if (bytes.isEmpty()) {
@@ -512,6 +494,7 @@ class DecodeActivity : AbstractBaseActivity() {
 		if (!prefs.showHexDump) {
 			hexHeadlineView.visibility = View.GONE
 		}
+		updateCards()
 	}
 
 	private fun updateUrlWarning(text: String) {
@@ -520,45 +503,8 @@ class DecodeActivity : AbstractBaseActivity() {
 			urlWarningView.visibility = View.GONE
 			return
 		}
-		val title = getString(R.string.url_warning_title)
-		urlWarningView.text = SpannableStringBuilder(title).apply {
-			setSpan(
-				StyleSpan(Typeface.BOLD),
-				0,
-				title.length,
-				Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-			)
-			for (warning in check.warnings) {
-				append("\n• ")
-				append(warning.describe(check))
-			}
-		}
+		urlWarningView.text = describeWarnings(check)
 		urlWarningView.visibility = View.VISIBLE
-	}
-
-	private fun UrlWarning.describe(check: UrlCheck): String = when (this) {
-		UrlWarning.INTERNATIONAL_DOMAIN -> getString(
-			R.string.url_warning_international_domain,
-			check.host
-		)
-
-		UrlWarning.USER_INFO -> getString(
-			R.string.url_warning_user_info,
-			check.host
-		)
-
-		UrlWarning.BACKSLASH -> getString(
-			R.string.url_warning_backslash,
-			check.host
-		)
-
-		UrlWarning.IP_ADDRESS -> getString(
-			R.string.url_warning_ip_address,
-			check.host
-		)
-
-		UrlWarning.SHORTENER -> getString(R.string.url_warning_shortener)
-		UrlWarning.INSECURE -> getString(R.string.url_warning_insecure)
 	}
 
 	private fun clearRecreation() {
@@ -610,38 +556,54 @@ class DecodeActivity : AbstractBaseActivity() {
 		bytes: ByteArray,
 		isEditing: Boolean
 	) {
-		val items = mutableListOf<Field>()
 		val parsedData = parseData(this@DecodeActivity, text, bytes, format, action)
-		items.addAll(parsedData.fields)
+		val kind = contentKind(parsedData.type, action, text, format)
+		setTitle(kind.titleResId)
+		val items = if (parsedData.type == ParsedContentType.UNKNOWN) {
+			emptyList()
+		} else {
+			parsedData.fields.filter { !it.value.isNullOrBlank() }
+		}
+		// Keep the last data while editing, so the views below don't jump
+		// when the content can't be parsed for a moment.
+		if (items.isEmpty() && isEditing && lastParsedDataItems.isNotEmpty()) {
+			if (!showingDimmed) {
+				fillDataItems(lastParsedDataItems, true)
+			}
+			return
+		}
+		lastParsedDataItems = items
+		dataHeadlineView.setCompoundDrawablesRelativeWithIntrinsicBounds(
+			kind.iconResId, 0, 0, 0
+		)
+		fillDataItems(items, false)
+	}
+
+	private fun TableLayout.fillMetaView(scan: Scan, bytes: ByteArray) {
+		val items = mutableListOf<Field>()
+		if (prefs.showMetaData) {
+			items.addMetaData(scan)
+			metaHeadlineView.setHeadline(
+				format.prettifyFormatName(),
+				getString(R.string.section_meta)
+			)
+		} else {
+			metaHeadlineView.setText(R.string.section_meta)
+		}
 		when (prefs.showChecksum) {
 			"CRC4" -> items.addField(R.string.crc4, String.format("%X", crc4(bytes)))
 			"MD5" -> items.addField(R.string.md5, bytes.digest("MD5"))
 			"SHA1" -> items.addField(R.string.sha1, bytes.digest("SHA-1"))
 			"SHA256" -> items.addField(R.string.sha256, bytes.digest("SHA-256"))
 		}
-		if (parsedData.type != ParsedContentType.UNKNOWN) {
-			items.add(
-				0,
-				Field(
-					R.string.parsed_type,
-					getString(parsedData.type.resId)
-				)
-			)
-			lastParsedDataItems = items
-			fillDataItems(items, false)
-			return
-		}
-		if (isEditing && lastParsedDataItems.isNotEmpty()) {
-			if (!showingDimmed) {
-				fillDataItems(lastParsedDataItems, true)
-			}
-			return
-		}
-		fillDataItems(items, false)
+		val itemsWithValues = items.filter { !it.value.isNullOrBlank() }
+		fillTable(itemsWithValues)
+		metaHeadlineView.isVisible = prefs.showMetaData ||
+				itemsWithValues.isNotEmpty()
 	}
 
-	private fun TableLayout.fillMetaView(scan: Scan) {
-		val items = mutableListOf(
+	private fun MutableList<Field>.addMetaData(scan: Scan) {
+		listOf(
 			Field(R.string.quantity, scan.quantity.takeIf { it > 1 }?.toString()),
 			Field(R.string.error_correction_level, scan.errorCorrectionLevel),
 			Field(R.string.sequence_size, scan.sequenceSize.positiveToString()),
@@ -651,7 +613,7 @@ class DecodeActivity : AbstractBaseActivity() {
 			Field(R.string.gtin_add_on, scan.addOn),
 			Field(R.string.gtin_price, scan.price),
 			Field(R.string.gtin_issue_number, scan.issueNumber),
-		)
+		).forEach(::add)
 		if (!scan.version.isNullOrBlank()) {
 			val versionString = if (scan.format == ZxingCpp.BarcodeFormat.QRCode) {
 				getString(
@@ -662,22 +624,19 @@ class DecodeActivity : AbstractBaseActivity() {
 			} else {
 				scan.version
 			}
-			items.addField(R.string.barcode_version_number, versionString)
+			addField(R.string.barcode_version_number, versionString)
 		}
 		if (scan.format == ZxingCpp.BarcodeFormat.QRCode &&
 			scan.dataMask > -1
 		) {
-			items.addField(R.string.qr_data_mask, scan.dataMask.toString())
-		}
-		val itemsWithValues = items.filter { !it.value.isNullOrBlank() }
-		if (!itemsWithValues.isEmpty()) {
-			metaHeadlineView.visibility = View.VISIBLE
-			fillTable(itemsWithValues)
+			addField(R.string.qr_data_mask, scan.dataMask.toString())
 		}
 	}
 
 	private fun TableLayout.fillTable(items: List<Field>) {
 		removeAllViews()
+		// Wrap long values, like checksums, instead of cutting them off.
+		setColumnShrinkable(VALUE_COLUMN, true)
 		visibility = if (items.isEmpty()) View.GONE else {
 			val ctx = context
 			val spaceBetween = (16f * dp).roundToInt()
@@ -708,100 +667,8 @@ class DecodeActivity : AbstractBaseActivity() {
 	) {
 		showingDimmed = dimmed
 		removeAllViews()
-		if (items.isEmpty()) {
-			dataHeadlineView.visibility = View.GONE
-			visibility = View.GONE
-			return
-		}
-		dataHeadlineView.visibility = View.VISIBLE
-		val ctx = context
-		val spaceBetween = (16f * dp).roundToInt()
-		for (item in items) {
-			val text = item.value
-			if (text.isNullOrBlank()) {
-				continue
-			}
-			val link = item.link
-
-			val rowView = LinearLayout(ctx).apply {
-				orientation = LinearLayout.VERTICAL
-				layoutParams = LinearLayout.LayoutParams(
-					LinearLayout.LayoutParams.MATCH_PARENT,
-					LinearLayout.LayoutParams.WRAP_CONTENT
-				).apply {
-					bottomMargin = spaceBetween
-				}
-				setBackgroundResource(R.drawable.list_selector)
-				setOnClickListener {
-					if (link == null) {
-						copyToClipboard(text.toString())
-					} else {
-						MaterialAlertDialogBuilder(ctx)
-							.setItems(
-								arrayOf(
-									getString(R.string.copy_to_clipboard),
-									getString(R.string.open_url)
-								)
-							) { _, which ->
-								if (which == 0) {
-									copyToClipboard(text.toString())
-								} else {
-									openUrl(link)
-								}
-							}
-							.show()
-					}
-				}
-			}
-
-			val keyView = TextView(ctx).apply {
-				TextViewCompat.setTextAppearance(
-					this,
-					R.style.SecondaryText
-				)
-				setKey(item.key)
-			}
-
-			val valueView = TextView(ctx).apply {
-				TextViewCompat.setTextAppearance(
-					this,
-					android.R.style.TextAppearance_Medium
-				)
-				setTextColor(
-					ColorStateList.valueOf(
-						ctx.obtainStyledAttributes(
-							intArrayOf(android.R.attr.textColorPrimary)
-						).run {
-							try {
-								getColor(0, currentTextColor)
-							} finally {
-								recycle()
-							}
-						}
-					)
-				)
-				this.text = text
-			}
-
-			val alpha = if (dimmed) 0.5f else 1f
-			keyView.alpha = alpha
-			valueView.alpha = alpha
-
-			rowView.addView(keyView)
-			rowView.addView(valueView)
-			addView(rowView)
-		}
-		visibility = View.VISIBLE
-	}
-
-	override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-		inflater.inflate(R.menu.fragment_decode, menu)
-		if (scan.id > 0L) {
-			menu.findItem(R.id.remove).isVisible = true
-		}
-		if (action is WifiAction) {
-			menu.findItem(R.id.copy_password).isVisible = true
-		}
+		addFields(items, dimmed)
+		dataCard.isVisible = items.isNotEmpty()
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -911,103 +778,25 @@ class DecodeActivity : AbstractBaseActivity() {
 		}
 	}
 
-	private fun copyToClipboard(text: String, isSensitive: Boolean = false) {
-		(this as android.content.Context).copyToClipboard(text, isSensitive)
-		// There's a clipboard popup from Android 13 on.
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-			toast(R.string.copied_to_clipboard)
-		}
-	}
-
-	private fun maybeFinish() {
-		if (closeAutomatically) {
-			finish()
-		}
-	}
-
-	private fun executeAction(str: String) {
-		if (str.isEmpty() || openLocalDocument(str)) {
-			return
-		}
-		if (action is WifiAction &&
-			Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-			!hasLocationPermission { executeAction(str) }
-		) {
-			return
-		}
-		scope.launch {
-			actionExecuted = action.execute(
-				this@DecodeActivity,
-				str.toByteArray(),
-				format
-			)
-		}
-	}
-
-	private fun openLocalDocument(str: String): Boolean {
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N ||
-			!str.startsWith(SCHEME_FILE)
-		) {
-			return false
-		}
-		// Needs to be disabled so we get the result.
-		closeAutomatically = false
-		// file:// can't be used with Scoped Storage anymore.
-		startActivityForResult(
-			Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-				addCategory(Intent.CATEGORY_OPENABLE)
-				type = "*/*"
-				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-					val primary = str.substring(
-						SCHEME_FILE.length
-					).localDirName() ?: Environment.getExternalStorageDirectory().path
-					putExtra(
-						DocumentsContract.EXTRA_INITIAL_URI,
-						DocumentsContract.buildDocumentUri(
-							"com.android.externalstorage.documents",
-							"primary:$primary"
-						)
-					)
-				}
-			},
-			OPEN_DOCUMENT
-		)
-		return true
-	}
-
-	private fun askForFileNameAndSave(raw: ByteArray) {
-		// Write permission is only required before Android Q.
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-			!hasWritePermission { askForFileNameAndSave(raw) }
-		) {
-			return
-		}
-		scope.launch(Dispatchers.Main) {
-			val name = askForFileName() ?: return@launch
-			withContext(Dispatchers.IO) {
-				val message = writeExternalFile(
-					name,
-					"application/octet-stream"
-				) {
-					it.write(raw)
-				}.toSaveResult()
-				withContext(Dispatchers.Main) {
-					toast(message)
-				}
-			}
-		}
-	}
-
 	companion object {
 		const val DECODED_SCAN = "decoded_scan"
 		const val DECODED = "decoded"
-		private const val SCAN_BUNDLE = "scan_bundle"
+		const val SCAN_BUNDLE = "scan_bundle"
 		const val SEQUENCE_SCANS = "sequence_scans"
-		private const val OPEN_DOCUMENT = 1
-		private const val SCHEME_FILE = "file://"
-		private const val SHOW_WHEN_LOCKED = "show_when_locked"
+		const val SHOW_WHEN_LOCKED = "show_when_locked"
 		private const val CURRENT_BYTES = "current_bytes"
 		private const val CURRENT_TEXT = "current_text"
+		private const val VALUE_COLUMN = 1
+		private const val SECTION_CONTENT = "content"
+		private const val SECTION_RECREATION = "recreation"
+		private const val SECTION_META = "meta"
+		private const val SECTION_HEX = "hex"
+
+		// These have a button of their own.
+		private val toolbarActions = setOf(
+			R.id.copy_to_clipboard,
+			R.id.share
+		)
 
 		// Menu items that use the content.
 		private val contentMenuItems = setOf(
@@ -1084,14 +873,6 @@ private fun Resources.countContent(
 	}
 }
 
-// A key is either a string resource or text.
-private fun TextView.setKey(key: Any) {
-	when (key) {
-		is Int -> setText(key)
-		else -> text = key.toString()
-	}
-}
-
 private inline fun <T : View> T.showIf(
 	visible: Boolean,
 	block: (T) -> Unit
@@ -1135,41 +916,12 @@ private fun crc4(input: ByteArray): Int {
 	return crc
 }
 
-private fun ByteArray.digest(algorithm: String): CharSequence =
-	MessageDigest.getInstance(algorithm).digest(this).toHexString().fold()
-
-private fun String.fold(): CharSequence {
-	val l = length
-	return if (l > 10) {
-		val half = l / 2
-		val s = substring(0, half) + "\n" + substring(half)
-		SpannableString(s).apply {
-			setSpan(
-				TypefaceSpan("monospace"),
-				0, s.length,
-				Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-			)
-		}
-	} else {
-		this
-	}
-}
-
-private fun String.localDirName(): String? = when {
-	endsWith("/") -> this
-	else -> File(this).parentFile?.absolutePath
-}?.replaceFirst(Regex("^/storage/emulated/0/"), "")
-	?.replaceFirst(Regex("^/sdcard/"), "")
-	?.trim('/')
-
-private fun Activity.openPickedFile(uri: Uri) {
-	startActivity(
-		Intent.createChooser(
-			Intent(Intent.ACTION_VIEW).apply {
-				setDataAndType(uri, contentResolver.getType(uri) ?: "*/*")
-				addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-			},
-			getString(R.string.open_url)
-		)
+private fun ByteArray.digest(algorithm: String): CharSequence = SpannableString(
+	MessageDigest.getInstance(algorithm).digest(this).toHexString()
+).apply {
+	setSpan(
+		TypefaceSpan("monospace"),
+		0, length,
+		Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
 	)
 }

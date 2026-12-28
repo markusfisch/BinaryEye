@@ -18,13 +18,13 @@ class LicensesActivityTest {
 	fun opensSourceOfEveryLibrary() {
 		Robolectric.buildActivity(LicensesActivity::class.java).setup().use {
 			val activity = it.get()
-			val listView = activity.findViewById<ListView>(R.id.libraries)
+			val listView = activity.findViewById<ListView>(R.id.list)
 			assertEquals(libraries.size, listView.adapter.count)
 			libraries.forEachIndexed { i, library ->
 				val row = listView.adapter.getView(i, null, listView)
 				assertEquals(
 					library.name,
-					row.findViewById<TextView>(R.id.name).text
+					row.findViewById<TextView>(R.id.title).text
 				)
 
 				listView.performItemClick(row, i, i.toLong())

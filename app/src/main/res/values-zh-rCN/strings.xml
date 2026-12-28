@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">欢迎！</string>
 	<string name="mode_expert">高级</string>
 	<string name="mode_expert_description">我想检查读取的内容并手动打开。</string>
 	<string name="mode_simple">简单</string>
-	<string name="mode_simple_description">我只想扫描条形码并立即打开。</string>
+	<string name="mode_simple_description">我只想扫描条形码并打开。</string>
 	<string name="camera_error">无法访问相机，请重试</string>
 	<string name="scan_code">扫码</string>
 	<string name="compose_barcode">生成条码</string>
 	<string name="decode_barcode">解析条码</string>
 	<string name="content">内容</string>
-	<string name="section_meta">元数据</string>
+	<string name="section_meta">信息</string>
 	<string name="binary_data">（二进制数据）</string>
 	<plurals name="barcode_info">
 		<item quantity="other">%2$d 字符， %1$s</item>
@@ -20,7 +19,6 @@
 	<string name="error_correction_level_m" formatted="false">中 (~15% 准确度)</string>
 	<string name="error_correction_level_q" formatted="false">较高 (~25% 准确度)</string>
 	<string name="error_correction_level_h" formatted="false">高 (~30% 准确度)</string>
-	<string name="label">标签</string>
 	<string name="colors">前景和背景</string>
 	<string name="colors_black_on_white">白底黑字</string>
 	<string name="colors_white_on_black">黑底白字</string>
@@ -58,7 +56,6 @@
 	<string name="add_quiet_zone">添加安静区</string>
 	<string name="input_content_here">在这里输入内容</string>
 	<string name="unescape">展开转义字符</string>
-	<string name="encode">编码</string>
 	<string name="error_no_content">缺少内容</string>
 	<string name="error_encoding_barcode">无法生成条码</string>
 	<string name="view_barcode">查看条码</string>
@@ -185,7 +182,6 @@
 	<string name="automated_action_add">添加操作</string>
 	<string name="automated_action_edit">编辑操作</string>
 	<string name="automated_action_enabled">启用操作</string>
-	<string name="automated_action_disabled">%1$s (已禁用)</string>
 	<string name="automated_action_regex">正则表达式</string>
 	<string name="automated_action_regex_hint">例如 ^https?://.*</string>
 	<string name="automated_action_regex_required">需要正则表达式</string>
@@ -427,10 +423,8 @@
 	<string name="vds_document_type">文档类型</string>
 	<string name="vds_issuing_country">签发国家</string>
 	<string name="vds_signing_date">签名日期</string>
-	<string name="section_parsed_data">编码数据</string>
-	<string name="section_raw_barcode_content">条码内容</string>
-	<string name="section_raw_barcode_content_editable">条码内容（可编辑）</string>
-	<string name="section_format_details">格式：%1$s</string>
+	<string name="section_raw_barcode_content">内容</string>
+	<string name="section_raw_barcode_content_editable">内容（可编辑）</string>
 	<string name="section_hex_dump">十六进制转储</string>
 	<plurals name="character_count">
 		<item quantity="one">%d 个字符</item>
@@ -449,7 +443,7 @@
 	<string name="parsed_type_digital_seal">数字印章</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">电子邮件</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">网站</string>
 	<string name="parsed_type_contact_card">联系人卡片</string>
 	<string name="parsed_type_calendar_event">日历事件</string>
 	<string name="parsed_type_wifi_network">Wi-Fi 网络</string>
@@ -529,4 +523,41 @@
 	<string name="profile_import_forward_images">每次相机扫描时也会发送一张相机图像。</string>
 	<string name="open_source_licenses">开源许可</string>
 	<string name="open_source_licenses_summary">此应用使用的库</string>
+	<string name="action_create">创建</string>
+	<string name="action_image">图片</string>
+	<string name="action_more">更多</string>
+	<string name="action_copy">复制</string>
+	<string name="action_details">详情</string>
+	<string name="show_result_sheet">先显示摘要</string>
+	<string name="show_result_sheet_summary">扫描后显示包含主要操作的简短摘要。关闭后将直接进入详情。</string>
+	<string name="open_website">打开网站</string>
+	<string name="content_kind_product">商品</string>
+	<string name="pinned_scans">已固定</string>
+	<string name="action_scan">扫描</string>
+	<string name="create_question">二维码要包含什么内容？</string>
+	<string name="create_text_or_link">文本或链接</string>
+	<string name="create_specific_format">指定条码格式</string>
+	<string name="welcome_question">您想如何扫描？</string>
+	<string name="welcome_hint">您以后可以随时更改。</string>
+	<string name="action_continue">继续</string>
+	<string name="error_file_too_large">文件太大，无法生成条码</string>
+	<string name="create_text_or_numbers">文本或数字</string>
+	<string name="action_file">文件</string>
+	<string name="action_form">表单</string>
+	<string name="preview_ready">随输入变化。点按可放大显示。</string>
+	<string name="preview_incomplete">内容完整后会显示在此处。</string>
+	<string name="preview_impossible">此内容不适合该格式。</string>
+	<string name="barcode">条码</string>
+	<string name="hint_switch_remove">点按切换，长按移除。</string>
+	<string name="hint_edit_remove">点按编辑，长按移除。</string>
+	<string name="hint_ignore_codes">与表达式匹配的条码不会被保存。</string>
+	<string name="action_find">查找</string>
+	<string name="action_save">保存</string>
+	<string name="find_code_summary">扫描器只会报告匹配的条码。</string>
+	<string name="action_brighter">调亮</string>
+	<string name="action_rotate">旋转</string>
+	<string name="action_free">自由</string>
+	<string name="action_precise">精确</string>
+	<string name="section_parsed_data">包含的数据</string>
+	<string name="tap_to_copy">点按即可复制</string>
 </resources>

@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="welcome">Laipni lūdzam!</string>
 	<string name="mode_expert">Paplašināts</string>
 	<string name="mode_simple">Vienkāršs</string>
 	<string name="content">Saturs</string>
-	<string name="section_meta">Metadati</string>
-	<string name="label">Apzīmējums</string>
+	<string name="section_meta">Informācija</string>
 	<string name="barcode_version_number">Versija</string>
 	<string name="share">Kopīgot</string>
 	<string name="format">Formāts</string>
@@ -77,7 +75,7 @@
 	<string name="copied_to_clipboard">Kopēts starpliktuvē</string>
 	<string name="use_history">Saglabāt skenēšanas vēsturi</string>
 	<string name="copy_immediately">Automātiski ievietot starpliktuvē</string>
-	<string name="mode_simple_description">Vēlos tikai nolasīt svītrkodus un nekavējoties tos atvērt.</string>
+	<string name="mode_simple_description">Vēlos tikai nolasīt svītrkodus un tos atvērt.</string>
 	<string name="gtin_add_on">UPC EAN paplašinājums</string>
 	<string name="share_as">Kopīgot kā?</string>
 	<string name="copy_password">Kopēt paroli starpliktuvē</string>
@@ -96,10 +94,8 @@
 	<string name="automated_action_url_hint">https://piemērs.lv/?q={RESULT}</string>
 	<string name="mode_expert_description">Vēlos pārbaudīt nolasīto saturu un atvērt to manuāli.</string>
 	<string name="camera_error">Nevar piekļūt kamerai, lūdzu, mēģiniet vēlreiz</string>
-	<string name="section_parsed_data">Kodētie dati</string>
-	<string name="section_raw_barcode_content">Svītrkoda saturs</string>
-	<string name="section_raw_barcode_content_editable">Svītrkoda saturs (rediģējams)</string>
-	<string name="section_format_details">Formāts: %1$s</string>
+	<string name="section_raw_barcode_content">Saturs</string>
+	<string name="section_raw_barcode_content_editable">Saturs (rediģējams)</string>
 	<string name="section_hex_dump">Heksadecimālais izgāzums</string>
 	<plurals name="character_count">
 		<item quantity="zero">%d rakstzīmes</item>
@@ -135,7 +131,6 @@
 	<string name="add_quiet_zone">Pievienot kluso zonu</string>
 	<string name="input_content_here">Ievadiet saturu šeit</string>
 	<string name="unescape">Izvērst atsoļa secības</string>
-	<string name="encode">KODĒT</string>
 	<string name="error_no_content">Trūkst satura</string>
 	<string name="error_encoding_barcode">Svītrkodu nevar izveidot</string>
 	<string name="switch_camera">Pārslēgt kameru</string>
@@ -239,7 +234,6 @@
 	<string name="automated_action_add">Pievienot darbību</string>
 	<string name="automated_action_edit">Rediģēt darbību</string>
 	<string name="automated_action_enabled">Iespējot darbību</string>
-	<string name="automated_action_disabled">%1$s (atspējota)</string>
 	<string name="automated_action_regex_required">Nepieciešama regulārā izteiksme</string>
 	<string name="automated_action_regex_invalid">Nederīga regulārā izteiksme</string>
 	<string name="automated_action_type">Darbības tips</string>
@@ -348,7 +342,7 @@
 	<string name="parsed_type_digital_seal">Digitālais zīmogs</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-pasts</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Tīmekļa vietne</string>
 	<string name="parsed_type_contact_card">Kontakta kartīte</string>
 	<string name="parsed_type_calendar_event">Kalendāra notikums</string>
 	<string name="parsed_type_wifi_network">Wi-Fi tīkls</string>
@@ -537,4 +531,41 @@
 	<string name="profile_import_forward_images">Ar katru kameras skenējumu tiek nosūtīts arī kameras attēls.</string>
 	<string name="open_source_licenses">Atvērtā pirmkoda licences</string>
 	<string name="open_source_licenses_summary">Šajā lietotnē izmantotās bibliotēkas</string>
+	<string name="action_create">Izveidot</string>
+	<string name="action_image">Attēls</string>
+	<string name="action_more">Vairāk</string>
+	<string name="action_copy">Kopēt</string>
+	<string name="action_details">Detaļas</string>
+	<string name="show_result_sheet">Vispirms rādīt kopsavilkumu</string>
+	<string name="show_result_sheet_summary">Pēc skenēšanas rāda īsu kopsavilkumu ar svarīgākajām darbībām. Izslēdziet, lai uzreiz pārietu uz detaļām.</string>
+	<string name="open_website">Atvērt vietni</string>
+	<string name="content_kind_product">Produkts</string>
+	<string name="pinned_scans">Piespraustie</string>
+	<string name="action_scan">Skenēt</string>
+	<string name="create_question">Kas jāiekļauj kodā?</string>
+	<string name="create_text_or_link">Teksts vai saite</string>
+	<string name="create_specific_format">Noteikts svītrkoda formāts</string>
+	<string name="welcome_question">Kā vēlaties skenēt?</string>
+	<string name="welcome_hint">To vēlāk var mainīt jebkurā laikā.</string>
+	<string name="action_continue">Turpināt</string>
+	<string name="error_file_too_large">Fails ir pārāk liels svītrkodam</string>
+	<string name="create_text_or_numbers">Teksts vai skaitļi</string>
+	<string name="action_file">Fails</string>
+	<string name="action_form">Veidlapa</string>
+	<string name="preview_ready">Mainās rakstīšanas laikā. Pieskarieties, lai skatītu lielu.</string>
+	<string name="preview_incomplete">Parādās šeit, tiklīdz saturs ir pilnīgs.</string>
+	<string name="preview_impossible">Šis saturs neatbilst šim formātam.</string>
+	<string name="barcode">Svītrkods</string>
+	<string name="hint_switch_remove">Pieskarieties, lai pārslēgtu, turiet, lai noņemtu.</string>
+	<string name="hint_edit_remove">Pieskarieties, lai rediģētu, turiet, lai noņemtu.</string>
+	<string name="hint_ignore_codes">Kodi, kas atbilst kādai izteiksmei, netiek saglabāti.</string>
+	<string name="action_find">Meklēt</string>
+	<string name="action_save">Saglabāt</string>
+	<string name="find_code_summary">Skeneris ziņos tikai par atbilstošiem kodiem.</string>
+	<string name="action_brighter">Gaišāk</string>
+	<string name="action_rotate">Pagriezt</string>
+	<string name="action_free">Brīvi</string>
+	<string name="action_precise">Precīzi</string>
+	<string name="section_parsed_data">Ietvertie dati</string>
+	<string name="tap_to_copy">Pieskarieties, lai kopētu</string>
 </resources>

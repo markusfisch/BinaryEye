@@ -1,55 +1,49 @@
-<menu
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:material="http://schemas.android.com/apk/res-auto">
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- The first three are the buttons in the floating toolbar. The
+		others are shown in the sheet that opens from there. -->
 	<item
 		android:id="@+id/history"
-		android:title="@string/history"
 		android:icon="@drawable/ic_action_history"
-		material:showAsAction="ifRoom"/>
+		android:title="@string/history"/>
 	<item
 		android:id="@+id/create"
-		android:title="@string/compose_barcode"
 		android:icon="@drawable/ic_action_create"
-		material:showAsAction="ifRoom"/>
+		android:title="@string/compose_barcode"/>
 	<item
 		android:id="@+id/pick_file"
-		android:title="@string/pick_image_file"
-		android:icon="@drawable/ic_action_pick_file"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/switch_camera"
-		android:title="@string/switch_camera"
-		android:icon="@drawable/ic_action_switch_camera"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/bulk_mode"
-		android:title="@string/bulk_mode"
-		android:icon="@drawable/ic_action_bulk_mode"
-		android:checkable="true"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/restrict_format"
-		android:title="@string/restrict_format"
-		android:icon="@drawable/ic_action_scan"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/find_code"
-		android:title="@string/find_code"
-		android:icon="@drawable/ic_action_search"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/preferences"
-		android:title="@string/preferences"
-		android:icon="@drawable/ic_action_preferences"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/info"
-		android:title="@string/info"
-		android:icon="@drawable/ic_action_info"
-		material:showAsAction="ifRoom"/>
-	<item
-		android:id="@+id/profile"
-		android:title="@string/profile_default"
-		android:icon="@drawable/ic_action_profile"
-		material:showAsAction="ifRoom"/>
+		android:icon="@drawable/ic_action_image"
+		android:title="@string/pick_image_file"/>
+	<group android:id="@+id/group_scan">
+		<item
+			android:id="@+id/switch_camera"
+			android:icon="@drawable/ic_action_switch_camera"
+			android:title="@string/switch_camera"/>
+		<item
+			android:id="@+id/bulk_mode"
+			android:checkable="true"
+			android:icon="@drawable/ic_action_bulk_mode"
+			android:title="@string/bulk_mode"/>
+		<item
+			android:id="@+id/restrict_format"
+			android:icon="@drawable/ic_action_scan"
+			android:title="@string/restrict_format"/>
+		<item
+			android:id="@+id/find_code"
+			android:icon="@drawable/ic_action_search"
+			android:title="@string/find_code"/>
+	</group>
+	<group android:id="@+id/group_app">
+		<item
+			android:id="@+id/profile"
+			android:icon="@drawable/ic_action_profile"
+			android:title="@string/profile"/>
+		<item
+			android:id="@+id/preferences"
+			android:icon="@drawable/ic_action_preferences"
+			android:title="@string/preferences"/>
+		<item
+			android:id="@+id/info"
+			android:icon="@drawable/ic_action_info"
+			android:title="@string/info"/>
+	</group>
 </menu>

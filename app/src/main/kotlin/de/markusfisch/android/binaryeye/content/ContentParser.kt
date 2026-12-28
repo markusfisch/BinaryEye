@@ -11,6 +11,7 @@ import de.markusfisch.android.binaryeye.actions.mail.MatMsgAction
 import de.markusfisch.android.binaryeye.actions.otpauth.OtpauthAction
 import de.markusfisch.android.binaryeye.actions.vtype.VTypeParser
 import de.markusfisch.android.binaryeye.actions.vtype.vcard.VCardAction
+import de.markusfisch.android.binaryeye.actions.vtype.vcard.readableValue
 import de.markusfisch.android.binaryeye.actions.vtype.vevent.VEventAction
 import de.markusfisch.android.binaryeye.actions.web.WebAction
 import de.markusfisch.android.binaryeye.actions.wifi.WifiAction
@@ -49,6 +50,9 @@ data class ParsedField(
 	val value: CharSequence?,
 	val link: String? = null
 )
+
+// Properties that don't say anything about the contact.
+private val vCardEnvelope = setOf("BEGIN", "VERSION", "END")
 
 fun parseData(
 	context: Context,
@@ -122,19 +126,20 @@ fun parseData(
 			return ParsedData(ParsedContentType.EMAIL, fields)
 		}
 
-		is VCardAction,
-		is VEventAction -> VTypeParser.parseMap(text).let { parsedMap ->
-			parsedMap.forEach { item ->
-				fields.addField(item.key, item.value.joinToString("\n") { it.value })
+		is VCardAction -> {
+			(VTypeParser.parseMap(text) - vCardEnvelope).forEach { (key, properties) ->
+				fields.addField(key, properties.joinToString("\n") {
+					it.readableValue(key)
+				})
 			}
-			return ParsedData(
-				if (resolvedAction is VCardAction) {
-					ParsedContentType.CONTACT_CARD
-				} else {
-					ParsedContentType.CALENDAR_EVENT
-				},
-				fields
-			)
+			return ParsedData(ParsedContentType.CONTACT_CARD, fields)
+		}
+
+		is VEventAction -> {
+			VTypeParser.parseMap(text).forEach { (key, properties) ->
+				fields.addField(key, properties.joinToString("\n") { it.value })
+			}
+			return ParsedData(ParsedContentType.CALENDAR_EVENT, fields)
 		}
 
 		is WebAction -> try {
@@ -242,10 +247,14 @@ internal fun ParsedData.getContentPreview(
 		?: firstValue()
 		?: text
 
+	ParsedContentType.CONTACT_CARD -> name()
+		?: firstValue()
+		?: text
+
 	else -> firstValue() ?: text
 }
 
-private fun ParsedData.valueFor(key: Int): CharSequence? =
+internal fun ParsedData.valueFor(key: Any): CharSequence? =
 	fields.firstValue { it.key == key }
 
 private fun ParsedData.firstValue(): CharSequence? =

@@ -8,6 +8,7 @@ import android.text.InputFilter
 import android.text.InputType
 import android.text.format.DateFormat
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
@@ -29,7 +30,8 @@ import java.util.Calendar
 class TemplateForm(
 	private val container: ViewGroup,
 	val template: ContentTemplate,
-	savedValues: Bundle? = null
+	savedValues: Bundle? = null,
+	private val onChange: () -> Unit = {}
 ) {
 	private val context: Context = container.context
 	private val values = mutableMapOf<String, String>()
@@ -78,45 +80,29 @@ class TemplateForm(
 	}
 
 	private fun addField(field: TemplateField) {
-		val row = LinearLayout(context).apply {
-			orientation = LinearLayout.VERTICAL
-		}
-		val input = when (field.kind) {
+		val row = when (field.kind) {
 			FieldKind.CHECK -> createCheckBox(field)
-			else -> {
-				row.addView(createLabel(field))
-				when (field.kind) {
-					FieldKind.CHOICE -> createSpinner(field)
-					FieldKind.DATE_TIME -> createDateTime(field)
-					else -> createEditText(field)
-				}
-			}
+			FieldKind.CHOICE -> createRow(field, createSpinner(field))
+			FieldKind.DATE_TIME -> createRow(field, createDateTime(field))
+			else -> createRow(field, createEditText(field))
 		}
-		row.addView(input)
-		container.addView(
-			row,
-			LinearLayout.LayoutParams(
-				ViewGroup.LayoutParams.MATCH_PARENT,
-				ViewGroup.LayoutParams.WRAP_CONTENT
-			).apply {
-				bottomMargin = context.dp(16)
-			}
-		)
+		container.addView(row)
 		rows[field.key] = row
 	}
 
-	private fun createLabel(field: TemplateField) = TextView(context).apply {
-		setText(field.labelResId)
-		layoutParams = LinearLayout.LayoutParams(
-			ViewGroup.LayoutParams.MATCH_PARENT,
-			ViewGroup.LayoutParams.WRAP_CONTENT
-		).apply {
-			bottomMargin = context.dp(8)
-		}
+	private fun createRow(field: TemplateField, input: View): View {
+		val row = LayoutInflater.from(context).inflate(
+			R.layout.field, container, false
+		) as ViewGroup
+		row.findViewById<TextView>(R.id.label).setText(field.labelResId)
+		row.addView(input)
+		return row
 	}
 
 	private fun createEditText(field: TemplateField) = EditText(context).apply {
 		isSaveEnabled = false
+		background = null
+		setPadding(0, 0, 0, 0)
 		if (field.kind == FieldKind.MULTILINE) {
 			inputType = InputType.TYPE_CLASS_TEXT or
 					InputType.TYPE_TEXT_FLAG_MULTI_LINE or
@@ -137,6 +123,7 @@ class TemplateForm(
 		doAfterTextChanged {
 			values[field.key] = it?.toString() ?: ""
 			error = null
+			onChange()
 		}
 		inputs[field.key] = this
 	}
@@ -166,6 +153,7 @@ class TemplateForm(
 		setOnCheckedChangeListener { _, isChecked ->
 			values[field.key] = isChecked.toString()
 			updateVisibility()
+			onChange()
 		}
 		inputs[field.key] = this
 	}
@@ -174,7 +162,7 @@ class TemplateForm(
 		isSaveEnabled = false
 		adapter = ArrayAdapter(
 			context,
-			android.R.layout.simple_spinner_item,
+			R.layout.spinner_field,
 			field.choices.map { context.getString(it) }
 		).apply {
 			setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -191,6 +179,7 @@ class TemplateForm(
 			) {
 				values[field.key] = position.toString()
 				updateVisibility()
+				onChange()
 			}
 
 			override fun onNothingSelected(parent: AdapterView<*>?) {}
@@ -248,6 +237,15 @@ class TemplateForm(
 		val previous = values[field.key]?.toLongOrNull()
 		values[field.key] = time.toString()
 		showDateTime(field.key)
+		moveNextDateTime(field, previous, time)
+		onChange()
+	}
+
+	private fun moveNextDateTime(
+		field: TemplateField,
+		previous: Long?,
+		time: Long
+	) {
 		val index = template.fields.indexOf(field)
 		val next = template.fields.getOrNull(index + 1) ?: return
 		if (previous == null || next.kind != FieldKind.DATE_TIME) {
@@ -281,5 +279,3 @@ class TemplateForm(
 		}
 	}
 }
-
-private fun Context.dp(value: Int) = (value * resources.displayMetrics.density).toInt()

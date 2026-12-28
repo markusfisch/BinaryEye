@@ -1,11 +1,15 @@
-<merge xmlns:android="http://schemas.android.com/apk/res/android">
+<merge
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
 	<ListView
 		android:id="@+id/scans"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:clipToPadding="false"
-		android:divider="?attr/colorOutlineVariant"
-		android:dividerHeight="1px"/>
+		android:divider="@null"
+		android:dividerHeight="0dp"
+		android:listSelector="@android:color/transparent"/>
+	<include layout="@layout/toolbar_fade"/>
 	<androidx.coordinatorlayout.widget.CoordinatorLayout
 		android:id="@+id/main"
 		android:layout_width="match_parent"
@@ -24,12 +28,27 @@
 				android:layout_alignParentTop="true"
 				android:padding="16dp"
 				android:text="@string/use_history"/>
-			<com.google.android.material.floatingactionbutton.FloatingActionButton
-				style="@style/FAB"
-				android:visibility="gone"
-				android:id="@+id/share"
-				android:contentDescription="@string/share"
-				android:src="@drawable/ic_action_share"/>
+			<com.google.android.material.floatingtoolbar.FloatingToolbarLayout
+				style="@style/FloatingToolbar">
+				<LinearLayout
+					style="@style/FloatingToolbarContent">
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ToolbarAction"
+						android:id="@+id/action_share"
+						android:text="@string/share"
+						app:drawableTopCompat="@drawable/ic_action_share"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ToolbarAction"
+						android:id="@+id/action_more"
+						android:text="@string/action_more"
+						app:drawableTopCompat="@drawable/ic_action_more"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ToolbarPrimaryAction"
+						android:id="@+id/action_scan"
+						android:text="@string/action_scan"
+						app:drawableStartCompat="@drawable/ic_action_scan"/>
+				</LinearLayout>
+			</com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
 		</androidx.coordinatorlayout.widget.CoordinatorLayout>
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 	<include layout="@layout/progress_view"/>

@@ -7,4 +7,5 @@
 	android:layout_width="match_parent"
 	android:layout_height="?attr/actionBarSize"
 	android:background="@android:color/transparent"
-	app:popupTheme="@style/ThemeOverlay.Material3.Dark"/>
+	app:popupTheme="@style/ThemeOverlay.Material3.Dark"
+	app:subtitleTextAppearance="?attr/textAppearanceBodySmall"/>

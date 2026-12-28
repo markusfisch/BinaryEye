@@ -1,0 +1,98 @@
+package de.markusfisch.android.binaryeye.content
+
+import de.markusfisch.android.binaryeye.R
+import de.markusfisch.android.binaryeye.actions.Action
+import de.markusfisch.android.binaryeye.actions.geo.GeoAction
+import de.markusfisch.android.binaryeye.actions.mail.MailAction
+import de.markusfisch.android.binaryeye.actions.product.ProductAction
+import de.markusfisch.android.binaryeye.actions.product.gtinOf
+import de.markusfisch.android.binaryeye.actions.sms.SmsAction
+import de.markusfisch.android.binaryeye.actions.tel.TelAction
+import de.markusfisch.android.binaryeye.actions.vtype.FULL_NAME
+import de.markusfisch.android.binaryeye.actions.vtype.STRUCTURED_NAME
+import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
+
+private val productFormats = setOf(
+	BarcodeFormat.EAN8,
+	BarcodeFormat.EAN13,
+	BarcodeFormat.UPCA,
+	BarcodeFormat.UPCE
+).map { it.name }
+
+// What the content is for people. Not every kind has parsed fields, so
+// there are more kinds than there are types of parsed content.
+enum class ContentKind(val titleResId: Int, val iconResId: Int) {
+	TEXT(R.string.template_text, R.drawable.ic_content_text),
+	BINARY(R.string.binary_data, R.drawable.ic_action_pick_file),
+	WEBSITE(R.string.parsed_type_url, R.drawable.ic_content_website),
+	WIFI(R.string.parsed_type_wifi_network, R.drawable.ic_action_wifi),
+	CONTACT(R.string.parsed_type_contact_card, R.drawable.ic_action_vcard),
+	EVENT(R.string.parsed_type_calendar_event, R.drawable.ic_action_vevent),
+	EMAIL(R.string.parsed_type_email, R.drawable.ic_action_mail),
+	PHONE(R.string.template_phone, R.drawable.ic_action_tel),
+	SMS(R.string.template_sms, R.drawable.ic_action_sms),
+	LOCATION(R.string.template_location, R.drawable.ic_action_location),
+	PRODUCT(R.string.content_kind_product, R.drawable.ic_action_product),
+	PAYMENT(R.string.parsed_type_sepa_epc_qr, R.drawable.ic_content_payment),
+	OTP(R.string.parsed_type_otp, R.drawable.ic_action_otpauth),
+	MEDICATION(R.string.parsed_type_gs1_data, R.drawable.ic_action_product),
+	POSTAGE(R.string.parsed_type_deutsche_post, R.drawable.ic_action_mail),
+	JSON(R.string.parsed_type_json, R.drawable.ic_content_text),
+	DRIVER_LICENSE(
+		R.string.parsed_type_international_driver_license,
+		R.drawable.ic_action_vcard
+	),
+	SEAL(R.string.parsed_type_digital_seal, R.drawable.ic_action_info)
+}
+
+fun contentKind(
+	type: ParsedContentType,
+	action: Action,
+	text: String,
+	format: String
+): ContentKind = when (type) {
+	ParsedContentType.UNKNOWN -> when {
+		text.isEmpty() -> ContentKind.BINARY
+		// There's only an action for products if a database is set.
+		format in productFormats && gtinOf(text, format) != null ->
+			ContentKind.PRODUCT
+
+		else -> when (action) {
+			is GeoAction -> ContentKind.LOCATION
+			is MailAction -> ContentKind.EMAIL
+			is ProductAction -> ContentKind.PRODUCT
+			is SmsAction -> ContentKind.SMS
+			is TelAction -> ContentKind.PHONE
+			else -> ContentKind.TEXT
+		}
+	}
+
+	ParsedContentType.DEUTSCHE_POST -> ContentKind.POSTAGE
+	ParsedContentType.JSON -> ContentKind.JSON
+	ParsedContentType.INTERNATIONAL_DRIVER_LICENSE -> ContentKind.DRIVER_LICENSE
+	ParsedContentType.DIGITAL_SEAL -> ContentKind.SEAL
+	ParsedContentType.SEPA_EPC_QR -> ContentKind.PAYMENT
+	ParsedContentType.EMAIL -> ContentKind.EMAIL
+	ParsedContentType.URL -> ContentKind.WEBSITE
+	ParsedContentType.OTP -> ContentKind.OTP
+	ParsedContentType.CONTACT_CARD -> ContentKind.CONTACT
+	ParsedContentType.CALENDAR_EVENT -> ContentKind.EVENT
+	ParsedContentType.WIFI_NETWORK -> ContentKind.WIFI
+	ParsedContentType.GS1_DATA -> ContentKind.MEDICATION
+}
+
+// What identifies the content best, if there's something better than its
+// kind. The other parsed fields are listed below anyway.
+fun ParsedData.name(): CharSequence? = when (type) {
+	ParsedContentType.URL -> valueFor(R.string.host)
+	ParsedContentType.WIFI_NETWORK -> valueFor(R.string.wifi_ssid)
+	ParsedContentType.OTP -> valueFor(R.string.otp_issuer)
+		?: valueFor(R.string.otp_account)
+
+	// There may be more than one name.
+	ParsedContentType.CONTACT_CARD -> (
+			valueFor(FULL_NAME) ?: valueFor(STRUCTURED_NAME)
+			)?.lines()?.first { it.isNotBlank() }
+
+	else -> null
+}

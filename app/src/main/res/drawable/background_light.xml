@@ -1,0 +1,18 @@
+<ripple
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:color="?attr/colorControlHighlight">
+	<item>
+		<selector>
+			<item android:state_selected="true">
+				<shape android:shape="oval">
+					<solid android:color="?attr/colorPrimary"/>
+				</shape>
+			</item>
+			<item>
+				<shape android:shape="oval">
+					<solid android:color="?attr/colorPrimaryContainer"/>
+				</shape>
+			</item>
+		</selector>
+	</item>
+</ripple>

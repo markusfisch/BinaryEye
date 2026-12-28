@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">Üdvözöljük!</string>
 	<string name="mode_expert">Haladó</string>
 	<string name="mode_expert_description">Szeretném ellenőrizni az olvasott tartalmat és kézzel megnyitni.</string>
 	<string name="mode_simple">Egyszerű</string>
-	<string name="mode_simple_description">Csak be akarom olvasni a vonalkódokat, és azonnal megnyitni őket.</string>
+	<string name="mode_simple_description">Csak be akarom olvasni és megnyitni a vonalkódokat.</string>
 	<string name="camera_error">Nem lehet hozzáférni a kamerához, próbálja meg újra</string>
 	<string name="scan_code">Kód beolvasása</string>
 	<string name="compose_barcode">Vonalkód létrehozása</string>
 	<string name="decode_barcode">Vonalkód visszafejtése</string>
 	<string name="content">Tartalom</string>
-	<string name="section_meta">Metaadatok</string>
+	<string name="section_meta">Információk</string>
 	<string name="binary_data">(bináris adat)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d karakter, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">Közepes (~15% javítás)</string>
 	<string name="error_correction_level_q" formatted="false">Kvartilis (~25% javítás)</string>
 	<string name="error_correction_level_h" formatted="false">Magas (~30% javítás)</string>
-	<string name="label">Címke</string>
 	<string name="colors">Háttér és előtér</string>
 	<string name="colors_black_on_white">Fekete fehér háttéren</string>
 	<string name="colors_white_on_black">Fehér fekete hátteren</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">Nyugodt övezet hozzáadása</string>
 	<string name="input_content_here">Itt adja meg a tartalmat</string>
 	<string name="unescape">Kibontja a menekülési sorokat</string>
-	<string name="encode">KÓDOLÁS</string>
 	<string name="error_no_content">Hiányzó tartalom</string>
 	<string name="error_encoding_barcode">A vonalkódot nem lehet előállítani</string>
 	<string name="view_barcode">Vonalkód megtekintése</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">Művelet hozzáadása</string>
 	<string name="automated_action_edit">Művelet szerkesztése</string>
 	<string name="automated_action_enabled">Művelet engedélyezése</string>
-	<string name="automated_action_disabled">%1$s (letiltva)</string>
 	<string name="automated_action_regex">Reguláris kifejezés</string>
 	<string name="automated_action_regex_hint">pl. ^https?://.*</string>
 	<string name="automated_action_regex_required">A reguláris kifejezés kötelező</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">Dokumentumtípus</string>
 	<string name="vds_issuing_country">Kibocsátó ország</string>
 	<string name="vds_signing_date">Aláírás dátuma</string>
-	<string name="section_parsed_data">Kódolt adatok</string>
-	<string name="section_raw_barcode_content">Vonalkódtartalom</string>
-	<string name="section_raw_barcode_content_editable">Vonalkódtartalom (szerkeszthető)</string>
-	<string name="section_format_details">Formátum: %1$s</string>
+	<string name="section_raw_barcode_content">Tartalom</string>
+	<string name="section_raw_barcode_content_editable">Tartalom (szerkeszthető)</string>
 	<string name="section_hex_dump">Hexadecimális kiírás</string>
 	<plurals name="character_count">
 		<item quantity="one">%d karakter</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">Digitális pecsét</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">E-mail</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">Weboldal</string>
 	<string name="parsed_type_contact_card">Névjegy</string>
 	<string name="parsed_type_calendar_event">Naptári esemény</string>
 	<string name="parsed_type_wifi_network">Wi-Fi hálózat</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">Minden kamerás beolvasással egy kamerakép is elküldésre kerül.</string>
 	<string name="open_source_licenses">Nyílt forráskódú licencek</string>
 	<string name="open_source_licenses_summary">Az alkalmazásban használt könyvtárak</string>
+	<string name="action_create">Létrehozás</string>
+	<string name="action_image">Kép</string>
+	<string name="action_more">Több</string>
+	<string name="action_copy">Másolás</string>
+	<string name="action_details">Részletek</string>
+	<string name="show_result_sheet">Először összefoglaló</string>
+	<string name="show_result_sheet_summary">Beolvasás után rövid összefoglalót mutat a legfontosabb műveletekkel. Kikapcsolva rögtön a részletek jelennek meg.</string>
+	<string name="open_website">Weboldal megnyitása</string>
+	<string name="content_kind_product">Termék</string>
+	<string name="pinned_scans">Kitűzve</string>
+	<string name="action_scan">Beolvasás</string>
+	<string name="create_question">Mit tartalmazzon a kód?</string>
+	<string name="create_text_or_link">Szöveg vagy hivatkozás</string>
+	<string name="create_specific_format">Adott vonalkódformátum</string>
+	<string name="welcome_question">Hogyan szeretne beolvasni?</string>
+	<string name="welcome_hint">Ezt később bármikor módosíthatja.</string>
+	<string name="action_continue">Tovább</string>
+	<string name="error_file_too_large">A fájl túl nagy egy vonalkódhoz</string>
+	<string name="create_text_or_numbers">Szöveg vagy számok</string>
+	<string name="action_file">Fájl</string>
+	<string name="action_form">Űrlap</string>
+	<string name="preview_ready">Gépelés közben változik. Koppintson a nagy nézethez.</string>
+	<string name="preview_incomplete">Itt jelenik meg, amint a tartalom teljes.</string>
+	<string name="preview_impossible">Ez a tartalom nem felel meg ennek a formátumnak.</string>
+	<string name="barcode">Vonalkód</string>
+	<string name="hint_switch_remove">Koppintson a váltáshoz, tartsa nyomva az eltávolításhoz.</string>
+	<string name="hint_edit_remove">Koppintson a szerkesztéshez, tartsa nyomva az eltávolításhoz.</string>
+	<string name="hint_ignore_codes">A valamelyik kifejezésre illeszkedő kódok nem lesznek mentve.</string>
+	<string name="action_find">Keresés</string>
+	<string name="action_save">Mentés</string>
+	<string name="find_code_summary">A beolvasó csak az egyező kódokat jelzi.</string>
+	<string name="action_brighter">Világos</string>
+	<string name="action_rotate">Forgatás</string>
+	<string name="action_free">Szabad</string>
+	<string name="action_precise">Pontos</string>
+	<string name="section_parsed_data">Tartalmazott adatok</string>
+	<string name="tap_to_copy">Koppintson a másoláshoz</string>
 </resources>

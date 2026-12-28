@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="welcome">მოგესალმებით!</string>
 	<string name="mode_expert">გაფართოებული</string>
 	<string name="mode_expert_description">მინდა გადავამოწმო წაკითხული შინაარსი და გავხსნა ხელით.</string>
 	<string name="mode_simple">მარტივი</string>
-	<string name="mode_simple_description">მხოლოდ მინდა დავასკანერო ბარკოდი და გავხსნა დაუყოვნებლივ.</string>
+	<string name="mode_simple_description">მხოლოდ მინდა დავასკანერო ბარკოდი და გავხსნა.</string>
 	<string name="camera_error">კამერაზე წვდომის მოპოვება ვერ ხერხდება, გთხოვთ, კიდევ სცადეთ</string>
 	<string name="scan_code">შტრიხ-კოდის სკანირება</string>
 	<string name="compose_barcode">შტრიხ-კოდის შექმნა</string>
 	<string name="decode_barcode">შტრიხ-კოდის დეკოდირება</string>
 	<string name="content">ტექსტი</string>
-	<string name="section_meta">მეტამონაცემები</string>
+	<string name="section_meta">ინფორმაცია</string>
 	<string name="binary_data">(ორობითი მონაცემები)</string>
 	<plurals name="barcode_info">
 		<item quantity="one">%2$d სიმბოლო, %1$s</item>
@@ -21,7 +20,6 @@
 	<string name="error_correction_level_m" formatted="false">საშუალო (~15% შესწორება)</string>
 	<string name="error_correction_level_q" formatted="false">კვარტილი (~25% შესწორება)</string>
 	<string name="error_correction_level_h" formatted="false">მაღალი (~30% შესწორება)</string>
-	<string name="label">წარწერა</string>
 	<string name="colors">წინა და ფონი</string>
 	<string name="colors_black_on_white">შავი თეთრზე</string>
 	<string name="colors_white_on_black">თეთრი შავ ფონზე</string>
@@ -59,7 +57,6 @@
 	<string name="add_quiet_zone">დაამატეთ შესული ზონა</string>
 	<string name="input_content_here">შეიყვანეთ ტექსტი აქ</string>
 	<string name="unescape">ექსპანდირების გასადარები სიმბოლოები</string>
-	<string name="encode">შექმნა</string>
 	<string name="error_no_content">მონაცემები არაა</string>
 	<string name="error_encoding_barcode">შტრიხ-კოდის შექმნა შეუძლებელია</string>
 	<string name="view_barcode">შტრიხ-კოდის ნახვა</string>
@@ -187,7 +184,6 @@
 	<string name="automated_action_add">მოქმედების დამატება</string>
 	<string name="automated_action_edit">მოქმედების რედაქტირება</string>
 	<string name="automated_action_enabled">მოქმედების ჩართვა</string>
-	<string name="automated_action_disabled">%1$s (გამორთულია)</string>
 	<string name="automated_action_regex">რეგულარული გამოსახულება</string>
 	<string name="automated_action_regex_hint">მაგ. ^https?://.*</string>
 	<string name="automated_action_regex_required">რეგულარული გამოსახულება აუცილებელია</string>
@@ -429,10 +425,8 @@
 	<string name="vds_document_type">დოკუმენტის ტიპი</string>
 	<string name="vds_issuing_country">გამცემი ქვეყანა</string>
 	<string name="vds_signing_date">ხელმოწერის თარიღი</string>
-	<string name="section_parsed_data">კოდირებული მონაცემები</string>
-	<string name="section_raw_barcode_content">შტრიხკოდის შიგთავსი</string>
-	<string name="section_raw_barcode_content_editable">შტრიხკოდის შიგთავსი (რედაქტირებადი)</string>
-	<string name="section_format_details">ფორმატი: %1$s</string>
+	<string name="section_raw_barcode_content">შიგთავსი</string>
+	<string name="section_raw_barcode_content_editable">შიგთავსი (რედაქტირებადი)</string>
 	<string name="section_hex_dump">ჰექს-დამპი</string>
 	<plurals name="character_count">
 		<item quantity="one">%d სიმბოლო</item>
@@ -451,7 +445,7 @@
 	<string name="parsed_type_digital_seal">ციფრული ბეჭედი</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_email">ელფოსტა</string>
-	<string name="parsed_type_url">URL</string>
+	<string name="parsed_type_url">ვებსაიტი</string>
 	<string name="parsed_type_contact_card">საკონტაქტო ბარათი</string>
 	<string name="parsed_type_calendar_event">კალენდრის მოვლენა</string>
 	<string name="parsed_type_wifi_network">Wi-Fi ქსელი</string>
@@ -531,4 +525,41 @@
 	<string name="profile_import_forward_images">კამერით ყოველ სკანირებასთან ერთად იგზავნება კამერის სურათიც.</string>
 	<string name="open_source_licenses">ღია კოდის ლიცენზიები</string>
 	<string name="open_source_licenses_summary">ამ აპში გამოყენებული ბიბლიოთეკები</string>
+	<string name="action_create">შექმნა</string>
+	<string name="action_image">სურათი</string>
+	<string name="action_more">მეტი</string>
+	<string name="action_copy">კოპირება</string>
+	<string name="action_details">დეტალები</string>
+	<string name="show_result_sheet">ჯერ შეჯამების ჩვენება</string>
+	<string name="show_result_sheet_summary">სკანირების შემდეგ აჩვენებს მოკლე შეჯამებას მთავარი მოქმედებებით. გამორთეთ, რომ პირდაპირ დეტალებზე გადახვიდეთ.</string>
+	<string name="open_website">საიტის გახსნა</string>
+	<string name="content_kind_product">პროდუქტი</string>
+	<string name="pinned_scans">მიმაგრებული</string>
+	<string name="action_scan">სკანირება</string>
+	<string name="create_question">რას უნდა შეიცავდეს კოდი?</string>
+	<string name="create_text_or_link">ტექსტი ან ბმული</string>
+	<string name="create_specific_format">კონკრეტული შტრიხკოდის ფორმატი</string>
+	<string name="welcome_question">როგორ გსურთ სკანირება?</string>
+	<string name="welcome_hint">ამის შეცვლა მოგვიანებით ნებისმიერ დროს შეგიძლიათ.</string>
+	<string name="action_continue">გაგრძელება</string>
+	<string name="error_file_too_large">ფაილი ძალიან დიდია შტრიხკოდისთვის</string>
+	<string name="create_text_or_numbers">ტექსტი ან რიცხვები</string>
+	<string name="action_file">ფაილი</string>
+	<string name="action_form">ფორმა</string>
+	<string name="preview_ready">იცვლება აკრეფისას. შეეხეთ დიდად საჩვენებლად.</string>
+	<string name="preview_incomplete">გამოჩნდება აქ, როცა შიგთავსი სრული იქნება.</string>
+	<string name="preview_impossible">ეს შიგთავსი არ შეესაბამება ამ ფორმატს.</string>
+	<string name="barcode">შტრიხკოდი</string>
+	<string name="hint_switch_remove">შეეხეთ გადასართავად, დააჭირეთ დიდხანს წასაშლელად.</string>
+	<string name="hint_edit_remove">შეეხეთ რედაქტირებისთვის, დააჭირეთ დიდხანს წასაშლელად.</string>
+	<string name="hint_ignore_codes">კოდები, რომლებიც გამოსახულებას ემთხვევა, არ ინახება.</string>
+	<string name="action_find">ძებნა</string>
+	<string name="action_save">შენახვა</string>
+	<string name="find_code_summary">სკანერი მხოლოდ შესაბამის კოდებს შეგატყობინებთ.</string>
+	<string name="action_brighter">ნათელი</string>
+	<string name="action_rotate">მობრუნება</string>
+	<string name="action_free">თავისუფალი</string>
+	<string name="action_precise">ზუსტი</string>
+	<string name="section_parsed_data">შემცველი მონაცემები</string>
+	<string name="tap_to_copy">დასაკოპირებლად შეეხეთ</string>
 </resources>

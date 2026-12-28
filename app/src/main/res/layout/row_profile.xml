@@ -1,59 +1,61 @@
-<RelativeLayout
+<LinearLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	android:background="@drawable/list_selector"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:descendantFocusability="blocksDescendants"
-	android:padding="16dp">
+	android:orientation="vertical"
+	android:paddingBottom="@dimen/group_gap"
+	android:paddingEnd="16dp"
+	android:paddingStart="16dp">
 	<LinearLayout
-		android:id="@+id/text_area"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:layout_centerVertical="true"
-		android:layout_toStartOf="@+id/pin_shortcut"
-		android:orientation="vertical">
-		<TextView
-			android:id="@+id/title"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:textAppearance="?android:attr/textAppearanceMedium"
-			android:textColor="?android:attr/textColorPrimary"/>
-		<TextView
-			android:id="@+id/subtitle"
-			style="@style/SecondaryText"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:visibility="gone"/>
+		style="@style/SettingRow"
+		android:id="@+id/card"
+		android:layout_marginBottom="0dp"
+		android:paddingEnd="4dp"
+		android:paddingStart="16dp">
+		<ImageView
+			style="@style/SettingIcon"
+			android:id="@+id/icon"
+			android:importantForAccessibility="no"/>
+		<LinearLayout
+			style="@style/SettingTexts">
+			<TextView
+				android:id="@+id/title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:ellipsize="end"
+				android:maxLines="2"
+				android:textAlignment="viewStart"
+				android:textAppearance="?attr/textAppearanceBodyLarge"/>
+			<TextView
+				android:id="@+id/subtitle"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:ellipsize="end"
+				android:maxLines="2"
+				android:textAlignment="viewStart"
+				android:textAppearance="?attr/textAppearanceBodyMedium"
+				android:textColor="?attr/colorOnSurfaceVariant"/>
+		</LinearLayout>
+		<ImageButton
+			android:id="@+id/pin_shortcut"
+			android:layout_width="48dp"
+			android:layout_height="48dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:contentDescription="@string/profile_add_to_home_screen"
+			android:focusable="false"
+			android:padding="8dp"
+			android:scaleType="centerInside"
+			android:src="@drawable/ic_action_add_to_home_screen"/>
+		<ImageButton
+			android:id="@+id/share_qr"
+			android:layout_width="48dp"
+			android:layout_height="48dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:contentDescription="@string/profile_share_qr"
+			android:focusable="false"
+			android:padding="8dp"
+			android:scaleType="centerInside"
+			android:src="@drawable/ic_action_scan"/>
 	</LinearLayout>
-	<ImageButton
-		android:id="@+id/pin_shortcut"
-		android:layout_width="48dp"
-		android:layout_height="48dp"
-		android:layout_centerVertical="true"
-		android:layout_marginStart="8dp"
-		android:layout_toStartOf="@+id/share_qr"
-		android:background="?android:attr/selectableItemBackgroundBorderless"
-		android:focusable="false"
-		android:focusableInTouchMode="false"
-		android:contentDescription="@string/profile_add_to_home_screen"
-		android:padding="8dp"
-		android:scaleType="centerInside"
-		android:src="@drawable/ic_action_add_to_home_screen"
-		app:tint="?attr/colorPrimary"/>
-	<ImageButton
-		android:id="@+id/share_qr"
-		android:layout_width="48dp"
-		android:layout_height="48dp"
-		android:layout_alignParentEnd="true"
-		android:layout_centerVertical="true"
-		android:layout_marginStart="8dp"
-		android:background="?android:attr/selectableItemBackgroundBorderless"
-		android:focusable="false"
-		android:focusableInTouchMode="false"
-		android:contentDescription="@string/profile_share_qr"
-		android:padding="8dp"
-		android:scaleType="centerInside"
-		android:src="@drawable/ic_action_scan"
-		app:tint="?attr/colorPrimary"/>
-</RelativeLayout>
+</LinearLayout>
