@@ -531,9 +531,12 @@ class EncodeActivity : AbstractBaseActivity() {
 					getString(R.string.create_specific_format),
 					popularFormats.joinToString { it.name.prettifyFormatName() }
 				) {
-					setTemplate(ContentTemplate.TEXT)
+					if (template != ContentTemplate.TEXT) {
+						setTemplate(ContentTemplate.TEXT)
+						// The form may have replaced the format.
+						selectLastFormat()
+					}
 					showForm()
-					formatView.post { formatView.performClick() }
 				},
 				ContentPickerItem(
 					R.drawable.ic_action_pick_file,
@@ -661,12 +664,7 @@ class EncodeActivity : AbstractBaseActivity() {
 				} ?: BarcodeFormat.QRCode
 			)
 		} else if (applyDefaultFormat) {
-			formatView.post {
-				// An imported profile may hold any index.
-				writeableFormats.getOrNull(
-					prefs.indexOfLastSelectedFormat
-				)?.takeIf { it in formats }?.let(::selectFormat)
-			}
+			formatView.post { selectLastFormat() }
 		}
 
 		if (complete &&
@@ -808,6 +806,13 @@ class EncodeActivity : AbstractBaseActivity() {
 
 	private fun selectFormat(format: BarcodeFormat) {
 		formatView.setSelection(formats.indexOf(format))
+	}
+
+	private fun selectLastFormat() {
+		// An imported profile may hold any index.
+		writeableFormats.getOrNull(
+			prefs.indexOfLastSelectedFormat
+		)?.takeIf { it in formats }?.let(::selectFormat)
 	}
 
 	private fun selectedColors() = if (selectedFormat.canBeInverted()) {

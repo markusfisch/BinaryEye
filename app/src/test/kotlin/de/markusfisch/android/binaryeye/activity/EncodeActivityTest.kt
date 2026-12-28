@@ -24,6 +24,7 @@ import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -84,13 +85,7 @@ class EncodeActivityTest {
 			assertFalse(isFormVisible())
 
 			val wifi = ContentTemplate.WIFI
-			val tiles = arrayListOf<View>()
-			activity().findViewById<View>(R.id.picker).findViewsWithText(
-				tiles,
-				activity().getString(wifi.titleResId),
-				View.FIND_VIEWS_WITH_TEXT
-			)
-			(tiles.single().parent as View).performClick()
+			activity().pick(wifi.titleResId)
 			assertTrue(isFormVisible())
 			controller.recreate()
 			assertTrue(isFormVisible())
@@ -129,6 +124,38 @@ class EncodeActivityTest {
 					0,
 					it.get().findViewById<Spinner>(R.id.format).selectedItemPosition
 				)
+			}
+		} finally {
+			prefs.indexOfLastSelectedFormat = index
+		}
+	}
+
+	@Test
+	fun selectsLastFormatWithoutOpeningTheList() {
+		val index = prefs.indexOfLastSelectedFormat
+		val last = BarcodeFormat.EAN13.prettyName()
+		try {
+			Robolectric.buildActivity(EncodeActivity::class.java).setup().use {
+				val main = shadowOf(Looper.getMainLooper())
+				val formatView = it.get().findViewById<Spinner>(R.id.format)
+				formatView.setSelection(formatView.formatNames().indexOf(last))
+				main.idle()
+			}
+			Robolectric.buildActivity(EncodeActivity::class.java).setup().use {
+				val main = shadowOf(Looper.getMainLooper())
+				val activity = it.get()
+				val formatView = activity.findViewById<Spinner>(R.id.format)
+				main.idle()
+				// Forms can't have this format.
+				activity.pick(ContentTemplate.WIFI.titleResId)
+				main.idle()
+				assertFalse(last in formatView.formatNames())
+				activity.onBackPressedDispatcher.onBackPressed()
+
+				activity.pick(R.string.create_specific_format)
+				main.idle()
+				assertEquals(last, formatView.selectedItem)
+				assertNull(shadowOf(activity.application).latestPopupWindow)
 			}
 		} finally {
 			prefs.indexOfLastSelectedFormat = index
@@ -516,6 +543,18 @@ class EncodeActivityTest {
 			assertFalse(unescape.isChecked)
 		}
 	}
+}
+
+private fun Activity.pick(titleResId: Int) {
+	val titles = arrayListOf<View>()
+	findViewById<View>(R.id.picker).findViewsWithText(
+		titles,
+		getString(titleResId),
+		View.FIND_VIEWS_WITH_TEXT
+	)
+	generateSequence(titles.single()) { it.parent as View }
+		.first { it.isClickable }
+		.performClick()
 }
 
 private fun BarcodeFormat.prettyName() = name.prettifyFormatName()
