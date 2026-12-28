@@ -458,6 +458,7 @@
 	<string name="parsed_type_gs1_data">GS1医薬品データ</string>
 	<string name="parsed_type_gs1_product">GS1商品データ</string>
 	<string name="parsed_type_boarding_pass">搭乗券</string>
+	<string name="parsed_type_german_receipt">ドイツのレシート</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有効期限</string>
 	<string name="gs1_batch">ロット番号</string>
@@ -484,6 +485,17 @@
 	<string name="bcbp_check_in_number">チェックイン番号</string>
 	<string name="bcbp_frequent_flyer">マイレージ会員番号</string>
 	<string name="bcbp_baggage_tag">手荷物タグ</string>
+	<string name="receipt_standard_rate">標準税率分</string>
+	<string name="receipt_reduced_rate">軽減税率分</string>
+	<string name="receipt_average_rate">平均税率分</string>
+	<string name="receipt_untaxed">非課税分</string>
+	<string name="receipt_paid_cash">現金払い</string>
+	<string name="receipt_paid_cashless">キャッシュレス払い</string>
+	<string name="receipt_type">取引の種類</string>
+	<string name="receipt_register_serial">レジのシリアル番号</string>
+	<string name="receipt_security_module_serial">TSEのシリアル番号</string>
+	<string name="receipt_transaction_number">取引番号</string>
+	<string name="receipt_signature_counter">署名カウンター</string>
 	<string name="formatted_json">整形済み JSON</string>
 	<string name="dynamic_colors">ダイナミックカラー</string>
 	<string name="dynamic_colors_summary">アプリのテーマにシステムカラーを使用します。Android 12以降が必要です。</string>

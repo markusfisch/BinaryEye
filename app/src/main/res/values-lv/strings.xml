@@ -351,6 +351,7 @@
 	<string name="parsed_type_gs1_data">GS1 zāļu dati</string>
 	<string name="parsed_type_gs1_product">GS1 produkta dati</string>
 	<string name="parsed_type_boarding_pass">Iekāpšanas karte</string>
+	<string name="parsed_type_german_receipt">Vācijas čeks</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Derīguma termiņš</string>
 	<string name="gs1_batch">Sērijas numurs</string>
@@ -377,6 +378,17 @@
 	<string name="bcbp_check_in_number">Reģistrācijas numurs</string>
 	<string name="bcbp_frequent_flyer">Lojalitātes programmas numurs</string>
 	<string name="bcbp_baggage_tag">Bagāžas birka</string>
+	<string name="receipt_standard_rate">Ar PVN pamatlikmi</string>
+	<string name="receipt_reduced_rate">Ar samazināto PVN likmi</string>
+	<string name="receipt_average_rate">Ar vidējo PVN likmi</string>
+	<string name="receipt_untaxed">Bez PVN</string>
+	<string name="receipt_paid_cash">Samaksāts skaidrā naudā</string>
+	<string name="receipt_paid_cashless">Samaksāts bezskaidrā naudā</string>
+	<string name="receipt_type">Darījuma veids</string>
+	<string name="receipt_register_serial">Kases aparāta sērijas numurs</string>
+	<string name="receipt_security_module_serial">TSE sērijas numurs</string>
+	<string name="receipt_transaction_number">Transakcijas numurs</string>
+	<string name="receipt_signature_counter">Parakstu skaitītājs</string>
 	<string name="format_description_aztec">2D matricas svītrkods, ko var nolasīt bez klusās zonas ap to. Bieži tiek izmantots transporta biļetēs un iekāpšanas kartēs.</string>
 	<string name="format_description_codabar">Lineārs svītrkods, ko kopš 1972. gada izmanto bibliotēkās, asins bankās un FedEx aviopavadzīmēs. Kodē ciparus un dažas speciālās rakstzīmes.</string>
 	<string name="format_description_code39">Mainīga garuma lineārs svītrkods, kas kodē lielos burtus, ciparus un dažus simbolus. Plaši izmantots autobūvē un aizsardzības nozarē.</string>

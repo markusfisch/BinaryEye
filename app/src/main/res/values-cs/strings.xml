@@ -472,6 +472,7 @@
 	<string name="parsed_type_gs1_data">GS1 údaje o léčivu</string>
 	<string name="parsed_type_gs1_product">GS1 údaje o výrobku</string>
 	<string name="parsed_type_boarding_pass">Palubní vstupenka</string>
+	<string name="parsed_type_german_receipt">Německá účtenka</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Datum použitelnosti</string>
 	<string name="gs1_batch">Číslo šarže</string>
@@ -498,6 +499,17 @@
 	<string name="bcbp_check_in_number">Číslo odbavení</string>
 	<string name="bcbp_frequent_flyer">Číslo věrnostního programu</string>
 	<string name="bcbp_baggage_tag">Zavazadlový štítek</string>
+	<string name="receipt_standard_rate">Se základní sazbou DPH</string>
+	<string name="receipt_reduced_rate">Se sníženou sazbou DPH</string>
+	<string name="receipt_average_rate">S průměrnou sazbou DPH</string>
+	<string name="receipt_untaxed">Bez DPH</string>
+	<string name="receipt_paid_cash">Zaplaceno hotově</string>
+	<string name="receipt_paid_cashless">Zaplaceno bezhotovostně</string>
+	<string name="receipt_type">Typ operace</string>
+	<string name="receipt_register_serial">Sériové číslo pokladny</string>
+	<string name="receipt_security_module_serial">Sériové číslo TSE</string>
+	<string name="receipt_transaction_number">Číslo transakce</string>
+	<string name="receipt_signature_counter">Čítač podpisů</string>
 	<string name="formatted_json">Formátovaný JSON</string>
 	<string name="dynamic_colors">Dynamické barvy</string>
 	<string name="dynamic_colors_summary">Používat systémové barvy pro motiv aplikace. Vyžaduje Android 12 nebo novější.</string>

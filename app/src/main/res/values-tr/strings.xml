@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">GS1 ilaç verileri</string>
 	<string name="parsed_type_gs1_product">GS1 ürün verileri</string>
 	<string name="parsed_type_boarding_pass">Biniş kartı</string>
+	<string name="parsed_type_german_receipt">Alman kasa fişi</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Son kullanma tarihi</string>
 	<string name="gs1_batch">Parti numarası</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">Check-in numarası</string>
 	<string name="bcbp_frequent_flyer">Sık uçan yolcu numarası</string>
 	<string name="bcbp_baggage_tag">Bagaj etiketi</string>
+	<string name="receipt_standard_rate">Genel KDV oranıyla</string>
+	<string name="receipt_reduced_rate">İndirimli KDV oranıyla</string>
+	<string name="receipt_average_rate">Ortalama KDV oranıyla</string>
+	<string name="receipt_untaxed">KDV\'siz</string>
+	<string name="receipt_paid_cash">Nakit ödendi</string>
+	<string name="receipt_paid_cashless">Nakitsiz ödendi</string>
+	<string name="receipt_type">İşlem türü</string>
+	<string name="receipt_register_serial">Yazarkasa seri numarası</string>
+	<string name="receipt_security_module_serial">TSE seri numarası</string>
+	<string name="receipt_transaction_number">İşlem numarası</string>
+	<string name="receipt_signature_counter">İmza sayacı</string>
 	<string name="formatted_json">Biçimlendirilmiş JSON</string>
 	<string name="dynamic_colors">Dinamik renkler</string>
 	<string name="dynamic_colors_summary">Uygulama teması için sistem renklerini kullan. Android 12 veya daha yeni gerektirir.</string>

@@ -472,6 +472,7 @@
 	<string name="parsed_type_gs1_data">Данные GS1 о лекарстве</string>
 	<string name="parsed_type_gs1_product">Данные GS1 о товаре</string>
 	<string name="parsed_type_boarding_pass">Посадочный талон</string>
+	<string name="parsed_type_german_receipt">Немецкий кассовый чек</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок годности</string>
 	<string name="gs1_batch">Номер партии</string>
@@ -498,6 +499,17 @@
 	<string name="bcbp_check_in_number">Номер регистрации</string>
 	<string name="bcbp_frequent_flyer">Номер часто летающего пассажира</string>
 	<string name="bcbp_baggage_tag">Багажная бирка</string>
+	<string name="receipt_standard_rate">По обычной ставке НДС</string>
+	<string name="receipt_reduced_rate">По сниженной ставке НДС</string>
+	<string name="receipt_average_rate">По средней ставке НДС</string>
+	<string name="receipt_untaxed">Без НДС</string>
+	<string name="receipt_paid_cash">Оплачено наличными</string>
+	<string name="receipt_paid_cashless">Оплачено безналично</string>
+	<string name="receipt_type">Тип операции</string>
+	<string name="receipt_register_serial">Серийный номер кассы</string>
+	<string name="receipt_security_module_serial">Серийный номер TSE</string>
+	<string name="receipt_transaction_number">Номер транзакции</string>
+	<string name="receipt_signature_counter">Счётчик подписей</string>
 	<string name="formatted_json">Отформатированный JSON</string>
 	<string name="dynamic_colors">Динамические цвета</string>
 	<string name="dynamic_colors_summary">Использовать системные цвета для темы приложения. Требуется Android 12 или новее.</string>

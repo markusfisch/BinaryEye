@@ -461,6 +461,7 @@
 	<string name="parsed_type_gs1_data">GS1-Arzneimitteldaten</string>
 	<string name="parsed_type_gs1_product">GS1-Produktdaten</string>
 	<string name="parsed_type_boarding_pass">Bordkarte</string>
+	<string name="parsed_type_german_receipt">Kassenbeleg</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Verfallsdatum</string>
 	<string name="gs1_batch">Chargennummer</string>
@@ -487,6 +488,17 @@
 	<string name="bcbp_check_in_number">Check-in-Nummer</string>
 	<string name="bcbp_frequent_flyer">Vielfliegernummer</string>
 	<string name="bcbp_baggage_tag">Gepäckanhänger</string>
+	<string name="receipt_standard_rate">Zum allgemeinen Steuersatz</string>
+	<string name="receipt_reduced_rate">Zum ermäßigten Steuersatz</string>
+	<string name="receipt_average_rate">Zum Durchschnittssatz</string>
+	<string name="receipt_untaxed">Ohne Umsatzsteuer</string>
+	<string name="receipt_paid_cash">Bar bezahlt</string>
+	<string name="receipt_paid_cashless">Unbar bezahlt</string>
+	<string name="receipt_type">Vorgangsart</string>
+	<string name="receipt_register_serial">Seriennummer der Kasse</string>
+	<string name="receipt_security_module_serial">Seriennummer der TSE</string>
+	<string name="receipt_transaction_number">Transaktionsnummer</string>
+	<string name="receipt_signature_counter">Signaturzähler</string>
 	<string name="formatted_json">Formatiertes JSON</string>
 	<string name="dynamic_colors">Dynamische Farben</string>
 	<string name="dynamic_colors_summary">Systemfarben für das App-Design verwenden. Erfordert Android 12 oder höher.</string>

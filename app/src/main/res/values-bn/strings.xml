@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">GS1 ওষুধের তথ্য</string>
 	<string name="parsed_type_gs1_product">GS1 পণ্যের তথ্য</string>
 	<string name="parsed_type_boarding_pass">বোর্ডিং পাস</string>
+	<string name="parsed_type_german_receipt">জার্মান রসিদ</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">মেয়াদ শেষের তারিখ</string>
 	<string name="gs1_batch">ব্যাচ নম্বর</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">চেক-ইন নম্বর</string>
 	<string name="bcbp_frequent_flyer">ফ্রিকোয়েন্ট ফ্লায়ার নম্বর</string>
 	<string name="bcbp_baggage_tag">ব্যাগেজ ট্যাগ</string>
+	<string name="receipt_standard_rate">সাধারণ ভ্যাট হারে</string>
+	<string name="receipt_reduced_rate">হ্রাসকৃত ভ্যাট হারে</string>
+	<string name="receipt_average_rate">গড় ভ্যাট হারে</string>
+	<string name="receipt_untaxed">ভ্যাট ছাড়া</string>
+	<string name="receipt_paid_cash">নগদে পরিশোধিত</string>
+	<string name="receipt_paid_cashless">নগদবিহীন পরিশোধিত</string>
+	<string name="receipt_type">লেনদেনের ধরন</string>
+	<string name="receipt_register_serial">ক্যাশ রেজিস্টারের ক্রমিক নম্বর</string>
+	<string name="receipt_security_module_serial">TSE ক্রমিক নম্বর</string>
+	<string name="receipt_transaction_number">লেনদেন নম্বর</string>
+	<string name="receipt_signature_counter">স্বাক্ষর গণক</string>
 	<string name="formatted_json">ফরম্যাট করা JSON</string>
 	<string name="dynamic_colors">ডাইনামিক রং</string>
 	<string name="dynamic_colors_summary">অ্যাপের থিমের জন্য সিস্টেম রং ব্যবহার করুন। Android 12 বা তার পরবর্তী সংস্করণ প্রয়োজন।</string>

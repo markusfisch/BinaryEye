@@ -458,6 +458,7 @@
 	<string name="parsed_type_gs1_data">GS1 藥品資料</string>
 	<string name="parsed_type_gs1_product">GS1 商品資料</string>
 	<string name="parsed_type_boarding_pass">登機證</string>
+	<string name="parsed_type_german_receipt">德國收據</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有效期限</string>
 	<string name="gs1_batch">批號</string>
@@ -484,6 +485,17 @@
 	<string name="bcbp_check_in_number">報到序號</string>
 	<string name="bcbp_frequent_flyer">飛行常客號碼</string>
 	<string name="bcbp_baggage_tag">行李牌</string>
+	<string name="receipt_standard_rate">按標準稅率</string>
+	<string name="receipt_reduced_rate">按優惠稅率</string>
+	<string name="receipt_average_rate">按平均稅率</string>
+	<string name="receipt_untaxed">不含增值稅</string>
+	<string name="receipt_paid_cash">現金支付</string>
+	<string name="receipt_paid_cashless">非現金支付</string>
+	<string name="receipt_type">交易類型</string>
+	<string name="receipt_register_serial">收銀機序號</string>
+	<string name="receipt_security_module_serial">TSE 序號</string>
+	<string name="receipt_transaction_number">交易編號</string>
+	<string name="receipt_signature_counter">簽章計數器</string>
 	<string name="formatted_json">格式化的 JSON</string>
 	<string name="dynamic_colors">動態顏色</string>
 	<string name="dynamic_colors_summary">使用系統顏色作為應用程式主題。需要 Android 12 或更新版本。</string>

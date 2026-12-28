@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">Dados GS1 do medicamento</string>
 	<string name="parsed_type_gs1_product">Dados GS1 do produto</string>
 	<string name="parsed_type_boarding_pass">Cartão de embarque</string>
+	<string name="parsed_type_german_receipt">Recibo alemão</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Data de validade</string>
 	<string name="gs1_batch">Número do lote</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">Número do check-in</string>
 	<string name="bcbp_frequent_flyer">Número de passageiro frequente</string>
 	<string name="bcbp_baggage_tag">Etiqueta de bagagem</string>
+	<string name="receipt_standard_rate">Com alíquota normal de IVA</string>
+	<string name="receipt_reduced_rate">Com alíquota reduzida de IVA</string>
+	<string name="receipt_average_rate">Com alíquota média de IVA</string>
+	<string name="receipt_untaxed">Sem IVA</string>
+	<string name="receipt_paid_cash">Pago em dinheiro</string>
+	<string name="receipt_paid_cashless">Pago sem dinheiro</string>
+	<string name="receipt_type">Tipo de operação</string>
+	<string name="receipt_register_serial">Número de série do caixa</string>
+	<string name="receipt_security_module_serial">Número de série da TSE</string>
+	<string name="receipt_transaction_number">Número da transação</string>
+	<string name="receipt_signature_counter">Contador de assinaturas</string>
 	<string name="formatted_json">JSON formatado</string>
 	<string name="dynamic_colors">Cores dinâmicas</string>
 	<string name="dynamic_colors_summary">Usar as cores do sistema para o tema do aplicativo. Requer Android 12 ou posterior.</string>

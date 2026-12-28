@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">GS1-lægemiddeldata</string>
 	<string name="parsed_type_gs1_product">GS1-produktdata</string>
 	<string name="parsed_type_boarding_pass">Boardingkort</string>
+	<string name="parsed_type_german_receipt">Tysk kvittering</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Udløbsdato</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">Check-in-nummer</string>
 	<string name="bcbp_frequent_flyer">Bonusnummer</string>
 	<string name="bcbp_baggage_tag">Bagagemærke</string>
+	<string name="receipt_standard_rate">Med normal momssats</string>
+	<string name="receipt_reduced_rate">Med reduceret momssats</string>
+	<string name="receipt_average_rate">Med gennemsnitlig momssats</string>
+	<string name="receipt_untaxed">Uden moms</string>
+	<string name="receipt_paid_cash">Betalt kontant</string>
+	<string name="receipt_paid_cashless">Betalt kontantløst</string>
+	<string name="receipt_type">Transaktionstype</string>
+	<string name="receipt_register_serial">Kasseapparatets serienummer</string>
+	<string name="receipt_security_module_serial">TSE-serienummer</string>
+	<string name="receipt_transaction_number">Transaktionsnummer</string>
+	<string name="receipt_signature_counter">Signaturtæller</string>
 	<string name="formatted_json">Formatteret JSON</string>
 	<string name="dynamic_colors">Dynamiske farver</string>
 	<string name="dynamic_colors_summary">Brug systemfarver til appens tema. Kræver Android 12 eller nyere.</string>

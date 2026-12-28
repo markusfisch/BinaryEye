@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">GS1 gyógyszeradatok</string>
 	<string name="parsed_type_gs1_product">GS1 termékadatok</string>
 	<string name="parsed_type_boarding_pass">Beszállókártya</string>
+	<string name="parsed_type_german_receipt">Német nyugta</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Lejárati dátum</string>
 	<string name="gs1_batch">Gyártási tételszám</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">Utasfelvételi sorszám</string>
 	<string name="bcbp_frequent_flyer">Törzsutasszám</string>
 	<string name="bcbp_baggage_tag">Poggyászcímke</string>
+	<string name="receipt_standard_rate">Általános áfakulccsal</string>
+	<string name="receipt_reduced_rate">Kedvezményes áfakulccsal</string>
+	<string name="receipt_average_rate">Átlagos áfakulccsal</string>
+	<string name="receipt_untaxed">Áfa nélkül</string>
+	<string name="receipt_paid_cash">Készpénzzel fizetve</string>
+	<string name="receipt_paid_cashless">Készpénz nélkül fizetve</string>
+	<string name="receipt_type">Művelet típusa</string>
+	<string name="receipt_register_serial">Pénztárgép sorozatszáma</string>
+	<string name="receipt_security_module_serial">TSE sorozatszáma</string>
+	<string name="receipt_transaction_number">Tranzakció száma</string>
+	<string name="receipt_signature_counter">Aláírásszámláló</string>
 	<string name="formatted_json">Formázott JSON</string>
 	<string name="dynamic_colors">Dinamikus színek</string>
 	<string name="dynamic_colors_summary">Rendszerszínek használata az alkalmazás témájához. Android 12 vagy újabb szükséges.</string>

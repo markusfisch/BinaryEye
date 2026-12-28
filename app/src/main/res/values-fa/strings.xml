@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">داده‌های GS1 دارو</string>
 	<string name="parsed_type_gs1_product">داده‌های GS1 محصول</string>
 	<string name="parsed_type_boarding_pass">کارت پرواز</string>
+	<string name="parsed_type_german_receipt">رسید آلمانی</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">تاریخ انقضا</string>
 	<string name="gs1_batch">شماره سری ساخت</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">شماره پذیرش</string>
 	<string name="bcbp_frequent_flyer">شماره مسافر دائمی</string>
 	<string name="bcbp_baggage_tag">برچسب بار</string>
+	<string name="receipt_standard_rate">با نرخ عادی مالیات</string>
+	<string name="receipt_reduced_rate">با نرخ کاهش‌یافته مالیات</string>
+	<string name="receipt_average_rate">با نرخ میانگین مالیات</string>
+	<string name="receipt_untaxed">بدون مالیات</string>
+	<string name="receipt_paid_cash">پرداخت نقدی</string>
+	<string name="receipt_paid_cashless">پرداخت غیرنقدی</string>
+	<string name="receipt_type">نوع عملیات</string>
+	<string name="receipt_register_serial">شماره سریال صندوق</string>
+	<string name="receipt_security_module_serial">شماره سریال TSE</string>
+	<string name="receipt_transaction_number">شماره تراکنش</string>
+	<string name="receipt_signature_counter">شمارنده امضا</string>
 	<string name="formatted_json">JSON قالب‌بندی‌شده</string>
 	<string name="dynamic_colors">رنگ‌های پویا</string>
 	<string name="dynamic_colors_summary">استفاده از رنگ‌های سیستم برای پوسته برنامه. نیاز به Android 12 یا بالاتر دارد.</string>

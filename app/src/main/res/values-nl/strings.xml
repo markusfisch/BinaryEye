@@ -460,6 +460,7 @@
 	<string name="parsed_type_gs1_data">GS1-geneesmiddelgegevens</string>
 	<string name="parsed_type_gs1_product">GS1-productgegevens</string>
 	<string name="parsed_type_boarding_pass">Instapkaart</string>
+	<string name="parsed_type_german_receipt">Duitse kassabon</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Vervaldatum</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -486,6 +487,17 @@
 	<string name="bcbp_check_in_number">Check-in-nummer</string>
 	<string name="bcbp_frequent_flyer">Frequent-flyernummer</string>
 	<string name="bcbp_baggage_tag">Bagagelabel</string>
+	<string name="receipt_standard_rate">Tegen algemeen btw-tarief</string>
+	<string name="receipt_reduced_rate">Tegen verlaagd btw-tarief</string>
+	<string name="receipt_average_rate">Tegen gemiddeld btw-tarief</string>
+	<string name="receipt_untaxed">Zonder btw</string>
+	<string name="receipt_paid_cash">Contant betaald</string>
+	<string name="receipt_paid_cashless">Contantloos betaald</string>
+	<string name="receipt_type">Soort transactie</string>
+	<string name="receipt_register_serial">Serienummer van de kassa</string>
+	<string name="receipt_security_module_serial">Serienummer van de TSE</string>
+	<string name="receipt_transaction_number">Transactienummer</string>
+	<string name="receipt_signature_counter">Handtekeningenteller</string>
 	<string name="formatted_json">Opgemaakte JSON</string>
 	<string name="dynamic_colors">Dynamische kleuren</string>
 	<string name="dynamic_colors_summary">Systeemkleuren gebruiken voor het app-thema. Vereist Android 12 of hoger.</string>

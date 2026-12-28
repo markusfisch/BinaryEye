@@ -458,6 +458,7 @@
 	<string name="parsed_type_gs1_data">Data obat GS1</string>
 	<string name="parsed_type_gs1_product">Data produk GS1</string>
 	<string name="parsed_type_boarding_pass">Pas naik pesawat</string>
+	<string name="parsed_type_german_receipt">Struk Jerman</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Tanggal kedaluwarsa</string>
 	<string name="gs1_batch">Nomor bets</string>
@@ -484,6 +485,17 @@
 	<string name="bcbp_check_in_number">Nomor check-in</string>
 	<string name="bcbp_frequent_flyer">Nomor frequent flyer</string>
 	<string name="bcbp_baggage_tag">Label bagasi</string>
+	<string name="receipt_standard_rate">Dengan tarif PPN standar</string>
+	<string name="receipt_reduced_rate">Dengan tarif PPN rendah</string>
+	<string name="receipt_average_rate">Dengan tarif PPN rata-rata</string>
+	<string name="receipt_untaxed">Tanpa PPN</string>
+	<string name="receipt_paid_cash">Dibayar tunai</string>
+	<string name="receipt_paid_cashless">Dibayar nontunai</string>
+	<string name="receipt_type">Jenis transaksi</string>
+	<string name="receipt_register_serial">Nomor seri mesin kasir</string>
+	<string name="receipt_security_module_serial">Nomor seri TSE</string>
+	<string name="receipt_transaction_number">Nomor transaksi</string>
+	<string name="receipt_signature_counter">Penghitung tanda tangan</string>
 	<string name="formatted_json">JSON terformat</string>
 	<string name="dynamic_colors">Warna dinamis</string>
 	<string name="dynamic_colors_summary">Gunakan warna sistem untuk tema aplikasi. Memerlukan Android 12 atau lebih tinggi.</string>

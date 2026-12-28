@@ -458,6 +458,7 @@
 	<string name="parsed_type_gs1_data">GS1 의약품 데이터</string>
 	<string name="parsed_type_gs1_product">GS1 제품 데이터</string>
 	<string name="parsed_type_boarding_pass">탑승권</string>
+	<string name="parsed_type_german_receipt">독일 영수증</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">유효 기간</string>
 	<string name="gs1_batch">로트 번호</string>
@@ -484,6 +485,17 @@
 	<string name="bcbp_check_in_number">체크인 번호</string>
 	<string name="bcbp_frequent_flyer">상용 고객 번호</string>
 	<string name="bcbp_baggage_tag">수하물 태그</string>
+	<string name="receipt_standard_rate">표준 세율 적용</string>
+	<string name="receipt_reduced_rate">경감 세율 적용</string>
+	<string name="receipt_average_rate">평균 세율 적용</string>
+	<string name="receipt_untaxed">부가세 없음</string>
+	<string name="receipt_paid_cash">현금 결제</string>
+	<string name="receipt_paid_cashless">비현금 결제</string>
+	<string name="receipt_type">거래 유형</string>
+	<string name="receipt_register_serial">금전 등록기 일련번호</string>
+	<string name="receipt_security_module_serial">TSE 일련번호</string>
+	<string name="receipt_transaction_number">거래 번호</string>
+	<string name="receipt_signature_counter">서명 카운터</string>
 	<string name="formatted_json">서식이 지정된 JSON</string>
 	<string name="dynamic_colors">동적 색상</string>
 	<string name="dynamic_colors_summary">앱 테마에 시스템 색상을 사용합니다. Android 12 이상이 필요합니다.</string>

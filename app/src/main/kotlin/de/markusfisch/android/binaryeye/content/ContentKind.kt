@@ -52,6 +52,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 		R.string.parsed_type_boarding_pass,
 		R.drawable.ic_content_flight
 	),
+	GERMAN_RECEIPT(
+		R.string.parsed_type_german_receipt,
+		R.drawable.ic_content_receipt
+	),
 	POSTAGE(R.string.parsed_type_deutsche_post, R.drawable.ic_action_mail),
 	JSON(R.string.parsed_type_json, R.drawable.ic_content_text),
 	DRIVER_LICENSE(
@@ -99,6 +103,7 @@ fun contentKind(
 	ParsedContentType.GS1_DATA -> ContentKind.MEDICATION
 	ParsedContentType.GS1_PRODUCT -> ContentKind.GS1_PRODUCT
 	ParsedContentType.BOARDING_PASS -> ContentKind.BOARDING_PASS
+	ParsedContentType.GERMAN_RECEIPT -> ContentKind.GERMAN_RECEIPT
 }
 
 // What identifies the content best, if there's something better than its

@@ -35,6 +35,7 @@ private val previewedTypes = setOf(
 	ParsedContentType.GS1_DATA,
 	ParsedContentType.GS1_PRODUCT,
 	ParsedContentType.BOARDING_PASS,
+	ParsedContentType.GERMAN_RECEIPT,
 	ParsedContentType.CONTACT_CARD
 )
 

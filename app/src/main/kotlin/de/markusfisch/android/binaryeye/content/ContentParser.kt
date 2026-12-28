@@ -19,6 +19,8 @@ import de.markusfisch.android.binaryeye.actions.wifi.WifiConnector
 import de.markusfisch.android.binaryeye.database.contentBytes
 import org.json.JSONException
 import org.json.JSONObject
+import java.math.BigDecimal
+import java.text.DateFormat
 
 enum class ParsedContentType(
 	val resId: Int
@@ -41,7 +43,8 @@ enum class ParsedContentType(
 	WIFI_NETWORK(R.string.parsed_type_wifi_network),
 	GS1_DATA(R.string.parsed_type_gs1_data),
 	GS1_PRODUCT(R.string.parsed_type_gs1_product),
-	BOARDING_PASS(R.string.parsed_type_boarding_pass);
+	BOARDING_PASS(R.string.parsed_type_boarding_pass),
+	GERMAN_RECEIPT(R.string.parsed_type_german_receipt);
 }
 
 data class ParsedData(
@@ -186,6 +189,48 @@ fun parseData(
 		return ParsedData(ParsedContentType.BOARDING_PASS, fields)
 	}
 
+	GermanReceiptParser.parse(text)?.let { receipt ->
+		receipt.turnovers?.run {
+			fields.addField(R.string.epc_amount, total.withCurrency())
+			fields.addTurnover(R.string.receipt_standard_rate, standard)
+			fields.addTurnover(R.string.receipt_reduced_rate, reduced)
+			average.forEach {
+				fields.addTurnover(R.string.receipt_average_rate, it)
+			}
+			fields.addTurnover(R.string.receipt_untaxed, untaxed)
+		}
+		receipt.payments.forEach {
+			fields.addField(
+				if (it.cash) {
+					R.string.receipt_paid_cash
+				} else {
+					R.string.receipt_paid_cashless
+				},
+				it.amount.withCurrency(it.currency)
+			)
+		}
+		fields.addField(R.string.event_start, receipt.start.format())
+		fields.addField(R.string.event_end, receipt.end.format())
+		fields.addField(R.string.receipt_type, receipt.type)
+		fields.addField(
+			R.string.receipt_register_serial,
+			receipt.registerSerial
+		)
+		fields.addField(
+			R.string.receipt_security_module_serial,
+			receipt.securityModuleSerial
+		)
+		fields.addField(
+			R.string.receipt_transaction_number,
+			receipt.transactionNumber
+		)
+		fields.addField(
+			R.string.receipt_signature_counter,
+			receipt.signatureCounter
+		)
+		return ParsedData(ParsedContentType.GERMAN_RECEIPT, fields)
+	}
+
 	when (resolvedAction) {
 		is MatMsgAction -> MatMsg(text).run {
 			fields.addField(R.string.email_to, to)
@@ -274,6 +319,26 @@ fun parseData(
 	}
 	return ParsedData(ParsedContentType.UNKNOWN, emptyList())
 }
+
+private fun BigDecimal.withCurrency(currency: String = RECEIPT_CURRENCY) =
+	"${toPlainString()} $currency"
+
+// Rates that weren't used are zero.
+private fun MutableList<ParsedField>.addTurnover(
+	key: Int,
+	amount: BigDecimal
+) {
+	if (amount.signum() != 0) {
+		addField(key, amount.withCurrency())
+	}
+}
+
+private fun ReceiptTime.format(): String = date?.let {
+	DateFormat.getDateTimeInstance(
+		DateFormat.MEDIUM,
+		DateFormat.MEDIUM
+	).format(it)
+} ?: text
 
 private fun Uri.gs1Elements(): List<Gs1Element>? = if (isHierarchical) {
 	Gs1Parser.parseLink(
