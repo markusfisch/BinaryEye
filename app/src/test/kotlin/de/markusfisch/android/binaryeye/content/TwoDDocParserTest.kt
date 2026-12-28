@@ -4,6 +4,8 @@ import android.content.Context
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.ActionRegistry
 import de.markusfisch.android.binaryeye.actions.share.ShareAction
+import de.markusfisch.android.binaryeye.database.scanText
+import de.markusfisch.android.zxingcpp.ZxingCpp.ContentType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -26,6 +28,8 @@ private const val HEADER = "DC03FR000001123F16360001"
 private const val CODE = "${HEADER}26${COUNTRY}245700010$NAME$GS" +
 		"20${GS}21BAT 2 ETG 3${GS}227 PLACE DES SPECIMENS${GS}23$GS" +
 		"25$CITY$GS$SIGNATURE"
+
+private const val FORMAT = "DataMatrix"
 
 @RunWith(RobolectricTestRunner::class)
 class TwoDDocParserTest {
@@ -123,7 +127,7 @@ class TwoDDocParserTest {
 	@Test
 	fun showsDocument() {
 		val bytes = CODE.toByteArray()
-		val parsed = parseData(context, CODE, bytes, "DataMatrix")
+		val parsed = parseData(context, CODE, bytes, FORMAT)
 
 		assertEquals(ParsedContentType.TWO_D_DOC, parsed.type)
 		assertEquals(
@@ -135,6 +139,19 @@ class TwoDDocParserTest {
 			parsed.valueFor(R.string.idb_signature_verification)
 		)
 		assertSame(ShareAction, ActionRegistry.getAction(bytes))
+	}
+
+	// zxing-cpp takes content with separators for binary, and the text of
+	// binary scans is empty.
+	@Test
+	fun showsScannedDocument() {
+		val bytes = CODE.toByteArray()
+		val text = scanText(ContentType.BINARY, CODE, bytes)
+		val parsed = parseData(context, text, bytes, FORMAT)
+
+		assertEquals("", text)
+		assertEquals(ParsedContentType.TWO_D_DOC, parsed.type)
+		assertEquals(TYPE, parsed.getContentPreview(text, bytes))
 	}
 
 	private fun valuesOf(data: String) =

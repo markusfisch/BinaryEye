@@ -388,7 +388,7 @@ fun parseData(
 		return ParsedData(ParsedContentType.BITCOIN_PAYMENT, fields)
 	}
 
-	TwoDDocParser.parse(text)?.let { doc ->
+	TwoDDocParser.parse(String(bytes))?.let { doc ->
 		fields.addField(R.string.vds_document_type, doc.type)
 		doc.fields.forEach { (name, value) ->
 			fields.addField(name, value)
