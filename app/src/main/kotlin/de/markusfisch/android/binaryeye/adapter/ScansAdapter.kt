@@ -43,6 +43,7 @@ private val previewedTypes = setOf(
 	ParsedContentType.AUSTRIAN_RECEIPT,
 	ParsedContentType.PORTUGUESE_INVOICE,
 	ParsedContentType.CZECH_PAYMENT,
+	ParsedContentType.SERBIAN_PAYMENT,
 	ParsedContentType.CONTACT_CARD
 )
 

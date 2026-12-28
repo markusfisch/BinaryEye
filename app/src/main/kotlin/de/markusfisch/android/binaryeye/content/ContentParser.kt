@@ -51,7 +51,8 @@ enum class ParsedContentType(
 	OTP_EXPORT(R.string.parsed_type_otp_export),
 	AUSTRIAN_RECEIPT(R.string.parsed_type_austrian_receipt),
 	PORTUGUESE_INVOICE(R.string.parsed_type_portuguese_invoice),
-	CZECH_PAYMENT(R.string.parsed_type_emv_payment);
+	CZECH_PAYMENT(R.string.parsed_type_emv_payment),
+	SERBIAN_PAYMENT(R.string.parsed_type_emv_payment);
 }
 
 data class ParsedData(
@@ -342,6 +343,18 @@ fun parseData(
 			fields.addField(R.string.emv_account, it)
 		}
 		return ParsedData(ParsedContentType.CZECH_PAYMENT, fields)
+	}
+
+	SerbianPaymentParser.parse(text)?.let { payment ->
+		fields.addField(R.string.epc_name, payment.name)
+		fields.addField(R.string.epc_amount, payment.amount)
+		fields.addField(R.string.emv_currency, payment.currency)
+		fields.addField(R.string.emv_account, payment.account)
+		fields.addField(R.string.epc_text, payment.purpose)
+		fields.addField(R.string.epc_reference, payment.reference)
+		fields.addField(R.string.epc_purpose, payment.paymentCode)
+		fields.addField(R.string.qr_bill_payable_by, payment.payer)
+		return ParsedData(ParsedContentType.SERBIAN_PAYMENT, fields)
 	}
 
 	when (resolvedAction) {
