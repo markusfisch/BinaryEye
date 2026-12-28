@@ -78,7 +78,8 @@ internal fun gtinOf(content: String, format: String? = null): String? {
 	}
 }
 
-private fun String.hasValidCheckDigit(): Boolean {
+// Expects digits only.
+internal fun String.hasValidCheckDigit(): Boolean {
 	var sum = 0
 	// Weights alternate 3, 1, 3, … from the right, starting left of the
 	// check digit.
