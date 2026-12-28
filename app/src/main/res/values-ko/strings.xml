@@ -461,6 +461,7 @@
 	<string name="parsed_type_german_receipt">독일 영수증</string>
 	<string name="parsed_type_medication_plan">투약 계획</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 기기</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">유효 기간</string>
 	<string name="gs1_batch">로트 번호</string>
@@ -518,6 +519,10 @@
 	<string name="esim_confirmation_code">확인 코드</string>
 	<string name="esim_required">필요함, 통신사에 문의하세요</string>
 	<string name="install_esim">eSIM 설치</string>
+	<string name="easy_connect_mac_address">MAC 주소</string>
+	<string name="easy_connect_channels">채널</string>
+	<string name="easy_connect_public_key">공개 키</string>
+	<string name="connect_device">기기를 Wi-Fi에 연결</string>
 	<string name="formatted_json">서식이 지정된 JSON</string>
 	<string name="dynamic_colors">동적 색상</string>
 	<string name="dynamic_colors_summary">앱 테마에 시스템 색상을 사용합니다. Android 12 이상이 필요합니다.</string>

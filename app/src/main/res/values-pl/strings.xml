@@ -475,6 +475,7 @@
 	<string name="parsed_type_german_receipt">Niemiecki paragon</string>
 	<string name="parsed_type_medication_plan">Plan leczenia farmakologicznego</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Urządzenie Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Termin ważności</string>
 	<string name="gs1_batch">Numer serii</string>
@@ -532,6 +533,10 @@
 	<string name="esim_confirmation_code">Kod potwierdzający</string>
 	<string name="esim_required">Wymagany, zapytaj operatora</string>
 	<string name="install_esim">Zainstaluj eSIM</string>
+	<string name="easy_connect_mac_address">Adres MAC</string>
+	<string name="easy_connect_channels">Kanały</string>
+	<string name="easy_connect_public_key">Klucz publiczny</string>
+	<string name="connect_device">Połącz urządzenie z Wi-Fi</string>
 	<string name="formatted_json">Sformatowany JSON</string>
 	<string name="dynamic_colors">Dynamiczne kolory</string>
 	<string name="dynamic_colors_summary">Używaj kolorów systemu dla motywu aplikacji. Wymaga systemu Android 12 lub nowszego.</string>

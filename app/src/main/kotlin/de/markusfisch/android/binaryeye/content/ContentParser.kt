@@ -46,7 +46,8 @@ enum class ParsedContentType(
 	BOARDING_PASS(R.string.parsed_type_boarding_pass),
 	GERMAN_RECEIPT(R.string.parsed_type_german_receipt),
 	MEDICATION_PLAN(R.string.parsed_type_medication_plan),
-	ESIM(R.string.parsed_type_esim);
+	ESIM(R.string.parsed_type_esim),
+	EASY_CONNECT(R.string.parsed_type_easy_connect);
 }
 
 data class ParsedData(
@@ -251,6 +252,15 @@ fun parseData(
 			)
 		}
 		return ParsedData(ParsedContentType.ESIM, fields)
+	}
+
+	EasyConnectParser.parse(text)?.let { device ->
+		fields.addField(R.string.epc_information, device.information)
+		fields.addField(R.string.easy_connect_mac_address, device.macAddress)
+		fields.addField(R.string.easy_connect_channels, device.channels)
+		fields.addField(R.string.epc_version, device.version)
+		fields.addField(R.string.easy_connect_public_key, device.publicKey)
+		return ParsedData(ParsedContentType.EASY_CONNECT, fields)
 	}
 
 	when (resolvedAction) {

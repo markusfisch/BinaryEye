@@ -463,6 +463,7 @@
 	<string name="parsed_type_german_receipt">გერმანული ქვითარი</string>
 	<string name="parsed_type_medication_plan">მედიკამენტების გეგმა</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect მოწყობილობა</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">ვარგისიანობის ვადა</string>
 	<string name="gs1_batch">პარტიის ნომერი</string>
@@ -520,6 +521,10 @@
 	<string name="esim_confirmation_code">დადასტურების კოდი</string>
 	<string name="esim_required">საჭიროა, ჰკითხეთ ოპერატორს</string>
 	<string name="install_esim">eSIM-ის დაყენება</string>
+	<string name="easy_connect_mac_address">MAC მისამართი</string>
+	<string name="easy_connect_channels">არხები</string>
+	<string name="easy_connect_public_key">საჯარო გასაღები</string>
+	<string name="connect_device">მოწყობილობის Wi-Fi-სთან დაკავშირება</string>
 	<string name="formatted_json">დაფორმატებული JSON</string>
 	<string name="dynamic_colors">დინამიური ფერები</string>
 	<string name="dynamic_colors_summary">გამოიყენეთ სისტემის ფერები აპლიკაციის თემისთვის. საჭიროა Android 12 ან უფრო ახალი.</string>

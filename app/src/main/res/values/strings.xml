@@ -348,6 +348,7 @@
 	<string name="parsed_type_german_receipt">German receipt</string>
 	<string name="parsed_type_medication_plan">Medication plan</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Device for Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Expiry date</string>
 	<string name="gs1_batch">Batch / lot</string>
@@ -405,6 +406,10 @@
 	<string name="esim_confirmation_code">Confirmation code</string>
 	<string name="esim_required">Required, ask your provider</string>
 	<string name="install_esim">Install eSIM</string>
+	<string name="easy_connect_mac_address">MAC address</string>
+	<string name="easy_connect_channels">Channels</string>
+	<string name="easy_connect_public_key">Public key</string>
+	<string name="connect_device">Connect device to Wi-Fi</string>
 	<string name="format_description_aztec">A 2D matrix barcode that can be read without a quiet zone around it. Often used in transport tickets and boarding passes.</string>
 	<string name="format_description_codabar">A linear barcode used in libraries, blood banks, and FedEx air bills since 1972. Encodes numeric digits and a few special characters.</string>
 	<string name="format_description_code39">A variable-length linear barcode encoding uppercase letters, digits, and a few symbols. Widely used in automotive and defense.</string>

@@ -354,6 +354,7 @@
 	<string name="parsed_type_german_receipt">Vācijas čeks</string>
 	<string name="parsed_type_medication_plan">Zāļu lietošanas plāns</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Ierīce Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Derīguma termiņš</string>
 	<string name="gs1_batch">Sērijas numurs</string>
@@ -411,6 +412,10 @@
 	<string name="esim_confirmation_code">Apstiprinājuma kods</string>
 	<string name="esim_required">Nepieciešams, jautājiet operatoram</string>
 	<string name="install_esim">Instalēt eSIM</string>
+	<string name="easy_connect_mac_address">MAC adrese</string>
+	<string name="easy_connect_channels">Kanāli</string>
+	<string name="easy_connect_public_key">Publiskā atslēga</string>
+	<string name="connect_device">Savienot ierīci ar Wi-Fi</string>
 	<string name="format_description_aztec">2D matricas svītrkods, ko var nolasīt bez klusās zonas ap to. Bieži tiek izmantots transporta biļetēs un iekāpšanas kartēs.</string>
 	<string name="format_description_codabar">Lineārs svītrkods, ko kopš 1972. gada izmanto bibliotēkās, asins bankās un FedEx aviopavadzīmēs. Kodē ciparus un dažas speciālās rakstzīmes.</string>
 	<string name="format_description_code39">Mainīga garuma lineārs svītrkods, kas kodē lielos burtus, ciparus un dažus simbolus. Plaši izmantots autobūvē un aizsardzības nozarē.</string>

@@ -475,6 +475,7 @@
 	<string name="parsed_type_german_receipt">Německá účtenka</string>
 	<string name="parsed_type_medication_plan">Plán medikace</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Zařízení pro Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Datum použitelnosti</string>
 	<string name="gs1_batch">Číslo šarže</string>
@@ -532,6 +533,10 @@
 	<string name="esim_confirmation_code">Potvrzovací kód</string>
 	<string name="esim_required">Vyžadován, zeptejte se operátora</string>
 	<string name="install_esim">Nainstalovat eSIM</string>
+	<string name="easy_connect_mac_address">MAC adresa</string>
+	<string name="easy_connect_channels">Kanály</string>
+	<string name="easy_connect_public_key">Veřejný klíč</string>
+	<string name="connect_device">Připojit zařízení k Wi-Fi</string>
 	<string name="formatted_json">Formátovaný JSON</string>
 	<string name="dynamic_colors">Dynamické barvy</string>
 	<string name="dynamic_colors_summary">Používat systémové barvy pro motiv aplikace. Vyžaduje Android 12 nebo novější.</string>

@@ -463,6 +463,7 @@
 	<string name="parsed_type_german_receipt">Német nyugta</string>
 	<string name="parsed_type_medication_plan">Gyógyszerelési terv</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect eszköz</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Lejárati dátum</string>
 	<string name="gs1_batch">Gyártási tételszám</string>
@@ -520,6 +521,10 @@
 	<string name="esim_confirmation_code">Megerősítő kód</string>
 	<string name="esim_required">Szükséges, kérdezze meg a szolgáltatóját</string>
 	<string name="install_esim">eSIM telepítése</string>
+	<string name="easy_connect_mac_address">MAC-cím</string>
+	<string name="easy_connect_channels">Csatornák</string>
+	<string name="easy_connect_public_key">Nyilvános kulcs</string>
+	<string name="connect_device">Eszköz csatlakoztatása a Wi-Fi-hez</string>
 	<string name="formatted_json">Formázott JSON</string>
 	<string name="dynamic_colors">Dinamikus színek</string>
 	<string name="dynamic_colors_summary">Rendszerszínek használata az alkalmazás témájához. Android 12 vagy újabb szükséges.</string>

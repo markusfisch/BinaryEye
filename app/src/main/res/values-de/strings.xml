@@ -464,6 +464,7 @@
 	<string name="parsed_type_german_receipt">Kassenbeleg</string>
 	<string name="parsed_type_medication_plan">Medikationsplan</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Gerät für Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Verfallsdatum</string>
 	<string name="gs1_batch">Chargennummer</string>
@@ -521,6 +522,10 @@
 	<string name="esim_confirmation_code">Bestätigungscode</string>
 	<string name="esim_required">Erforderlich, frage Deinen Anbieter</string>
 	<string name="install_esim">eSIM installieren</string>
+	<string name="easy_connect_mac_address">MAC-Adresse</string>
+	<string name="easy_connect_channels">Kanäle</string>
+	<string name="easy_connect_public_key">Öffentlicher Schlüssel</string>
+	<string name="connect_device">Gerät mit WLAN verbinden</string>
 	<string name="formatted_json">Formatiertes JSON</string>
 	<string name="dynamic_colors">Dynamische Farben</string>
 	<string name="dynamic_colors_summary">Systemfarben für das App-Design verwenden. Erfordert Android 12 oder höher.</string>

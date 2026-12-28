@@ -463,6 +463,7 @@
 	<string name="parsed_type_german_receipt">Duitse kassabon</string>
 	<string name="parsed_type_medication_plan">Medicatieplan</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Apparaat voor Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Vervaldatum</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -520,6 +521,10 @@
 	<string name="esim_confirmation_code">Bevestigingscode</string>
 	<string name="esim_required">Vereist, vraag het je provider</string>
 	<string name="install_esim">eSIM installeren</string>
+	<string name="easy_connect_mac_address">MAC-adres</string>
+	<string name="easy_connect_channels">Kanalen</string>
+	<string name="easy_connect_public_key">Publieke sleutel</string>
+	<string name="connect_device">Apparaat met wifi verbinden</string>
 	<string name="formatted_json">Opgemaakte JSON</string>
 	<string name="dynamic_colors">Dynamische kleuren</string>
 	<string name="dynamic_colors_summary">Systeemkleuren gebruiken voor het app-thema. Vereist Android 12 of hoger.</string>

@@ -461,6 +461,7 @@
 	<string name="parsed_type_german_receipt">ドイツのレシート</string>
 	<string name="parsed_type_medication_plan">服薬計画</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect対応デバイス</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有効期限</string>
 	<string name="gs1_batch">ロット番号</string>
@@ -518,6 +519,10 @@
 	<string name="esim_confirmation_code">確認コード</string>
 	<string name="esim_required">必要です。通信事業者にお問い合わせください</string>
 	<string name="install_esim">eSIMをインストール</string>
+	<string name="easy_connect_mac_address">MACアドレス</string>
+	<string name="easy_connect_channels">チャンネル</string>
+	<string name="easy_connect_public_key">公開鍵</string>
+	<string name="connect_device">デバイスをWi-Fiに接続</string>
 	<string name="formatted_json">整形済み JSON</string>
 	<string name="dynamic_colors">ダイナミックカラー</string>
 	<string name="dynamic_colors_summary">アプリのテーマにシステムカラーを使用します。Android 12以降が必要です。</string>

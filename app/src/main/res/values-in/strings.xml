@@ -461,6 +461,7 @@
 	<string name="parsed_type_german_receipt">Struk Jerman</string>
 	<string name="parsed_type_medication_plan">Rencana pengobatan</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Perangkat untuk Wi-Fi Easy Connect</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Tanggal kedaluwarsa</string>
 	<string name="gs1_batch">Nomor bets</string>
@@ -518,6 +519,10 @@
 	<string name="esim_confirmation_code">Kode konfirmasi</string>
 	<string name="esim_required">Diperlukan, tanyakan operator Anda</string>
 	<string name="install_esim">Instal eSIM</string>
+	<string name="easy_connect_mac_address">Alamat MAC</string>
+	<string name="easy_connect_channels">Saluran</string>
+	<string name="easy_connect_public_key">Kunci publik</string>
+	<string name="connect_device">Hubungkan perangkat ke Wi-Fi</string>
 	<string name="formatted_json">JSON terformat</string>
 	<string name="dynamic_colors">Warna dinamis</string>
 	<string name="dynamic_colors_summary">Gunakan warna sistem untuk tema aplikasi. Memerlukan Android 12 atau lebih tinggi.</string>

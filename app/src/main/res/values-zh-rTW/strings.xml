@@ -461,6 +461,7 @@
 	<string name="parsed_type_german_receipt">德國收據</string>
 	<string name="parsed_type_medication_plan">用藥計畫</string>
 	<string name="parsed_type_esim">eSIM</string>
+	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 裝置</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有效期限</string>
 	<string name="gs1_batch">批號</string>
@@ -518,6 +519,10 @@
 	<string name="esim_confirmation_code">確認碼</string>
 	<string name="esim_required">必填，請洽詢電信業者</string>
 	<string name="install_esim">安裝 eSIM</string>
+	<string name="easy_connect_mac_address">MAC 位址</string>
+	<string name="easy_connect_channels">頻道</string>
+	<string name="easy_connect_public_key">公開金鑰</string>
+	<string name="connect_device">將裝置連線至 Wi-Fi</string>
 	<string name="formatted_json">格式化的 JSON</string>
 	<string name="dynamic_colors">動態顏色</string>
 	<string name="dynamic_colors_summary">使用系統顏色作為應用程式主題。需要 Android 12 或更新版本。</string>
