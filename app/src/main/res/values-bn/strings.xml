@@ -534,6 +534,7 @@
 	<string name="esim_confirmation_code">নিশ্চিতকরণ কোড</string>
 	<string name="esim_required">প্রয়োজন, আপনার অপারেটরকে জিজ্ঞাসা করুন</string>
 	<string name="install_esim">eSIM ইনস্টল করুন</string>
+	<string name="open_payment_app">পেমেন্ট অ্যাপ খুলুন</string>
 	<string name="easy_connect_mac_address">MAC ঠিকানা</string>
 	<string name="easy_connect_channels">চ্যানেল</string>
 	<string name="easy_connect_public_key">পাবলিক কী</string>

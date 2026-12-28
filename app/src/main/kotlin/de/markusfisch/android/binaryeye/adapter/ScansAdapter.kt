@@ -44,6 +44,7 @@ private val previewedTypes = setOf(
 	ParsedContentType.PORTUGUESE_INVOICE,
 	ParsedContentType.CZECH_PAYMENT,
 	ParsedContentType.SERBIAN_PAYMENT,
+	ParsedContentType.UPI_PAYMENT,
 	ParsedContentType.CONTACT_CARD
 )
 

@@ -534,6 +534,7 @@
 	<string name="esim_confirmation_code">დადასტურების კოდი</string>
 	<string name="esim_required">საჭიროა, ჰკითხეთ ოპერატორს</string>
 	<string name="install_esim">eSIM-ის დაყენება</string>
+	<string name="open_payment_app">გადახდის აპის გახსნა</string>
 	<string name="easy_connect_mac_address">MAC მისამართი</string>
 	<string name="easy_connect_channels">არხები</string>
 	<string name="easy_connect_public_key">საჯარო გასაღები</string>

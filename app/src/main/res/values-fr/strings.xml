@@ -535,6 +535,7 @@
 	<string name="esim_confirmation_code">Code de confirmation</string>
 	<string name="esim_required">Requis, demandez à votre opérateur</string>
 	<string name="install_esim">Installer l\'eSIM</string>
+	<string name="open_payment_app">Ouvrir l\'appli de paiement</string>
 	<string name="easy_connect_mac_address">Adresse MAC</string>
 	<string name="easy_connect_channels">Canaux</string>
 	<string name="easy_connect_public_key">Clé publique</string>

@@ -546,6 +546,7 @@
 	<string name="esim_confirmation_code">Potvrzovací kód</string>
 	<string name="esim_required">Vyžadován, zeptejte se operátora</string>
 	<string name="install_esim">Nainstalovat eSIM</string>
+	<string name="open_payment_app">Otevřít platební aplikaci</string>
 	<string name="easy_connect_mac_address">MAC adresa</string>
 	<string name="easy_connect_channels">Kanály</string>
 	<string name="easy_connect_public_key">Veřejný klíč</string>

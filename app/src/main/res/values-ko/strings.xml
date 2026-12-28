@@ -532,6 +532,7 @@
 	<string name="esim_confirmation_code">확인 코드</string>
 	<string name="esim_required">필요함, 통신사에 문의하세요</string>
 	<string name="install_esim">eSIM 설치</string>
+	<string name="open_payment_app">결제 앱 열기</string>
 	<string name="easy_connect_mac_address">MAC 주소</string>
 	<string name="easy_connect_channels">채널</string>
 	<string name="easy_connect_public_key">공개 키</string>

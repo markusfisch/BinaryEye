@@ -532,6 +532,7 @@
 	<string name="esim_confirmation_code">Mã xác nhận</string>
 	<string name="esim_required">Bắt buộc, hãy hỏi nhà mạng của bạn</string>
 	<string name="install_esim">Cài đặt eSIM</string>
+	<string name="open_payment_app">Mở ứng dụng thanh toán</string>
 	<string name="easy_connect_mac_address">Địa chỉ MAC</string>
 	<string name="easy_connect_channels">Kênh</string>
 	<string name="easy_connect_public_key">Khóa công khai</string>

@@ -425,6 +425,7 @@
 	<string name="esim_confirmation_code">Apstiprinājuma kods</string>
 	<string name="esim_required">Nepieciešams, jautājiet operatoram</string>
 	<string name="install_esim">Instalēt eSIM</string>
+	<string name="open_payment_app">Atvērt maksājumu lietotni</string>
 	<string name="easy_connect_mac_address">MAC adrese</string>
 	<string name="easy_connect_channels">Kanāli</string>
 	<string name="easy_connect_public_key">Publiskā atslēga</string>

@@ -532,6 +532,7 @@
 	<string name="esim_confirmation_code">Kode konfirmasi</string>
 	<string name="esim_required">Diperlukan, tanyakan operator Anda</string>
 	<string name="install_esim">Instal eSIM</string>
+	<string name="open_payment_app">Buka aplikasi pembayaran</string>
 	<string name="easy_connect_mac_address">Alamat MAC</string>
 	<string name="easy_connect_channels">Saluran</string>
 	<string name="easy_connect_public_key">Kunci publik</string>

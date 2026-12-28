@@ -534,6 +534,7 @@
 	<string name="esim_confirmation_code">Megerősítő kód</string>
 	<string name="esim_required">Szükséges, kérdezze meg a szolgáltatóját</string>
 	<string name="install_esim">eSIM telepítése</string>
+	<string name="open_payment_app">Fizetőalkalmazás megnyitása</string>
 	<string name="easy_connect_mac_address">MAC-cím</string>
 	<string name="easy_connect_channels">Csatornák</string>
 	<string name="easy_connect_public_key">Nyilvános kulcs</string>
