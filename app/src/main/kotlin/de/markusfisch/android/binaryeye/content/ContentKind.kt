@@ -40,6 +40,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 	),
 	OTP(R.string.parsed_type_otp, R.drawable.ic_action_otpauth),
 	MEDICATION(R.string.parsed_type_gs1_data, R.drawable.ic_action_product),
+	GS1_PRODUCT(
+		R.string.parsed_type_gs1_product,
+		R.drawable.ic_action_product
+	),
 	POSTAGE(R.string.parsed_type_deutsche_post, R.drawable.ic_action_mail),
 	JSON(R.string.parsed_type_json, R.drawable.ic_content_text),
 	DRIVER_LICENSE(
@@ -84,6 +88,7 @@ fun contentKind(
 	ParsedContentType.CALENDAR_EVENT -> ContentKind.EVENT
 	ParsedContentType.WIFI_NETWORK -> ContentKind.WIFI
 	ParsedContentType.GS1_DATA -> ContentKind.MEDICATION
+	ParsedContentType.GS1_PRODUCT -> ContentKind.GS1_PRODUCT
 }
 
 // What identifies the content best, if there's something better than its

@@ -14,6 +14,9 @@ internal const val GS1_BEST_BEFORE = "15"
 internal const val GS1_SELL_BY = "16"
 internal const val GS1_EXPIRY = "17"
 internal const val GS1_SERIAL = "21"
+internal const val GS1_COUNT = "30"
+internal const val GS1_CONTENT_COUNT = "37"
+internal const val GS1_PRODUCT_URL = "8200"
 
 // Characters in GS1 AI encodable character set 82.
 internal const val GS1_CHARACTER = "[!\"%-?A-Z_a-z]"

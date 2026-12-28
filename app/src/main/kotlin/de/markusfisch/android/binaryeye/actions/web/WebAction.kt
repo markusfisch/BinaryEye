@@ -4,6 +4,7 @@ import android.content.Context
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.Action
 import de.markusfisch.android.binaryeye.content.EmvQrParser
+import de.markusfisch.android.binaryeye.content.Gs1Parser
 import de.markusfisch.android.binaryeye.content.openUrl
 
 object WebAction : Action() {
@@ -30,6 +31,10 @@ object WebAction : Action() {
 		return (url.matches(colloquialRegex) || url.matches(schemeRegex)) &&
 				EmvQrParser.parse(url) == null
 	}
+
+	// The same goes for GS1 data.
+	override fun canExecuteOn(data: ByteArray, format: String?): Boolean =
+		canExecuteOn(data) && Gs1Parser.parse(String(data), format) == null
 
 	override suspend fun execute(context: Context, data: ByteArray): Boolean {
 		var url = String(data).trim()

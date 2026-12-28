@@ -38,7 +38,8 @@ enum class ParsedContentType(
 	CONTACT_CARD(R.string.parsed_type_contact_card),
 	CALENDAR_EVENT(R.string.parsed_type_calendar_event),
 	WIFI_NETWORK(R.string.parsed_type_wifi_network),
-	GS1_DATA(R.string.parsed_type_gs1_data);
+	GS1_DATA(R.string.parsed_type_gs1_data),
+	GS1_PRODUCT(R.string.parsed_type_gs1_product);
 }
 
 data class ParsedData(
@@ -140,6 +141,11 @@ fun parseData(
 		return ParsedData(ParsedContentType.EMV_PAYMENT, fields)
 	}
 
+	Gs1Parser.parse(text, bytes, format)?.let { elements ->
+		fields.addAll(elements.map { it.toField() })
+		return ParsedData(ParsedContentType.GS1_PRODUCT, fields)
+	}
+
 	when (resolvedAction) {
 		is MatMsgAction -> MatMsg(text).run {
 			fields.addField(R.string.email_to, to)
@@ -169,6 +175,9 @@ fun parseData(
 				fields.addField(R.string.scheme, scheme)
 				fields.addField(R.string.host, host)
 				fields.addField(R.string.query, query)
+				gs1Elements()?.let { elements ->
+					fields.addAll(elements.map { it.toField() })
+				}
 			}
 			return ParsedData(ParsedContentType.URL, fields)
 		} catch (_: Exception) {
@@ -226,6 +235,15 @@ fun parseData(
 	return ParsedData(ParsedContentType.UNKNOWN, emptyList())
 }
 
+private fun Uri.gs1Elements(): List<Gs1Element>? = if (isHierarchical) {
+	Gs1Parser.parseLink(
+		pathSegments,
+		queryParameterNames.map { it to getQueryParameter(it).orEmpty() }
+	)
+} else {
+	null
+}
+
 fun parsedContentTypeFromName(
 	name: String?
 ): ParsedContentType = try {
@@ -266,6 +284,10 @@ internal fun ParsedData.getContentPreview(
 		?: text
 
 	ParsedContentType.OTP -> valueFor(R.string.otp_account)
+		?: firstValue()
+		?: text
+
+	ParsedContentType.GS1_PRODUCT -> valueFor(R.string.gs1_gtin)
 		?: firstValue()
 		?: text
 
