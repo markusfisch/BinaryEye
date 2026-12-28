@@ -64,6 +64,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 		R.string.parsed_type_austrian_receipt,
 		R.drawable.ic_content_receipt
 	),
+	PORTUGUESE_INVOICE(
+		R.string.parsed_type_portuguese_invoice,
+		R.drawable.ic_content_receipt
+	),
 	MEDICATION_PLAN(
 		R.string.parsed_type_medication_plan,
 		R.drawable.ic_content_medication
@@ -126,6 +130,7 @@ fun contentKind(
 	ParsedContentType.EASY_CONNECT -> ContentKind.EASY_CONNECT
 	ParsedContentType.OTP_EXPORT -> ContentKind.OTP_EXPORT
 	ParsedContentType.AUSTRIAN_RECEIPT -> ContentKind.AUSTRIAN_RECEIPT
+	ParsedContentType.PORTUGUESE_INVOICE -> ContentKind.PORTUGUESE_INVOICE
 }
 
 // What identifies the content best, if there's something better than its

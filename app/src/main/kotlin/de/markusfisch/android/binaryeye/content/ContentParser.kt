@@ -49,7 +49,8 @@ enum class ParsedContentType(
 	ESIM(R.string.parsed_type_esim),
 	EASY_CONNECT(R.string.parsed_type_easy_connect),
 	OTP_EXPORT(R.string.parsed_type_otp_export),
-	AUSTRIAN_RECEIPT(R.string.parsed_type_austrian_receipt);
+	AUSTRIAN_RECEIPT(R.string.parsed_type_austrian_receipt),
+	PORTUGUESE_INVOICE(R.string.parsed_type_portuguese_invoice);
 }
 
 data class ParsedData(
@@ -252,6 +253,35 @@ fun parseData(
 		fields.addField(R.string.receipt_number, number)
 		fields.addField(R.string.receipt_register_serial, registerId)
 		return ParsedData(ParsedContentType.AUSTRIAN_RECEIPT, fields)
+	}
+
+	PortugueseInvoiceParser.parse(text)?.run {
+		fields.addField(R.string.epc_amount, total.withCurrency())
+		fields.addField(
+			R.string.receipt_type,
+			listOfNotNull(
+				type,
+				context.getString(R.string.receipt_cancelled)
+					.takeIf { cancelled }
+			).joinToString(", ")
+		)
+		fields.addTurnover(R.string.receipt_standard_rate, standard)
+		fields.addTurnover(R.string.receipt_intermediate_rate, intermediate)
+		fields.addTurnover(R.string.receipt_reduced_rate, reduced)
+		fields.addTurnover(R.string.receipt_untaxed, untaxed)
+		fields.addTurnover(R.string.receipt_taxes, taxes)
+		fields.addField(
+			R.string.receipt_date,
+			date.formatDate(DATE_PATTERN) {
+				DateFormat.getDateInstance(DateFormat.MEDIUM)
+			}
+		)
+		fields.addField(R.string.receipt_number, number)
+		fields.addField("ATCUD", uniqueCode)
+		fields.addField(R.string.receipt_issuer_tax_number, issuer)
+		fields.addField(R.string.receipt_customer_tax_number, customer)
+		fields.addField(R.string.epc_information, information)
+		return ParsedData(ParsedContentType.PORTUGUESE_INVOICE, fields)
 	}
 
 	MedicationPlanParser.parse(text)?.let { plan ->
