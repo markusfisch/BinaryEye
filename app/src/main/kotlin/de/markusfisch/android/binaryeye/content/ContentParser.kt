@@ -44,7 +44,8 @@ enum class ParsedContentType(
 	GS1_DATA(R.string.parsed_type_gs1_data),
 	GS1_PRODUCT(R.string.parsed_type_gs1_product),
 	BOARDING_PASS(R.string.parsed_type_boarding_pass),
-	GERMAN_RECEIPT(R.string.parsed_type_german_receipt);
+	GERMAN_RECEIPT(R.string.parsed_type_german_receipt),
+	MEDICATION_PLAN(R.string.parsed_type_medication_plan);
 }
 
 data class ParsedData(
@@ -229,6 +230,13 @@ fun parseData(
 			receipt.signatureCounter
 		)
 		return ParsedData(ParsedContentType.GERMAN_RECEIPT, fields)
+	}
+
+	MedicationPlanParser.parse(text)?.let { plan ->
+		return ParsedData(
+			ParsedContentType.MEDICATION_PLAN,
+			plan.toFields(context)
+		)
 	}
 
 	when (resolvedAction) {
