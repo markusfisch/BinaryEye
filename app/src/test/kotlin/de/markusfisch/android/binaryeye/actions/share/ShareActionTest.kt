@@ -26,8 +26,30 @@ class ShareActionTest {
 	}
 
 	@Test
+	fun sharesSecrets() {
+		val task = "Task/4711/\$accept?ac=777bea0e13cc9c42ceec14aec3ddee22"
+		for (text in listOf(
+			"{\"urls\":[\"$task\"]}",
+			"{\n\"urls\": [\n\"$task\",\n\"$task\" ]\n}",
+			"MT:Y.K9042C00KA0648G00",
+			"X-HM://0023ISYWY1OSX"
+		)) {
+			assertSame(text, ShareAction, actionFor(text))
+		}
+	}
+
+	@Test
 	fun ignoresOtherContent() {
-		for (text in listOf("", "BCD", "SPC", "SPD*1.0*", "K:PR|")) {
+		for (text in listOf(
+			"",
+			"BCD",
+			"SPC",
+			"SPD*1.0*",
+			"K:PR|",
+			"{\"urls\":[\"https://example.com\"]}",
+			"MT: monthly total",
+			"X-HM://"
+		)) {
 			assertNotSame(text, ShareAction, actionFor(text))
 		}
 	}

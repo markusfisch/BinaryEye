@@ -13,7 +13,7 @@ import de.markusfisch.android.binaryeye.content.TwoDDocParser
 import de.markusfisch.android.binaryeye.content.shareText
 
 /** For data that must not end up in a search engine, like what someone
- * takes or the account someone pays to. */
+ * takes, the account someone pays to, or a secret. */
 object ShareAction : Action() {
 	override val iconResId: Int = R.drawable.ic_action_share
 	override val titleResId: Int = R.string.share
@@ -28,9 +28,19 @@ object ShareAction : Action() {
 		TwoDDocParser::parse
 	)
 
+	// Whoever knows these can redeem a prescription or take over a device.
+	private val secrets = listOf(
+		// Electronic prescriptions in Germany, on paper or in the app.
+		"""^\s*\{\s*"urls"\s*:\s*\[\s*"Task/[^/"]+/\${'$'}accept\?ac=""",
+		// Smart home devices, for Matter and HomeKit.
+		"^MT:[0-9A-Z.*-]{19,}\\s*$",
+		"^X-HM://[0-9A-Z]{9,}\\s*$"
+	).map { it.toRegex() }
+
 	override fun canExecuteOn(data: ByteArray): Boolean {
 		val text = String(data)
-		return parsers.any { it(text) != null }
+		return parsers.any { it(text) != null } ||
+				secrets.any { it.containsMatchIn(text) }
 	}
 
 	override suspend fun execute(context: Context, data: ByteArray) =
