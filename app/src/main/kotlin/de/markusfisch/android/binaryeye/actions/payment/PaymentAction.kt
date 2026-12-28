@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.core.net.toUri
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.Action
+import de.markusfisch.android.binaryeye.content.BitcoinPaymentParser
 import de.markusfisch.android.binaryeye.content.UpiPaymentParser
 import de.markusfisch.android.binaryeye.content.startIntentOrToast
 
@@ -13,8 +14,11 @@ object PaymentAction : Action() {
 	override val iconResId: Int = R.drawable.ic_content_payment
 	override val titleResId: Int = R.string.open_payment_app
 
-	override fun canExecuteOn(data: ByteArray): Boolean =
-		UpiPaymentParser.parse(String(data)) != null
+	override fun canExecuteOn(data: ByteArray): Boolean {
+		val text = String(data)
+		return UpiPaymentParser.parse(text) != null ||
+				BitcoinPaymentParser.parse(text) != null
+	}
 
 	override suspend fun execute(context: Context, data: ByteArray): Boolean =
 		context.startIntentOrToast(

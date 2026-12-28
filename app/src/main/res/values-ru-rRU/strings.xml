@@ -465,6 +465,7 @@
 	<string name="parsed_type_digital_seal">Цифровая печать</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Платёжный код</string>
+	<string name="parsed_type_bitcoin_payment">Платёж в биткойнах</string>
 	<string name="parsed_type_swiss_qr_bill">Швейцарский QR-счёт</string>
 	<string name="parsed_type_email">Эл. почта</string>
 	<string name="parsed_type_url">Веб-сайт</string>

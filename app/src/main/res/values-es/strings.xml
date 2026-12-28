@@ -454,6 +454,7 @@
 	<string name="parsed_type_digital_seal">Sello digital</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Código de pago</string>
+	<string name="parsed_type_bitcoin_payment">Pago con Bitcoin</string>
 	<string name="parsed_type_swiss_qr_bill">QR-factura suiza</string>
 	<string name="parsed_type_email">Correo electrónico</string>
 	<string name="parsed_type_url">Sitio web</string>

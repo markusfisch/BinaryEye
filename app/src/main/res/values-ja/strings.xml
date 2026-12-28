@@ -451,6 +451,7 @@
 	<string name="parsed_type_digital_seal">デジタルシール</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">支払いコード</string>
+	<string name="parsed_type_bitcoin_payment">ビットコイン支払い</string>
 	<string name="parsed_type_swiss_qr_bill">スイスQR請求書</string>
 	<string name="parsed_type_email">メール</string>
 	<string name="parsed_type_url">ウェブサイト</string>

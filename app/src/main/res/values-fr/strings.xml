@@ -454,6 +454,7 @@
 	<string name="parsed_type_digital_seal">Sceau numérique</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Code de paiement</string>
+	<string name="parsed_type_bitcoin_payment">Paiement en bitcoins</string>
 	<string name="parsed_type_swiss_qr_bill">QR-facture suisse</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Site web</string>

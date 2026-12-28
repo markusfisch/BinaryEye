@@ -451,6 +451,7 @@
 	<string name="parsed_type_digital_seal">Dấu số</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Mã thanh toán</string>
+	<string name="parsed_type_bitcoin_payment">Thanh toán Bitcoin</string>
 	<string name="parsed_type_swiss_qr_bill">Hóa đơn QR Thụy Sĩ</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Trang web</string>

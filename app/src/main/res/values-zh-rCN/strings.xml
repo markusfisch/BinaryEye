@@ -451,6 +451,7 @@
 	<string name="parsed_type_digital_seal">数字印章</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">付款码</string>
+	<string name="parsed_type_bitcoin_payment">比特币付款</string>
 	<string name="parsed_type_swiss_qr_bill">瑞士二维码账单</string>
 	<string name="parsed_type_email">电子邮件</string>
 	<string name="parsed_type_url">网站</string>

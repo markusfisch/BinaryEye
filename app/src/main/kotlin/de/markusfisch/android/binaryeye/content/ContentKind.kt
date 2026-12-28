@@ -42,6 +42,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 		R.string.parsed_type_emv_payment,
 		R.drawable.ic_content_payment
 	),
+	BITCOIN_PAYMENT(
+		R.string.parsed_type_bitcoin_payment,
+		R.drawable.ic_content_payment
+	),
 	OTP(R.string.parsed_type_otp, R.drawable.ic_action_otpauth),
 	OTP_EXPORT(
 		R.string.parsed_type_otp_export,
@@ -134,6 +138,7 @@ fun contentKind(
 	ParsedContentType.CZECH_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.SERBIAN_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.UPI_PAYMENT -> ContentKind.MERCHANT_PAYMENT
+	ParsedContentType.BITCOIN_PAYMENT -> ContentKind.BITCOIN_PAYMENT
 }
 
 // What identifies the content best, if there's something better than its

@@ -451,6 +451,7 @@
 	<string name="parsed_type_digital_seal">디지털 봉인</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">결제 코드</string>
+	<string name="parsed_type_bitcoin_payment">비트코인 결제</string>
 	<string name="parsed_type_swiss_qr_bill">스위스 QR 청구서</string>
 	<string name="parsed_type_email">이메일</string>
 	<string name="parsed_type_url">웹사이트</string>

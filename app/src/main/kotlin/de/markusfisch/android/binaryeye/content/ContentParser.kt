@@ -53,7 +53,8 @@ enum class ParsedContentType(
 	PORTUGUESE_INVOICE(R.string.parsed_type_portuguese_invoice),
 	CZECH_PAYMENT(R.string.parsed_type_emv_payment),
 	SERBIAN_PAYMENT(R.string.parsed_type_emv_payment),
-	UPI_PAYMENT(R.string.parsed_type_emv_payment);
+	UPI_PAYMENT(R.string.parsed_type_emv_payment),
+	BITCOIN_PAYMENT(R.string.parsed_type_bitcoin_payment);
 }
 
 data class ParsedData(
@@ -367,6 +368,23 @@ fun parseData(
 		fields.addField(R.string.epc_reference, payment.reference)
 		fields.addField(R.string.parsed_type_url, payment.url)
 		return ParsedData(ParsedContentType.UPI_PAYMENT, fields)
+	}
+
+	BitcoinPaymentParser.parse(text)?.let { payment ->
+		fields.addField(R.string.epc_name, payment.name)
+		payment.amount?.let {
+			fields.addField(R.string.epc_amount, it)
+			fields.addField(
+				R.string.emv_currency,
+				BitcoinPaymentParser.CURRENCY
+			)
+		}
+		fields.addField(R.string.epc_text, payment.message)
+		fields.addField(R.string.emv_account, payment.address)
+		payment.alternatives.forEach { (name, value) ->
+			fields.addField(name, value)
+		}
+		return ParsedData(ParsedContentType.BITCOIN_PAYMENT, fields)
 	}
 
 	when (resolvedAction) {

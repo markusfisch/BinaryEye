@@ -338,6 +338,7 @@
 	<string name="parsed_type_digital_seal">Digital Seal</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Payment code</string>
+	<string name="parsed_type_bitcoin_payment">Bitcoin payment</string>
 	<string name="parsed_type_swiss_qr_bill">Swiss QR-bill</string>
 	<string name="parsed_type_email">Email</string>
 	<string name="parsed_type_url">Website</string>
