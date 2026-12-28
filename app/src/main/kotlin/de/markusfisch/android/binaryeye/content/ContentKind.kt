@@ -131,6 +131,7 @@ fun contentKind(
 	ParsedContentType.OTP_EXPORT -> ContentKind.OTP_EXPORT
 	ParsedContentType.AUSTRIAN_RECEIPT -> ContentKind.AUSTRIAN_RECEIPT
 	ParsedContentType.PORTUGUESE_INVOICE -> ContentKind.PORTUGUESE_INVOICE
+	ParsedContentType.CZECH_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 }
 
 // What identifies the content best, if there's something better than its

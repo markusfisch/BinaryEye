@@ -50,7 +50,8 @@ enum class ParsedContentType(
 	EASY_CONNECT(R.string.parsed_type_easy_connect),
 	OTP_EXPORT(R.string.parsed_type_otp_export),
 	AUSTRIAN_RECEIPT(R.string.parsed_type_austrian_receipt),
-	PORTUGUESE_INVOICE(R.string.parsed_type_portuguese_invoice);
+	PORTUGUESE_INVOICE(R.string.parsed_type_portuguese_invoice),
+	CZECH_PAYMENT(R.string.parsed_type_emv_payment);
 }
 
 data class ParsedData(
@@ -272,9 +273,7 @@ fun parseData(
 		fields.addTurnover(R.string.receipt_taxes, taxes)
 		fields.addField(
 			R.string.receipt_date,
-			date.formatDate(DATE_PATTERN) {
-				DateFormat.getDateInstance(DateFormat.MEDIUM)
-			}
+			date.formatDate(DATE_PATTERN, ::mediumDateFormat)
 		)
 		fields.addField(R.string.receipt_number, number)
 		fields.addField("ATCUD", uniqueCode)
@@ -322,6 +321,27 @@ fun parseData(
 		}
 		export.accounts.forEach { fields.addAccount(it) }
 		return ParsedData(ParsedContentType.OTP_EXPORT, fields)
+	}
+
+	CzechPaymentParser.parse(text)?.let { payment ->
+		fields.addField(R.string.epc_name, payment.name)
+		fields.addField(R.string.epc_iban, payment.iban)
+		fields.addField(R.string.epc_bic, payment.bic)
+		fields.addField(R.string.epc_amount, payment.amount)
+		fields.addField(R.string.emv_currency, payment.currency)
+		fields.addField(R.string.epc_text, payment.message)
+		payment.symbols.forEach { (name, value) ->
+			fields.addField(name, value)
+		}
+		fields.addField(R.string.epc_reference, payment.reference)
+		fields.addField(
+			R.string.gs1_due_date,
+			payment.dueDate?.formatDate(DATE_PATTERN, ::mediumDateFormat)
+		)
+		payment.otherAccounts.forEach {
+			fields.addField(R.string.emv_account, it)
+		}
+		return ParsedData(ParsedContentType.CZECH_PAYMENT, fields)
 	}
 
 	when (resolvedAction) {
@@ -429,6 +449,9 @@ private fun MutableList<ParsedField>.addTurnover(
 private fun ReceiptTime.format(): String = date?.let {
 	mediumDateTimeFormat().format(it)
 } ?: text
+
+private fun mediumDateFormat() =
+	DateFormat.getDateInstance(DateFormat.MEDIUM)
 
 private fun mediumDateTimeFormat() = DateFormat.getDateTimeInstance(
 	DateFormat.MEDIUM,
