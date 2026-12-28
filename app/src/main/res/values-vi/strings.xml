@@ -261,6 +261,8 @@
 	<string name="otp_digits">Chữ số</string>
 	<string name="otp_period">Chu kỳ (giây)</string>
 	<string name="otp_counter">Bộ đếm</string>
+	<string name="otp_secret">Khóa bí mật</string>
+	<string name="otp_export_part">Phần</string>
 	<string name="search_web">Tìm kiếm web</string>
 	<string name="search_scan">Tìm kiếm lần quét</string>
 	<string name="add_to_history">Thêm vào lịch sử</string>
@@ -462,6 +464,7 @@
 	<string name="parsed_type_medication_plan">Kế hoạch dùng thuốc</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Thiết bị Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Dữ liệu xuất từ ứng dụng xác thực</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Ngày hết hạn</string>
 	<string name="gs1_batch">Số lô</string>

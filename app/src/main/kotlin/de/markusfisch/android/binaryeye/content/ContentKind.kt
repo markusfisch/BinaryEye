@@ -43,6 +43,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 		R.drawable.ic_content_payment
 	),
 	OTP(R.string.parsed_type_otp, R.drawable.ic_action_otpauth),
+	OTP_EXPORT(
+		R.string.parsed_type_otp_export,
+		R.drawable.ic_action_otpauth
+	),
 	MEDICATION(R.string.parsed_type_gs1_data, R.drawable.ic_action_product),
 	GS1_PRODUCT(
 		R.string.parsed_type_gs1_product,
@@ -116,6 +120,7 @@ fun contentKind(
 	ParsedContentType.MEDICATION_PLAN -> ContentKind.MEDICATION_PLAN
 	ParsedContentType.ESIM -> ContentKind.ESIM
 	ParsedContentType.EASY_CONNECT -> ContentKind.EASY_CONNECT
+	ParsedContentType.OTP_EXPORT -> ContentKind.OTP_EXPORT
 }
 
 // What identifies the content best, if there's something better than its

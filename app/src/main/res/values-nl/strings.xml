@@ -263,6 +263,8 @@
 	<string name="otp_digits">Cijfers</string>
 	<string name="otp_period">Periode (s)</string>
 	<string name="otp_counter">Teller</string>
+	<string name="otp_secret">Geheime sleutel</string>
+	<string name="otp_export_part">Deel</string>
 	<string name="search_web">Zoeken op internet</string>
 	<string name="search_scan">Scan op internet zoeken</string>
 	<string name="add_to_history">Toevoegen aan geschiedenis</string>
@@ -464,6 +466,7 @@
 	<string name="parsed_type_medication_plan">Medicatieplan</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Apparaat voor Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Export van authenticator-app</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Vervaldatum</string>
 	<string name="gs1_batch">Batchnummer</string>

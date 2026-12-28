@@ -271,6 +271,8 @@
 	<string name="otp_digits">Číslice</string>
 	<string name="otp_period">Perioda (s)</string>
 	<string name="otp_counter">Počítadlo</string>
+	<string name="otp_secret">Tajný klíč</string>
+	<string name="otp_export_part">Část</string>
 	<string name="search_web">Vyhledat na webu</string>
 	<string name="search_scan">Vyhledat sken</string>
 	<string name="add_to_history">Přidat do historie</string>
@@ -476,6 +478,7 @@
 	<string name="parsed_type_medication_plan">Plán medikace</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Zařízení pro Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Export z autentizační aplikace</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Datum použitelnosti</string>
 	<string name="gs1_batch">Číslo šarže</string>

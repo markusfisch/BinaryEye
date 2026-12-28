@@ -279,6 +279,8 @@
 	<string name="otp_digits">الأرقام</string>
 	<string name="otp_period">الفترة (ث)</string>
 	<string name="otp_counter">العداد</string>
+	<string name="otp_secret">المفتاح السري</string>
+	<string name="otp_export_part">الجزء</string>
 	<string name="search_web">البحث عبر الإنترنت</string>
 	<string name="search_scan">البحث عن عملية مسح</string>
 	<string name="add_to_history">إضافة إلى التاريخ</string>
@@ -488,6 +490,7 @@
 	<string name="parsed_type_medication_plan">خطة الأدوية</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">جهاز Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">تصدير تطبيق المصادقة</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">تاريخ انتهاء الصلاحية</string>
 	<string name="gs1_batch">رقم التشغيلة</string>

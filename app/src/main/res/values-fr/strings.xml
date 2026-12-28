@@ -264,6 +264,8 @@
 	<string name="otp_digits">Chiffres</string>
 	<string name="otp_period">Période(s)</string>
 	<string name="otp_counter">Compteur</string>
+	<string name="otp_secret">Clé secrète</string>
+	<string name="otp_export_part">Partie</string>
 	<string name="search_web">Rechercher sur internet</string>
 	<string name="search_scan">Rechercher un scan</string>
 	<string name="add_to_history">Ajouter à l\'historique</string>
@@ -465,6 +467,7 @@
 	<string name="parsed_type_medication_plan">Plan de médication</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Appareil pour Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Export d\'une application d\'authentification</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Date de péremption</string>
 	<string name="gs1_batch">Numéro de lot</string>

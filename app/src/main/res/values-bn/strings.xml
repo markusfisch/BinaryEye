@@ -263,6 +263,8 @@
 	<string name="otp_digits">সংখ্যা</string>
 	<string name="otp_period">সময়কাল (সেকেন্ড)</string>
 	<string name="otp_counter">কাউন্টার</string>
+	<string name="otp_secret">গোপন কী</string>
+	<string name="otp_export_part">অংশ</string>
 	<string name="search_web">ওয়েবে খুঁজো</string>
 	<string name="search_scan">আগেরগুলোতে খুঁজো</string>
 	<string name="add_to_history">ইতিহাসে যোগ করুন</string>
@@ -464,6 +466,7 @@
 	<string name="parsed_type_medication_plan">ওষুধের পরিকল্পনা</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect ডিভাইস</string>
+	<string name="parsed_type_otp_export">অথেন্টিকেটর এক্সপোর্ট</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">মেয়াদ শেষের তারিখ</string>
 	<string name="gs1_batch">ব্যাচ নম্বর</string>

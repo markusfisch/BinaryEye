@@ -142,6 +142,8 @@
 	<string name="otp_digits">Cyfry</string>
 	<string name="otp_period">Okres (s)</string>
 	<string name="otp_counter">Licznik</string>
+	<string name="otp_secret">Tajny klucz</string>
+	<string name="otp_export_part">Część</string>
 	<string name="remove_scan">Usuń skan</string>
 	<string name="separator_line_break">Przerwanie linii</string>
 	<string name="shortcut_decode">Zeskanuj kod kreskowy</string>
@@ -476,6 +478,7 @@
 	<string name="parsed_type_medication_plan">Plan leczenia farmakologicznego</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Urządzenie Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Eksport z aplikacji uwierzytelniającej</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Termin ważności</string>
 	<string name="gs1_batch">Numer serii</string>

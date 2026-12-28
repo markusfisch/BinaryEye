@@ -263,6 +263,8 @@
 	<string name="otp_digits">Цифри</string>
 	<string name="otp_period">Период (сек.)</string>
 	<string name="otp_counter">Брояч</string>
+	<string name="otp_secret">Таен ключ</string>
+	<string name="otp_export_part">Част</string>
 	<string name="search_web">Търси в мрежата</string>
 	<string name="search_scan">Търсещо сканиране</string>
 	<string name="add_to_history">Добави към историята</string>
@@ -464,6 +466,7 @@
 	<string name="parsed_type_medication_plan">План за лечение</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Устройство за Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Експорт от приложение за удостоверяване</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок на годност</string>
 	<string name="gs1_batch">Номер на партида</string>

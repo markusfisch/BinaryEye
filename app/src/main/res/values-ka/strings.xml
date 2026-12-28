@@ -263,6 +263,8 @@
 	<string name="otp_digits">ციფრები</string>
 	<string name="otp_period">პერიოდი (წმ)</string>
 	<string name="otp_counter">მთვლელი</string>
+	<string name="otp_secret">საიდუმლო გასაღები</string>
+	<string name="otp_export_part">ნაწილი</string>
 	<string name="search_web">ქსელში მოძებნა</string>
 	<string name="search_scan">სკანირების ძიება</string>
 	<string name="add_to_history">დაამატე ისტორიაში</string>
@@ -464,6 +466,7 @@
 	<string name="parsed_type_medication_plan">მედიკამენტების გეგმა</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect მოწყობილობა</string>
+	<string name="parsed_type_otp_export">ავთენტიფიკატორის ექსპორტი</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">ვარგისიანობის ვადა</string>
 	<string name="gs1_batch">პარტიის ნომერი</string>

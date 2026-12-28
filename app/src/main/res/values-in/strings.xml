@@ -261,6 +261,8 @@
 	<string name="otp_digits">Digit</string>
 	<string name="otp_period">Periode (d)</string>
 	<string name="otp_counter">Penghitung</string>
+	<string name="otp_secret">Kunci rahasia</string>
+	<string name="otp_export_part">Bagian</string>
 	<string name="search_web">Cari secara daring</string>
 	<string name="search_scan">Cari pindaian</string>
 	<string name="add_to_history">Aggiungi alla cronologia</string>
@@ -462,6 +464,7 @@
 	<string name="parsed_type_medication_plan">Rencana pengobatan</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Perangkat untuk Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Ekspor aplikasi autentikator</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Tanggal kedaluwarsa</string>
 	<string name="gs1_batch">Nomor bets</string>

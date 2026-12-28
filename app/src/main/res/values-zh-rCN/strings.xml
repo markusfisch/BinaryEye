@@ -261,6 +261,8 @@
 	<string name="otp_digits">位数</string>
 	<string name="otp_period">周期 (秒)</string>
 	<string name="otp_counter">计数器</string>
+	<string name="otp_secret">密钥</string>
+	<string name="otp_export_part">部分</string>
 	<string name="search_web">在互联网中搜索</string>
 	<string name="search_scan">搜索扫描记录</string>
 	<string name="add_to_history">添加到历史记录</string>
@@ -462,6 +464,7 @@
 	<string name="parsed_type_medication_plan">用药计划</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 设备</string>
+	<string name="parsed_type_otp_export">身份验证器导出</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有效期</string>
 	<string name="gs1_batch">批号</string>

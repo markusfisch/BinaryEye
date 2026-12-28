@@ -47,7 +47,8 @@ enum class ParsedContentType(
 	GERMAN_RECEIPT(R.string.parsed_type_german_receipt),
 	MEDICATION_PLAN(R.string.parsed_type_medication_plan),
 	ESIM(R.string.parsed_type_esim),
-	EASY_CONNECT(R.string.parsed_type_easy_connect);
+	EASY_CONNECT(R.string.parsed_type_easy_connect),
+	OTP_EXPORT(R.string.parsed_type_otp_export);
 }
 
 data class ParsedData(
@@ -263,6 +264,17 @@ fun parseData(
 		return ParsedData(ParsedContentType.EASY_CONNECT, fields)
 	}
 
+	OtpExportParser.parse(text)?.let { export ->
+		if (export.parts > 1) {
+			fields.addField(
+				R.string.otp_export_part,
+				"${export.part} / ${export.parts}"
+			)
+		}
+		export.accounts.forEach { fields.addAccount(it) }
+		return ParsedData(ParsedContentType.OTP_EXPORT, fields)
+	}
+
 	when (resolvedAction) {
 		is MatMsgAction -> MatMsg(text).run {
 			fields.addField(R.string.email_to, to)
@@ -372,6 +384,32 @@ private fun ReceiptTime.format(): String = date?.let {
 	).format(it)
 } ?: text
 
+private fun MutableList<ParsedField>.addAccount(account: OtpAccount) {
+	account.run {
+		addField(
+			R.string.otp_account,
+			// The name often starts with the issuer already.
+			if (issuer.isEmpty() || name.startsWith(issuer)) {
+				name
+			} else {
+				"$issuer: $name"
+			}
+		)
+		addField(R.string.otp_secret, secret)
+		// Only what differs from what authenticator apps assume.
+		if (type != OtpAccount.TOTP) {
+			addField(R.string.entry_type, type)
+			addField(R.string.otp_counter, counter.toString())
+		}
+		if (algorithm != OtpAccount.DEFAULT_ALGORITHM) {
+			addField(R.string.otp_algorithm, algorithm)
+		}
+		if (digits != OtpAccount.DEFAULT_DIGITS) {
+			addField(R.string.otp_digits, digits.toString())
+		}
+	}
+}
+
 private fun Uri.gs1Elements(): List<Gs1Element>? = if (isHierarchical) {
 	Gs1Parser.parseLink(
 		pathSegments,
@@ -423,6 +461,10 @@ internal fun ParsedData.getContentPreview(
 	ParsedContentType.OTP -> valueFor(R.string.otp_account)
 		?: firstValue()
 		?: text
+
+	ParsedContentType.OTP_EXPORT -> fields
+		.filter { it.key == R.string.otp_account }
+		.joinToString(", ") { it.value.toString() }
 
 	ParsedContentType.GS1_PRODUCT -> valueFor(R.string.gs1_gtin)
 		?: firstValue()

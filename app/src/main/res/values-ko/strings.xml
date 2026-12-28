@@ -261,6 +261,8 @@
 	<string name="otp_digits">자릿수</string>
 	<string name="otp_period">기간 (초)</string>
 	<string name="otp_counter">카운터</string>
+	<string name="otp_secret">비밀 키</string>
+	<string name="otp_export_part">부분</string>
 	<string name="search_web">웹 검색</string>
 	<string name="search_scan">검색 스캔</string>
 	<string name="add_to_history">히스토리에 추가</string>
@@ -462,6 +464,7 @@
 	<string name="parsed_type_medication_plan">투약 계획</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 기기</string>
+	<string name="parsed_type_otp_export">인증 앱 내보내기</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">유효 기간</string>
 	<string name="gs1_batch">로트 번호</string>

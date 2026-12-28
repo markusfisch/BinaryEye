@@ -263,6 +263,8 @@
 	<string name="otp_digits">Basamaklar</string>
 	<string name="otp_period">Süre (sn)</string>
 	<string name="otp_counter">Sayaç</string>
+	<string name="otp_secret">Gizli anahtar</string>
+	<string name="otp_export_part">Bölüm</string>
 	<string name="search_web">Web\'i ara</string>
 	<string name="search_scan">Taramayı ara</string>
 	<string name="add_to_history">Geçmişe ekle</string>
@@ -464,6 +466,7 @@
 	<string name="parsed_type_medication_plan">İlaç planı</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect cihazı</string>
+	<string name="parsed_type_otp_export">Kimlik doğrulayıcı dışa aktarımı</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Son kullanma tarihi</string>
 	<string name="gs1_batch">Parti numarası</string>

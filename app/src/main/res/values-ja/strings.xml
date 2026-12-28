@@ -261,6 +261,8 @@
 	<string name="otp_digits">桁数</string>
 	<string name="otp_period">期間 (秒)</string>
 	<string name="otp_counter">カウンター</string>
+	<string name="otp_secret">秘密鍵</string>
+	<string name="otp_export_part">パート</string>
 	<string name="search_web">ウェブで検索</string>
 	<string name="search_scan">スキャン結果を検索</string>
 	<string name="add_to_history">履歴に追加</string>
@@ -462,6 +464,7 @@
 	<string name="parsed_type_medication_plan">服薬計画</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect対応デバイス</string>
+	<string name="parsed_type_otp_export">認証アプリのエクスポート</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有効期限</string>
 	<string name="gs1_batch">ロット番号</string>

@@ -312,6 +312,8 @@
 	<string name="otp_digits">Cipari</string>
 	<string name="otp_period">Periods (s)</string>
 	<string name="otp_counter">Skaitītājs</string>
+	<string name="otp_secret">Slepenā atslēga</string>
+	<string name="otp_export_part">Daļa</string>
 	<string name="search_web">Meklēt tīmeklī</string>
 	<string name="search_scan">Meklēt skenējumu</string>
 	<string name="add_to_history">Pievienot vēsturei</string>
@@ -355,6 +357,7 @@
 	<string name="parsed_type_medication_plan">Zāļu lietošanas plāns</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Ierīce Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Autentifikatora eksports</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Derīguma termiņš</string>
 	<string name="gs1_batch">Sērijas numurs</string>

@@ -261,6 +261,8 @@
 	<string name="otp_digits">位數</string>
 	<string name="otp_period">週期 (秒)</string>
 	<string name="otp_counter">計數器</string>
+	<string name="otp_secret">密鑰</string>
+	<string name="otp_export_part">部分</string>
 	<string name="search_web">在網路上搜尋</string>
 	<string name="search_scan">搜尋掃描記錄</string>
 	<string name="add_to_history">儲存記錄</string>
@@ -462,6 +464,7 @@
 	<string name="parsed_type_medication_plan">用藥計畫</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect 裝置</string>
+	<string name="parsed_type_otp_export">驗證器匯出</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有效期限</string>
 	<string name="gs1_batch">批號</string>

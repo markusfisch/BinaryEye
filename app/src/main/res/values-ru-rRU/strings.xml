@@ -271,6 +271,8 @@
 	<string name="otp_digits">Цифры</string>
 	<string name="otp_period">Период (s)</string>
 	<string name="otp_counter">Счетчик</string>
+	<string name="otp_secret">Секретный ключ</string>
+	<string name="otp_export_part">Часть</string>
 	<string name="search_web">Поиск в сети</string>
 	<string name="search_scan">Поиск сканирования</string>
 	<string name="add_to_history">Добавить в историю</string>
@@ -476,6 +478,7 @@
 	<string name="parsed_type_medication_plan">План приёма лекарств</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Устройство для Wi-Fi Easy Connect</string>
+	<string name="parsed_type_otp_export">Экспорт из приложения-аутентификатора</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок годности</string>
 	<string name="gs1_batch">Номер партии</string>

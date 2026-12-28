@@ -39,6 +39,7 @@ private val previewedTypes = setOf(
 	ParsedContentType.MEDICATION_PLAN,
 	ParsedContentType.ESIM,
 	ParsedContentType.EASY_CONNECT,
+	ParsedContentType.OTP_EXPORT,
 	ParsedContentType.CONTACT_CARD
 )
 

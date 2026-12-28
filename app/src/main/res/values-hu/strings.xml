@@ -263,6 +263,8 @@
 	<string name="otp_digits">Számjegyek</string>
 	<string name="otp_period">Időszak (s)</string>
 	<string name="otp_counter">Számláló</string>
+	<string name="otp_secret">Titkos kulcs</string>
+	<string name="otp_export_part">Rész</string>
 	<string name="search_web">Keresés a weben</string>
 	<string name="search_scan">Beolvasás keresése</string>
 	<string name="add_to_history">Hozzáadás a történethez</string>
@@ -464,6 +466,7 @@
 	<string name="parsed_type_medication_plan">Gyógyszerelési terv</string>
 	<string name="parsed_type_esim">eSIM</string>
 	<string name="parsed_type_easy_connect">Wi-Fi Easy Connect eszköz</string>
+	<string name="parsed_type_otp_export">Hitelesítő alkalmazás exportja</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Lejárati dátum</string>
 	<string name="gs1_batch">Gyártási tételszám</string>
