@@ -454,6 +454,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi 네트워크</string>
 	<string name="parsed_type_gs1_data">GS1 의약품 데이터</string>
 	<string name="parsed_type_gs1_product">GS1 제품 데이터</string>
+	<string name="parsed_type_boarding_pass">탑승권</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">유효 기간</string>
 	<string name="gs1_batch">로트 번호</string>
@@ -470,6 +471,16 @@
 	<string name="gs1_net_weight">순중량</string>
 	<string name="gs1_gross_weight">총중량</string>
 	<string name="gs1_price">가격</string>
+	<string name="bcbp_passenger">승객</string>
+	<string name="bcbp_flight">항공편</string>
+	<string name="bcbp_route">구간</string>
+	<string name="bcbp_date">탑승일</string>
+	<string name="bcbp_seat">좌석</string>
+	<string name="bcbp_class">클래스</string>
+	<string name="bcbp_booking_code">예약 번호</string>
+	<string name="bcbp_check_in_number">체크인 번호</string>
+	<string name="bcbp_frequent_flyer">상용 고객 번호</string>
+	<string name="bcbp_baggage_tag">수하물 태그</string>
 	<string name="formatted_json">서식이 지정된 JSON</string>
 	<string name="dynamic_colors">동적 색상</string>
 	<string name="dynamic_colors_summary">앱 테마에 시스템 색상을 사용합니다. Android 12 이상이 필요합니다.</string>

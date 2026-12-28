@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi hálózat</string>
 	<string name="parsed_type_gs1_data">GS1 gyógyszeradatok</string>
 	<string name="parsed_type_gs1_product">GS1 termékadatok</string>
+	<string name="parsed_type_boarding_pass">Beszállókártya</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Lejárati dátum</string>
 	<string name="gs1_batch">Gyártási tételszám</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">Nettó tömeg</string>
 	<string name="gs1_gross_weight">Bruttó tömeg</string>
 	<string name="gs1_price">Ár</string>
+	<string name="bcbp_passenger">Utas</string>
+	<string name="bcbp_flight">Járat</string>
+	<string name="bcbp_route">Útvonal</string>
+	<string name="bcbp_date">Repülés dátuma</string>
+	<string name="bcbp_seat">Ülőhely</string>
+	<string name="bcbp_class">Osztály</string>
+	<string name="bcbp_booking_code">Foglalási kód</string>
+	<string name="bcbp_check_in_number">Utasfelvételi sorszám</string>
+	<string name="bcbp_frequent_flyer">Törzsutasszám</string>
+	<string name="bcbp_baggage_tag">Poggyászcímke</string>
 	<string name="formatted_json">Formázott JSON</string>
 	<string name="dynamic_colors">Dinamikus színek</string>
 	<string name="dynamic_colors_summary">Rendszerszínek használata az alkalmazás témájához. Android 12 vagy újabb szükséges.</string>

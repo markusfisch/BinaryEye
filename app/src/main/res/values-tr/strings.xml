@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi ağı</string>
 	<string name="parsed_type_gs1_data">GS1 ilaç verileri</string>
 	<string name="parsed_type_gs1_product">GS1 ürün verileri</string>
+	<string name="parsed_type_boarding_pass">Biniş kartı</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Son kullanma tarihi</string>
 	<string name="gs1_batch">Parti numarası</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">Net ağırlık</string>
 	<string name="gs1_gross_weight">Brüt ağırlık</string>
 	<string name="gs1_price">Fiyat</string>
+	<string name="bcbp_passenger">Yolcu</string>
+	<string name="bcbp_flight">Uçuş</string>
+	<string name="bcbp_route">Güzergâh</string>
+	<string name="bcbp_date">Uçuş tarihi</string>
+	<string name="bcbp_seat">Koltuk</string>
+	<string name="bcbp_class">Sınıf</string>
+	<string name="bcbp_booking_code">Rezervasyon kodu</string>
+	<string name="bcbp_check_in_number">Check-in numarası</string>
+	<string name="bcbp_frequent_flyer">Sık uçan yolcu numarası</string>
+	<string name="bcbp_baggage_tag">Bagaj etiketi</string>
 	<string name="formatted_json">Biçimlendirilmiş JSON</string>
 	<string name="dynamic_colors">Dinamik renkler</string>
 	<string name="dynamic_colors_summary">Uygulama teması için sistem renklerini kullan. Android 12 veya daha yeni gerektirir.</string>

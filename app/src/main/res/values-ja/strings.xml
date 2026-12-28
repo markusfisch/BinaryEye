@@ -454,6 +454,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi ネットワーク</string>
 	<string name="parsed_type_gs1_data">GS1医薬品データ</string>
 	<string name="parsed_type_gs1_product">GS1商品データ</string>
+	<string name="parsed_type_boarding_pass">搭乗券</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有効期限</string>
 	<string name="gs1_batch">ロット番号</string>
@@ -470,6 +471,16 @@
 	<string name="gs1_net_weight">正味重量</string>
 	<string name="gs1_gross_weight">総重量</string>
 	<string name="gs1_price">価格</string>
+	<string name="bcbp_passenger">搭乗者</string>
+	<string name="bcbp_flight">便名</string>
+	<string name="bcbp_route">区間</string>
+	<string name="bcbp_date">搭乗日</string>
+	<string name="bcbp_seat">座席</string>
+	<string name="bcbp_class">クラス</string>
+	<string name="bcbp_booking_code">予約番号</string>
+	<string name="bcbp_check_in_number">チェックイン番号</string>
+	<string name="bcbp_frequent_flyer">マイレージ会員番号</string>
+	<string name="bcbp_baggage_tag">手荷物タグ</string>
 	<string name="formatted_json">整形済み JSON</string>
 	<string name="dynamic_colors">ダイナミックカラー</string>
 	<string name="dynamic_colors_summary">アプリのテーマにシステムカラーを使用します。Android 12以降が必要です。</string>

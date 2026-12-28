@@ -480,6 +480,7 @@
 	<string name="parsed_type_wifi_network">شبكة واي فاي</string>
 	<string name="parsed_type_gs1_data">بيانات الدواء GS1</string>
 	<string name="parsed_type_gs1_product">بيانات المنتج GS1</string>
+	<string name="parsed_type_boarding_pass">بطاقة صعود الطائرة</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">تاريخ انتهاء الصلاحية</string>
 	<string name="gs1_batch">رقم التشغيلة</string>
@@ -496,6 +497,16 @@
 	<string name="gs1_net_weight">الوزن الصافي</string>
 	<string name="gs1_gross_weight">الوزن الإجمالي</string>
 	<string name="gs1_price">السعر</string>
+	<string name="bcbp_passenger">المسافر</string>
+	<string name="bcbp_flight">الرحلة</string>
+	<string name="bcbp_route">المسار</string>
+	<string name="bcbp_date">تاريخ الرحلة</string>
+	<string name="bcbp_seat">المقعد</string>
+	<string name="bcbp_class">الدرجة</string>
+	<string name="bcbp_booking_code">رمز الحجز</string>
+	<string name="bcbp_check_in_number">رقم تسجيل الوصول</string>
+	<string name="bcbp_frequent_flyer">رقم المسافر الدائم</string>
+	<string name="bcbp_baggage_tag">بطاقة الأمتعة</string>
 	<string name="formatted_json">JSON منسق</string>
 	<string name="dynamic_colors">الألوان الديناميكية</string>
 	<string name="dynamic_colors_summary">استخدام ألوان النظام لسمة التطبيق. يتطلب Android 12 أو أحدث.</string>

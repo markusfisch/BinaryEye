@@ -39,7 +39,8 @@ enum class ParsedContentType(
 	CALENDAR_EVENT(R.string.parsed_type_calendar_event),
 	WIFI_NETWORK(R.string.parsed_type_wifi_network),
 	GS1_DATA(R.string.parsed_type_gs1_data),
-	GS1_PRODUCT(R.string.parsed_type_gs1_product);
+	GS1_PRODUCT(R.string.parsed_type_gs1_product),
+	BOARDING_PASS(R.string.parsed_type_boarding_pass);
 }
 
 data class ParsedData(
@@ -144,6 +145,24 @@ fun parseData(
 	Gs1Parser.parse(text, bytes, format)?.let { elements ->
 		fields.addAll(elements.map { it.toField() })
 		return ParsedData(ParsedContentType.GS1_PRODUCT, fields)
+	}
+
+	BoardingPassParser.parse(text)?.let { pass ->
+		fields.addField(R.string.bcbp_passenger, pass.passenger)
+		pass.legs.forEach { leg ->
+			fields.addField(R.string.bcbp_flight, leg.flight)
+			fields.addField(R.string.bcbp_route, "${leg.from} – ${leg.to}")
+			fields.addField(R.string.bcbp_date, leg.date?.format())
+			fields.addField(R.string.bcbp_seat, leg.seat)
+			fields.addField(R.string.bcbp_class, leg.compartment)
+			fields.addField(R.string.bcbp_booking_code, leg.bookingCode)
+			fields.addField(R.string.bcbp_check_in_number, leg.checkInNumber)
+			fields.addField(R.string.bcbp_frequent_flyer, leg.frequentFlyer)
+		}
+		pass.baggageTags.forEach {
+			fields.addField(R.string.bcbp_baggage_tag, it)
+		}
+		return ParsedData(ParsedContentType.BOARDING_PASS, fields)
 	}
 
 	when (resolvedAction) {
@@ -290,6 +309,11 @@ internal fun ParsedData.getContentPreview(
 	ParsedContentType.GS1_PRODUCT -> valueFor(R.string.gs1_gtin)
 		?: firstValue()
 		?: text
+
+	ParsedContentType.BOARDING_PASS -> listOfNotNull(
+		valueFor(R.string.bcbp_flight),
+		valueFor(R.string.bcbp_route)
+	).joinToString(", ")
 
 	ParsedContentType.CONTACT_CARD -> name()
 		?: firstValue()

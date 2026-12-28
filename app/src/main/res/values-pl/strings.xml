@@ -468,6 +468,7 @@
 	<string name="parsed_type_wifi_network">Sieć Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Dane GS1 leku</string>
 	<string name="parsed_type_gs1_product">Dane GS1 produktu</string>
+	<string name="parsed_type_boarding_pass">Karta pokładowa</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Termin ważności</string>
 	<string name="gs1_batch">Numer serii</string>
@@ -484,6 +485,16 @@
 	<string name="gs1_net_weight">Masa netto</string>
 	<string name="gs1_gross_weight">Masa brutto</string>
 	<string name="gs1_price">Cena</string>
+	<string name="bcbp_passenger">Pasażer</string>
+	<string name="bcbp_flight">Lot</string>
+	<string name="bcbp_route">Trasa</string>
+	<string name="bcbp_date">Data lotu</string>
+	<string name="bcbp_seat">Miejsce</string>
+	<string name="bcbp_class">Klasa</string>
+	<string name="bcbp_booking_code">Kod rezerwacji</string>
+	<string name="bcbp_check_in_number">Numer odprawy</string>
+	<string name="bcbp_frequent_flyer">Numer programu lojalnościowego</string>
+	<string name="bcbp_baggage_tag">Przywieszka bagażowa</string>
 	<string name="formatted_json">Sformatowany JSON</string>
 	<string name="dynamic_colors">Dynamiczne kolory</string>
 	<string name="dynamic_colors_summary">Używaj kolorów systemu dla motywu aplikacji. Wymaga systemu Android 12 lub nowszego.</string>

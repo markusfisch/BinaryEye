@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi ქსელი</string>
 	<string name="parsed_type_gs1_data">მედიკამენტის GS1 მონაცემები</string>
 	<string name="parsed_type_gs1_product">პროდუქტის GS1 მონაცემები</string>
+	<string name="parsed_type_boarding_pass">ჩასხდომის ბარათი</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">ვარგისიანობის ვადა</string>
 	<string name="gs1_batch">პარტიის ნომერი</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">ნეტო წონა</string>
 	<string name="gs1_gross_weight">ბრუტო წონა</string>
 	<string name="gs1_price">ფასი</string>
+	<string name="bcbp_passenger">მგზავრი</string>
+	<string name="bcbp_flight">რეისი</string>
+	<string name="bcbp_route">მარშრუტი</string>
+	<string name="bcbp_date">ფრენის თარიღი</string>
+	<string name="bcbp_seat">ადგილი</string>
+	<string name="bcbp_class">კლასი</string>
+	<string name="bcbp_booking_code">ჯავშნის კოდი</string>
+	<string name="bcbp_check_in_number">რეგისტრაციის ნომერი</string>
+	<string name="bcbp_frequent_flyer">ხშირად მფრენის ნომერი</string>
+	<string name="bcbp_baggage_tag">ბარგის იარლიყი</string>
 	<string name="formatted_json">დაფორმატებული JSON</string>
 	<string name="dynamic_colors">დინამიური ფერები</string>
 	<string name="dynamic_colors_summary">გამოიყენეთ სისტემის ფერები აპლიკაციის თემისთვის. საჭიროა Android 12 ან უფრო ახალი.</string>

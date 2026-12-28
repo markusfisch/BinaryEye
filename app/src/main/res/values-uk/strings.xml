@@ -468,6 +468,7 @@
 	<string name="parsed_type_wifi_network">Мережа Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Дані GS1 про лікарський засіб</string>
 	<string name="parsed_type_gs1_product">Дані GS1 про товар</string>
+	<string name="parsed_type_boarding_pass">Посадковий талон</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Термін придатності</string>
 	<string name="gs1_batch">Номер партії</string>
@@ -484,6 +485,16 @@
 	<string name="gs1_net_weight">Маса нетто</string>
 	<string name="gs1_gross_weight">Маса брутто</string>
 	<string name="gs1_price">Ціна</string>
+	<string name="bcbp_passenger">Пасажир</string>
+	<string name="bcbp_flight">Рейс</string>
+	<string name="bcbp_route">Маршрут</string>
+	<string name="bcbp_date">Дата вильоту</string>
+	<string name="bcbp_seat">Місце</string>
+	<string name="bcbp_class">Клас</string>
+	<string name="bcbp_booking_code">Код бронювання</string>
+	<string name="bcbp_check_in_number">Номер реєстрації</string>
+	<string name="bcbp_frequent_flyer">Номер учасника програми лояльності</string>
+	<string name="bcbp_baggage_tag">Багажна бирка</string>
 	<string name="formatted_json">Відформатований JSON</string>
 	<string name="dynamic_colors">Динамічні кольори</string>
 	<string name="dynamic_colors_summary">Використовувати системні кольори для теми додатку. Потрібен Android 12 або новіший.</string>

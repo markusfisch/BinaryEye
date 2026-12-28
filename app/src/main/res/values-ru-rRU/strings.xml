@@ -468,6 +468,7 @@
 	<string name="parsed_type_wifi_network">Сеть Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Данные GS1 о лекарстве</string>
 	<string name="parsed_type_gs1_product">Данные GS1 о товаре</string>
+	<string name="parsed_type_boarding_pass">Посадочный талон</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок годности</string>
 	<string name="gs1_batch">Номер партии</string>
@@ -484,6 +485,16 @@
 	<string name="gs1_net_weight">Масса нетто</string>
 	<string name="gs1_gross_weight">Масса брутто</string>
 	<string name="gs1_price">Цена</string>
+	<string name="bcbp_passenger">Пассажир</string>
+	<string name="bcbp_flight">Рейс</string>
+	<string name="bcbp_route">Маршрут</string>
+	<string name="bcbp_date">Дата вылета</string>
+	<string name="bcbp_seat">Место</string>
+	<string name="bcbp_class">Класс</string>
+	<string name="bcbp_booking_code">Код бронирования</string>
+	<string name="bcbp_check_in_number">Номер регистрации</string>
+	<string name="bcbp_frequent_flyer">Номер часто летающего пассажира</string>
+	<string name="bcbp_baggage_tag">Багажная бирка</string>
 	<string name="formatted_json">Отформатированный JSON</string>
 	<string name="dynamic_colors">Динамические цвета</string>
 	<string name="dynamic_colors_summary">Использовать системные цвета для темы приложения. Требуется Android 12 или новее.</string>

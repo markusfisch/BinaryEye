@@ -454,6 +454,7 @@
 	<string name="parsed_type_wifi_network">Mạng Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Dữ liệu thuốc GS1</string>
 	<string name="parsed_type_gs1_product">Dữ liệu sản phẩm GS1</string>
+	<string name="parsed_type_boarding_pass">Thẻ lên máy bay</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Ngày hết hạn</string>
 	<string name="gs1_batch">Số lô</string>
@@ -470,6 +471,16 @@
 	<string name="gs1_net_weight">Khối lượng tịnh</string>
 	<string name="gs1_gross_weight">Tổng khối lượng</string>
 	<string name="gs1_price">Giá</string>
+	<string name="bcbp_passenger">Hành khách</string>
+	<string name="bcbp_flight">Chuyến bay</string>
+	<string name="bcbp_route">Hành trình</string>
+	<string name="bcbp_date">Ngày bay</string>
+	<string name="bcbp_seat">Ghế</string>
+	<string name="bcbp_class">Hạng</string>
+	<string name="bcbp_booking_code">Mã đặt chỗ</string>
+	<string name="bcbp_check_in_number">Số thứ tự làm thủ tục</string>
+	<string name="bcbp_frequent_flyer">Số khách hàng thường xuyên</string>
+	<string name="bcbp_baggage_tag">Thẻ hành lý</string>
 	<string name="formatted_json">JSON đã định dạng</string>
 	<string name="dynamic_colors">Màu động</string>
 	<string name="dynamic_colors_summary">Sử dụng màu hệ thống cho giao diện ứng dụng. Yêu cầu Android 12 trở lên.</string>

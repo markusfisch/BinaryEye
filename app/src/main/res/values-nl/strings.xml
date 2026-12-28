@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi-netwerk</string>
 	<string name="parsed_type_gs1_data">GS1-geneesmiddelgegevens</string>
 	<string name="parsed_type_gs1_product">GS1-productgegevens</string>
+	<string name="parsed_type_boarding_pass">Instapkaart</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Vervaldatum</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">Nettogewicht</string>
 	<string name="gs1_gross_weight">Brutogewicht</string>
 	<string name="gs1_price">Prijs</string>
+	<string name="bcbp_passenger">Passagier</string>
+	<string name="bcbp_flight">Vlucht</string>
+	<string name="bcbp_route">Route</string>
+	<string name="bcbp_date">Vluchtdatum</string>
+	<string name="bcbp_seat">Stoel</string>
+	<string name="bcbp_class">Klasse</string>
+	<string name="bcbp_booking_code">Boekingscode</string>
+	<string name="bcbp_check_in_number">Check-in-nummer</string>
+	<string name="bcbp_frequent_flyer">Frequent-flyernummer</string>
+	<string name="bcbp_baggage_tag">Bagagelabel</string>
 	<string name="formatted_json">Opgemaakte JSON</string>
 	<string name="dynamic_colors">Dynamische kleuren</string>
 	<string name="dynamic_colors_summary">Systeemkleuren gebruiken voor het app-thema. Vereist Android 12 of hoger.</string>

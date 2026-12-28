@@ -193,6 +193,7 @@ class ScansAdapter(
 				text.isNullOrEmpty() ||
 						contentType == ParsedContentType.GS1_DATA ||
 						contentType == ParsedContentType.GS1_PRODUCT ||
+						contentType == ParsedContentType.BOARDING_PASS ||
 						contentType == ParsedContentType.CONTACT_CARD ->
 					getContentPreview(
 						context,

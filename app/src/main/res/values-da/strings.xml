@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi-netværk</string>
 	<string name="parsed_type_gs1_data">GS1-lægemiddeldata</string>
 	<string name="parsed_type_gs1_product">GS1-produktdata</string>
+	<string name="parsed_type_boarding_pass">Boardingkort</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Udløbsdato</string>
 	<string name="gs1_batch">Batchnummer</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">Nettovægt</string>
 	<string name="gs1_gross_weight">Bruttovægt</string>
 	<string name="gs1_price">Pris</string>
+	<string name="bcbp_passenger">Passager</string>
+	<string name="bcbp_flight">Fly</string>
+	<string name="bcbp_route">Rute</string>
+	<string name="bcbp_date">Flyvedato</string>
+	<string name="bcbp_seat">Sæde</string>
+	<string name="bcbp_class">Klasse</string>
+	<string name="bcbp_booking_code">Bookingkode</string>
+	<string name="bcbp_check_in_number">Check-in-nummer</string>
+	<string name="bcbp_frequent_flyer">Bonusnummer</string>
+	<string name="bcbp_baggage_tag">Bagagemærke</string>
 	<string name="formatted_json">Formatteret JSON</string>
 	<string name="dynamic_colors">Dynamiske farver</string>
 	<string name="dynamic_colors_summary">Brug systemfarver til appens tema. Kræver Android 12 eller nyere.</string>

@@ -454,6 +454,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi 网络</string>
 	<string name="parsed_type_gs1_data">GS1 药品数据</string>
 	<string name="parsed_type_gs1_product">GS1 商品数据</string>
+	<string name="parsed_type_boarding_pass">登机牌</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">有效期</string>
 	<string name="gs1_batch">批号</string>
@@ -470,6 +471,16 @@
 	<string name="gs1_net_weight">净重</string>
 	<string name="gs1_gross_weight">毛重</string>
 	<string name="gs1_price">价格</string>
+	<string name="bcbp_passenger">乘客</string>
+	<string name="bcbp_flight">航班</string>
+	<string name="bcbp_route">航程</string>
+	<string name="bcbp_date">航班日期</string>
+	<string name="bcbp_seat">座位</string>
+	<string name="bcbp_class">舱位</string>
+	<string name="bcbp_booking_code">预订编号</string>
+	<string name="bcbp_check_in_number">值机序号</string>
+	<string name="bcbp_frequent_flyer">常旅客号码</string>
+	<string name="bcbp_baggage_tag">行李牌</string>
 	<string name="formatted_json">格式化的 JSON</string>
 	<string name="dynamic_colors">动态颜色</string>
 	<string name="dynamic_colors_summary">使用系统颜色作为应用主题。需要 Android 12 或更高版本。</string>

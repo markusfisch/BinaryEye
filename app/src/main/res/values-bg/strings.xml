@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi мрежа</string>
 	<string name="parsed_type_gs1_data">GS1 данни за лекарство</string>
 	<string name="parsed_type_gs1_product">GS1 данни за продукт</string>
+	<string name="parsed_type_boarding_pass">Бордна карта</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Срок на годност</string>
 	<string name="gs1_batch">Номер на партида</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">Нетно тегло</string>
 	<string name="gs1_gross_weight">Брутно тегло</string>
 	<string name="gs1_price">Цена</string>
+	<string name="bcbp_passenger">Пътник</string>
+	<string name="bcbp_flight">Полет</string>
+	<string name="bcbp_route">Маршрут</string>
+	<string name="bcbp_date">Дата на полета</string>
+	<string name="bcbp_seat">Място</string>
+	<string name="bcbp_class">Класа</string>
+	<string name="bcbp_booking_code">Код на резервацията</string>
+	<string name="bcbp_check_in_number">Номер на чекиране</string>
+	<string name="bcbp_frequent_flyer">Номер на редовен пътник</string>
+	<string name="bcbp_baggage_tag">Багажен етикет</string>
 	<string name="formatted_json">Форматиран JSON</string>
 	<string name="dynamic_colors">Динамични цветове</string>
 	<string name="dynamic_colors_summary">Използване на системните цветове за темата на приложението. Изисква Android 12 или по-нова версия.</string>

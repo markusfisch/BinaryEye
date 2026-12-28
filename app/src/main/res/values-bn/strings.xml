@@ -456,6 +456,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi নেটওয়ার্ক</string>
 	<string name="parsed_type_gs1_data">GS1 ওষুধের তথ্য</string>
 	<string name="parsed_type_gs1_product">GS1 পণ্যের তথ্য</string>
+	<string name="parsed_type_boarding_pass">বোর্ডিং পাস</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">মেয়াদ শেষের তারিখ</string>
 	<string name="gs1_batch">ব্যাচ নম্বর</string>
@@ -472,6 +473,16 @@
 	<string name="gs1_net_weight">নিট ওজন</string>
 	<string name="gs1_gross_weight">মোট ওজন</string>
 	<string name="gs1_price">মূল্য</string>
+	<string name="bcbp_passenger">যাত্রী</string>
+	<string name="bcbp_flight">ফ্লাইট</string>
+	<string name="bcbp_route">রুট</string>
+	<string name="bcbp_date">ফ্লাইটের তারিখ</string>
+	<string name="bcbp_seat">আসন</string>
+	<string name="bcbp_class">শ্রেণি</string>
+	<string name="bcbp_booking_code">বুকিং কোড</string>
+	<string name="bcbp_check_in_number">চেক-ইন নম্বর</string>
+	<string name="bcbp_frequent_flyer">ফ্রিকোয়েন্ট ফ্লায়ার নম্বর</string>
+	<string name="bcbp_baggage_tag">ব্যাগেজ ট্যাগ</string>
 	<string name="formatted_json">ফরম্যাট করা JSON</string>
 	<string name="dynamic_colors">ডাইনামিক রং</string>
 	<string name="dynamic_colors_summary">অ্যাপের থিমের জন্য সিস্টেম রং ব্যবহার করুন। Android 12 বা তার পরবর্তী সংস্করণ প্রয়োজন।</string>

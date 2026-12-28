@@ -454,6 +454,7 @@
 	<string name="parsed_type_wifi_network">Jaringan Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Data obat GS1</string>
 	<string name="parsed_type_gs1_product">Data produk GS1</string>
+	<string name="parsed_type_boarding_pass">Pas naik pesawat</string>
 	<string name="gs1_gtin">GTIN</string>
 	<string name="gs1_expiry">Tanggal kedaluwarsa</string>
 	<string name="gs1_batch">Nomor bets</string>
@@ -470,6 +471,16 @@
 	<string name="gs1_net_weight">Berat bersih</string>
 	<string name="gs1_gross_weight">Berat kotor</string>
 	<string name="gs1_price">Harga</string>
+	<string name="bcbp_passenger">Penumpang</string>
+	<string name="bcbp_flight">Penerbangan</string>
+	<string name="bcbp_route">Rute</string>
+	<string name="bcbp_date">Tanggal penerbangan</string>
+	<string name="bcbp_seat">Kursi</string>
+	<string name="bcbp_class">Kelas</string>
+	<string name="bcbp_booking_code">Kode pemesanan</string>
+	<string name="bcbp_check_in_number">Nomor check-in</string>
+	<string name="bcbp_frequent_flyer">Nomor frequent flyer</string>
+	<string name="bcbp_baggage_tag">Label bagasi</string>
 	<string name="formatted_json">JSON terformat</string>
 	<string name="dynamic_colors">Warna dinamis</string>
 	<string name="dynamic_colors_summary">Gunakan warna sistem untuk tema aplikasi. Memerlukan Android 12 atau lebih tinggi.</string>
