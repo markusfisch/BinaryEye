@@ -422,7 +422,7 @@
 	<string name="esim_confirmation_code">Confirmation code</string>
 	<string name="esim_required">Required, ask your provider</string>
 	<string name="install_esim">Install eSIM</string>
-	<string name="open_payment_app">Open payment app</string>
+	<string name="pay">Pay</string>
 	<string name="easy_connect_mac_address">MAC address</string>
 	<string name="easy_connect_channels">Channels</string>
 	<string name="easy_connect_public_key">Public key</string>

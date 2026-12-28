@@ -550,7 +550,7 @@
 	<string name="esim_confirmation_code">Код подтверждения</string>
 	<string name="esim_required">Требуется, спросите у оператора</string>
 	<string name="install_esim">Установить eSIM</string>
-	<string name="open_payment_app">Открыть платёжное приложение</string>
+	<string name="pay">Оплатить</string>
 	<string name="easy_connect_mac_address">MAC-адрес</string>
 	<string name="easy_connect_channels">Каналы</string>
 	<string name="easy_connect_public_key">Открытый ключ</string>

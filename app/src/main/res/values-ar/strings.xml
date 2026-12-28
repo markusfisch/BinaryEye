@@ -562,7 +562,7 @@
 	<string name="esim_confirmation_code">رمز التأكيد</string>
 	<string name="esim_required">مطلوب، اسأل مزود الخدمة</string>
 	<string name="install_esim">تثبيت eSIM</string>
-	<string name="open_payment_app">فتح تطبيق الدفع</string>
+	<string name="pay">ادفع</string>
 	<string name="easy_connect_mac_address">عنوان MAC</string>
 	<string name="easy_connect_channels">القنوات</string>
 	<string name="easy_connect_public_key">المفتاح العام</string>

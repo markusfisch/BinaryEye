@@ -538,7 +538,7 @@
 	<string name="esim_confirmation_code">Код за потвърждение</string>
 	<string name="esim_required">Задължителен, попитайте оператора</string>
 	<string name="install_esim">Инсталиране на eSIM</string>
-	<string name="open_payment_app">Отваряне на приложение за плащане</string>
+	<string name="pay">Плащане</string>
 	<string name="easy_connect_mac_address">MAC адрес</string>
 	<string name="easy_connect_channels">Канали</string>
 	<string name="easy_connect_public_key">Публичен ключ</string>

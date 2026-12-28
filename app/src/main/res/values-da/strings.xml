@@ -538,7 +538,7 @@
 	<string name="esim_confirmation_code">Bekræftelseskode</string>
 	<string name="esim_required">Påkrævet, spørg dit teleselskab</string>
 	<string name="install_esim">Installer eSIM</string>
-	<string name="open_payment_app">Åbn betalingsapp</string>
+	<string name="pay">Betal</string>
 	<string name="easy_connect_mac_address">MAC-adresse</string>
 	<string name="easy_connect_channels">Kanaler</string>
 	<string name="easy_connect_public_key">Offentlig nøgle</string>

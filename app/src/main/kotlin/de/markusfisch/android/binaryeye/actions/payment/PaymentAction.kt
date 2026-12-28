@@ -12,7 +12,7 @@ import de.markusfisch.android.binaryeye.content.startIntentOrToast
 /** Hands payment links to an app that asks for confirmation. */
 object PaymentAction : Action() {
 	override val iconResId: Int = R.drawable.ic_content_payment
-	override val titleResId: Int = R.string.open_payment_app
+	override val titleResId: Int = R.string.pay
 
 	override fun canExecuteOn(data: ByteArray): Boolean {
 		val text = String(data)

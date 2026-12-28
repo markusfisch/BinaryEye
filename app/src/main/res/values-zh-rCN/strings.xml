@@ -536,7 +536,7 @@
 	<string name="esim_confirmation_code">确认码</string>
 	<string name="esim_required">必填，请咨询运营商</string>
 	<string name="install_esim">安装 eSIM</string>
-	<string name="open_payment_app">打开支付应用</string>
+	<string name="pay">支付</string>
 	<string name="easy_connect_mac_address">MAC 地址</string>
 	<string name="easy_connect_channels">信道</string>
 	<string name="easy_connect_public_key">公钥</string>

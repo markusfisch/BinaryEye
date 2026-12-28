@@ -536,7 +536,7 @@
 	<string name="esim_confirmation_code">確認コード</string>
 	<string name="esim_required">必要です。通信事業者にお問い合わせください</string>
 	<string name="install_esim">eSIMをインストール</string>
-	<string name="open_payment_app">決済アプリを開く</string>
+	<string name="pay">支払う</string>
 	<string name="easy_connect_mac_address">MACアドレス</string>
 	<string name="easy_connect_channels">チャンネル</string>
 	<string name="easy_connect_public_key">公開鍵</string>

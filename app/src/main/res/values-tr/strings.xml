@@ -538,7 +538,7 @@
 	<string name="esim_confirmation_code">Onay kodu</string>
 	<string name="esim_required">Gerekli, operatörünüze sorun</string>
 	<string name="install_esim">eSIM yükle</string>
-	<string name="open_payment_app">Ödeme uygulamasını aç</string>
+	<string name="pay">Öde</string>
 	<string name="easy_connect_mac_address">MAC adresi</string>
 	<string name="easy_connect_channels">Kanallar</string>
 	<string name="easy_connect_public_key">Açık anahtar</string>

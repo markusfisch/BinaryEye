@@ -539,7 +539,7 @@
 	<string name="esim_confirmation_code">Bestätigungscode</string>
 	<string name="esim_required">Erforderlich, frage Deinen Anbieter</string>
 	<string name="install_esim">eSIM installieren</string>
-	<string name="open_payment_app">Zahlungs-App öffnen</string>
+	<string name="pay">Bezahlen</string>
 	<string name="easy_connect_mac_address">MAC-Adresse</string>
 	<string name="easy_connect_channels">Kanäle</string>
 	<string name="easy_connect_public_key">Öffentlicher Schlüssel</string>

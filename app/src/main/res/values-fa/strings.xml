@@ -538,7 +538,7 @@
 	<string name="esim_confirmation_code">کد تأیید</string>
 	<string name="esim_required">لازم است، از اپراتور خود بپرسید</string>
 	<string name="install_esim">نصب eSIM</string>
-	<string name="open_payment_app">باز کردن برنامه پرداخت</string>
+	<string name="pay">پرداخت</string>
 	<string name="easy_connect_mac_address">نشانی MAC</string>
 	<string name="easy_connect_channels">کانال‌ها</string>
 	<string name="easy_connect_public_key">کلید عمومی</string>
