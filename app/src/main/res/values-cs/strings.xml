@@ -476,6 +476,7 @@
 	<string name="parsed_type_wifi_network">Síť Wi-Fi</string>
 	<string name="parsed_type_gs1_data">GS1 údaje o léčivu</string>
 	<string name="parsed_type_gs1_product">GS1 údaje o výrobku</string>
+	<string name="parsed_type_pharmacy_product">Výrobek z lékárny</string>
 	<string name="parsed_type_boarding_pass">Palubní vstupenka</string>
 	<string name="parsed_type_german_receipt">Německá účtenka</string>
 	<string name="parsed_type_austrian_receipt">Rakouská účtenka</string>

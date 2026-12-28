@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi-netværk</string>
 	<string name="parsed_type_gs1_data">GS1-lægemiddeldata</string>
 	<string name="parsed_type_gs1_product">GS1-produktdata</string>
+	<string name="parsed_type_pharmacy_product">Apoteksvare</string>
 	<string name="parsed_type_boarding_pass">Boardingkort</string>
 	<string name="parsed_type_german_receipt">Tysk kvittering</string>
 	<string name="parsed_type_austrian_receipt">Østrigsk kvittering</string>

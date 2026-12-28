@@ -465,6 +465,7 @@
 	<string name="parsed_type_wifi_network">Red Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Datos GS1 del medicamento</string>
 	<string name="parsed_type_gs1_product">Datos GS1 del producto</string>
+	<string name="parsed_type_pharmacy_product">Producto de farmacia</string>
 	<string name="parsed_type_boarding_pass">Tarjeta de embarque</string>
 	<string name="parsed_type_german_receipt">Recibo alemán</string>
 	<string name="parsed_type_austrian_receipt">Recibo austriaco</string>

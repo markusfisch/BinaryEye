@@ -462,6 +462,7 @@
 	<string name="parsed_type_wifi_network">Jaringan Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Data obat GS1</string>
 	<string name="parsed_type_gs1_product">Data produk GS1</string>
+	<string name="parsed_type_pharmacy_product">Produk apotek</string>
 	<string name="parsed_type_boarding_pass">Pas naik pesawat</string>
 	<string name="parsed_type_german_receipt">Struk Jerman</string>
 	<string name="parsed_type_austrian_receipt">Struk Austria</string>

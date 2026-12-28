@@ -462,6 +462,7 @@
 	<string name="parsed_type_wifi_network">Mạng Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Dữ liệu thuốc GS1</string>
 	<string name="parsed_type_gs1_product">Dữ liệu sản phẩm GS1</string>
+	<string name="parsed_type_pharmacy_product">Sản phẩm nhà thuốc</string>
 	<string name="parsed_type_boarding_pass">Thẻ lên máy bay</string>
 	<string name="parsed_type_german_receipt">Biên lai Đức</string>
 	<string name="parsed_type_austrian_receipt">Biên lai Áo</string>

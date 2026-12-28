@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi hálózat</string>
 	<string name="parsed_type_gs1_data">GS1 gyógyszeradatok</string>
 	<string name="parsed_type_gs1_product">GS1 termékadatok</string>
+	<string name="parsed_type_pharmacy_product">Gyógyszertári termék</string>
 	<string name="parsed_type_boarding_pass">Beszállókártya</string>
 	<string name="parsed_type_german_receipt">Német nyugta</string>
 	<string name="parsed_type_austrian_receipt">Osztrák nyugta</string>

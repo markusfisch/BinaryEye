@@ -462,6 +462,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi 網路</string>
 	<string name="parsed_type_gs1_data">GS1 藥品資料</string>
 	<string name="parsed_type_gs1_product">GS1 商品資料</string>
+	<string name="parsed_type_pharmacy_product">藥局產品</string>
 	<string name="parsed_type_boarding_pass">登機證</string>
 	<string name="parsed_type_german_receipt">德國收據</string>
 	<string name="parsed_type_austrian_receipt">奧地利收據</string>

@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi ağı</string>
 	<string name="parsed_type_gs1_data">GS1 ilaç verileri</string>
 	<string name="parsed_type_gs1_product">GS1 ürün verileri</string>
+	<string name="parsed_type_pharmacy_product">Eczane ürünü</string>
 	<string name="parsed_type_boarding_pass">Biniş kartı</string>
 	<string name="parsed_type_german_receipt">Alman kasa fişi</string>
 	<string name="parsed_type_austrian_receipt">Avusturya kasa fişi</string>

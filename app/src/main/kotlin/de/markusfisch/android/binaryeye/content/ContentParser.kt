@@ -55,7 +55,8 @@ enum class ParsedContentType(
 	SERBIAN_PAYMENT(R.string.parsed_type_emv_payment),
 	UPI_PAYMENT(R.string.parsed_type_emv_payment),
 	BITCOIN_PAYMENT(R.string.parsed_type_bitcoin_payment),
-	TWO_D_DOC(R.string.parsed_type_2d_doc);
+	TWO_D_DOC(R.string.parsed_type_2d_doc),
+	PHARMACY_PRODUCT(R.string.parsed_type_pharmacy_product);
 }
 
 data class ParsedData(
@@ -403,6 +404,21 @@ fun parseData(
 		return ParsedData(ParsedContentType.TWO_D_DOC, fields)
 	}
 
+	PharmacyProductParser.parse(String(bytes))?.let { product ->
+		fields.addField(PZN, product.pzn)
+		fields.addField(R.string.gs1_expiry, product.expiry)
+		fields.addField(R.string.gs1_batch, product.batch)
+		fields.addField(R.string.gs1_serial, product.serial)
+		fields.addField(
+			R.string.gs1_production_date,
+			product.productionDate
+		)
+		product.gtins.forEach {
+			fields.addField(R.string.gs1_gtin, it)
+		}
+		return ParsedData(ParsedContentType.PHARMACY_PRODUCT, fields)
+	}
+
 	when (resolvedAction) {
 		is MatMsgAction -> MatMsg(text).run {
 			fields.addField(R.string.email_to, to)
@@ -602,6 +618,8 @@ internal fun ParsedData.getContentPreview(
 	ParsedContentType.GS1_PRODUCT -> valueFor(R.string.gs1_gtin)
 		?: firstValue()
 		?: text
+
+	ParsedContentType.PHARMACY_PRODUCT -> "$PZN ${valueFor(PZN)}"
 
 	ParsedContentType.BOARDING_PASS -> listOfNotNull(
 		valueFor(R.string.bcbp_flight),

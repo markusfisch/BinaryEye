@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi-netwerk</string>
 	<string name="parsed_type_gs1_data">GS1-geneesmiddelgegevens</string>
 	<string name="parsed_type_gs1_product">GS1-productgegevens</string>
+	<string name="parsed_type_pharmacy_product">Apotheekproduct</string>
 	<string name="parsed_type_boarding_pass">Instapkaart</string>
 	<string name="parsed_type_german_receipt">Duitse kassabon</string>
 	<string name="parsed_type_austrian_receipt">Oostenrijkse kassabon</string>

@@ -7,6 +7,7 @@ import de.markusfisch.android.binaryeye.content.CzechPaymentParser
 import de.markusfisch.android.binaryeye.content.EmvQrParser
 import de.markusfisch.android.binaryeye.content.EpcQrParser
 import de.markusfisch.android.binaryeye.content.MedicationPlanParser
+import de.markusfisch.android.binaryeye.content.PharmacyProductParser
 import de.markusfisch.android.binaryeye.content.SerbianPaymentParser
 import de.markusfisch.android.binaryeye.content.SwissQrBillParser
 import de.markusfisch.android.binaryeye.content.TwoDDocParser
@@ -25,7 +26,8 @@ object ShareAction : Action() {
 		EmvQrParser::parse,
 		CzechPaymentParser::parse,
 		SerbianPaymentParser::parse,
-		TwoDDocParser::parse
+		TwoDDocParser::parse,
+		PharmacyProductParser::parse
 	)
 
 	// Whoever knows these can redeem a prescription or take over a device.

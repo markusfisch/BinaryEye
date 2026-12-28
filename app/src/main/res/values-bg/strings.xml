@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi мрежа</string>
 	<string name="parsed_type_gs1_data">GS1 данни за лекарство</string>
 	<string name="parsed_type_gs1_product">GS1 данни за продукт</string>
+	<string name="parsed_type_pharmacy_product">Аптечен продукт</string>
 	<string name="parsed_type_boarding_pass">Бордна карта</string>
 	<string name="parsed_type_german_receipt">Немска касова бележка</string>
 	<string name="parsed_type_austrian_receipt">Австрийска касова бележка</string>

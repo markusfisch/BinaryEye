@@ -354,6 +354,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi tīkls</string>
 	<string name="parsed_type_gs1_data">GS1 zāļu dati</string>
 	<string name="parsed_type_gs1_product">GS1 produkta dati</string>
+	<string name="parsed_type_pharmacy_product">Aptiekas prece</string>
 	<string name="parsed_type_boarding_pass">Iekāpšanas karte</string>
 	<string name="parsed_type_german_receipt">Vācijas čeks</string>
 	<string name="parsed_type_austrian_receipt">Austrijas čeks</string>

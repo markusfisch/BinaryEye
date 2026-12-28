@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">شبکه Wi-Fi</string>
 	<string name="parsed_type_gs1_data">داده‌های GS1 دارو</string>
 	<string name="parsed_type_gs1_product">داده‌های GS1 محصول</string>
+	<string name="parsed_type_pharmacy_product">محصول داروخانه‌ای</string>
 	<string name="parsed_type_boarding_pass">کارت پرواز</string>
 	<string name="parsed_type_german_receipt">رسید آلمانی</string>
 	<string name="parsed_type_austrian_receipt">رسید اتریشی</string>

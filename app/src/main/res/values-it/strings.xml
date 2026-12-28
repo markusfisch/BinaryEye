@@ -348,6 +348,7 @@
 	<string name="parsed_type_wifi_network">Rete Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Dati GS1 medicinale</string>
 	<string name="parsed_type_gs1_product">Dati GS1 prodotto</string>
+	<string name="parsed_type_pharmacy_product">Prodotto da farmacia</string>
 	<string name="parsed_type_boarding_pass">Carta d\'imbarco</string>
 	<string name="parsed_type_german_receipt">Scontrino tedesco</string>
 	<string name="parsed_type_austrian_receipt">Scontrino austriaco</string>

@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi ქსელი</string>
 	<string name="parsed_type_gs1_data">მედიკამენტის GS1 მონაცემები</string>
 	<string name="parsed_type_gs1_product">პროდუქტის GS1 მონაცემები</string>
+	<string name="parsed_type_pharmacy_product">აფთიაქის პროდუქტი</string>
 	<string name="parsed_type_boarding_pass">ჩასხდომის ბარათი</string>
 	<string name="parsed_type_german_receipt">გერმანული ქვითარი</string>
 	<string name="parsed_type_austrian_receipt">ავსტრიული ქვითარი</string>

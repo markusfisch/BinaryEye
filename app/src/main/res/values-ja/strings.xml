@@ -462,6 +462,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi ネットワーク</string>
 	<string name="parsed_type_gs1_data">GS1医薬品データ</string>
 	<string name="parsed_type_gs1_product">GS1商品データ</string>
+	<string name="parsed_type_pharmacy_product">薬局の製品</string>
 	<string name="parsed_type_boarding_pass">搭乗券</string>
 	<string name="parsed_type_german_receipt">ドイツのレシート</string>
 	<string name="parsed_type_austrian_receipt">オーストリアのレシート</string>

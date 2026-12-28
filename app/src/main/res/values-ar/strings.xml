@@ -488,6 +488,7 @@
 	<string name="parsed_type_wifi_network">شبكة واي فاي</string>
 	<string name="parsed_type_gs1_data">بيانات الدواء GS1</string>
 	<string name="parsed_type_gs1_product">بيانات المنتج GS1</string>
+	<string name="parsed_type_pharmacy_product">منتج صيدلية</string>
 	<string name="parsed_type_boarding_pass">بطاقة صعود الطائرة</string>
 	<string name="parsed_type_german_receipt">إيصال ألماني</string>
 	<string name="parsed_type_austrian_receipt">إيصال نمساوي</string>

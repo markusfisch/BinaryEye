@@ -476,6 +476,7 @@
 	<string name="parsed_type_wifi_network">Мережа Wi-Fi</string>
 	<string name="parsed_type_gs1_data">Дані GS1 про лікарський засіб</string>
 	<string name="parsed_type_gs1_product">Дані GS1 про товар</string>
+	<string name="parsed_type_pharmacy_product">Аптечний товар</string>
 	<string name="parsed_type_boarding_pass">Посадковий талон</string>
 	<string name="parsed_type_german_receipt">Німецький касовий чек</string>
 	<string name="parsed_type_austrian_receipt">Австрійський касовий чек</string>

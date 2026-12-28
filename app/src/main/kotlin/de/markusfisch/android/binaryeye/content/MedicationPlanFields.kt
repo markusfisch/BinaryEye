@@ -66,7 +66,7 @@ private fun PlanEntry.format(context: Context): String = when (this) {
 	is PlanRecipe -> joinLines(text, note)
 	is PlanMedication -> joinLines(
 		joinLines(name, substances.joinToString(" / "), form),
-		productNumber?.let { "PZN $it" },
+		productNumber?.let { "$PZN $it" },
 		dosage?.format(context),
 		context.label(R.string.medication_hint, hint),
 		context.label(R.string.medication_reason, reason),

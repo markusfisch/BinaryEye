@@ -464,6 +464,7 @@
 	<string name="parsed_type_wifi_network">Wi-Fi নেটওয়ার্ক</string>
 	<string name="parsed_type_gs1_data">GS1 ওষুধের তথ্য</string>
 	<string name="parsed_type_gs1_product">GS1 পণ্যের তথ্য</string>
+	<string name="parsed_type_pharmacy_product">ফার্মেসি পণ্য</string>
 	<string name="parsed_type_boarding_pass">বোর্ডিং পাস</string>
 	<string name="parsed_type_german_receipt">জার্মান রসিদ</string>
 	<string name="parsed_type_austrian_receipt">অস্ট্রীয় রসিদ</string>
