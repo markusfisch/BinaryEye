@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">Az aláíró tanúsítvány kibocsátója</string>
 	<string name="idb_signature_verification">Aláírás-ellenőrzés</string>
 	<string name="idb_verification_unsigned">Nincs aláírva</string>
+	<string name="signature_not_verified">Ez az alkalmazás nem ellenőrizte</string>
 	<string name="idb_verification_missing_signer_certificate">Hiányzik az aláíró tanúsítvány</string>
 	<string name="idb_verification_invalid_signer_certificate">Érvénytelen aláíró tanúsítvány</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Az aláíró tanúsítvány kibocsátója nem található a mesterlistában</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Nemzetközi vezetői engedély</string>
 	<string name="parsed_type_digital_seal">Digitális pecsét</string>
+	<string name="parsed_type_2d_doc">Francia dokumentum (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Fizetési kód</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin-fizetés</string>

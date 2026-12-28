@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">صادرکننده گواهی امضا</string>
 	<string name="idb_signature_verification">تأیید امضا</string>
 	<string name="idb_verification_unsigned">بدون امضا</string>
+	<string name="signature_not_verified">توسط این برنامه تأیید نشده</string>
 	<string name="idb_verification_missing_signer_certificate">گواهی امضا وجود ندارد</string>
 	<string name="idb_verification_invalid_signer_certificate">گواهی امضای نامعتبر</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">صادرکننده گواهی امضا در فهرست اصلی پیدا نشد</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">گواهینامه بین‌المللی رانندگی</string>
 	<string name="parsed_type_digital_seal">مهر دیجیتال</string>
+	<string name="parsed_type_2d_doc">سند فرانسوی (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">کد پرداخت</string>
 	<string name="parsed_type_bitcoin_payment">پرداخت بیت‌کوین</string>

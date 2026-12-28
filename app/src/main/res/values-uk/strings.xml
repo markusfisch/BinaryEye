@@ -430,6 +430,7 @@
 	<string name="idb_signer_certificate_issuer">Видавець сертифіката підписувача</string>
 	<string name="idb_signature_verification">Перевірка підпису</string>
 	<string name="idb_verification_unsigned">Не підписано</string>
+	<string name="signature_not_verified">Не перевірено цим застосунком</string>
 	<string name="idb_verification_missing_signer_certificate">Відсутній сертифікат підписувача</string>
 	<string name="idb_verification_invalid_signer_certificate">Недійсний сертифікат підписувача</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Видавця сертифіката підписувача не знайдено в головному списку</string>
@@ -463,6 +464,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Міжнародне водійське посвідчення</string>
 	<string name="parsed_type_digital_seal">Цифрова печатка</string>
+	<string name="parsed_type_2d_doc">Французький документ (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Платіжний код</string>
 	<string name="parsed_type_bitcoin_payment">Платіж у біткоїнах</string>

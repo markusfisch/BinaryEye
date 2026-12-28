@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">İmzalayan Sertifika Veren</string>
 	<string name="idb_signature_verification">İmza Doğrulaması</string>
 	<string name="idb_verification_unsigned">İmzalanmamış</string>
+	<string name="signature_not_verified">Bu uygulama tarafından doğrulanmadı</string>
 	<string name="idb_verification_missing_signer_certificate">İmzalayan sertifika eksik</string>
 	<string name="idb_verification_invalid_signer_certificate">Geçersiz imzalayan sertifika</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">İmzalayan sertifika veren ana listede bulunamadı</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Uluslararası sürücü belgesi</string>
 	<string name="parsed_type_digital_seal">Dijital mühür</string>
+	<string name="parsed_type_2d_doc">Fransız belgesi (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Ödeme kodu</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin ödemesi</string>

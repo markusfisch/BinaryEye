@@ -420,6 +420,7 @@
 	<string name="idb_signer_certificate_issuer">Tổ chức cấp chứng chỉ ký</string>
 	<string name="idb_signature_verification">Xác minh chữ ký</string>
 	<string name="idb_verification_unsigned">Chưa ký</string>
+	<string name="signature_not_verified">Ứng dụng này chưa xác minh</string>
 	<string name="idb_verification_missing_signer_certificate">Thiếu chứng chỉ ký</string>
 	<string name="idb_verification_invalid_signer_certificate">Chứng chỉ ký không hợp lệ</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Không tìm thấy tổ chức cấp chứng chỉ ký trong danh sách chính</string>
@@ -449,6 +450,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Giấy phép lái xe quốc tế</string>
 	<string name="parsed_type_digital_seal">Dấu số</string>
+	<string name="parsed_type_2d_doc">Tài liệu Pháp (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Mã thanh toán</string>
 	<string name="parsed_type_bitcoin_payment">Thanh toán Bitcoin</string>

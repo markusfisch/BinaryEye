@@ -87,7 +87,8 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 		R.string.parsed_type_international_driver_license,
 		R.drawable.ic_action_vcard
 	),
-	SEAL(R.string.parsed_type_digital_seal, R.drawable.ic_action_info)
+	SEAL(R.string.parsed_type_digital_seal, R.drawable.ic_action_info),
+	TWO_D_DOC(R.string.parsed_type_2d_doc, R.drawable.ic_action_info)
 }
 
 fun contentKind(
@@ -139,6 +140,7 @@ fun contentKind(
 	ParsedContentType.SERBIAN_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.UPI_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.BITCOIN_PAYMENT -> ContentKind.BITCOIN_PAYMENT
+	ParsedContentType.TWO_D_DOC -> ContentKind.TWO_D_DOC
 }
 
 // What identifies the content best, if there's something better than its

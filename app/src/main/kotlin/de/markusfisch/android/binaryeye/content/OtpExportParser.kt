@@ -3,6 +3,8 @@ package de.markusfisch.android.binaryeye.content
 import android.util.Base64
 import androidx.core.net.toUri
 
+internal const val BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+
 data class OtpExport(
 	val accounts: List<OtpAccount>,
 	// Large exports are split into several codes.
@@ -47,8 +49,6 @@ object OtpExportParser {
 
 	private const val EIGHT_DIGITS = 2L
 	private const val TYPE_HOTP = 1L
-
-	private const val BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 
 	private val algorithms = mapOf(
 		2L to "SHA256",

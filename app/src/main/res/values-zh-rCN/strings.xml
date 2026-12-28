@@ -420,6 +420,7 @@
 	<string name="idb_signer_certificate_issuer">签名证书签发者</string>
 	<string name="idb_signature_verification">签名验证</string>
 	<string name="idb_verification_unsigned">未签名</string>
+	<string name="signature_not_verified">此应用未验证</string>
 	<string name="idb_verification_missing_signer_certificate">缺少签名证书</string>
 	<string name="idb_verification_invalid_signer_certificate">签名证书无效</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">未在主列表中找到签名证书签发者</string>
@@ -449,6 +450,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">国际驾驶执照</string>
 	<string name="parsed_type_digital_seal">数字印章</string>
+	<string name="parsed_type_2d_doc">法国文件 (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">付款码</string>
 	<string name="parsed_type_bitcoin_payment">比特币付款</string>

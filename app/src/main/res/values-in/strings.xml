@@ -420,6 +420,7 @@
 	<string name="idb_signer_certificate_issuer">Penerbit sertifikat penanda tangan</string>
 	<string name="idb_signature_verification">Verifikasi tanda tangan</string>
 	<string name="idb_verification_unsigned">Tidak ditandatangani</string>
+	<string name="signature_not_verified">Tidak diverifikasi oleh aplikasi ini</string>
 	<string name="idb_verification_missing_signer_certificate">Sertifikat penanda tangan tidak ada</string>
 	<string name="idb_verification_invalid_signer_certificate">Sertifikat penanda tangan tidak valid</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Penerbit sertifikat penanda tangan tidak ditemukan dalam daftar master</string>
@@ -449,6 +450,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Surat Izin Mengemudi Internasional</string>
 	<string name="parsed_type_digital_seal">Segel digital</string>
+	<string name="parsed_type_2d_doc">Dokumen Prancis (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Kode pembayaran</string>
 	<string name="parsed_type_bitcoin_payment">Pembayaran Bitcoin</string>

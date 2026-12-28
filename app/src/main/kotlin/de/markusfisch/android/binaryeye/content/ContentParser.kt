@@ -54,7 +54,8 @@ enum class ParsedContentType(
 	CZECH_PAYMENT(R.string.parsed_type_emv_payment),
 	SERBIAN_PAYMENT(R.string.parsed_type_emv_payment),
 	UPI_PAYMENT(R.string.parsed_type_emv_payment),
-	BITCOIN_PAYMENT(R.string.parsed_type_bitcoin_payment);
+	BITCOIN_PAYMENT(R.string.parsed_type_bitcoin_payment),
+	TWO_D_DOC(R.string.parsed_type_2d_doc);
 }
 
 data class ParsedData(
@@ -385,6 +386,21 @@ fun parseData(
 			fields.addField(name, value)
 		}
 		return ParsedData(ParsedContentType.BITCOIN_PAYMENT, fields)
+	}
+
+	TwoDDocParser.parse(text)?.let { doc ->
+		fields.addField(R.string.vds_document_type, doc.type)
+		doc.fields.forEach { (name, value) ->
+			fields.addField(name, value)
+		}
+		fields.addField(R.string.idl_date_of_issue, doc.issueDate)
+		fields.addField(R.string.vds_signing_date, doc.signingDate)
+		fields.addField(R.string.vds_issuing_country, doc.country)
+		fields.addField(
+			R.string.idb_signature_verification,
+			context.getString(R.string.signature_not_verified)
+		)
+		return ParsedData(ParsedContentType.TWO_D_DOC, fields)
 	}
 
 	when (resolvedAction) {

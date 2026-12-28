@@ -336,6 +336,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Patente di guida internazionale</string>
 	<string name="parsed_type_digital_seal">Sigillo digitale</string>
+	<string name="parsed_type_2d_doc">Documento francese (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Codice di pagamento</string>
 	<string name="parsed_type_bitcoin_payment">Pagamento in Bitcoin</string>
@@ -529,6 +530,7 @@
 	<string name="idb_signer_certificate_issuer">Emittente certificato firma</string>
 	<string name="idb_signature_verification">Verifica firma</string>
 	<string name="idb_verification_unsigned">Non firmato</string>
+	<string name="signature_not_verified">Non verificata da questa app</string>
 	<string name="idb_verification_missing_signer_certificate">Certificato firma mancante</string>
 	<string name="idb_verification_invalid_signer_certificate">Certificato firma non valido</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">"L'emittente del certificato firma non è stato trovato nell\'elenco master"</string>

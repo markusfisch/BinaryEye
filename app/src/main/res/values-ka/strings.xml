@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">ხელმომწერის სერტიფიკატის გამცემი</string>
 	<string name="idb_signature_verification">ხელმოწერის გადამოწმება</string>
 	<string name="idb_verification_unsigned">ხელმოუწერელი</string>
+	<string name="signature_not_verified">ამ აპს არ შეუმოწმებია</string>
 	<string name="idb_verification_missing_signer_certificate">ხელმომწერის სერტიფიკატი აკლია</string>
 	<string name="idb_verification_invalid_signer_certificate">ხელმომწერის სერტიფიკატი არასწორია</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">ხელმომწერის სერტიფიკატის გამცემი მთავარ სიაში ვერ მოიძებნა</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">საერთაშორისო მართვის მოწმობა</string>
 	<string name="parsed_type_digital_seal">ციფრული ბეჭედი</string>
+	<string name="parsed_type_2d_doc">ფრანგული დოკუმენტი (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">გადახდის კოდი</string>
 	<string name="parsed_type_bitcoin_payment">ბიტკოინით გადახდა</string>

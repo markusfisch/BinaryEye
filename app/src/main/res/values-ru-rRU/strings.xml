@@ -430,6 +430,7 @@
 	<string name="idb_signer_certificate_issuer">Издатель сертификата подписчика</string>
 	<string name="idb_signature_verification">Проверка подписи</string>
 	<string name="idb_verification_unsigned">Не подписано</string>
+	<string name="signature_not_verified">Не проверено этим приложением</string>
 	<string name="idb_verification_missing_signer_certificate">Отсутствует сертификат подписи</string>
 	<string name="idb_verification_invalid_signer_certificate">Недействительный сертификат подписи</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Издатель сертификата подписчика не найден в главном списке</string>
@@ -463,6 +464,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Международное водительское удостоверение</string>
 	<string name="parsed_type_digital_seal">Цифровая печать</string>
+	<string name="parsed_type_2d_doc">Французский документ (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Платёжный код</string>
 	<string name="parsed_type_bitcoin_payment">Платёж в биткойнах</string>

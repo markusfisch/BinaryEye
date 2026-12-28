@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">Издател на сертификата за подпис</string>
 	<string name="idb_signature_verification">Проверка на подписа</string>
 	<string name="idb_verification_unsigned">Неподписан</string>
+	<string name="signature_not_verified">Не е проверен от това приложение</string>
 	<string name="idb_verification_missing_signer_certificate">Липсва сертификат за подпис</string>
 	<string name="idb_verification_invalid_signer_certificate">Невалиден сертификат за подпис</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Издателят на сертификата за подпис не е намерен в главния списък</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Международна шофьорска книжка</string>
 	<string name="parsed_type_digital_seal">Цифров печат</string>
+	<string name="parsed_type_2d_doc">Френски документ (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Код за плащане</string>
 	<string name="parsed_type_bitcoin_payment">Плащане с биткойн</string>

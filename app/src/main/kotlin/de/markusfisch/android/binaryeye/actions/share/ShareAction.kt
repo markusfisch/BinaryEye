@@ -9,6 +9,7 @@ import de.markusfisch.android.binaryeye.content.EpcQrParser
 import de.markusfisch.android.binaryeye.content.MedicationPlanParser
 import de.markusfisch.android.binaryeye.content.SerbianPaymentParser
 import de.markusfisch.android.binaryeye.content.SwissQrBillParser
+import de.markusfisch.android.binaryeye.content.TwoDDocParser
 import de.markusfisch.android.binaryeye.content.shareText
 
 /** For data that must not end up in a search engine, like what someone
@@ -23,7 +24,8 @@ object ShareAction : Action() {
 		SwissQrBillParser::parse,
 		EmvQrParser::parse,
 		CzechPaymentParser::parse,
-		SerbianPaymentParser::parse
+		SerbianPaymentParser::parse,
+		TwoDDocParser::parse
 	)
 
 	override fun canExecuteOn(data: ByteArray): Boolean {

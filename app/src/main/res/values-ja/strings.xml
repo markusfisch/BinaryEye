@@ -420,6 +420,7 @@
 	<string name="idb_signer_certificate_issuer">署名証明書の発行者</string>
 	<string name="idb_signature_verification">署名検証</string>
 	<string name="idb_verification_unsigned">未署名</string>
+	<string name="signature_not_verified">このアプリでは未検証</string>
 	<string name="idb_verification_missing_signer_certificate">署名証明書がありません</string>
 	<string name="idb_verification_invalid_signer_certificate">無効な署名証明書</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">署名証明書の発行者がマスターリストに見つかりません</string>
@@ -449,6 +450,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">国際運転免許証</string>
 	<string name="parsed_type_digital_seal">デジタルシール</string>
+	<string name="parsed_type_2d_doc">フランスの書類 (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">支払いコード</string>
 	<string name="parsed_type_bitcoin_payment">ビットコイン支払い</string>

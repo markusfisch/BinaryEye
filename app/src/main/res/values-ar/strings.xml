@@ -438,6 +438,7 @@
 	<string name="idb_signer_certificate_issuer">جهة إصدار شهادة التوقيع</string>
 	<string name="idb_signature_verification">التحقق من التوقيع</string>
 	<string name="idb_verification_unsigned">غير موقّع</string>
+	<string name="signature_not_verified">لم يتحقق منه هذا التطبيق</string>
 	<string name="idb_verification_missing_signer_certificate">شهادة التوقيع مفقودة</string>
 	<string name="idb_verification_invalid_signer_certificate">شهادة التوقيع غير صالحة</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">جهة إصدار شهادة التوقيع غير موجودة في القائمة الرئيسية</string>
@@ -475,6 +476,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">رخصة قيادة دولية</string>
 	<string name="parsed_type_digital_seal">ختم رقمي</string>
+	<string name="parsed_type_2d_doc">مستند فرنسي (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">رمز دفع</string>
 	<string name="parsed_type_bitcoin_payment">دفعة بيتكوين</string>

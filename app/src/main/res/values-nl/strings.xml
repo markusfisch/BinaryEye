@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">Uitgever van het ondertekeningscertificaat</string>
 	<string name="idb_signature_verification">Handtekeningverificatie</string>
 	<string name="idb_verification_unsigned">Niet ondertekend</string>
+	<string name="signature_not_verified">Niet gecontroleerd door deze app</string>
 	<string name="idb_verification_missing_signer_certificate">Ondertekeningscertificaat ontbreekt</string>
 	<string name="idb_verification_invalid_signer_certificate">Ongeldig ondertekeningscertificaat</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Uitgever van ondertekeningscertificaat niet gevonden in masterlijst</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Internationaal rijbewijs</string>
 	<string name="parsed_type_digital_seal">Digitaal zegel</string>
+	<string name="parsed_type_2d_doc">Frans document (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Betaalcode</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin-betaling</string>

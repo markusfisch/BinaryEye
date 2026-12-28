@@ -430,6 +430,7 @@
 	<string name="idb_signer_certificate_issuer">Vydavatel podpisového certifikátu</string>
 	<string name="idb_signature_verification">Ověření podpisu</string>
 	<string name="idb_verification_unsigned">Nepodepsáno</string>
+	<string name="signature_not_verified">Touto aplikací neověřeno</string>
 	<string name="idb_verification_missing_signer_certificate">Chybí podpisový certifikát</string>
 	<string name="idb_verification_invalid_signer_certificate">Neplatný podpisový certifikát</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Vydavatel podpisového certifikátu nebyl nalezen v hlavním seznamu</string>
@@ -463,6 +464,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Mezinárodní řidičský průkaz</string>
 	<string name="parsed_type_digital_seal">Digitální pečeť</string>
+	<string name="parsed_type_2d_doc">Francouzský dokument (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Platební kód</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoinová platba</string>

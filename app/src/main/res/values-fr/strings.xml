@@ -423,6 +423,7 @@
 	<string name="idb_signer_certificate_issuer">Émetteur du certificat de signature</string>
 	<string name="idb_signature_verification">Vérification de la signature</string>
 	<string name="idb_verification_unsigned">Non signé</string>
+	<string name="signature_not_verified">Non vérifiée par cette application</string>
 	<string name="idb_verification_missing_signer_certificate">Certificat de signature manquant</string>
 	<string name="idb_verification_invalid_signer_certificate">Certificat de signature invalide</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">"L'émetteur du certificat de signature est introuvable dans la liste maîtresse"</string>
@@ -452,6 +453,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Permis de conduire international</string>
 	<string name="parsed_type_digital_seal">Sceau numérique</string>
+	<string name="parsed_type_2d_doc">Document français (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Code de paiement</string>
 	<string name="parsed_type_bitcoin_payment">Paiement en bitcoins</string>

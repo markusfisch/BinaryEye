@@ -422,6 +422,7 @@
 	<string name="idb_signer_certificate_issuer">স্বাক্ষরকারী সনদের ইস্যুকারী</string>
 	<string name="idb_signature_verification">স্বাক্ষর যাচাইকরণ</string>
 	<string name="idb_verification_unsigned">স্বাক্ষরবিহীন</string>
+	<string name="signature_not_verified">এই অ্যাপ যাচাই করেনি</string>
 	<string name="idb_verification_missing_signer_certificate">স্বাক্ষরকারী সনদ অনুপস্থিত</string>
 	<string name="idb_verification_invalid_signer_certificate">অবৈধ স্বাক্ষরকারী সনদ</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">স্বাক্ষরকারী সনদের ইস্যুকারী প্রধান তালিকায় পাওয়া যায়নি</string>
@@ -451,6 +452,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">আন্তর্জাতিক ড্রাইভার লাইসেন্স</string>
 	<string name="parsed_type_digital_seal">ডিজিটাল সিল</string>
+	<string name="parsed_type_2d_doc">ফরাসি নথি (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">পেমেন্ট কোড</string>
 	<string name="parsed_type_bitcoin_payment">বিটকয়েন পেমেন্ট</string>

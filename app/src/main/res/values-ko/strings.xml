@@ -420,6 +420,7 @@
 	<string name="idb_signer_certificate_issuer">서명 인증서 발급자</string>
 	<string name="idb_signature_verification">서명 검증</string>
 	<string name="idb_verification_unsigned">서명되지 않음</string>
+	<string name="signature_not_verified">이 앱에서 확인하지 않음</string>
 	<string name="idb_verification_missing_signer_certificate">서명 인증서가 없음</string>
 	<string name="idb_verification_invalid_signer_certificate">유효하지 않은 서명 인증서</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">서명 인증서 발급자를 마스터 목록에서 찾을 수 없음</string>
@@ -449,6 +450,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">국제 운전 면허증</string>
 	<string name="parsed_type_digital_seal">디지털 봉인</string>
+	<string name="parsed_type_2d_doc">프랑스 문서 (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">결제 코드</string>
 	<string name="parsed_type_bitcoin_payment">비트코인 결제</string>

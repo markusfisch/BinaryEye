@@ -342,6 +342,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">Starptautiska vadītāja apliecība</string>
 	<string name="parsed_type_digital_seal">Digitālais zīmogs</string>
+	<string name="parsed_type_2d_doc">Francijas dokuments (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Maksājuma kods</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin maksājums</string>
@@ -535,6 +536,7 @@
 	<string name="idb_signer_certificate_issuer">Parakstītāja sertifikāta izdevējs</string>
 	<string name="idb_signature_verification">Paraksta verifikācija</string>
 	<string name="idb_verification_unsigned">Neparakstīts</string>
+	<string name="signature_not_verified">Šī lietotne nav pārbaudījusi</string>
 	<string name="idb_verification_missing_signer_certificate">Trūkst parakstītāja sertifikāta</string>
 	<string name="idb_verification_invalid_signer_certificate">Nederīgs parakstītāja sertifikāts</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Parakstītāja sertifikāta izdevējs nav atrasts galvenajā sarakstā</string>

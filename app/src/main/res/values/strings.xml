@@ -336,6 +336,7 @@
 	<string name="parsed_type_json">JSON</string>
 	<string name="parsed_type_international_driver_license">International Driver License</string>
 	<string name="parsed_type_digital_seal">Digital Seal</string>
+	<string name="parsed_type_2d_doc">French document (2D-Doc)</string>
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Payment code</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin payment</string>
@@ -529,6 +530,7 @@
 	<string name="idb_signer_certificate_issuer">Signer Certificate Issuer</string>
 	<string name="idb_signature_verification">Signature Verification</string>
 	<string name="idb_verification_unsigned">Unsigned</string>
+	<string name="signature_not_verified">Not verified by this app</string>
 	<string name="idb_verification_missing_signer_certificate">Missing signer certificate</string>
 	<string name="idb_verification_invalid_signer_certificate">Invalid signer certificate</string>
 	<string name="idb_verification_signer_certificate_issuer_not_found_in_master_list">Signer certificate issuer not found in master list</string>
