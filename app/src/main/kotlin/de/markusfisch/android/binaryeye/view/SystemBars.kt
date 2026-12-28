@@ -7,10 +7,13 @@ import android.os.Build
 import android.view.View
 import android.view.WindowManager
 import android.widget.AbsListView
+import androidx.annotation.ColorRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.WindowCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
@@ -72,12 +75,23 @@ fun AppCompatActivity.initBars() {
 		View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
 				View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
 				View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+	val toolbar = findViewById<Toolbar>(R.id.toolbar)
+	setSupportActionBar(toolbar)
 	colorSystemAndToolBars(this)
+	// The system bars need the same contrast as the title.
+	val darkIcons = !MaterialColors.isColorLight(
+		MaterialColors.getColor(
+			toolbar,
+			com.google.android.material.R.attr.colorOnSurface
+		)
+	)
+	WindowCompat.getInsetsController(window, window.decorView).apply {
+		isAppearanceLightStatusBars = darkIcons
+		isAppearanceLightNavigationBars = darkIcons
+	}
 	setPaddingFromWindowInsets(
 		findViewById(R.id.main),
-		(findViewById(R.id.toolbar) as Toolbar).apply {
-			setSupportActionBar(this)
-		},
+		toolbar,
 		findViewById<View>(R.id.navbar)?.apply {
 			setBackgroundColor(getTranslucentPrimaryColor(this@initBars))
 		}
@@ -104,6 +118,10 @@ private fun getTranslucentPrimaryColor(context: Context): Int {
 	)
 }
 
+// Darkens the color where the icons are always white.
+fun Context.systemBarColor(@ColorRes shade: Int, color: Int): Int =
+	ColorUtils.compositeColors(ContextCompat.getColor(this, shade), color)
+
 fun colorSystemAndToolBars(
 	context: Context,
 	scrolled: Boolean = false,
@@ -117,14 +135,16 @@ fun colorSystemAndToolBars(
 		val window = activity.window
 		if (!statusBarColorLocked) {
 			@Suppress("DEPRECATION")
-			window.statusBarColor = topColor
+			window.statusBarColor = context.systemBarColor(
+				R.color.status_bar,
+				topColor
+			)
 		}
 		@Suppress("DEPRECATION")
-		window.navigationBarColor = if (scrolled || scrollable) {
-			translucentPrimaryColor
-		} else {
-			0
-		}
+		window.navigationBarColor = context.systemBarColor(
+			R.color.navigation_bar,
+			if (scrolled || scrollable) translucentPrimaryColor else 0
+		)
 	} else {
 		activity.findViewById<View>(R.id.navbar)?.apply {
 			visibility = if (scrolled || scrollable) {

@@ -1,0 +1,18 @@
+<resources>
+	<color name="status_bar">@android:color/transparent</color>
+	<color name="navigation_bar">@android:color/transparent</color>
+	<color name="legacy_surface">#111111</color>
+	<color name="legacy_surface_low">#181818</color>
+	<color name="legacy_surface_variant">#222222</color>
+	<color name="legacy_surface_highest">#333333</color>
+	<color name="legacy_outline">#333333</color>
+	<color name="legacy_accent">#b6d46f</color>
+	<color name="legacy_on_accent">#111111</color>
+	<color name="legacy_accent_dark">#a6c45f</color>
+	<color name="legacy_accent_container">#394d00</color>
+	<color name="legacy_on_accent_container">#cfee86</color>
+	<color name="legacy_secondary_container">#b6d46f</color>
+	<color name="legacy_on_secondary_container">#111111</color>
+	<color name="legacy_on_surface">#ffffff</color>
+	<color name="legacy_on_surface_variant">#bbbbbb</color>
+</resources>

@@ -61,6 +61,7 @@
 		</activity>
 		<activity
 			android:name=".activity.CameraActivity"
+			android:theme="@style/AppTheme.Picture"
 			android:label="@string/scan_code"
 			android:exported="true">
 			<intent-filter android:label="@string/compose_barcode">
@@ -113,6 +114,7 @@
 		</activity-alias>
 		<activity
 			android:name=".activity.PickActivity"
+			android:theme="@style/AppTheme.Picture"
 			android:label="@string/pick_code_to_scan"
 			android:exported="true"
 			tools:ignore="AppLinkUrlError">

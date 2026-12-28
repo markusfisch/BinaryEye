@@ -1,31 +1,39 @@
-<resources>
-	<style name="AppTheme" parent="Theme.Material3.Dark.NoActionBar">
+<resources xmlns:tools="http://schemas.android.com/tools">
+	<style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
 		<item name="android:windowBackground">?attr/colorSurface</item>
-		<item name="android:statusBarColor">@android:color/transparent</item>
-		<item name="android:navigationBarColor">@android:color/transparent</item>
+		<item name="android:statusBarColor">@color/status_bar</item>
+		<item name="android:windowLightStatusBar" tools:targetApi="23">@bool/light</item>
+		<!-- Would be a stripe above dimmed screens. -->
+		<item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+		<item name="android:navigationBarColor">@color/navigation_bar</item>
+		<item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light</item>
+		<!-- Without this, the system drops the background of the icon if
+			it is too similar to the background of the window. -->
+		<item name="android:windowSplashScreenIconBackgroundColor" tools:targetApi="31">@color/accent</item>
 		<item name="colorPrimary">@color/legacy_accent</item>
-		<item name="colorOnPrimary">@color/legacy_surface</item>
+		<item name="colorOnPrimary">@color/legacy_on_accent</item>
 		<item name="colorPrimaryContainer">@color/legacy_accent_container</item>
 		<item name="colorOnPrimaryContainer">@color/legacy_on_accent_container</item>
 		<item name="colorSecondary">@color/legacy_accent</item>
-		<item name="colorOnSecondary">@color/legacy_surface</item>
-		<item name="colorSecondaryContainer">@color/legacy_accent</item>
-		<item name="colorOnSecondaryContainer">@color/legacy_surface</item>
+		<item name="colorOnSecondary">@color/legacy_on_accent</item>
+		<item name="colorSecondaryContainer">@color/legacy_secondary_container</item>
+		<item name="colorOnSecondaryContainer">@color/legacy_on_secondary_container</item>
 		<item name="colorTertiary">@color/legacy_accent_dark</item>
-		<item name="colorOnTertiary">@color/legacy_surface</item>
+		<item name="colorOnTertiary">@color/legacy_on_accent</item>
 		<item name="colorTertiaryContainer">@color/legacy_accent_dark</item>
-		<item name="colorOnTertiaryContainer">@color/legacy_surface</item>
+		<item name="colorOnTertiaryContainer">@color/legacy_on_accent</item>
 		<item name="colorSurface">@color/legacy_surface</item>
-		<item name="colorOnSurface">@color/legacy_on_dark</item>
+		<item name="colorOnSurface">@color/legacy_on_surface</item>
 		<item name="colorSurfaceVariant">@color/legacy_surface_variant</item>
-		<item name="colorOnSurfaceVariant">@color/legacy_on_dark_secondary</item>
+		<item name="colorOnSurfaceVariant">@color/legacy_on_surface_variant</item>
 		<item name="colorSurfaceContainerLow">@color/legacy_surface_low</item>
 		<item name="colorSurfaceContainer">@color/legacy_surface_variant</item>
 		<item name="colorSurfaceContainerHigh">@color/legacy_surface_variant</item>
 		<item name="colorSurfaceContainerHighest">@color/legacy_surface_highest</item>
 		<item name="colorOutlineVariant">@color/legacy_outline</item>
-		<item name="colorControlNormal">@color/legacy_on_dark</item>
+		<item name="colorControlNormal">@color/legacy_on_surface</item>
 		<item name="actionBarStyle">@style/AppToolbar</item>
+		<item name="barTheme">@style/OnSurface</item>
 		<item name="windowActionModeOverlay">true</item>
 		<item name="preferenceTheme">@style/PreferenceTheme</item>
 	</style>
@@ -34,6 +42,22 @@
 		<item name="background">@android:color/transparent</item>
 		<item name="titleTextColor">?attr/colorOnSurface</item>
 		<item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+	</style>
+	<style name="AppTheme.Picture">
+		<!-- For dialogs, which show the picture behind the status bar. -->
+		<item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+		<item name="barTheme">@style/OnPicture</item>
+	</style>
+	<style name="OnSurface" parent=""/>
+	<!-- For what's drawn on a picture. Stays as it is in dark mode. -->
+	<style name="OnPicture" parent="">
+		<item name="colorSurface">@color/picture</item>
+		<item name="colorOnSurface">@color/on_picture</item>
+		<item name="colorOnSurfaceVariant">@color/on_picture_variant</item>
+		<item name="colorControlNormal">@color/on_picture</item>
+		<item name="colorControlActivated">@color/on_picture</item>
+		<item name="android:textColorPrimary">@color/on_picture</item>
+		<item name="android:textColorSecondary">@color/on_picture_variant</item>
 	</style>
 	<style name="PreferenceTheme" parent="PreferenceThemeOverlay.v14.Material">
 		<item name="switchPreferenceCompatStyle">@style/SwitchPreference</item>
@@ -212,6 +236,8 @@
 		<item name="android:windowBackground">@android:color/transparent</item>
 		<item name="android:windowIsTranslucent">true</item>
 		<item name="android:windowAnimationStyle">@null</item>
+		<!-- What's behind is dimmed. -->
+		<item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
 	</style>
 	<!-- There are more of these than in other toolbars. -->
 	<style name="BarcodeAction" parent="ToolbarAction">

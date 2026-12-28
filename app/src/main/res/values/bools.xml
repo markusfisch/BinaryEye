@@ -1,3 +1,4 @@
 <resources>
 	<bool name="fitsSystemWindows">true</bool>
+	<bool name="light">true</bool>
 </resources>

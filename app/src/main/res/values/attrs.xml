@@ -1,0 +1,4 @@
+<resources>
+	<!-- For the toolbar and the fade, that may be on a picture. -->
+	<attr name="barTheme" format="reference"/>
+</resources>

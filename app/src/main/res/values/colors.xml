@@ -1,15 +1,24 @@
 <resources>
 	<color name="accent">#b6d46f</color>
-	<color name="legacy_surface">#111111</color>
-	<color name="legacy_surface_low">#181818</color>
-	<color name="legacy_surface_variant">#222222</color>
-	<color name="legacy_surface_variant_translucent">#d8222222</color>
-	<color name="legacy_surface_highest">#333333</color>
-	<color name="legacy_outline">#333333</color>
-	<color name="legacy_accent">#b6d46f</color>
-	<color name="legacy_accent_dark">#a6c45f</color>
-	<color name="legacy_accent_container">#394d00</color>
-	<color name="legacy_on_accent_container">#cfee86</color>
-	<color name="legacy_on_dark">#ffffff</color>
-	<color name="legacy_on_dark_secondary">#bbbbbb</color>
+	<!-- Old versions can't draw dark icons in the system bars. -->
+	<color name="status_bar">#66000000</color>
+	<color name="navigation_bar">#66000000</color>
+	<!-- Around and on pictures, which are dimmed in light mode too. -->
+	<color name="picture">#111111</color>
+	<color name="on_picture">#ffffff</color>
+	<color name="on_picture_variant">#bbbbbb</color>
+	<color name="legacy_surface">#fafaf2</color>
+	<color name="legacy_surface_low">#f4f4ec</color>
+	<color name="legacy_surface_variant">#ebebe1</color>
+	<color name="legacy_surface_highest">#e1e2d6</color>
+	<color name="legacy_outline">#c7c8b9</color>
+	<color name="legacy_accent">#4b6600</color>
+	<color name="legacy_on_accent">#ffffff</color>
+	<color name="legacy_accent_dark">#3d5400</color>
+	<color name="legacy_accent_container">#cfee86</color>
+	<color name="legacy_on_accent_container">#394d00</color>
+	<color name="legacy_secondary_container">#dde6c2</color>
+	<color name="legacy_on_secondary_container">#414a2e</color>
+	<color name="legacy_on_surface">#1b1c17</color>
+	<color name="legacy_on_surface_variant">#46483c</color>
 </resources>

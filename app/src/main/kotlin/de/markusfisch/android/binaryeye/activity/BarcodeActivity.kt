@@ -29,6 +29,7 @@ import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.shareFile
 import de.markusfisch.android.binaryeye.content.shareText
 import de.markusfisch.android.binaryeye.database.toScan
+import de.markusfisch.android.binaryeye.graphics.fixTransparency
 import de.markusfisch.android.binaryeye.io.addSuffixIfNotGiven
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.io.writeExternalFile
@@ -99,7 +100,8 @@ class BarcodeActivity : AbstractBaseActivity() {
 		}
 
 		title = barcode.format.name.prettifyFormatName()
-		imageView.setImageBitmap(bitmap)
+		// The background may have the color of a transparent barcode.
+		imageView.setImageBitmap(bitmap.fixTransparency())
 		imageView.runAfterLayout = {
 			imageView.restoreScale(prefs.previewScale)
 			initialScale = imageView.getScale()

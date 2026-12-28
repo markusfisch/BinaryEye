@@ -3,11 +3,14 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 	<de.markusfisch.android.binaryeye.widget.CropImageView
 		android:id="@+id/image"
+		android:theme="@style/OnPicture"
+		android:background="?attr/colorSurface"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:contentDescription="@string/view_barcode"/>
 	<de.markusfisch.android.binaryeye.widget.DetectorView
 		android:id="@+id/detector_view"
+		android:theme="@style/OnPicture"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"/>
 	<de.markusfisch.android.binaryeye.widget.ResultMarkersView
@@ -16,6 +19,7 @@
 		android:layout_height="match_parent"/>
 	<ProgressBar
 		android:id="@+id/detail_progress"
+		android:theme="@style/OnPicture"
 		style="?android:attr/progressBarStyleLarge"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"

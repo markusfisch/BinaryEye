@@ -8,6 +8,7 @@
 		app:scaleType="fillCenter"/>
 	<de.markusfisch.android.binaryeye.widget.DetectorView
 		android:id="@+id/detector_view"
+		android:theme="@style/OnPicture"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"/>
 	<include layout="@layout/toolbar_fade"/>

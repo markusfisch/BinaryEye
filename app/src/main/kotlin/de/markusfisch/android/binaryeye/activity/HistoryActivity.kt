@@ -48,6 +48,7 @@ import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.view.lockStatusBarColor
 import de.markusfisch.android.binaryeye.view.selectionColorAttr
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.view.systemBarColor
 import de.markusfisch.android.binaryeye.view.systemBarListViewScrollListener
 import de.markusfisch.android.binaryeye.view.unlockStatusBarColor
 import de.markusfisch.android.binaryeye.view.useVisibility
@@ -93,10 +94,13 @@ class HistoryActivity : AbstractBaseActivity() {
 				lockStatusBarColor()
 				val ac = this@HistoryActivity
 				@Suppress("DEPRECATION")
-				ac.window.statusBarColor = MaterialColors.getColor(
-					ac,
-					selectionColorAttr,
-					Color.TRANSPARENT
+				ac.window.statusBarColor = ac.systemBarColor(
+					R.color.status_bar,
+					MaterialColors.getColor(
+						ac,
+						selectionColorAttr,
+						Color.TRANSPARENT
+					)
 				)
 			}
 			return true
