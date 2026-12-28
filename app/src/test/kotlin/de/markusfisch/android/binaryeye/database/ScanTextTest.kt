@@ -71,4 +71,20 @@ class ScanTextTest {
 		val text = String(bytes)
 		assertEquals(text, resultText(ContentType.BINARY, text, bytes))
 	}
+
+	@Test
+	fun restoresControlCharacters() {
+		val content = "[)>\u001e06\u001d9N110375286414\u001e\u0004"
+		val symbols = "[)>\u241e06\u241d9N110375286414\u241e\u2404"
+
+		assertEquals(
+			content,
+			scanText(ContentType.ISO15434, symbols, content.toByteArray())
+		)
+		// These may be meant in other content.
+		assertEquals(
+			symbols,
+			scanText(ContentType.TEXT, symbols, symbols.toByteArray())
+		)
+	}
 }

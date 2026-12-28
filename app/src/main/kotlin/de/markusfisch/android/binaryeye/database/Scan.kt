@@ -106,8 +106,11 @@ internal fun scanText(
 	rawBytes: ByteArray
 ): String = when (contentType) {
 	ContentType.GS1,
-	ContentType.ISO15434,
 	ContentType.TEXT -> text
+
+	// zxing-cpp replaces the separators with symbols for them, but then
+	// it's another content for parsers, other apps and new barcodes.
+	ContentType.ISO15434 -> text.restoreControlCharacters()
 
 	// Some generators terminate text with NUL bytes like a C string.
 	// zxing-cpp classifies every segment of a code separately, so the
@@ -118,6 +121,14 @@ internal fun scanText(
 
 	else -> "" // Show as binary.
 }
+
+private const val CONTROL_PICTURES = '\u2400'
+private const val CONTROL_CHARACTERS = 0x20
+
+private fun String.restoreControlCharacters() = map {
+	val code = it - CONTROL_PICTURES
+	if (code in 0 until CONTROL_CHARACTERS) code.toChar() else it
+}.joinToString("")
 
 // The text to hand over to other apps and to search. Unlike the text
 // of the scan, it isn't empty for binary content, but keeps what
