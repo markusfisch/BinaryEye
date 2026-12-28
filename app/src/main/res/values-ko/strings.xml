@@ -648,4 +648,5 @@
 	<string name="action_precise">정밀</string>
 	<string name="section_parsed_data">포함된 데이터</string>
 	<string name="tap_to_copy">탭하여 복사</string>
+	<string name="tap_to_show">탭하여 표시</string>
 </resources>

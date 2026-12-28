@@ -650,4 +650,5 @@
 	<string name="action_precise">Precies</string>
 	<string name="section_parsed_data">Opgenomen gegevens</string>
 	<string name="tap_to_copy">Tik om te kopiëren</string>
+	<string name="tap_to_show">Tik om te tonen</string>
 </resources>

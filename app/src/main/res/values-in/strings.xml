@@ -648,4 +648,5 @@
 	<string name="action_precise">Teliti</string>
 	<string name="section_parsed_data">Data yang terkandung</string>
 	<string name="tap_to_copy">Ketuk untuk menyalin</string>
+	<string name="tap_to_show">Ketuk untuk menampilkan</string>
 </resources>

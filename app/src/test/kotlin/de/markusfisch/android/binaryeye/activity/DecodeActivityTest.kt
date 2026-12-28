@@ -1,5 +1,7 @@
 package de.markusfisch.android.binaryeye.activity
 
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.os.Looper
 import android.view.View
@@ -160,6 +162,34 @@ class DecodeActivityTest {
 
 	private fun DecodeActivity.textsIn(id: Int) = findViewById<ViewGroup>(id)
 		.descendants.filterIsInstance<TextView>().map { it.text.toString() }.toList()
+
+	@Test
+	fun showsSecretOnlyAfterTap() {
+		prefs.openImmediately = false
+		// An export with the account "alice" and the secret "foobar".
+		launch("otpauth-migration://offline?data=ChUKBmZvb2JhchIFYWxpY2UgASgBMAI%3D") { activity ->
+			val secret = "MZXW6YTBOI"
+			val clipboard = activity.getSystemService(
+				Context.CLIPBOARD_SERVICE
+			) as ClipboardManager
+			val valueView = activity.findViewById<ViewGroup>(R.id.data)
+				.descendants.filterIsInstance<TextView>().single {
+					it.text == activity.getString(R.string.tap_to_show)
+				}
+			val row = valueView.parent as View
+			assertFalse(secret in activity.textsIn(R.id.data_card))
+
+			row.performClick()
+			assertEquals(secret, valueView.text.toString())
+			assertNull(clipboard.primaryClip)
+
+			row.performClick()
+			assertEquals(
+				secret,
+				clipboard.primaryClip?.getItemAt(0)?.text.toString()
+			)
+		}
+	}
 
 	@Test
 	fun showsParsedDataWithoutRepeatingTheType() {

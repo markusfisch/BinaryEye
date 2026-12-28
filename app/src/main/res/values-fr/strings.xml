@@ -651,4 +651,5 @@
 	<string name="action_precise">Précis</string>
 	<string name="section_parsed_data">Données contenues</string>
 	<string name="tap_to_copy">Appuyer pour copier</string>
+	<string name="tap_to_show">Appuyer pour afficher</string>
 </resources>

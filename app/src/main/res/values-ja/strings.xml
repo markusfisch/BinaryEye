@@ -648,4 +648,5 @@
 	<string name="action_precise">精密</string>
 	<string name="section_parsed_data">含まれるデータ</string>
 	<string name="tap_to_copy">タップしてコピー</string>
+	<string name="tap_to_show">タップして表示</string>
 </resources>

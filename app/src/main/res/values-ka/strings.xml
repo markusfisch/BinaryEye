@@ -650,4 +650,5 @@
 	<string name="action_precise">ზუსტი</string>
 	<string name="section_parsed_data">შემცველი მონაცემები</string>
 	<string name="tap_to_copy">დასაკოპირებლად შეეხეთ</string>
+	<string name="tap_to_show">საჩვენებლად შეეხეთ</string>
 </resources>

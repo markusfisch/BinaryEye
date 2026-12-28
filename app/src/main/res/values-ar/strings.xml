@@ -674,4 +674,5 @@
 	<string name="action_precise">دقيق</string>
 	<string name="section_parsed_data">البيانات المضمَّنة</string>
 	<string name="tap_to_copy">اضغط للنسخ</string>
+	<string name="tap_to_show">اضغط للعرض</string>
 </resources>

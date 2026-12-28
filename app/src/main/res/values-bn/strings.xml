@@ -650,4 +650,5 @@
 	<string name="action_precise">নিখুঁত</string>
 	<string name="section_parsed_data">অন্তর্ভুক্ত ডেটা</string>
 	<string name="tap_to_copy">কপি করতে ট্যাপ করুন</string>
+	<string name="tap_to_show">দেখাতে ট্যাপ করুন</string>
 </resources>

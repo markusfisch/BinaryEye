@@ -662,4 +662,5 @@
 	<string name="action_precise">Точно</string>
 	<string name="section_parsed_data">Содержащиеся данные</string>
 	<string name="tap_to_copy">Нажмите, чтобы скопировать</string>
+	<string name="tap_to_show">Нажмите, чтобы показать</string>
 </resources>

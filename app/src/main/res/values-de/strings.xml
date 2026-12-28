@@ -650,4 +650,5 @@
 	<string name="action_precise">Genau</string>
 	<string name="section_parsed_data">Enthaltene Daten</string>
 	<string name="tap_to_copy">Zum Kopieren antippen</string>
+	<string name="tap_to_show">Zum Anzeigen antippen</string>
 </resources>

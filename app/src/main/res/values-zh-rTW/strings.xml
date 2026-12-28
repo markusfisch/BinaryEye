@@ -648,4 +648,5 @@
 	<string name="action_precise">精確</string>
 	<string name="section_parsed_data">包含的資料</string>
 	<string name="tap_to_copy">輕觸即可複製</string>
+	<string name="tap_to_show">輕觸即可顯示</string>
 </resources>

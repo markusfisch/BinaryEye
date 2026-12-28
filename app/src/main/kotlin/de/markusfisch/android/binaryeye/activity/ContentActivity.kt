@@ -186,6 +186,8 @@ abstract class ContentActivity : AbstractBaseActivity() {
 				continue
 			}
 			val link = item.link
+			var isHidden = item.isSecret
+			val valueView = TextView(ctx)
 
 			val rowView = LinearLayout(ctx).apply {
 				orientation = LinearLayout.VERTICAL
@@ -197,8 +199,11 @@ abstract class ContentActivity : AbstractBaseActivity() {
 				}
 				setBackgroundResource(R.drawable.list_selector)
 				setOnClickListener {
-					if (link == null) {
-						copyToClipboard(text.toString())
+					if (isHidden) {
+						isHidden = false
+						valueView.text = text
+					} else if (link == null) {
+						copyToClipboard(text.toString(), item.isSecret)
 					} else {
 						MaterialAlertDialogBuilder(ctx)
 							.setItems(
@@ -226,7 +231,7 @@ abstract class ContentActivity : AbstractBaseActivity() {
 				setKey(item.key)
 			}
 
-			val valueView = TextView(ctx).apply {
+			valueView.apply {
 				TextViewCompat.setTextAppearance(
 					this,
 					android.R.style.TextAppearance_Medium
@@ -244,7 +249,11 @@ abstract class ContentActivity : AbstractBaseActivity() {
 						}
 					)
 				)
-				this.text = text
+				this.text = if (isHidden) {
+					getString(R.string.tap_to_show)
+				} else {
+					text
+				}
 			}
 
 			val alpha = if (dimmed) 0.5f else 1f

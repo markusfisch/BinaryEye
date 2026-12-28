@@ -67,7 +67,9 @@ data class ParsedData(
 data class ParsedField(
 	val key: Any,
 	val value: CharSequence?,
-	val link: String? = null
+	val link: String? = null,
+	// Hidden until tapped, so nobody can read it in passing.
+	val isSecret: Boolean = false
 )
 
 // Properties that don't say anything about the contact.
@@ -544,7 +546,7 @@ private fun MutableList<ParsedField>.addAccount(account: OtpAccount) {
 				"$issuer: $name"
 			}
 		)
-		addField(R.string.otp_secret, secret)
+		addField(R.string.otp_secret, secret, isSecret = true)
 		// Only what differs from what authenticator apps assume.
 		if (type != OtpAccount.TOTP) {
 			addField(R.string.entry_type, type)
@@ -648,7 +650,8 @@ private fun List<ParsedField>.firstValue(
 internal fun MutableList<ParsedField>.addField(
 	key: Any,
 	value: CharSequence?,
-	link: String? = null
+	link: String? = null,
+	isSecret: Boolean = false
 ) {
-	add(ParsedField(key, value, link))
+	add(ParsedField(key, value, link, isSecret))
 }

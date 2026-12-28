@@ -650,4 +650,5 @@
 	<string name="action_precise">دقیق</string>
 	<string name="section_parsed_data">داده‌های موجود</string>
 	<string name="tap_to_copy">برای کپی ضربه بزنید</string>
+	<string name="tap_to_show">برای نمایش ضربه بزنید</string>
 </resources>

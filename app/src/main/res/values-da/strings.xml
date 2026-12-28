@@ -650,4 +650,5 @@
 	<string name="action_precise">Præcis</string>
 	<string name="section_parsed_data">Indeholdte data</string>
 	<string name="tap_to_copy">Tryk for at kopiere</string>
+	<string name="tap_to_show">Tryk for at vise</string>
 </resources>

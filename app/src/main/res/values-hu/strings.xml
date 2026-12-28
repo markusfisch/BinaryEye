@@ -650,4 +650,5 @@
 	<string name="action_precise">Pontos</string>
 	<string name="section_parsed_data">Tartalmazott adatok</string>
 	<string name="tap_to_copy">Koppintson a másoláshoz</string>
+	<string name="tap_to_show">Koppintson a megjelenítéshez</string>
 </resources>

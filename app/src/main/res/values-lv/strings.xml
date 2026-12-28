@@ -656,4 +656,5 @@
 	<string name="action_precise">Precīzi</string>
 	<string name="section_parsed_data">Ietvertie dati</string>
 	<string name="tap_to_copy">Pieskarieties, lai kopētu</string>
+	<string name="tap_to_show">Pieskarieties, lai parādītu</string>
 </resources>

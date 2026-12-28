@@ -648,4 +648,5 @@
 	<string name="action_precise">Kỹ</string>
 	<string name="section_parsed_data">Dữ liệu chứa trong mã</string>
 	<string name="tap_to_copy">Chạm để sao chép</string>
+	<string name="tap_to_show">Chạm để hiển thị</string>
 </resources>

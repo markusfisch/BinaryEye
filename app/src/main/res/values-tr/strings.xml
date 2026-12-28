@@ -650,4 +650,5 @@
 	<string name="action_precise">Hassas</string>
 	<string name="section_parsed_data">İçerdiği veriler</string>
 	<string name="tap_to_copy">Kopyalamak için dokunun</string>
+	<string name="tap_to_show">Göstermek için dokunun</string>
 </resources>

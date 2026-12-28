@@ -662,4 +662,5 @@
 	<string name="action_precise">Přesně</string>
 	<string name="section_parsed_data">Obsažená data</string>
 	<string name="tap_to_copy">Klepnutím zkopírujete</string>
+	<string name="tap_to_show">Klepnutím zobrazíte</string>
 </resources>

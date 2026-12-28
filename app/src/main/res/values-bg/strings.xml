@@ -650,4 +650,5 @@
 	<string name="action_precise">Точно</string>
 	<string name="section_parsed_data">Съдържащи се данни</string>
 	<string name="tap_to_copy">Докоснете за копиране</string>
+	<string name="tap_to_show">Докоснете за показване</string>
 </resources>
