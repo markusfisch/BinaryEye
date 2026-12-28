@@ -232,7 +232,8 @@ class DecodeActivity : ContentActivity() {
 	private fun initActions() {
 		mapOf(
 			R.id.action_copy to R.id.copy_to_clipboard,
-			R.id.action_share to R.id.share
+			R.id.action_share to R.id.share,
+			R.id.action_search to R.id.search
 		).forEach { (buttonId, itemId) ->
 			findViewById<View>(buttonId).setOnClickListener {
 				onOptionsItemSelected(createActions().findItem(itemId))
@@ -253,6 +254,9 @@ class DecodeActivity : ContentActivity() {
 		menuInflater.inflate(R.menu.fragment_decode, menu)
 		menu.findItem(R.id.remove).isVisible = scan.id > 0L
 		menu.findItem(R.id.copy_password).isVisible = action is WifiAction
+		// Either in the toolbar, or what the main button does.
+		menu.findItem(R.id.share).isVisible = canShare() &&
+				!findViewById<View>(R.id.action_share).isVisible
 		return menu
 	}
 
@@ -431,9 +435,13 @@ class DecodeActivity : ContentActivity() {
 		openButton.setCompoundDrawablesRelativeWithIntrinsicBounds(
 			actionIconResId(isBinary), 0, 0, 0
 		)
-		findViewById<View>(R.id.action_share).isVisible =
-			isBinary || action !is ShareAction
+		findViewById<View>(R.id.action_search).isVisible = !isBinary
+		// There's no space for both on narrow screens.
+		findViewById<View>(R.id.action_share).isVisible = canShare() &&
+				(isBinary || resources.getBoolean(R.bool.share_beside_search))
 	}
+
+	private fun canShare() = isBinary || action !is ShareAction
 
 	private fun updateViews(text: String, bytes: ByteArray) {
 		updateUrlWarning(text)
@@ -709,6 +717,12 @@ class DecodeActivity : ContentActivity() {
 				true
 			}
 
+			R.id.search -> {
+				hideSoftKeyboard(contentView)
+				searchContent(content)
+				true
+			}
+
 			R.id.share_file -> {
 				val (data, name) = if (isBinary) {
 					Pair(currentBytes, "barcode_content.bin")
@@ -798,7 +812,7 @@ class DecodeActivity : ContentActivity() {
 		// These have a button of their own.
 		private val toolbarActions = setOf(
 			R.id.copy_to_clipboard,
-			R.id.share
+			R.id.search
 		)
 
 		// Menu items that use the content.
@@ -808,6 +822,7 @@ class DecodeActivity : ContentActivity() {
 			R.id.copy_hex,
 			R.id.copy_as_deeplink,
 			R.id.share,
+			R.id.search,
 			R.id.share_file,
 			R.id.create
 		)

@@ -620,6 +620,16 @@
 	<string name="search_link_remove">Удалить эту ссылку?</string>
 	<string name="search_move">Переместить</string>
 	<string name="action_remove">Удалить</string>
+	<string name="action_search">Искать</string>
+	<string name="secret_title">Передать секретное содержимое?</string>
+	<string name="secret_continue">Всё равно искать</string>
+	<string name="secret_receiver">%1$s получит всё содержимое.</string>
+	<string name="secret_wifi">Любой, кто знает пароль этой сети, может ею пользоваться.</string>
+	<string name="secret_otp">Любой, кто знает этот код, может войти от вашего имени.</string>
+	<string name="secret_prescription">Любой, кто знает этот рецепт, может его использовать.</string>
+	<string name="secret_device">Любой, кто знает этот код, может завладеть устройством.</string>
+	<string name="secret_esim">Любой, кто знает этот код, может использовать eSIM.</string>
+	<string name="secret_personal">Это содержимое включает личные данные.</string>
 	<string name="count_duplicates">Считать дубликаты</string>
 	<string name="quantity">Количество</string>
 	<string name="edit_as_text">Редактировать как текст</string>

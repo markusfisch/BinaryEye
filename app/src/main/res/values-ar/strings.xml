@@ -632,6 +632,16 @@
 	<string name="search_link_remove">هل تريد إزالة هذا الرابط؟</string>
 	<string name="search_move">نقل</string>
 	<string name="action_remove">إزالة</string>
+	<string name="action_search">بحث</string>
+	<string name="secret_title">هل تريد مشاركة محتوى سري؟</string>
+	<string name="secret_continue">البحث على أي حال</string>
+	<string name="secret_receiver">سيحصل %1$s على المحتوى بالكامل.</string>
+	<string name="secret_wifi">من يعرف كلمة مرور هذه الشبكة يمكنه استخدامها.</string>
+	<string name="secret_otp">من يعرف هذا الرمز يمكنه تسجيل الدخول باسمك.</string>
+	<string name="secret_prescription">من يعرف هذه الوصفة الطبية يمكنه صرفها.</string>
+	<string name="secret_device">من يعرف هذا الرمز يمكنه السيطرة على الجهاز.</string>
+	<string name="secret_esim">من يعرف هذا الرمز يمكنه استخدام شريحة eSIM.</string>
+	<string name="secret_personal">يحتوي هذا المحتوى على بيانات شخصية.</string>
 	<string name="count_duplicates">عدّ التكرارات</string>
 	<string name="quantity">الكمية</string>
 	<string name="edit_as_text">تحرير كنص</string>

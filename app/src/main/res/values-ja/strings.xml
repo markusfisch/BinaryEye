@@ -606,6 +606,16 @@
 	<string name="search_link_remove">このリンクを削除しますか?</string>
 	<string name="search_move">移動</string>
 	<string name="action_remove">削除</string>
+	<string name="action_search">検索</string>
+	<string name="secret_title">秘密の内容を渡しますか?</string>
+	<string name="secret_continue">それでも検索</string>
+	<string name="secret_receiver">%1$s に内容全体が渡されます。</string>
+	<string name="secret_wifi">このネットワークのパスワードを知っている人は誰でも利用できます。</string>
+	<string name="secret_otp">このコードを知っている人は誰でもあなたとしてログインできます。</string>
+	<string name="secret_prescription">この処方箋を知っている人は誰でも使用できます。</string>
+	<string name="secret_device">このコードを知っている人は誰でもデバイスを乗っ取れます。</string>
+	<string name="secret_esim">このコードを知っている人は誰でも eSIM を使用できます。</string>
+	<string name="secret_personal">この内容には個人データが含まれています。</string>
 	<string name="count_duplicates">重複を数える</string>
 	<string name="quantity">数量</string>
 	<string name="edit_as_text">テキストとして編集</string>

@@ -608,6 +608,16 @@
 	<string name="search_link_remove">Deze link verwijderen?</string>
 	<string name="search_move">Verplaatsen</string>
 	<string name="action_remove">Verwijderen</string>
+	<string name="action_search">Zoeken</string>
+	<string name="secret_title">Geheime inhoud doorgeven?</string>
+	<string name="secret_continue">Toch zoeken</string>
+	<string name="secret_receiver">%1$s krijgt de hele inhoud.</string>
+	<string name="secret_wifi">Wie het wachtwoord van dit netwerk kent, kan het gebruiken.</string>
+	<string name="secret_otp">Wie deze code kent, kan namens jou inloggen.</string>
+	<string name="secret_prescription">Wie dit recept kent, kan het inwisselen.</string>
+	<string name="secret_device">Wie deze code kent, kan het apparaat overnemen.</string>
+	<string name="secret_esim">Wie deze code kent, kan de eSIM gebruiken.</string>
+	<string name="secret_personal">Deze inhoud bevat persoonlijke gegevens.</string>
 	<string name="count_duplicates">Duplicaten tellen</string>
 	<string name="quantity">Aantal</string>
 	<string name="edit_as_text">Bewerken als tekst</string>

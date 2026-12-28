@@ -25,6 +25,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.fakes.RoboMenuItem
 import org.robolectric.shadows.ShadowDialog
 
@@ -247,6 +248,7 @@ class DecodeHexEditTest {
 	}
 
 	@Test
+	@Config(qualifiers = "w392dp")
 	fun offersActionsInToolbarAndSheet() {
 		launch(Scan("WIFI:S:Guests;T:WPA;P:secret;;", null, BarcodeFormat.QRCode)) { activity ->
 			fun titles(): List<String> {

@@ -608,6 +608,16 @@
 	<string name="search_link_remove">Да се премахне ли тази връзка?</string>
 	<string name="search_move">Преместване</string>
 	<string name="action_remove">Премахване</string>
+	<string name="action_search">Търсене</string>
+	<string name="secret_title">Споделяне на тайно съдържание?</string>
+	<string name="secret_continue">Търсене въпреки това</string>
+	<string name="secret_receiver">%1$s получава цялото съдържание.</string>
+	<string name="secret_wifi">Всеки, който знае паролата на тази мрежа, може да я използва.</string>
+	<string name="secret_otp">Всеки, който знае този код, може да влезе от твое име.</string>
+	<string name="secret_prescription">Всеки, който знае тази рецепта, може да я използва.</string>
+	<string name="secret_device">Всеки, който знае този код, може да поеме устройството.</string>
+	<string name="secret_esim">Всеки, който знае този код, може да използва eSIM картата.</string>
+	<string name="secret_personal">Това съдържание включва лични данни.</string>
 	<string name="count_duplicates">Броене на дубликатите</string>
 	<string name="quantity">Количество</string>
 	<string name="edit_as_text">Редактиране като текст</string>

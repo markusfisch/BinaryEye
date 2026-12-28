@@ -608,6 +608,16 @@
 	<string name="search_link_remove">Rimuovere questo link?</string>
 	<string name="search_move">Sposta</string>
 	<string name="action_remove">Rimuovi</string>
+	<string name="action_search">Cerca</string>
+	<string name="secret_title">Trasmettere un contenuto segreto?</string>
+	<string name="secret_continue">Cerca comunque</string>
+	<string name="secret_receiver">%1$s riceve l\'intero contenuto.</string>
+	<string name="secret_wifi">Chi conosce la password di questa rete può usarla.</string>
+	<string name="secret_otp">Chi conosce questo codice può accedere a tuo nome.</string>
+	<string name="secret_prescription">Chi conosce questa ricetta può utilizzarla.</string>
+	<string name="secret_device">Chi conosce questo codice può prendere il controllo del dispositivo.</string>
+	<string name="secret_esim">Chi conosce questo codice può usare la eSIM.</string>
+	<string name="secret_personal">Questo contenuto include dati personali.</string>
 	<string name="count_duplicates">Conta duplicati</string>
 	<string name="quantity">Quantità</string>
 	<string name="edit_as_text">Modifica come testo</string>

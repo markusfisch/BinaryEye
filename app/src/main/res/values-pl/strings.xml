@@ -620,6 +620,16 @@
 	<string name="search_link_remove">Usunąć ten link?</string>
 	<string name="search_move">Przenieś</string>
 	<string name="action_remove">Usuń</string>
+	<string name="action_search">Szukaj</string>
+	<string name="secret_title">Przekazać tajną zawartość?</string>
+	<string name="secret_continue">Szukaj mimo to</string>
+	<string name="secret_receiver">%1$s otrzyma całą zawartość.</string>
+	<string name="secret_wifi">Kto zna hasło tej sieci, może z niej korzystać.</string>
+	<string name="secret_otp">Kto zna ten kod, może się zalogować jako Ty.</string>
+	<string name="secret_prescription">Kto zna tę receptę, może ją zrealizować.</string>
+	<string name="secret_device">Kto zna ten kod, może przejąć urządzenie.</string>
+	<string name="secret_esim">Kto zna ten kod, może użyć karty eSIM.</string>
+	<string name="secret_personal">Ta zawartość obejmuje dane osobowe.</string>
 	<string name="count_duplicates">Licz duplikaty</string>
 	<string name="quantity">Ilość</string>
 	<string name="edit_as_text">Edytuj jako tekst</string>

@@ -608,6 +608,16 @@
 	<string name="search_link_remove">এই লিংকটি সরাবেন?</string>
 	<string name="search_move">সরান</string>
 	<string name="action_remove">মুছে ফেলুন</string>
+	<string name="action_search">খুঁজুন</string>
+	<string name="secret_title">গোপন কনটেন্ট পাঠাবেন?</string>
+	<string name="secret_continue">তবুও খুঁজুন</string>
+	<string name="secret_receiver">%1$s পুরো কনটেন্ট পাবে।</string>
+	<string name="secret_wifi">এই নেটওয়ার্কের পাসওয়ার্ড জানলে যে কেউ এটি ব্যবহার করতে পারে।</string>
+	<string name="secret_otp">এই কোড জানলে যে কেউ আপনার নামে সাইন ইন করতে পারে।</string>
+	<string name="secret_prescription">এই প্রেসক্রিপশন জানলে যে কেউ এটি ব্যবহার করতে পারে।</string>
+	<string name="secret_device">এই কোড জানলে যে কেউ ডিভাইসটির নিয়ন্ত্রণ নিতে পারে।</string>
+	<string name="secret_esim">এই কোড জানলে যে কেউ eSIM ব্যবহার করতে পারে।</string>
+	<string name="secret_personal">এই কনটেন্টে ব্যক্তিগত তথ্য আছে।</string>
 	<string name="count_duplicates">ডুপ্লিকেট গণনা করুন</string>
 	<string name="quantity">পরিমাণ</string>
 	<string name="edit_as_text">টেক্সট হিসেবে সম্পাদনা করুন</string>

@@ -608,6 +608,16 @@
 	<string name="search_link_remove">წაიშალოს ეს ბმული?</string>
 	<string name="search_move">გადატანა</string>
 	<string name="action_remove">წაშლა</string>
+	<string name="action_search">ძებნა</string>
+	<string name="secret_title">გადაიცეს საიდუმლო შიგთავსი?</string>
+	<string name="secret_continue">მაინც მოძებნა</string>
+	<string name="secret_receiver">%1$s მიიღებს მთელ შიგთავსს.</string>
+	<string name="secret_wifi">ვინც იცის ამ ქსელის პაროლი, შეუძლია მისი გამოყენება.</string>
+	<string name="secret_otp">ვინც იცის ეს კოდი, შეუძლია თქვენი სახელით შესვლა.</string>
+	<string name="secret_prescription">ვინც იცის ეს რეცეპტი, შეუძლია მისი გამოყენება.</string>
+	<string name="secret_device">ვინც იცის ეს კოდი, შეუძლია მოწყობილობის დაუფლება.</string>
+	<string name="secret_esim">ვინც იცის ეს კოდი, შეუძლია eSIM-ის გამოყენება.</string>
+	<string name="secret_personal">ეს შიგთავსი შეიცავს პირად მონაცემებს.</string>
 	<string name="count_duplicates">დუბლიკატების დათვლა</string>
 	<string name="quantity">რაოდენობა</string>
 	<string name="edit_as_text">ტექსტად რედაქტირება</string>

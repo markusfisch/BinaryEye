@@ -614,6 +614,16 @@
 	<string name="search_link_remove">Vai noņemt šo saiti?</string>
 	<string name="search_move">Pārvietot</string>
 	<string name="action_remove">Noņemt</string>
+	<string name="action_search">Meklēt</string>
+	<string name="secret_title">Vai nodot slepenu saturu?</string>
+	<string name="secret_continue">Tomēr meklēt</string>
+	<string name="secret_receiver">%1$s saņems visu saturu.</string>
+	<string name="secret_wifi">Ikviens, kas zina šī tīkla paroli, var to izmantot.</string>
+	<string name="secret_otp">Ikviens, kas zina šo kodu, var pierakstīties tavā vārdā.</string>
+	<string name="secret_prescription">Ikviens, kas zina šo recepti, var to izmantot.</string>
+	<string name="secret_device">Ikviens, kas zina šo kodu, var pārņemt ierīci.</string>
+	<string name="secret_esim">Ikviens, kas zina šo kodu, var izmantot eSIM.</string>
+	<string name="secret_personal">Šis saturs ietver personas datus.</string>
 	<string name="count_duplicates">Skaitīt dublikātus</string>
 	<string name="quantity">Daudzums</string>
 	<string name="edit_as_text">Rediģēt kā tekstu</string>

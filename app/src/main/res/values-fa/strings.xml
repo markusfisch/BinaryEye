@@ -608,6 +608,16 @@
 	<string name="search_link_remove">این پیوند حذف شود؟</string>
 	<string name="search_move">جابه‌جایی</string>
 	<string name="action_remove">حذف</string>
+	<string name="action_search">جستجو</string>
+	<string name="secret_title">محتوای محرمانه ارسال شود؟</string>
+	<string name="secret_continue">به هر حال جستجو شود</string>
+	<string name="secret_receiver">%1$s کل محتوا را دریافت می‌کند.</string>
+	<string name="secret_wifi">هر کس گذرواژه این شبکه را بداند، می‌تواند از آن استفاده کند.</string>
+	<string name="secret_otp">هر کس این کد را بداند، می‌تواند به نام شما وارد شود.</string>
+	<string name="secret_prescription">هر کس این نسخه را بداند، می‌تواند آن را استفاده کند.</string>
+	<string name="secret_device">هر کس این کد را بداند، می‌تواند کنترل دستگاه را به دست بگیرد.</string>
+	<string name="secret_esim">هر کس این کد را بداند، می‌تواند از eSIM استفاده کند.</string>
+	<string name="secret_personal">این محتوا شامل داده‌های شخصی است.</string>
 	<string name="count_duplicates">شمارش موارد تکراری</string>
 	<string name="quantity">تعداد</string>
 	<string name="edit_as_text">ویرایش به‌صورت متن</string>

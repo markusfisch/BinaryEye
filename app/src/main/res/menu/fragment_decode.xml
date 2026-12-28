@@ -23,6 +23,10 @@
 			android:title="@string/share"
 			android:icon="@drawable/ic_action_share"/>
 		<item
+			android:id="@+id/search"
+			android:title="@string/action_search"
+			android:icon="@drawable/ic_action_search"/>
+		<item
 			android:id="@+id/share_file"
 			android:title="@string/share_file"
 			android:icon="@drawable/ic_action_pick_file"/>

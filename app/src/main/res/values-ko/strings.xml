@@ -606,6 +606,16 @@
 	<string name="search_link_remove">이 링크를 삭제할까요?</string>
 	<string name="search_move">이동</string>
 	<string name="action_remove">삭제</string>
+	<string name="action_search">검색</string>
+	<string name="secret_title">비밀 콘텐츠를 전달할까요?</string>
+	<string name="secret_continue">그래도 검색</string>
+	<string name="secret_receiver">%1$s에 전체 콘텐츠가 전달됩니다.</string>
+	<string name="secret_wifi">이 네트워크의 비밀번호를 아는 사람은 누구나 사용할 수 있습니다.</string>
+	<string name="secret_otp">이 코드를 아는 사람은 누구나 내 계정으로 로그인할 수 있습니다.</string>
+	<string name="secret_prescription">이 처방전을 아는 사람은 누구나 사용할 수 있습니다.</string>
+	<string name="secret_device">이 코드를 아는 사람은 누구나 기기를 제어할 수 있습니다.</string>
+	<string name="secret_esim">이 코드를 아는 사람은 누구나 eSIM을 사용할 수 있습니다.</string>
+	<string name="secret_personal">이 콘텐츠에는 개인 정보가 포함되어 있습니다.</string>
 	<string name="count_duplicates">중복 개수 세기</string>
 	<string name="quantity">수량</string>
 	<string name="edit_as_text">텍스트로 편집</string>

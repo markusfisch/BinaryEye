@@ -1,4 +1,6 @@
 <resources>
 	<bool name="fitsSystemWindows">true</bool>
 	<bool name="light">true</bool>
+	<!-- If the result has space for both buttons. -->
+	<bool name="share_beside_search">false</bool>
 </resources>

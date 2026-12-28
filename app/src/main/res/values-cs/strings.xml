@@ -620,6 +620,16 @@
 	<string name="search_link_remove">Odebrat tento odkaz?</string>
 	<string name="search_move">Přesunout</string>
 	<string name="action_remove">Odebrat</string>
+	<string name="action_search">Hledat</string>
+	<string name="secret_title">Předat tajný obsah?</string>
+	<string name="secret_continue">Přesto hledat</string>
+	<string name="secret_receiver">%1$s dostane celý obsah.</string>
+	<string name="secret_wifi">Kdo zná heslo této sítě, může ji používat.</string>
+	<string name="secret_otp">Kdo zná tento kód, může se přihlásit za tebe.</string>
+	<string name="secret_prescription">Kdo zná tento recept, může si ho vyzvednout.</string>
+	<string name="secret_device">Kdo zná tento kód, může zařízení převzít.</string>
+	<string name="secret_esim">Kdo zná tento kód, může použít eSIM.</string>
+	<string name="secret_personal">Tento obsah zahrnuje osobní údaje.</string>
 	<string name="count_duplicates">Počítat duplicity</string>
 	<string name="quantity">Množství</string>
 	<string name="edit_as_text">Upravit jako text</string>

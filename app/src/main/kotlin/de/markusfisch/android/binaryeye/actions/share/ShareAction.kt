@@ -13,6 +13,20 @@ import de.markusfisch.android.binaryeye.content.SwissQrBillParser
 import de.markusfisch.android.binaryeye.content.TwoDDocParser
 import de.markusfisch.android.binaryeye.content.shareText
 
+// Electronic prescriptions in Germany, on paper or in the app.
+private val prescriptionRegex =
+	"""^\s*\{\s*"urls"\s*:\s*\[\s*"Task/[^/"]+/\${'$'}accept\?ac=""".toRegex()
+
+// Smart home devices, for Matter and HomeKit.
+private val smartDeviceRegex =
+	"^(MT:[0-9A-Z.*-]{19,}|X-HM://[0-9A-Z]{9,})\\s*$".toRegex()
+
+/** Whoever knows it can redeem the prescription. */
+fun isPrescription(text: String) = prescriptionRegex.containsMatchIn(text)
+
+/** Whoever knows it can take over the device. */
+fun isSmartDevice(text: String) = smartDeviceRegex.containsMatchIn(text)
+
 /** For data that must not end up in a search engine, like what someone
  * takes, the account someone pays to, or a secret. */
 object ShareAction : Action() {
@@ -30,19 +44,10 @@ object ShareAction : Action() {
 		PharmacyProductParser::parse
 	)
 
-	// Whoever knows these can redeem a prescription or take over a device.
-	private val secrets = listOf(
-		// Electronic prescriptions in Germany, on paper or in the app.
-		"""^\s*\{\s*"urls"\s*:\s*\[\s*"Task/[^/"]+/\${'$'}accept\?ac=""",
-		// Smart home devices, for Matter and HomeKit.
-		"^MT:[0-9A-Z.*-]{19,}\\s*$",
-		"^X-HM://[0-9A-Z]{9,}\\s*$"
-	).map { it.toRegex() }
-
 	override fun canExecuteOn(data: ByteArray): Boolean {
 		val text = String(data)
 		return parsers.any { it(text) != null } ||
-				secrets.any { it.containsMatchIn(text) }
+				isPrescription(text) || isSmartDevice(text)
 	}
 
 	override suspend fun execute(context: Context, data: ByteArray) =

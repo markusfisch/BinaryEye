@@ -606,6 +606,16 @@
 	<string name="search_link_remove">Xóa liên kết này?</string>
 	<string name="search_move">Di chuyển</string>
 	<string name="action_remove">Xóa</string>
+	<string name="action_search">Tìm</string>
+	<string name="secret_title">Chuyển nội dung bí mật?</string>
+	<string name="secret_continue">Vẫn tìm</string>
+	<string name="secret_receiver">%1$s sẽ nhận toàn bộ nội dung.</string>
+	<string name="secret_wifi">Ai biết mật khẩu của mạng này đều có thể dùng mạng.</string>
+	<string name="secret_otp">Ai biết mã này đều có thể đăng nhập với tư cách của bạn.</string>
+	<string name="secret_prescription">Ai biết đơn thuốc này đều có thể sử dụng nó.</string>
+	<string name="secret_device">Ai biết mã này đều có thể chiếm quyền thiết bị.</string>
+	<string name="secret_esim">Ai biết mã này đều có thể dùng eSIM.</string>
+	<string name="secret_personal">Nội dung này có dữ liệu cá nhân.</string>
 	<string name="count_duplicates">Đếm mục trùng lặp</string>
 	<string name="quantity">Số lượng</string>
 	<string name="edit_as_text">Chỉnh sửa dạng văn bản</string>

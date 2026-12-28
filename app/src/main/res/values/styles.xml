@@ -246,6 +246,12 @@
 	<style name="BarcodePrimaryAction" parent="ToolbarPrimaryAction">
 		<item name="android:layout_width">@dimen/barcode_primary_action_width</item>
 	</style>
+	<style name="ContentAction" parent="ToolbarAction">
+		<item name="android:layout_width">@dimen/content_action_width</item>
+	</style>
+	<style name="ContentPrimaryAction" parent="ToolbarPrimaryAction">
+		<item name="android:layout_width">@dimen/content_primary_action_width</item>
+	</style>
 	<style name="ScanAction" parent="ToolbarAction">
 		<item name="android:layout_width">@dimen/scan_action_width</item>
 	</style>

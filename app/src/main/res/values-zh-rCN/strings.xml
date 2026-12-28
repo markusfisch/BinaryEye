@@ -606,6 +606,16 @@
 	<string name="search_link_remove">要移除此链接吗？</string>
 	<string name="search_move">移动</string>
 	<string name="action_remove">移除</string>
+	<string name="action_search">搜索</string>
+	<string name="secret_title">要传递机密内容吗？</string>
+	<string name="secret_continue">仍要搜索</string>
+	<string name="secret_receiver">%1$s 会获得全部内容。</string>
+	<string name="secret_wifi">任何知道此网络密码的人都可以使用它。</string>
+	<string name="secret_otp">任何知道此代码的人都可以以您的身份登录。</string>
+	<string name="secret_prescription">任何知道此处方的人都可以使用它。</string>
+	<string name="secret_device">任何知道此代码的人都可以接管设备。</string>
+	<string name="secret_esim">任何知道此代码的人都可以使用该 eSIM。</string>
+	<string name="secret_personal">此内容包含个人数据。</string>
 	<string name="count_duplicates">统计重复项</string>
 	<string name="quantity">数量</string>
 	<string name="edit_as_text">以文本形式编辑</string>

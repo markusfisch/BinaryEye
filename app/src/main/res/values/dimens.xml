@@ -24,4 +24,7 @@
 	<dimen name="tile_gap">4dp</dimen>
 	<dimen name="barcode_action_width">42dp</dimen>
 	<dimen name="barcode_primary_action_width">96dp</dimen>
+	<!-- Leaves space for four actions beside the main one from 380dp. -->
+	<dimen name="content_action_width">@dimen/toolbar_action_width</dimen>
+	<dimen name="content_primary_action_width">@dimen/toolbar_primary_action_width</dimen>
 </resources>

@@ -608,6 +608,16 @@
 	<string name="search_link_remove">Fjern dette link?</string>
 	<string name="search_move">Flyt</string>
 	<string name="action_remove">Fjern</string>
+	<string name="action_search">Søg</string>
+	<string name="secret_title">Videregiv hemmeligt indhold?</string>
+	<string name="secret_continue">Søg alligevel</string>
+	<string name="secret_receiver">%1$s får hele indholdet.</string>
+	<string name="secret_wifi">Enhver, der kender adgangskoden til dette netværk, kan bruge det.</string>
+	<string name="secret_otp">Enhver, der kender denne kode, kan logge ind som dig.</string>
+	<string name="secret_prescription">Enhver, der kender denne recept, kan indløse den.</string>
+	<string name="secret_device">Enhver, der kender denne kode, kan overtage enheden.</string>
+	<string name="secret_esim">Enhver, der kender denne kode, kan bruge eSIM\'et.</string>
+	<string name="secret_personal">Dette indhold indeholder personlige data.</string>
 	<string name="count_duplicates">Tæl dubletter</string>
 	<string name="quantity">Antal</string>
 	<string name="edit_as_text">Rediger som tekst</string>

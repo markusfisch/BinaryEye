@@ -179,22 +179,27 @@
 				<LinearLayout
 					style="@style/FloatingToolbarContent">
 					<androidx.appcompat.widget.AppCompatButton
-						style="@style/ToolbarAction"
+						style="@style/ContentAction"
 						android:id="@+id/action_copy"
 						android:text="@string/action_copy"
 						app:drawableTopCompat="@drawable/ic_action_copy"/>
 					<androidx.appcompat.widget.AppCompatButton
-						style="@style/ToolbarAction"
+						style="@style/ContentAction"
 						android:id="@+id/action_share"
 						android:text="@string/share"
 						app:drawableTopCompat="@drawable/ic_action_share"/>
 					<androidx.appcompat.widget.AppCompatButton
-						style="@style/ToolbarAction"
+						style="@style/ContentAction"
+						android:id="@+id/action_search"
+						android:text="@string/action_search"
+						app:drawableTopCompat="@drawable/ic_action_search"/>
+					<androidx.appcompat.widget.AppCompatButton
+						style="@style/ContentAction"
 						android:id="@+id/action_more"
 						android:text="@string/action_more"
 						app:drawableTopCompat="@drawable/ic_action_more"/>
 					<androidx.appcompat.widget.AppCompatButton
-						style="@style/ToolbarPrimaryAction"
+						style="@style/ContentPrimaryAction"
 						android:id="@+id/open"/>
 				</LinearLayout>
 			</com.google.android.material.floatingtoolbar.FloatingToolbarLayout>

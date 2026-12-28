@@ -608,6 +608,16 @@
 	<string name="search_link_remove">Bu bağlantı kaldırılsın mı?</string>
 	<string name="search_move">Taşı</string>
 	<string name="action_remove">Kaldır</string>
+	<string name="action_search">Ara</string>
+	<string name="secret_title">Gizli içerik paylaşılsın mı?</string>
+	<string name="secret_continue">Yine de ara</string>
+	<string name="secret_receiver">%1$s içeriğin tamamını alır.</string>
+	<string name="secret_wifi">Bu ağın parolasını bilen herkes onu kullanabilir.</string>
+	<string name="secret_otp">Bu kodu bilen herkes senin adına oturum açabilir.</string>
+	<string name="secret_prescription">Bu reçeteyi bilen herkes onu kullanabilir.</string>
+	<string name="secret_device">Bu kodu bilen herkes cihazı ele geçirebilir.</string>
+	<string name="secret_esim">Bu kodu bilen herkes eSIM\'i kullanabilir.</string>
+	<string name="secret_personal">Bu içerik kişisel veriler barındırıyor.</string>
 	<string name="count_duplicates">Yinelenenleri say</string>
 	<string name="quantity">Miktar</string>
 	<string name="edit_as_text">Metin olarak düzenle</string>

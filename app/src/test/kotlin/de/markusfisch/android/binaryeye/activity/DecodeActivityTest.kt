@@ -3,11 +3,13 @@ package de.markusfisch.android.binaryeye.activity
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TableLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
@@ -22,6 +24,9 @@ import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.view.hideWhileKeyboardIsOpen
+import de.markusfisch.android.binaryeye.search.SearchTarget
+import de.markusfisch.android.binaryeye.search.saveSearchTargets
+import de.markusfisch.android.binaryeye.search.searchTargets
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -35,6 +40,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 
 @RunWith(RobolectricTestRunner::class)
@@ -137,19 +143,107 @@ class DecodeActivityTest {
 		}
 	}
 
+	private fun sheetRows() = ShadowDialog.getLatestDialog()
+		.findViewById<ViewGroup>(R.id.actions).children.toList()
+
+	private fun sheetTitles() = sheetRows()
+		.mapNotNull { it.findViewById<TextView>(R.id.title)?.text }
+
+	private fun DecodeActivity.search(name: String) {
+		findViewById<View>(R.id.action_search).performClick()
+		shadowOf(Looper.getMainLooper()).idle()
+		sheetRows().first {
+			it.findViewById<TextView>(R.id.title)?.text == name
+		}.performClick()
+		shadowOf(Looper.getMainLooper()).idle()
+	}
+
+	@Test
+	fun searchesForAnyText() {
+		val engine = "DuckDuckGo"
+		launch("tel:+49 123") { activity ->
+			val shadow = shadowOf(activity)
+			// The number itself is opened immediately.
+			shadow.nextStartedActivity
+			activity.search(engine)
+			assertFalse("Open Facts" in sheetTitles())
+			assertEquals(
+				"https://duckduckgo.com/?q=tel%3A%2B49%20123",
+				shadow.nextStartedActivity.dataString
+			)
+		}
+	}
+
+	@Test
+	fun asksBeforeSearchingForSecrets() {
+		val content = "otpauth://totp/me?secret=GEZDGNBV"
+		launch(content) { activity ->
+			val shadow = shadowOf(activity)
+			fun answer(button: Int): String? {
+				activity.search("Google")
+				(ShadowDialog.getLatestDialog() as AlertDialog)
+					.getButton(button).performClick()
+				shadowOf(Looper.getMainLooper()).idle()
+				return shadow.nextStartedActivity?.dataString
+			}
+			shadow.nextStartedActivity
+			assertNull(answer(AlertDialog.BUTTON_NEGATIVE))
+			assertTrue(
+				checkNotNull(answer(AlertDialog.BUTTON_POSITIVE))
+					.endsWith(Uri.encode(content))
+			)
+		}
+	}
+
+	@Test
+	@Config(qualifiers = "w360dp")
+	fun sharesFromMenuOnNarrowScreens() = assertSharesFromMenu(true)
+
+	@Test
+	@Config(qualifiers = "w392dp")
+	fun sharesFromToolbarOnOtherScreens() = assertSharesFromMenu(false)
+
+	private fun assertSharesFromMenu(inMenu: Boolean) {
+		launch("Some text") { activity ->
+			assertTrue(activity.isShown(R.id.action_search))
+			assertEquals(!inMenu, activity.isShown(R.id.action_share))
+			activity.findViewById<View>(R.id.action_more).performClick()
+			assertEquals(
+				inMenu,
+				activity.getString(R.string.share) in sheetTitles()
+			)
+			assertFalse(activity.getString(R.string.action_search) in sheetTitles())
+		}
+	}
+
+	@Test
+	fun keepsOrderOfSections() {
+		val original = prefs.searchSettings
+		val application = RuntimeEnvironment.getApplication()
+		val name = "Wiki"
+		val link = SearchTarget.link(name, "https://example.com/")
+		saveSearchTargets(application.searchTargets().reversed() + link)
+		try {
+			launch("4006381333931", BarcodeFormat.EAN13) {
+				val titles = sheetTitles()
+				assertEquals(
+					titles.indexOf(name),
+					application.searchTargets().count { it.productsOnly }
+				)
+			}
+		} finally {
+			prefs.searchSettings = original
+		}
+	}
+
 	@Test
 	fun offersProductDatabaseFirstForProducts() {
 		val database = "Open Facts"
 		val gtin = "4006381333931"
-		fun rows() = ShadowDialog.getLatestDialog()
-			.findViewById<ViewGroup>(R.id.actions).children.toList()
-
-		fun titles() = rows()
-			.mapNotNull { it.findViewById<TextView>(R.id.title)?.text }
 		launch(gtin, BarcodeFormat.EAN13) { activity ->
-			assertEquals(database, titles().first())
+			assertEquals(database, sheetTitles().first())
 			// Below the headline.
-			rows()[1].performClick()
+			sheetRows()[1].performClick()
 			shadowOf(Looper.getMainLooper()).idle()
 			assertEquals(
 				"https://world.openfoodfacts.org/product/$gtin",
@@ -355,6 +449,7 @@ class DecodeActivityTest {
 	}
 
 	@Test
+	@Config(qualifiers = "w392dp")
 	fun sharesMedicationPlanInsteadOfSearching() {
 		val plan = "<MP v=\"028\"><P g=\"Michaela\" f=\"Musterhausen\"/></MP>"
 		launch(plan) { activity ->

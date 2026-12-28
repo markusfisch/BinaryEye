@@ -1,0 +1,4 @@
+<resources>
+	<dimen name="content_action_width">50dp</dimen>
+	<bool name="share_beside_search">true</bool>
+</resources>

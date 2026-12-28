@@ -606,6 +606,16 @@
 	<string name="search_link_remove">Hapus tautan ini?</string>
 	<string name="search_move">Pindahkan</string>
 	<string name="action_remove">Hapus</string>
+	<string name="action_search">Cari</string>
+	<string name="secret_title">Teruskan konten rahasia?</string>
+	<string name="secret_continue">Tetap cari</string>
+	<string name="secret_receiver">%1$s menerima seluruh konten.</string>
+	<string name="secret_wifi">Siapa pun yang tahu kata sandi jaringan ini dapat memakainya.</string>
+	<string name="secret_otp">Siapa pun yang tahu kode ini dapat masuk sebagai Anda.</string>
+	<string name="secret_prescription">Siapa pun yang tahu resep ini dapat menebusnya.</string>
+	<string name="secret_device">Siapa pun yang tahu kode ini dapat mengambil alih perangkat.</string>
+	<string name="secret_esim">Siapa pun yang tahu kode ini dapat memakai eSIM.</string>
+	<string name="secret_personal">Konten ini berisi data pribadi.</string>
 	<string name="count_duplicates">Hitung duplikat</string>
 	<string name="quantity">Jumlah</string>
 	<string name="edit_as_text">Edit sebagai teks</string>
