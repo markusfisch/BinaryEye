@@ -37,7 +37,7 @@ fun Scan.sendBluetoothAsync(
 
 fun setBluetoothHosts(listPref: ListPreference) {
 	try {
-		val devices = blue.bondedDevices ?: return
+		val devices = blue?.bondedDevices ?: return
 		listPref.entries = devices.map {
 			it.name
 		}.toTypedArray()
@@ -106,7 +106,7 @@ private fun close() {
 
 private fun findByName(findableName: String): BluetoothDevice? {
 	try {
-		val deviceList = blue.bondedDevices
+		val deviceList = blue?.bondedDevices ?: return null
 		for (device in deviceList) {
 			if (device.address == findableName) {
 				return device

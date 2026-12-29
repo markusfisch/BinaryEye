@@ -42,7 +42,7 @@ fun Activity.hasBluetoothPermission() = if (
 		PERMISSION_BLUETOOTH
 	)
 } else {
-	false
+	hasPermission(Manifest.permission.BLUETOOTH, 0)
 }
 
 private fun Activity.hasPermission(
