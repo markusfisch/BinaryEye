@@ -98,6 +98,7 @@
 	<string name="profile_current">Aktuális profil</string>
 	<string name="profile_remove_confirm">Eltávolítja ezt a profilt?</string>
 	<string name="profile_share_qr">Profil megosztása QR-kódként</string>
+	<string name="profile_unlock">Profilváltáshoz vagy profilok importálásához oldja fel az eszköz zárolását.</string>
 	<string name="profile_import_set_default">Importálja és aktiválja ezt a profilt?</string>
 	<string name="profile_import_forward_url">Elküldi a későbbi beolvasások eredményét erre az URL-re?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Elküldi a későbbi beolvasások eredményét erre a Bluetooth-eszközre?\n\n%1$s</string>

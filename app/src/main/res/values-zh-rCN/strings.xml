@@ -97,6 +97,7 @@
 	<string name="profile_current">当前配置文件</string>
 	<string name="profile_remove_confirm">删除此配置文件？</string>
 	<string name="profile_share_qr">将配置文件分享为二维码</string>
+	<string name="profile_unlock">请解锁设备以切换或导入配置文件。</string>
 	<string name="profile_import_set_default">导入并激活此配置文件？</string>
 	<string name="profile_import_forward_url">将后续扫描结果发送到此网址吗？\n\n%1$s</string>
 	<string name="profile_import_bluetooth">将后续扫描结果发送到此蓝牙设备吗？\n\n%1$s</string>

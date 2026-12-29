@@ -97,6 +97,7 @@
 	<string name="profile_current">目前的設定檔</string>
 	<string name="profile_remove_confirm">刪除此設定檔？</string>
 	<string name="profile_share_qr">將設定檔分享為 QR 碼</string>
+	<string name="profile_unlock">請解鎖裝置以切換或匯入設定檔。</string>
 	<string name="profile_import_set_default">匯入並啟用此設定檔？</string>
 	<string name="profile_import_forward_url">要將後續掃描結果傳送到這個網址嗎？\n\n%1$s</string>
 	<string name="profile_import_bluetooth">要將後續掃描結果傳送到這部藍牙裝置嗎？\n\n%1$s</string>

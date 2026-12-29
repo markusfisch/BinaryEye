@@ -98,6 +98,7 @@
 	<string name="profile_current">বর্তমান প্রোফাইল</string>
 	<string name="profile_remove_confirm">এই প্রোফাইলটি সরাবেন?</string>
 	<string name="profile_share_qr">প্রোফাইলটি QR কোড হিসেবে শেয়ার করুন</string>
+	<string name="profile_unlock">প্রোফাইল বদলাতে বা আমদানি করতে ডিভাইসটি আনলক করুন।</string>
 	<string name="profile_import_set_default">এই প্রোফাইলটি আমদানি ও সক্রিয় করবেন?</string>
 	<string name="profile_import_forward_url">পরবর্তী স্ক্যানগুলো কি এই URL-এ পাঠানো হবে?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">পরবর্তী স্ক্যানগুলো কি এই Bluetooth ডিভাইসে পাঠানো হবে?\n\n%1$s</string>

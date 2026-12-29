@@ -98,6 +98,7 @@
 	<string name="profile_current">نمایهٔ فعلی</string>
 	<string name="profile_remove_confirm">این نمایه حذف شود؟</string>
 	<string name="profile_share_qr">اشتراک‌گذاری نمایه به‌صورت کد QR</string>
+	<string name="profile_unlock">برای تغییر یا وارد کردن نمایه، قفل دستگاه را باز کنید.</string>
 	<string name="profile_import_set_default">این نمایه وارد و فعال شود؟</string>
 	<string name="profile_import_forward_url">اسکن‌های بعدی به این نشانی اینترنتی ارسال شوند؟\n\n%1$s</string>
 	<string name="profile_import_bluetooth">اسکن‌های بعدی به این دستگاه بلوتوث ارسال شوند؟\n\n%1$s</string>

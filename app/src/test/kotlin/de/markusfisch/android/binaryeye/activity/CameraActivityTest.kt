@@ -1,5 +1,7 @@
 package de.markusfisch.android.binaryeye.activity
 
+import android.app.KeyguardManager
+import android.content.Context
 import android.content.Intent
 import android.graphics.Matrix
 import android.graphics.Rect
@@ -9,6 +11,7 @@ import android.text.TextUtils
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.children
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -104,6 +107,60 @@ class CameraActivityTest {
 				activity.openActionSheet().titles()
 			)
 		}
+	}
+
+	@Test
+	fun lockingWhilePickingAProfilePreventsSwitching() {
+		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
+			val activity = it.get()
+			assertTrue(prefs.addProfile(activity, "work"))
+			activity.openActionSheet().rows().first { row ->
+				row.title() == activity.getString(R.string.profile)
+			}.performClick()
+			val dialog = ShadowDialog.getLatestDialog() as AlertDialog
+			activity.lockDevice()
+			dialog.listView.performItemClick(null, 1, 1)
+			assertEquals(null, prefs.profile)
+		}
+	}
+
+	@Test
+	fun lockedCameraConsumesProfileCodesWithoutImportingThem() {
+		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
+			val activity = it.get()
+			activity.lockDevice()
+			assertFalse(activity.importProfile("ordinary scan"))
+			val text = """{"type":"binaryeye_profile","name":"work"}"""
+			assertTrue(activity.importProfile(text))
+			val dialog = ShadowDialog.getLatestDialog() as AlertDialog
+			dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+			shadowOf(Looper.getMainLooper()).idle()
+			assertFalse("work" in prefs.profiles)
+		}
+	}
+
+	@Test
+	fun lockingDuringImportPreventsSavingTheProfile() {
+		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
+			val activity = it.get()
+			val text = """{"type":"binaryeye_profile","name":"work"}"""
+			assertTrue(activity.importProfile(text))
+			val dialog = ShadowDialog.getLatestDialog() as AlertDialog
+			activity.lockDevice()
+			dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+			shadowOf(Looper.getMainLooper()).idle()
+			assertFalse("work" in prefs.profiles)
+			assertEquals(null, prefs.profile)
+		}
+	}
+
+	private fun CameraActivity.lockDevice() {
+		val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+		shadowOf(keyguard).setKeyguardLocked(true)
+		shadowOf(keyguard).setIsDeviceLocked(true)
 	}
 
 	@Test

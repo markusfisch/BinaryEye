@@ -102,6 +102,7 @@
 	<string name="profile_current">Aktuální profil</string>
 	<string name="profile_remove_confirm">Odebrat tento profil?</string>
 	<string name="profile_share_qr">Sdílet profil jako QR kód</string>
+	<string name="profile_unlock">Chcete-li přepnout nebo importovat profil, odemkněte zařízení.</string>
 	<string name="profile_import_set_default">Importovat a aktivovat tento profil?</string>
 	<string name="profile_import_forward_url">Odesílat budoucí skeny na tuto adresu URL?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Odesílat budoucí skeny do tohoto zařízení Bluetooth?\n\n%1$s</string>

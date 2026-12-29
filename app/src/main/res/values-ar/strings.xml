@@ -106,6 +106,7 @@
 	<string name="profile_current">الملف الشخصي الحالي</string>
 	<string name="profile_remove_confirm">إزالة هذا الملف الشخصي؟</string>
 	<string name="profile_share_qr">مشاركة الملف الشخصي كرمز QR</string>
+	<string name="profile_unlock">افتح قفل الجهاز لتبديل الملفات الشخصية أو استيرادها.</string>
 	<string name="profile_import_set_default">هل تريد استيراد هذا الملف الشخصي وتفعيله؟</string>
 	<string name="profile_import_forward_url">هل تريد إرسال عمليات المسح المستقبلية إلى عنوان URL هذا؟\n\n%1$s</string>
 	<string name="profile_import_bluetooth">هل تريد إرسال عمليات المسح المستقبلية إلى جهاز Bluetooth هذا؟\n\n%1$s</string>

@@ -91,6 +91,7 @@ import de.markusfisch.android.binaryeye.net.returnTargetLabel
 import de.markusfisch.android.binaryeye.net.scanImageMaxSize
 import de.markusfisch.android.binaryeye.net.sendAsync
 import de.markusfisch.android.binaryeye.net.shouldSendScanImage
+import de.markusfisch.android.binaryeye.os.isLocked
 import de.markusfisch.android.binaryeye.os.showWhenLocked
 import de.markusfisch.android.binaryeye.preference.Preferences
 import de.markusfisch.android.binaryeye.text.toRegexOrNull
@@ -300,7 +301,7 @@ class CameraActivity : AppCompatActivity() {
 		if (state == null) {
 			// onResume() recreates the activity if the profile changed.
 			intent?.shortcutProfile()?.let { name ->
-				if (isKnownProfile(name)) {
+				if (isKnownProfile(name) && canChangeProfile()) {
 					prefs.load(this, name)
 				}
 			}
@@ -810,7 +811,18 @@ class CameraActivity : AppCompatActivity() {
 		startIntentOrToast(intent)
 	}
 
+	private fun canChangeProfile(): Boolean {
+		if (isLocked()) {
+			toast(R.string.profile_unlock)
+			return false
+		}
+		return true
+	}
+
 	private fun pickProfile() {
+		if (!canChangeProfile()) {
+			return
+		}
 		val profiles = arrayOf<String?>(null) + prefs.profiles
 		val labels = profiles.map {
 			prefs.profileLabel(this, it)
@@ -827,6 +839,9 @@ class CameraActivity : AppCompatActivity() {
 	}
 
 	private fun switchProfile(name: String?) {
+		if (!canChangeProfile()) {
+			return
+		}
 		storeSettings()
 		prefs.load(this, name)
 		loadPreferences()
@@ -1482,8 +1497,16 @@ class CameraActivity : AppCompatActivity() {
 		}
 	}
 
-	private fun importProfile(text: String): Boolean {
+	internal fun importProfile(text: String): Boolean {
 		val profile = prefs.parseProfileImport(text) ?: return false
+		if (isLocked()) {
+			MaterialAlertDialogBuilder(this)
+				.setMessage(R.string.profile_unlock)
+				.setPositiveButton(android.R.string.ok, null)
+				.setOnDismissListener { decoding = true }
+				.show()
+			return true
+		}
 		val preview = buildList {
 			add(getString(R.string.profile_import_set_default))
 			profile.searchSettings.links.forEach {
@@ -1522,7 +1545,7 @@ class CameraActivity : AppCompatActivity() {
 			.setPositiveButton(android.R.string.ok) { _, _ -> accepted = true }
 			.setNegativeButton(android.R.string.cancel, null)
 			.setOnDismissListener {
-				if (!accepted) {
+				if (!accepted || !canChangeProfile()) {
 					decoding = true
 				} else {
 					val url = profile.forwardingUrl
@@ -1560,7 +1583,12 @@ class CameraActivity : AppCompatActivity() {
 				decision = false
 			}
 			.setOnDismissListener {
-				decision?.let(onDecision) ?: run { decoding = true }
+				val answer = decision
+				if (answer != null && canChangeProfile()) {
+					onDecision(answer)
+				} else {
+					decoding = true
+				}
 			}
 			.show()
 	}

@@ -97,6 +97,7 @@
 	<string name="profile_current">Hồ sơ hiện tại</string>
 	<string name="profile_remove_confirm">Xóa hồ sơ này?</string>
 	<string name="profile_share_qr">Chia sẻ hồ sơ dưới dạng mã QR</string>
+	<string name="profile_unlock">Mở khóa thiết bị để chuyển đổi hoặc nhập hồ sơ.</string>
 	<string name="profile_import_set_default">Nhập và kích hoạt hồ sơ này?</string>
 	<string name="profile_import_forward_url">Gửi các kết quả quét sau này đến URL này?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Gửi các kết quả quét sau này đến thiết bị Bluetooth này?\n\n%1$s</string>

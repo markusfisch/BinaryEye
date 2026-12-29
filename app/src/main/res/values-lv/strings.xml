@@ -160,6 +160,7 @@
 	<string name="profile_invalid_name">Nederīgs profila nosaukums</string>
 	<string name="profile_empty">Vēl nav profilu</string>
 	<string name="profile_share_qr">Kopīgot profilu kā QR kodu</string>
+	<string name="profile_unlock">Lai pārslēgtu vai importētu profilus, atbloķējiet ierīci.</string>
 	<string name="profile_import_set_default">Vai importēt un aktivizēt šo profilu?</string>
 	<string name="profile_import_forward_url">Vai turpmākos skenēšanas rezultātus sūtīt uz šo URL?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Vai turpmākos skenēšanas rezultātus sūtīt uz šo Bluetooth ierīci?\n\n%1$s</string>

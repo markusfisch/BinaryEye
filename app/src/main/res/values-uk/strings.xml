@@ -102,6 +102,7 @@
 	<string name="profile_current">Поточний профіль</string>
 	<string name="profile_remove_confirm">Видалити цей профіль?</string>
 	<string name="profile_share_qr">Поділитися профілем як QR код</string>
+	<string name="profile_unlock">Розблокуйте пристрій, щоб змінити або імпортувати профіль.</string>
 	<string name="profile_import_set_default">Імпортувати й активувати цей профіль?</string>
 	<string name="profile_import_forward_url">Надсилати результати подальших сканувань на цю URL-адресу?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Надсилати результати подальших сканувань на цей пристрій Bluetooth?\n\n%1$s</string>

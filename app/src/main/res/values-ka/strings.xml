@@ -98,6 +98,7 @@
 	<string name="profile_current">მიმდინარე პროფილი</string>
 	<string name="profile_remove_confirm">წაიშალოს ეს პროფილი?</string>
 	<string name="profile_share_qr">პროფილის QR კოდად გაზიარება</string>
+	<string name="profile_unlock">პროფილის შესაცვლელად ან იმპორტისთვის განბლოკეთ მოწყობილობა.</string>
 	<string name="profile_import_set_default">გსურთ ამ პროფილის იმპორტი და გააქტიურება?</string>
 	<string name="profile_import_forward_url">გაიგზავნოს მომავალი სკანირების შედეგები ამ URL-ზე?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">გაიგზავნოს მომავალი სკანირების შედეგები ამ Bluetooth მოწყობილობაზე?\n\n%1$s</string>

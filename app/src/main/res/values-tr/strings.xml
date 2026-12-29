@@ -98,6 +98,7 @@
 	<string name="profile_current">Geçerli profil</string>
 	<string name="profile_remove_confirm">Bu profil kaldırılsın mı?</string>
 	<string name="profile_share_qr">Profili QR kodu olarak paylaş</string>
+	<string name="profile_unlock">Profil değiştirmek veya içe aktarmak için cihazın kilidini açın.</string>
 	<string name="profile_import_set_default">Bu profil içe aktarılsın ve etkinleştirilsin mi?</string>
 	<string name="profile_import_forward_url">Sonraki taramalar bu URL’ye gönderilsin mi?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Sonraki taramalar bu Bluetooth cihazına gönderilsin mi?\n\n%1$s</string>

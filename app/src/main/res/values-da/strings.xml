@@ -98,6 +98,7 @@
 	<string name="profile_current">Nuværende profil</string>
 	<string name="profile_remove_confirm">Fjern denne profil?</string>
 	<string name="profile_share_qr">Del profil som QR-kode</string>
+	<string name="profile_unlock">Lås enheden op for at skifte eller importere profiler.</string>
 	<string name="profile_import_set_default">Vil du importere og aktivere denne profil?</string>
 	<string name="profile_import_forward_url">Skal fremtidige scanninger sendes til denne URL?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Skal fremtidige scanninger sendes til denne Bluetooth-enhed?\n\n%1$s</string>

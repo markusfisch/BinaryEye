@@ -99,6 +99,7 @@
 	<string name="profile_current">Perfil actual</string>
 	<string name="profile_remove_confirm">¿Eliminar este perfil?</string>
 	<string name="profile_share_qr">Compartir perfil como código QR</string>
+	<string name="profile_unlock">Desbloquea el dispositivo para cambiar de perfil o importar perfiles.</string>
 	<string name="profile_import_set_default">¿Importar y activar este perfil?</string>
 	<string name="profile_import_forward_url">¿Enviar los próximos escaneos a esta URL?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">¿Enviar los próximos escaneos a este dispositivo Bluetooth?\n\n%1$s</string>

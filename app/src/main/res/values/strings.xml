@@ -110,6 +110,7 @@
 	<string name="profile_current">Current profile</string>
 	<string name="profile_remove_confirm">Remove this profile?</string>
 	<string name="profile_share_qr">Share profile as QR code</string>
+	<string name="profile_unlock">Unlock your device to switch or import profiles.</string>
 	<string name="profile_import_set_default">Import and activate this profile?</string>
 	<string name="profile_import_forward_url">Send future scans to this URL?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Send future scans to this Bluetooth device?\n\n%1$s</string>

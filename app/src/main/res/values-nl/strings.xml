@@ -98,6 +98,7 @@
 	<string name="profile_current">Huidig profiel</string>
 	<string name="profile_remove_confirm">Dit profiel verwijderen?</string>
 	<string name="profile_share_qr">Profiel delen als QR-code</string>
+	<string name="profile_unlock">Ontgrendel je apparaat om van profiel te wisselen of profielen te importeren.</string>
 	<string name="profile_import_set_default">Dit profiel importeren en activeren?</string>
 	<string name="profile_import_forward_url">Toekomstige scans naar deze URL sturen?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Toekomstige scans naar dit Bluetooth-apparaat sturen?\n\n%1$s</string>

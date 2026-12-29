@@ -99,6 +99,7 @@
 	<string name="profile_current">Profil actuel</string>
 	<string name="profile_remove_confirm">Supprimer ce profil ?</string>
 	<string name="profile_share_qr">Partager le profil comme code QR</string>
+	<string name="profile_unlock">Déverrouillez votre appareil pour changer de profil ou importer des profils.</string>
 	<string name="profile_import_set_default">Importer et activer ce profil ?</string>
 	<string name="profile_import_forward_url">Envoyer les prochaines lectures à cette URL ?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">Envoyer les prochaines lectures à cet appareil Bluetooth ?\n\n%1$s</string>

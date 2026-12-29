@@ -97,6 +97,7 @@
 	<string name="profile_current">현재 프로필</string>
 	<string name="profile_remove_confirm">이 프로필을 제거할까요?</string>
 	<string name="profile_share_qr">프로필을 QR 코드로 공유</string>
+	<string name="profile_unlock">프로필을 전환하거나 가져오려면 기기 잠금을 해제하세요.</string>
 	<string name="profile_import_set_default">이 프로필을 가져와 활성화하시겠습니까?</string>
 	<string name="profile_import_forward_url">앞으로 스캔한 결과를 이 URL로 보낼까요?\n\n%1$s</string>
 	<string name="profile_import_bluetooth">앞으로 스캔한 결과를 이 블루투스 기기로 보낼까요?\n\n%1$s</string>
