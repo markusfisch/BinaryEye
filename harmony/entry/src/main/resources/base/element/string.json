@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Read and create QR codes and barcodes"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Barcode reader and generator"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Binary Eye (Unofficial)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#F3F7F5"
+    },
+    { "name": "page_bg", "value": "#F3F7F5" },
+    { "name": "card_bg", "value": "#FFFFFF" },
+    { "name": "ink", "value": "#132B23" },
+    { "name": "muted", "value": "#50645D" },
+    { "name": "accent", "value": "#176849" },
+    { "name": "on_accent", "value": "#FFFFFF" },
+    { "name": "quiet_bg", "value": "#E0EDE6" }
+  ]
+}

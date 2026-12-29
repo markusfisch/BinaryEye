@@ -1,0 +1,7 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Binary Eye application entry",
+  "license": "MIT",
+  "dependencies": {}
+}
