@@ -34,7 +34,7 @@ class ShareTest {
 
 	@Test
 	fun doesNotGrantAccessToScannedContentUri() {
-		val uri = "content://${BuildConfig.APPLICATION_ID}.provider/external_files/Download/scans.db"
+		val uri = "content://${BuildConfig.APPLICATION_ID}.provider/shared_files/scans.db"
 		Robolectric.buildActivity(Activity::class.java).setup().use {
 			val activity = it.get()
 			activity.openUrl(uri)
