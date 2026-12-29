@@ -15,6 +15,9 @@ class SecretTest {
 			"WIFI:S:Guests;T:nopass;;" to null,
 			"otpauth://totp/me?secret=GEZDGNBV" to R.string.secret_otp,
 			"otpauth-migration://offline?data=CjEK" to R.string.secret_otp,
+			" otpauth-migration://offline?data=CjEK " to R.string.secret_otp,
+			"M1DESMARAIS/LUC       EABC123 YULFRAAC 0834 226F001A0025 100" to
+					R.string.secret_personal,
 			"""{"urls":["Task/160.0/${'$'}accept?ac=77"]}""" to
 					R.string.secret_prescription,
 			"MT:Y.K9042C00KA0648G00" to R.string.secret_device,

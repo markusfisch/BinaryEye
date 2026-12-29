@@ -36,7 +36,6 @@ import de.markusfisch.android.binaryeye.content.openUrl
 import de.markusfisch.android.binaryeye.io.askForFileName
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.io.writeExternalFile
-import de.markusfisch.android.binaryeye.search.confirmSecret
 import de.markusfisch.android.binaryeye.search.search
 import de.markusfisch.android.binaryeye.widget.toast
 import kotlinx.coroutines.CoroutineScope
@@ -307,7 +306,7 @@ abstract class ContentActivity : AbstractBaseActivity() {
 			return
 		}
 		scope.launch {
-			actionExecuted = search(str, format) { confirmSecret(str, it) }
+			actionExecuted = search(str, format)
 		}
 	}
 

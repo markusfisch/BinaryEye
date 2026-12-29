@@ -52,7 +52,7 @@ abstract class SchemeAction : Action() {
 	open val buildRegex: Boolean = false
 
 	final override fun canExecuteOn(data: ByteArray): Boolean {
-		val content = String(data)
+		val content = String(data).trim()
 		return if (buildRegex) {
 			content.matches(
 				"""^$scheme://[\w\W]+$""".toRegex(
@@ -65,5 +65,5 @@ abstract class SchemeAction : Action() {
 	}
 
 	final override suspend fun execute(context: Context, data: ByteArray) =
-		context.openUrl(String(data))
+		context.openUrl(String(data).trim())
 }

@@ -12,8 +12,7 @@ import de.markusfisch.android.binaryeye.content.openUrl
 suspend fun Context.search(
 	content: String,
 	format: String?,
-	targetId: String = "",
-	confirm: suspend (SearchTarget) -> Boolean = { true }
+	targetId: String = ""
 ): Boolean {
 	val gtin = gtinOf(content, format)
 	val isProduct = gtin != null
@@ -24,7 +23,7 @@ suspend fun Context.search(
 			targets.filter { it.enabled && (isProduct || !it.productsOnly) }
 		)
 		?: return false
-	if (!confirm(target)) {
+	if (!confirmSecret(content, target)) {
 		return false
 	}
 	return openUrl(
@@ -36,7 +35,7 @@ suspend fun Context.search(
 }
 
 /** Asks before secret content is passed on. */
-suspend fun Context.confirmSecret(
+private suspend fun Context.confirmSecret(
 	content: String,
 	target: SearchTarget
 ): Boolean {

@@ -9,6 +9,7 @@ import de.markusfisch.android.binaryeye.actions.share.isPrescription
 import de.markusfisch.android.binaryeye.actions.share.isSmartDevice
 import de.markusfisch.android.binaryeye.actions.wifi.EasyConnectAction
 import de.markusfisch.android.binaryeye.actions.wifi.WifiAction
+import de.markusfisch.android.binaryeye.content.BoardingPassParser
 import de.markusfisch.android.binaryeye.content.CzechPaymentParser
 import de.markusfisch.android.binaryeye.content.EpcQrParser
 import de.markusfisch.android.binaryeye.content.MedicationPlanParser
@@ -30,6 +31,7 @@ private val secrets = listOf<Pair<Int, (String) -> Boolean>>(
 	R.string.secret_esim to { EsimAction.canExecuteOn(it.toByteArray()) },
 	R.string.secret_personal to { text ->
 		listOf<(String) -> Any?>(
+			BoardingPassParser::parse,
 			MedicationPlanParser::parse,
 			EpcQrParser::parse,
 			SwissQrBillParser::parse,
@@ -42,5 +44,10 @@ private val secrets = listOf<Pair<Int, (String) -> Boolean>>(
 
 /** Returns why the content should not be passed on, or null. */
 @StringRes
-fun secretReasonOf(content: String): Int? =
-	secrets.find { (_, matches) -> matches(content) }?.first
+fun secretReasonOf(content: String): Int? {
+	// Some formats use whitespace as field separators or padding.
+	val trimmed = content.trim()
+	return secrets.find { (_, matches) ->
+		matches(content) || (trimmed != content && matches(trimmed))
+	}?.first
+}
