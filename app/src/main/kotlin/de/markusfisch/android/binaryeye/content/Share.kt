@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import de.markusfisch.android.binaryeye.BuildConfig
@@ -15,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import java.io.OutputStream
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -75,68 +75,63 @@ fun Context.shareText(
 })
 
 suspend fun <T> Context.shareAsFile(content: T, fileName: String) {
+	when (content) {
+		is ByteArray -> shareAsFile(fileName, "application/octet-stream") {
+			it.write(content)
+		}
+
+		is String -> shareAsFile(fileName, "text/plain") {
+			it.write(content.toByteArray())
+		}
+
+		else -> throw IllegalArgumentException(
+			"Unsupported content text for shareAsFile()"
+		)
+	}
+}
+
+internal suspend fun Context.shareAsFile(
+	fileName: String,
+	mimeType: String,
+	write: (OutputStream) -> Unit
+) {
 	val attachment = withContext(Dispatchers.IO) {
-		val (bytes, mimeType) = when (content) {
-			is ByteArray -> Pair(
-				content,
-				"application/octet-stream"
-			)
-
-			is String -> Pair(
-				content.toByteArray(),
-				"text/plain"
-			)
-
-			else -> throw IllegalArgumentException(
-				"Unsupported content text for shareAsFile()"
-			)
-		}
-		val shares = File(cacheDir, "shared-files")
-		val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
-		shares.listFiles()?.forEach { directory ->
-			if (directory.lastModified() < cutoff) {
-				directory.deleteRecursively()
-			}
-		}
-		val directory = File(shares, UUID.randomUUID().toString())
-		val file = File(directory, fileName)
-		try {
-			if (!directory.mkdirs()) {
-				throw IOException()
-			}
-			file.writeBytes(bytes)
-		} catch (_: IOException) {
-			directory.deleteRecursively()
-			return@withContext null
-		}
-		FileProvider.getUriForFile(
-			this@shareAsFile, BuildConfig.APPLICATION_ID + ".provider", file
-		) to mimeType
+		createSharedFile(fileName, write)
 	}
 	withContext(Dispatchers.Main.immediate) {
 		if (attachment == null) {
 			toast(R.string.error_saving_file)
 		} else {
-			shareUri(attachment.first, attachment.second)
+			shareUri(attachment, mimeType)
 		}
 	}
 }
 
-fun Context.shareFile(file: File, mimeType: String) {
-	getUriForFile(file)?.let {
-		shareUri(it, mimeType)
+internal fun Context.createSharedFile(
+	fileName: String,
+	write: (OutputStream) -> Unit
+): Uri? {
+	val shares = File(cacheDir, "shared-files")
+	val cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1)
+	shares.listFiles()?.forEach { directory ->
+		if (directory.lastModified() < cutoff) {
+			directory.deleteRecursively()
+		}
 	}
-}
-
-private fun Context.getUriForFile(file: File): Uri? = if (
-	Build.VERSION.SDK_INT < Build.VERSION_CODES.N
-) {
-	Uri.fromFile(file)
-} else {
-	FileProvider.getUriForFile(
-		this,
-		BuildConfig.APPLICATION_ID + ".provider",
-		file
+	// A previous recipient may still have read access to an earlier URI.
+	val directory = File(shares, UUID.randomUUID().toString())
+	if (!directory.mkdirs()) {
+		return null
+	}
+	val file = File(directory, fileName)
+	try {
+		file.outputStream().use(write)
+	} catch (_: IOException) {
+		directory.deleteRecursively()
+		return null
+	}
+	return FileProvider.getUriForFile(
+		this, BuildConfig.APPLICATION_ID + ".provider", file
 	)
 }
 

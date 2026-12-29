@@ -26,7 +26,7 @@ import de.markusfisch.android.binaryeye.content.BarcodeColors
 import de.markusfisch.android.binaryeye.content.BitMatrixBarcode
 import de.markusfisch.android.binaryeye.content.ContentBarcode
 import de.markusfisch.android.binaryeye.content.copyToClipboard
-import de.markusfisch.android.binaryeye.content.shareFile
+import de.markusfisch.android.binaryeye.content.shareAsFile
 import de.markusfisch.android.binaryeye.content.shareText
 import de.markusfisch.android.binaryeye.database.toScan
 import de.markusfisch.android.binaryeye.graphics.fixTransparency
@@ -49,8 +49,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.util.Locale
@@ -409,33 +407,15 @@ class BarcodeActivity : AbstractBaseActivity() {
 	}
 
 	private fun Context.share(bitmap: Bitmap, mimeType: String, ext: String) {
-		scope.launch(Dispatchers.IO) {
-			// One file per type on purpose. Sharing another image
-			// replaces it. That only matters if the receiving app reads
-			// the first one after that, which is very unlikely.
-			val file = File(
-				externalCacheDir,
-				"shared_barcode.$ext"
-			)
-			val success = try {
-				FileOutputStream(file).use {
-					when (mimeType) {
-						MIME_PNG -> bitmap.saveAsPng(it)
-						MIME_JPG -> bitmap.saveAsJpg(it)
-						else -> throw IllegalArgumentException(
-							"Invalid mime type"
-						)
-					}
+		scope.launch {
+			shareAsFile("shared_barcode.$ext", mimeType) {
+				val saved = when (mimeType) {
+					MIME_PNG -> bitmap.saveAsPng(it)
+					MIME_JPG -> bitmap.saveAsJpg(it)
+					else -> throw IllegalArgumentException("Invalid mime type")
 				}
-				true
-			} catch (_: IOException) {
-				false
-			}
-			withContext(Dispatchers.Main) {
-				if (success) {
-					shareFile(file, mimeType)
-				} else {
-					toast(R.string.error_saving_file)
+				if (!saved) {
+					throw IOException()
 				}
 			}
 		}
