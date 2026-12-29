@@ -9,6 +9,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.isVisible
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.activity.CameraActivity
+import de.markusfisch.android.binaryeye.activity.WELCOME_SHOWN
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.view.textView
 import de.markusfisch.android.binaryeye.view.wrapTitle
@@ -26,7 +27,7 @@ private const val HANDLE = "camera_crop_handle"
 @RunWith(RobolectricTestRunner::class)
 class DetectorViewTest {
 	private fun withActivity(block: (CameraActivity) -> Unit) {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			block(it.get())
 		}

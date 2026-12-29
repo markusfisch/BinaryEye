@@ -15,7 +15,7 @@ object BitcoinPaymentParser {
 	const val CURRENCY = "BTC"
 	const val LIGHTNING = "Lightning"
 
-	private const val PREFIX = "bitcoin:"
+	internal const val SCHEME = "bitcoin:"
 	private const val AMOUNT = "amount"
 	private const val LABEL = "label"
 	private const val MESSAGE = "message"
@@ -39,10 +39,10 @@ object BitcoinPaymentParser {
 
 	fun parse(s: String): BitcoinPayment? {
 		val text = s.trim()
-		if (!text.startsWith(PREFIX, ignoreCase = true)) {
+		if (!text.startsWith(SCHEME, ignoreCase = true)) {
 			return null
 		}
-		val address = text.substring(PREFIX.length).substringBefore('?')
+		val address = text.substring(SCHEME.length).substringBefore('?')
 		if (address.isNotEmpty() && !address.matches(addressRegex)) {
 			return null
 		}

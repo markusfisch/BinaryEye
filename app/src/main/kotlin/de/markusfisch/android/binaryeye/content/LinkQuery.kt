@@ -5,10 +5,10 @@ import android.net.Uri
 internal fun hasAmbiguousPaymentQuery(text: String): Boolean {
 	val link = text.trim()
 	return when {
-		link.startsWith("upi:", ignoreCase = true) ->
+		link.startsWith(UpiPaymentParser.SCHEME, ignoreCase = true) ->
 			parseLinkQuery(link) == null
 
-		link.startsWith("bitcoin:", ignoreCase = true) ->
+		link.startsWith(BitcoinPaymentParser.SCHEME, ignoreCase = true) ->
 			BitcoinPaymentParser.parseQuery(link) == null
 
 		else -> false

@@ -14,6 +14,8 @@ import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.core.view.descendants
+import de.markusfisch.android.binaryeye.BOARDING_PASS
+import de.markusfisch.android.binaryeye.OTP_LINK
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.Action
 import de.markusfisch.android.binaryeye.actions.search.OpenOrSearchAction
@@ -43,6 +45,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
+
+// An export with the account "alice" and the secret "foobar".
+private const val OTP_EXPORT =
+	"otpauth-migration://offline?data=ChUKBmZvb2JhchIFYWxpY2UgASgBMAI%3D"
 
 @RunWith(RobolectricTestRunner::class)
 class DecodeActivityTest {
@@ -177,9 +183,8 @@ class DecodeActivityTest {
 
 	@Test
 	fun opensPaddedExportsWithTheAuthenticator() {
-		val export = "otpauth-migration://offline?data=ChUKBmZvb2JhchIFYWxpY2UgASgBMAI%3D"
-		launch(" $export ") { activity ->
-			assertEquals(export, shadowOf(activity).nextStartedActivity.dataString)
+		launch(" $OTP_EXPORT ") { activity ->
+			assertEquals(OTP_EXPORT, shadowOf(activity).nextStartedActivity.dataString)
 		}
 	}
 
@@ -189,7 +194,7 @@ class DecodeActivityTest {
 		prefs.searchSettings = original.copy(defaultId = SearchSettings.GOOGLE)
 		shadowOf(RuntimeEnvironment.getApplication()).checkActivities(true)
 		try {
-			launch("M1DESMARAIS/LUC       EABC123 YULFRAAC 0834 226F001A0025 100") { activity ->
+			launch(BOARDING_PASS) { activity ->
 				val dialog = ShadowDialog.getLatestDialog() as AlertDialog
 				assertTrue(dialog.isShowing)
 				dialog.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
@@ -203,8 +208,7 @@ class DecodeActivityTest {
 
 	@Test
 	fun asksBeforeSearchingForSecrets() {
-		val content = "otpauth://totp/me?secret=GEZDGNBV"
-		launch(content) { activity ->
+		launch(OTP_LINK) { activity ->
 			val shadow = shadowOf(activity)
 			fun answer(button: Int): String? {
 				activity.search("Google")
@@ -217,7 +221,7 @@ class DecodeActivityTest {
 			assertNull(answer(AlertDialog.BUTTON_NEGATIVE))
 			assertTrue(
 				checkNotNull(answer(AlertDialog.BUTTON_POSITIVE))
-					.endsWith(Uri.encode(content))
+					.endsWith(Uri.encode(OTP_LINK))
 			)
 		}
 	}
@@ -310,8 +314,7 @@ class DecodeActivityTest {
 	@Test
 	fun showsSecretOnlyAfterTap() {
 		prefs.openImmediately = false
-		// An export with the account "alice" and the secret "foobar".
-		launch("otpauth-migration://offline?data=ChUKBmZvb2JhchIFYWxpY2UgASgBMAI%3D") { activity ->
+		launch(OTP_EXPORT) { activity ->
 			val secret = "MZXW6YTBOI"
 			val clipboard = activity.getSystemService(
 				Context.CLIPBOARD_SERVICE

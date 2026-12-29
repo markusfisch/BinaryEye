@@ -13,7 +13,8 @@ data class UpiPayment(
 /** Parses payment links of the Unified Payments Interface in India, as in
  * the UPI Linking Specifications by NPCI. */
 object UpiPaymentParser {
-	private const val PREFIX = "upi://pay?"
+	internal const val SCHEME = "upi:"
+	private const val PREFIX = "$SCHEME//pay?"
 
 	// The only supported one.
 	private const val DEFAULT_CURRENCY = "INR"

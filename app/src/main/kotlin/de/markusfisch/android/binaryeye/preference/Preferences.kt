@@ -1000,7 +1000,7 @@ class Preferences {
 				get() = this == Consecutive || this == Any
 		}
 
-		private const val PROFILE_EXPORT_TYPE = "binaryeye_profile"
+		internal const val PROFILE_EXPORT_TYPE = "binaryeye_profile"
 		private const val PROFILES = "profiles"
 		private const val PROFILE = "profile"
 		private const val PROFILE_EXPERT = "builtin:expert"

@@ -5,6 +5,7 @@ import android.widget.Button
 import androidx.core.view.children
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.activity.CameraActivity
+import de.markusfisch.android.binaryeye.activity.WELCOME_SHOWN
 import de.markusfisch.android.binaryeye.app.prefs
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -17,7 +18,7 @@ import org.robolectric.annotation.Config
 @Config(qualifiers = "en")
 class ZoomViewTest {
 	private fun withZoomView(block: (ZoomView) -> Unit) {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			block(it.get().findViewById(R.id.zoom))
 		}

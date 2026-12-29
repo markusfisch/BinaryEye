@@ -22,7 +22,7 @@ class PreferencesTest {
 		val prefs = Preferences().apply { init(context) }
 		val settings = context.getSharedPreferences(name, 0)
 		val profile = checkNotNull(prefs.parseProfileImport(
-			"""{"type":"binaryeye_profile","name":"$name","$historyKey":true}"""
+			"""{"type":"${Preferences.PROFILE_EXPORT_TYPE}","name":"$name","$historyKey":true}"""
 		))
 
 		assertFalse(name in prefs.profiles)
@@ -42,7 +42,7 @@ class PreferencesTest {
 		val prefs = Preferences().apply { init(context) }
 		val text = """
 			{
-				"type": "binaryeye_profile",
+				"type": "${Preferences.PROFILE_EXPORT_TYPE}",
 				"name": "$name",
 				"send_scan_active": true,
 				"send_scan_url": "https://example.com",
@@ -133,7 +133,7 @@ class PreferencesTest {
 		val profile = checkNotNull(prefs.parseProfileImport(
 			"""
 				{
-					"type": "binaryeye_profile",
+					"type": "${Preferences.PROFILE_EXPORT_TYPE}",
 					"send_scan_active": true,
 					"send_scan_url": "file:///example",
 					"send_scan_bluetooth": true,
@@ -205,7 +205,7 @@ class PreferencesTest {
 		assertEquals(500, prefs.bulkModeDelay)
 
 		val profile = checkNotNull(prefs.parseProfileImport(
-			"""{"type":"binaryeye_profile","name":"delay","$delayKey":"invalid"}"""
+			"""{"type":"${Preferences.PROFILE_EXPORT_TYPE}","name":"delay","$delayKey":"invalid"}"""
 		))
 		assertTrue(prefs.importProfile(context, profile))
 		val importedSettings = context.getSharedPreferences(profile.name, 0)

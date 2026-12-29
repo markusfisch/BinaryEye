@@ -20,6 +20,7 @@ import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.graphics.FrameMetrics
 import de.markusfisch.android.binaryeye.graphics.mapViewYToFrame
 import de.markusfisch.android.binaryeye.graphics.setFrameRoi
+import de.markusfisch.android.binaryeye.preference.Preferences
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
 import org.junit.Assert.assertFalse
@@ -31,6 +32,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
+
+private const val PROFILE_NAME = "work"
+private const val PROFILE_CODE =
+	"""{"type":"${Preferences.PROFILE_EXPORT_TYPE}","name":"$PROFILE_NAME"}"""
 
 @RunWith(RobolectricTestRunner::class)
 class CameraActivityTest {
@@ -44,7 +49,7 @@ class CameraActivityTest {
 
 	private fun checkReturnTarget() {
 		RuntimeEnvironment.getApplication()
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		val host = "a.long.subdomain.for.testing.example.com"
 		val link = scanLink("https://$host/result?code={RESULT}")
 		Robolectric.buildActivity(CameraActivity::class.java, link).setup().use {
@@ -91,7 +96,7 @@ class CameraActivityTest {
 
 	@Test
 	fun offersEveryActionInSheet() {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			val activity = it.get()
 			assertEquals(
@@ -111,10 +116,10 @@ class CameraActivityTest {
 
 	@Test
 	fun lockingWhilePickingAProfilePreventsSwitching() {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			val activity = it.get()
-			assertTrue(prefs.addProfile(activity, "work"))
+			assertTrue(prefs.addProfile(activity, PROFILE_NAME))
 			activity.openActionSheet().rows().first { row ->
 				row.title() == activity.getString(R.string.profile)
 			}.performClick()
@@ -127,32 +132,30 @@ class CameraActivityTest {
 
 	@Test
 	fun lockedCameraConsumesProfileCodesWithoutImportingThem() {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			val activity = it.get()
 			activity.lockDevice()
 			assertFalse(activity.importProfile("ordinary scan"))
-			val text = """{"type":"binaryeye_profile","name":"work"}"""
-			assertTrue(activity.importProfile(text))
+			assertTrue(activity.importProfile(PROFILE_CODE))
 			val dialog = ShadowDialog.getLatestDialog() as AlertDialog
 			dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
 			shadowOf(Looper.getMainLooper()).idle()
-			assertFalse("work" in prefs.profiles)
+			assertFalse(PROFILE_NAME in prefs.profiles)
 		}
 	}
 
 	@Test
 	fun lockingDuringImportPreventsSavingTheProfile() {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			val activity = it.get()
-			val text = """{"type":"binaryeye_profile","name":"work"}"""
-			assertTrue(activity.importProfile(text))
+			assertTrue(activity.importProfile(PROFILE_CODE))
 			val dialog = ShadowDialog.getLatestDialog() as AlertDialog
 			activity.lockDevice()
 			dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
 			shadowOf(Looper.getMainLooper()).idle()
-			assertFalse("work" in prefs.profiles)
+			assertFalse(PROFILE_NAME in prefs.profiles)
 			assertEquals(null, prefs.profile)
 		}
 	}
@@ -165,7 +168,7 @@ class CameraActivityTest {
 
 	@Test
 	fun togglesBulkModeInSheet() {
-		prefs.defaultPreferences.edit().putBoolean("welcome_shown", true).apply()
+		prefs.defaultPreferences.edit().putBoolean(WELCOME_SHOWN, true).apply()
 		Robolectric.buildActivity(CameraActivity::class.java).setup().use {
 			val activity = it.get()
 			fun bulkRow() = activity.openActionSheet().rows().first { row ->

@@ -362,12 +362,11 @@ class CameraActivity : AppCompatActivity() {
 	}
 
 	private fun Context.firstStart(): Boolean {
-		val welcomeShownName = "welcome_shown"
-		if (prefs.defaultPreferences.getBoolean(welcomeShownName, false)) {
+		if (prefs.defaultPreferences.getBoolean(WELCOME_SHOWN, false)) {
 			return false
 		}
 		prefs.defaultPreferences.edit {
-			putBoolean(welcomeShownName, true)
+			putBoolean(WELCOME_SHOWN, true)
 		}
 		val packageInfo = packageManager.getPackageInfo(packageName, 0)
 		val installedSince = System.currentTimeMillis() -
@@ -1614,6 +1613,7 @@ class CameraActivity : AppCompatActivity() {
 	}
 }
 
+internal const val WELCOME_SHOWN = "welcome_shown"
 internal const val ZOOM_RATIO = "zoom_ratio"
 
 // What was stored by the zoom bar.

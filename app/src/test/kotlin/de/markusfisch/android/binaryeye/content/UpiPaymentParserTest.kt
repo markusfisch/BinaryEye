@@ -23,6 +23,7 @@ import org.robolectric.Shadows.shadowOf
 private const val SCHEME = "upi"
 private const val PATH = "://pay?"
 private const val ADDRESS = "nadeem@npci"
+private const val OTHER_ADDRESS = "other@bank"
 private const val REFERENCE = "4894398cndhcd23"
 private const val URL = "https://mystar.com/orderid=9298yw89e8973e87389e78923ue892"
 
@@ -73,7 +74,7 @@ class UpiPaymentParserTest {
 
 	@Test
 	fun rejectsRepeatedParametersWithoutOpeningTheLink() {
-		for (extra in listOf("pa=other@bank", "am=20", "AM=", "p%61=other@bank", "pn=Jane")) {
+		for (extra in listOf("pa=$OTHER_ADDRESS", "am=20", "AM=", "p%61=$OTHER_ADDRESS", "pn=Jane")) {
 			val text = "$CODE&$extra"
 			val bytes = text.toByteArray()
 			assertNull(text, UpiPaymentParser.parse(text))
