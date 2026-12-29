@@ -26,7 +26,7 @@ object UpiPaymentParser {
 		if (!text.startsWith(PREFIX, ignoreCase = true)) {
 			return null
 		}
-		val fields = parseLinkQuery(text)
+		val fields = parseLinkQuery(text) ?: return null
 		val amount = fields["am"]?.takeIf { it.matches(amountRegex) }
 		return UpiPayment(
 			name = fields["pn"],

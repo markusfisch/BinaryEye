@@ -16,6 +16,18 @@ object BitcoinPaymentParser {
 	const val LIGHTNING = "Lightning"
 
 	private const val PREFIX = "bitcoin:"
+	private const val AMOUNT = "amount"
+	private const val LABEL = "label"
+	private const val MESSAGE = "message"
+	private const val PROOF_OF_PAYMENT = "pop"
+
+	// Marks parameters a wallet has to understand.
+	private const val REQUIRED = "req-"
+
+	// BIP 321 allows to repeat all others, for example to give more than
+	// one address.
+	private val uniqueNames = setOf(AMOUNT, LABEL, MESSAGE, PROOF_OF_PAYMENT)
+
 	private val addressRegex = Regex("[0-9A-Za-z]{25,90}")
 	private val amountRegex = Regex("[0-9]+(\\.[0-9]*)?|\\.[0-9]+")
 
@@ -34,7 +46,7 @@ object BitcoinPaymentParser {
 		if (address.isNotEmpty() && !address.matches(addressRegex)) {
 			return null
 		}
-		val fields = parseLinkQuery(text)
+		val fields = parseQuery(text) ?: return null
 		val alternatives = alternativeNames.mapNotNull { (key, name) ->
 			fields[key]?.let { name to it }
 		}.toMap()
@@ -42,11 +54,17 @@ object BitcoinPaymentParser {
 			return null
 		}
 		return BitcoinPayment(
-			name = fields["label"],
+			name = fields[LABEL],
 			address = address.ifEmpty { null },
-			amount = fields["amount"]?.takeIf { it.matches(amountRegex) },
-			message = fields["message"],
+			amount = fields[AMOUNT]?.takeIf { it.matches(amountRegex) },
+			message = fields[MESSAGE],
 			alternatives = alternatives
 		)
 	}
+
+	/** Returns null if a parameter is repeated that must be unique. */
+	internal fun parseQuery(link: String): Map<String, String>? =
+		parseLinkQuery(link) { key ->
+			key.removePrefix(REQUIRED).takeIf { it in uniqueNames }
+		}
 }

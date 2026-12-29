@@ -47,6 +47,7 @@
 	<string name="copied_to_clipboard">已复制到剪贴板</string>
 	<string name="copy_password">复制密码到剪贴板</string>
 	<string name="open_url">打开链接</string>
+	<string name="ambiguous_payment">无法打开含有重复参数的付款链接。</string>
 	<string name="cannot_resolve_action">没有应用可以打开它</string>
 	<string name="format">编码格式</string>
 	<string name="all_formats">所有格式</string>

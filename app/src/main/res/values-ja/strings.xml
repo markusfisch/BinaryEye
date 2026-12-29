@@ -47,6 +47,7 @@
 	<string name="copied_to_clipboard">クリップボードにコピーされました</string>
 	<string name="copy_password">クリップボードにパスワードをコピー</string>
 	<string name="open_url">URLを開く</string>
+	<string name="ambiguous_payment">パラメータが重複している支払いリンクは開けません。</string>
 	<string name="cannot_resolve_action">開くためのアプリがありません！</string>
 	<string name="format">フォーマット</string>
 	<string name="all_formats">すべての形式</string>

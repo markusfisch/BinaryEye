@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">ক্লিপবোর্ডে অনুলিপিত</string>
 	<string name="copy_password">ক্লিপবোর্ডে পাসওয়ার্ড অনুলিপি করো</string>
 	<string name="open_url">ইউআরএল খুলো</string>
+	<string name="ambiguous_payment">একই প্যারামিটার একাধিকবার থাকলে পেমেন্ট লিঙ্ক খোলা যাবে না।</string>
 	<string name="cannot_resolve_action">খোলার মতো অ্যাপ নেই</string>
 	<string name="format">ধরণ</string>
 	<string name="all_formats">সব ফরম্যাট</string>

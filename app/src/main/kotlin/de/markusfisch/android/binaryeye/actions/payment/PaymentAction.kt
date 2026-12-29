@@ -21,7 +21,7 @@ object PaymentAction : Action() {
 	}
 
 	override suspend fun execute(context: Context, data: ByteArray): Boolean =
-		context.startIntentOrToast(
+		canExecuteOn(data) && context.startIntentOrToast(
 			Intent(
 				Intent.ACTION_VIEW,
 				String(data).trim().toUri().normalizeScheme()

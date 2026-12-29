@@ -284,6 +284,7 @@
 	<string name="try_harder_summary">Włącz tę opcję w przypadku bardzo trudnych do odczytania kodów. Wpłynie na wydajność.</string>
 	<string name="show_toast_in_bulk_mode">Pokaż dane w trybie ciągłym</string>
 	<string name="show_toast_in_bulk_mode_summary">Zwięźle pokazuje zeskanowane dane podczas skanowania ciągłego.</string>
+	<string name="ambiguous_payment">Nie można otworzyć linku do płatności z powtarzającymi się parametrami.</string>
 	<string name="cannot_resolve_action">Żadna aplikacja nie może tego otworzyć</string>
 	<string name="size_width_by_height">Rozmiar w pikselach: %1$d×%2$d</string>
 	<string name="size_no_magnification">Bez powiększenia</string>

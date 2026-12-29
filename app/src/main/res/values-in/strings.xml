@@ -47,6 +47,7 @@
 	<string name="copied_to_clipboard">Disalin ke clipboard</string>
 	<string name="copy_password">Salin sandi ke clipboard</string>
 	<string name="open_url">Buka url</string>
+	<string name="ambiguous_payment">Tautan pembayaran dengan parameter berulang tidak dapat dibuka.</string>
 	<string name="cannot_resolve_action">Tidak ada aplikasi yang bisa membukanya</string>
 	<string name="format">Format</string>
 	<string name="all_formats">Semua format</string>

@@ -49,6 +49,7 @@
 	<string name="copied_to_clipboard">Copiado al portapapeles</string>
 	<string name="copy_password">Copiar contraseña al portapapeles</string>
 	<string name="open_url">Abrir URL</string>
+	<string name="ambiguous_payment">No se pueden abrir enlaces de pago con parámetros repetidos.</string>
 	<string name="cannot_resolve_action">Ninguna aplicación puede abrir eso</string>
 	<string name="format">Formato</string>
 	<string name="all_formats">Todos los formatos</string>

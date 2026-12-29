@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">კოპირებულია გაცვლის ბუფერში</string>
 	<string name="copy_password">პაროლის გაცვლით ბუფერში კოპირება</string>
 	<string name="open_url">ბმულის გახსნა</string>
+	<string name="ambiguous_payment">განმეორებადი პარამეტრების მქონე გადახდის ბმულის გახსნა შეუძლებელია.</string>
 	<string name="cannot_resolve_action">ამ მოქმედებისთვის აპლიკაცია ნაპოვნი არაა</string>
 	<string name="format">ფორმატი</string>
 	<string name="all_formats">ყველა ფორმატი</string>

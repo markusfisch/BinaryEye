@@ -47,6 +47,7 @@
 	<string name="copied_to_clipboard">已複製到剪貼簿</string>
 	<string name="copy_password">複製密碼到剪貼簿</string>
 	<string name="open_url">開啟連結</string>
+	<string name="ambiguous_payment">無法開啟含有重複參數的付款連結。</string>
 	<string name="cannot_resolve_action">沒有可開啟這個項目的應用程式</string>
 	<string name="format">格式</string>
 	<string name="all_formats">所有格式</string>

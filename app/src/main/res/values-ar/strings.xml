@@ -52,6 +52,7 @@
 	<string name="copied_to_clipboard">تم النسخ إلى الحافظة</string>
 	<string name="copy_password">نسخ كلمة المرور إلى الحافظة</string>
 	<string name="open_url">فتح الرابط</string>
+	<string name="ambiguous_payment">لا يمكن فتح رابط دفع يحتوي على مَعلمات مكررة.</string>
 	<string name="cannot_resolve_action">لم يتم العثور على تطبيق يمكنه فتح ذلك</string>
 	<string name="format">التنسيق</string>
 	<string name="all_formats">كل التنسيقات</string>

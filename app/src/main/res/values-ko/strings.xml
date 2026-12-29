@@ -47,6 +47,7 @@
 	<string name="copied_to_clipboard">클립보드에 복사되었습니다</string>
 	<string name="copy_password">클립보드에 비밀번호 복사</string>
 	<string name="open_url">URL 열기</string>
+	<string name="ambiguous_payment">매개변수가 중복된 결제 링크는 열 수 없습니다.</string>
 	<string name="cannot_resolve_action">어떤 앱도 열 수 없습니다</string>
 	<string name="format">형식</string>
 	<string name="all_formats">모든 형식</string>

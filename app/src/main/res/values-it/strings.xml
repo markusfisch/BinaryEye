@@ -60,6 +60,7 @@
 	<string name="copied_to_clipboard">Copiato negli Appunti</string>
 	<string name="copy_password">Copia password negli Appunti</string>
 	<string name="open_url">Apri URL</string>
+	<string name="ambiguous_payment">Impossibile aprire un link di pagamento con parametri ripetuti.</string>
 	<string name="cannot_resolve_action">Nessuna app può aprirlo</string>
 	<string name="format">Formato</string>
 	<string name="all_formats">Tutti i formati</string>

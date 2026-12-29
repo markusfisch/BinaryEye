@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">Panoya kopyalandı</string>
 	<string name="copy_password">Parolayı panoya kopyala</string>
 	<string name="open_url">URL\'yi aç</string>
+	<string name="ambiguous_payment">Yinelenen parametreler içeren ödeme bağlantısı açılamaz.</string>
 	<string name="cannot_resolve_action">Bunu açacak uygulama yok</string>
 	<string name="format">Biçim</string>
 	<string name="all_formats">Tüm biçimler</string>

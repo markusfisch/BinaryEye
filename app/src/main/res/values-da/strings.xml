@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">Kopieret til udklipsholder</string>
 	<string name="copy_password">Kopier adgangskode til udklipsholderen</string>
 	<string name="open_url">Åbn URL</string>
+	<string name="ambiguous_payment">Betalingslinks med gentagne parametre kan ikke åbnes.</string>
 	<string name="cannot_resolve_action">Inge applikation kan åbne det</string>
 	<string name="format">Format</string>
 	<string name="all_formats">Alle formater</string>

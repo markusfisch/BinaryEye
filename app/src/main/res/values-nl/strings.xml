@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">Naar klembord gekopieerd</string>
 	<string name="copy_password">Kopieer wachtwoord naar klembord</string>
 	<string name="open_url">URL openen</string>
+	<string name="ambiguous_payment">Betaallinks met dubbele parameters kunnen niet worden geopend.</string>
 	<string name="cannot_resolve_action">Geen enkele toepassing kan dat openen</string>
 	<string name="format">Formaat</string>
 	<string name="all_formats">Alle formaten</string>

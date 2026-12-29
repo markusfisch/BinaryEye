@@ -50,6 +50,7 @@
 	<string name="copied_to_clipboard">Zkopírováno do schránky</string>
 	<string name="copy_password">Zkopírovat heslo do schránky</string>
 	<string name="open_url">Otevřít URL</string>
+	<string name="ambiguous_payment">Platební odkaz s opakovanými parametry nelze otevřít.</string>
 	<string name="cannot_resolve_action">Nemáte aplikaci, která by toto uměla otevřít</string>
 	<string name="format">Formát</string>
 	<string name="all_formats">Všechny formáty</string>

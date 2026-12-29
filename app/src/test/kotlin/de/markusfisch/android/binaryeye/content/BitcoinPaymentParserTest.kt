@@ -1,16 +1,22 @@
 package de.markusfisch.android.binaryeye.content
 
+import android.app.Activity
 import android.content.Context
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.ActionRegistry
 import de.markusfisch.android.binaryeye.actions.payment.PaymentAction
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 private const val SCHEME = "bitcoin:"
 
@@ -59,6 +65,47 @@ class BitcoinPaymentParserTest {
 		)) {
 			assertNull(text, BitcoinPaymentParser.parse(text))
 		}
+	}
+
+	@Test
+	fun rejectsRepeatedUniqueParameters() {
+		for (query in listOf(
+			"amount=1&amount=$AMOUNT",
+			"amount=$AMOUNT&AMOUNT=",
+			"label=$NAME&l%61bel=Matt",
+			"message=A&message=B",
+			"pop=a%3a&req-pop=b%3a"
+		)) {
+			val link = "$LINK?$query"
+			assertNull(link, BitcoinPaymentParser.parse(link))
+			assertFalse(link, opens(link))
+		}
+	}
+
+	// As in BIP 321.
+	@Test
+	fun opensLinksWithRepeatedPaymentInstructions() {
+		for (link in listOf(
+			"$SCHEME?bc=bc1qufgy354j3kmvuch987xe4s40836x3h0lg8f5nq" +
+					"&bc=bc1p5swkugezn97763tl0yty6556856uug0q6jflljvep9m4p7339x5qzyrh4q",
+			"$LINK?lightning=$INVOICE&lightning=$INVOICE",
+			"$LINK?unknown=1&unknown=2"
+		)) {
+			assertTrue(link, opens(link))
+		}
+	}
+
+	private fun opens(link: String): Boolean {
+		val activity = Robolectric.buildActivity(Activity::class.java).get()
+		val bytes = link.toByteArray()
+		val opened = runBlocking {
+			ActionRegistry.getAction(bytes).execute(activity, bytes)
+		}
+		assertEquals(
+			link.takeIf { opened },
+			shadowOf(activity).nextStartedActivity?.dataString
+		)
+		return opened
 	}
 
 	@Test

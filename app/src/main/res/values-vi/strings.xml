@@ -47,6 +47,7 @@
 	<string name="copied_to_clipboard">Đã sao chép</string>
 	<string name="copy_password">Sao chép mật khẩu</string>
 	<string name="open_url">Mở đường dẫn</string>
+	<string name="ambiguous_payment">Không thể mở liên kết thanh toán có tham số trùng lặp.</string>
 	<string name="cannot_resolve_action">Không có ứng dụng nào mở được nội dung này</string>
 	<string name="format">Định dạng</string>
 	<string name="all_formats">Tất cả định dạng</string>

@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">به تخته‌گیره رونوشت شد</string>
 	<string name="copy_password">رونوشت گذرواژه به تخته‌گیره</string>
 	<string name="open_url">گشودن نشانی</string>
+	<string name="ambiguous_payment">باز کردن پیوند پرداخت با پارامترهای تکراری ممکن نیست.</string>
 	<string name="cannot_resolve_action">هیچ برنامه‌ای نمی‌تواند آن را بگشاید</string>
 	<string name="format">قالب</string>
 	<string name="all_formats">همه قالب‌ها</string>

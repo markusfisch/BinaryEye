@@ -72,6 +72,20 @@ class UpiPaymentParserTest {
 	}
 
 	@Test
+	fun rejectsRepeatedParametersWithoutOpeningTheLink() {
+		for (extra in listOf("pa=other@bank", "am=20", "AM=", "p%61=other@bank", "pn=Jane")) {
+			val text = "$CODE&$extra"
+			val bytes = text.toByteArray()
+			assertNull(text, UpiPaymentParser.parse(text))
+			assertFalse(PaymentAction.canExecuteOn(bytes))
+			val action = ActionRegistry.getAction(bytes)
+			assertFalse(runBlocking { action.execute(context, bytes) })
+			assertFalse(runBlocking { PaymentAction.execute(context, bytes) })
+			assertNull(shadowOf(context).nextStartedActivity)
+		}
+	}
+
+	@Test
 	fun showsAndOpensPayment() {
 		val text = CODE.replace(SCHEME, SCHEME.uppercase())
 		val bytes = text.toByteArray()

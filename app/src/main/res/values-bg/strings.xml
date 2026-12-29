@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">Копирано в клипборда</string>
 	<string name="copy_password">Копиране на паролата в клипборда</string>
 	<string name="open_url">Отворете URL(Линк)</string>
+	<string name="ambiguous_payment">Не може да се отвори връзка за плащане с повтарящи се параметри.</string>
 	<string name="cannot_resolve_action">Няма приложение което може да отвори това</string>
 	<string name="format">Формат</string>
 	<string name="all_formats">Всички формати</string>

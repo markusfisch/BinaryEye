@@ -48,6 +48,7 @@
 	<string name="copied_to_clipboard">Vágólapra helyezés</string>
 	<string name="copy_password">Jelszó másolása a vágólapra</string>
 	<string name="open_url">URL megnyitása</string>
+	<string name="ambiguous_payment">Az ismétlődő paramétereket tartalmazó fizetési hivatkozás nem nyitható meg.</string>
 	<string name="cannot_resolve_action">Nincs alkalmazás, amely meg tudná nyitni azt</string>
 	<string name="format">Formátum</string>
 	<string name="all_formats">Minden formátum</string>

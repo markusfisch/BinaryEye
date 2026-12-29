@@ -49,6 +49,7 @@
 	<string name="copied_to_clipboard">Copié dans le presse-papiers</string>
 	<string name="copy_password">Copier le mot de passe dans le presse-papiers</string>
 	<string name="open_url">Ouvrir l\'URL</string>
+	<string name="ambiguous_payment">Impossible d’ouvrir un lien de paiement contenant des paramètres en double.</string>
 	<string name="cannot_resolve_action">Aucune application ne peut ouvrir cela</string>
 	<string name="format">Format</string>
 	<string name="all_formats">Tous les formats</string>
