@@ -1,5 +1,18 @@
 # Change Log
 
+## 2.0.0
+* New design with labeled buttons in easy reach
+* Add a light mode that follows the system
+* Show what a code contains right after scanning
+* Read boarding passes, receipts, bills, medication plans and product data
+* Read more payment codes and open payment apps
+* Set up eSIMs and smart devices
+* Read Google Authenticator exports
+* Sort and choose where to search
+* Ask before searching for sensitive data
+* Fix missing details when adding contacts
+* Fix Bluetooth forwarding before Android 12
+
 ## 1.77.4
 * Add EAN-Suche to look up and search products
 * Search all Open Facts databases at once
