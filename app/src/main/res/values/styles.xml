@@ -128,7 +128,7 @@
 		<item name="android:textColor">?attr/colorOnPrimary</item>
 		<item name="drawableTint">?attr/colorOnPrimary</item>
 		<item name="android:textStyle">bold</item>
-		<item name="autoSizeMaxTextSize">14sp</item>
+		<item name="autoSizeMaxTextSize">14dp</item>
 	</style>
 	<style name="Card" parent="">
 		<item name="android:layout_width">match_parent</item>
@@ -200,10 +200,12 @@
 		<item name="android:textAllCaps">false</item>
 		<item name="android:textColor">@color/control</item>
 		<item name="drawableTint">@color/control</item>
-		<item name="android:textSize">12sp</item>
+		<!-- In dp because the actions have a fixed size, so larger text
+			would be cut off. -->
+		<item name="android:textSize" tools:ignore="SpUsage">12dp</item>
 		<item name="autoSizeTextType">uniform</item>
-		<item name="autoSizeMinTextSize">8sp</item>
-		<item name="autoSizeMaxTextSize">12sp</item>
+		<item name="autoSizeMinTextSize">8dp</item>
+		<item name="autoSizeMaxTextSize">12dp</item>
 	</style>
 	<style name="SectionSummary" parent="TextAppearance.Material3.BodyMedium">
 		<item name="android:textColor">?attr/colorOnSurfaceVariant</item>

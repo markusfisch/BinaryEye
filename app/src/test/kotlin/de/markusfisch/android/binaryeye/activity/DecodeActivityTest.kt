@@ -46,6 +46,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 
+private const val PLAIN_TEXT = "Some text"
+
 // An export with the account "alice" and the secret "foobar".
 private const val OTP_EXPORT =
 	"otpauth-migration://offline?data=ChUKBmZvb2JhchIFYWxpY2UgASgBMAI%3D"
@@ -226,6 +228,26 @@ class DecodeActivityTest {
 		}
 	}
 
+	// The actions have a fixed size, so larger labels would be cut off.
+	@Test
+	fun toolbarLabelsIgnoreTheFontScale() {
+		prefs.openImmediately = false
+		fun labelSizes(fontScale: Float): List<Float> {
+			RuntimeEnvironment.setFontScale(fontScale)
+			var sizes = emptyList<Float>()
+			launch(PLAIN_TEXT) { activity ->
+				sizes = activity.findViewById<ViewGroup>(R.id.content_actions)
+					.descendants.filterIsInstance<TextView>()
+					.map { it.textSize }.toList()
+			}
+			return sizes
+		}
+
+		val sizes = labelSizes(1f)
+		assertTrue(sizes.isNotEmpty())
+		assertEquals(sizes, labelSizes(2f))
+	}
+
 	@Test
 	@Config(qualifiers = "w360dp")
 	fun sharesFromMenuOnNarrowScreens() = assertSharesFromMenu(true)
@@ -235,7 +257,7 @@ class DecodeActivityTest {
 	fun sharesFromToolbarOnOtherScreens() = assertSharesFromMenu(false)
 
 	private fun assertSharesFromMenu(inMenu: Boolean) {
-		launch("Some text") { activity ->
+		launch(PLAIN_TEXT) { activity ->
 			assertTrue(activity.isShown(R.id.action_search))
 			assertEquals(!inMenu, activity.isShown(R.id.action_share))
 			activity.findViewById<View>(R.id.action_more).performClick()
