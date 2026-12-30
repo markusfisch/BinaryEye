@@ -45,6 +45,7 @@ import de.markusfisch.android.binaryeye.media.releaseToneGenerators
 import de.markusfisch.android.binaryeye.net.isExternalBrowserSendType
 import de.markusfisch.android.binaryeye.view.colorSystemAndToolBars
 import de.markusfisch.android.binaryeye.view.initBars
+import de.markusfisch.android.binaryeye.view.initToolbarTooltips
 import de.markusfisch.android.binaryeye.view.scanFeedback
 import de.markusfisch.android.binaryeye.view.setTopBarPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.wrapTitle
@@ -101,6 +102,7 @@ class PickActivity : AppCompatActivity() {
 	override fun onCreate(state: Bundle?) {
 		super.onCreate(state)
 		setContentView(R.layout.activity_pick)
+		initToolbarTooltips()
 
 		// Necessary to get the right translation after setting a custom
 		// locale.

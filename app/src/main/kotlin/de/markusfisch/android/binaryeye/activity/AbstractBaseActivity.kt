@@ -13,6 +13,7 @@ import de.markusfisch.android.binaryeye.app.applyLocale
 import de.markusfisch.android.binaryeye.app.permissionGrantedCallback
 import de.markusfisch.android.binaryeye.app.prefs
 import de.markusfisch.android.binaryeye.view.initBars
+import de.markusfisch.android.binaryeye.view.initToolbarTooltips
 
 abstract class AbstractBaseActivity : AppCompatActivity() {
 	override fun attachBaseContext(base: Context?) {
@@ -23,6 +24,7 @@ abstract class AbstractBaseActivity : AppCompatActivity() {
 	protected fun setScreenContentView(@LayoutRes layoutId: Int) {
 		setContentView(layoutId)
 		initBars()
+		initToolbarTooltips()
 		supportActionBar?.setDisplayHomeAsUpEnabled(true)
 	}
 

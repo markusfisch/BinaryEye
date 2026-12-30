@@ -97,6 +97,7 @@ import de.markusfisch.android.binaryeye.preference.Preferences
 import de.markusfisch.android.binaryeye.text.toRegexOrNull
 import de.markusfisch.android.binaryeye.view.errorFeedback
 import de.markusfisch.android.binaryeye.view.initBars
+import de.markusfisch.android.binaryeye.view.initToolbarTooltips
 import de.markusfisch.android.binaryeye.view.scanFeedback
 import de.markusfisch.android.binaryeye.view.setTopBarPaddingFromWindowInsets
 import de.markusfisch.android.binaryeye.view.textView
@@ -266,6 +267,7 @@ class CameraActivity : AppCompatActivity() {
 		super.onCreate(state)
 		showWhenLocked()
 		setContentView(R.layout.activity_camera)
+		initToolbarTooltips()
 
 		// Necessary to get the right translation after setting a
 		// custom locale.

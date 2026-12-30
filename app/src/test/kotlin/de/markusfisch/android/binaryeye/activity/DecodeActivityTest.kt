@@ -228,6 +228,27 @@ class DecodeActivityTest {
 		}
 	}
 
+	@Test
+	@Config(sdk = [33])
+	fun toolbarShowsLabelsInTooltips() {
+		prefs.openImmediately = false
+		launch(OTP_LINK) { activity ->
+			val buttons = activity.findViewById<ViewGroup>(R.id.content_actions)
+				.descendants.filterIsInstance<TextView>().toList()
+			assertTrue(buttons.isNotEmpty())
+			for (button in buttons) {
+				assertEquals(button.text, button.tooltipText)
+			}
+			val open = activity.findViewById<TextView>(R.id.open)
+			activity.findViewById<TextView>(R.id.content).text = PLAIN_TEXT
+			shadowOf(Looper.getMainLooper()).idle()
+			assertEquals(
+				activity.getString(R.string.search_web),
+				open.tooltipText
+			)
+		}
+	}
+
 	// The actions have a fixed size, so larger labels would be cut off.
 	@Test
 	fun toolbarLabelsIgnoreTheFontScale() {

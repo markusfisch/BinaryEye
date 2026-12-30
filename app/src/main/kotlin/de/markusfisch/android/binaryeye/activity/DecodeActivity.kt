@@ -58,6 +58,7 @@ import de.markusfisch.android.binaryeye.view.hideWhileKeyboardIsOpen
 import de.markusfisch.android.binaryeye.view.initSection
 import de.markusfisch.android.binaryeye.view.setGroupBackground
 import de.markusfisch.android.binaryeye.view.setPaddingFromWindowInsets
+import de.markusfisch.android.binaryeye.view.updateTooltip
 import de.markusfisch.android.binaryeye.widget.HexEditorView
 import de.markusfisch.android.binaryeye.widget.formatHexDigits
 import de.markusfisch.android.binaryeye.widget.toHexDigits
@@ -432,6 +433,7 @@ class DecodeActivity : ContentActivity() {
 			action = ActionRegistry.getAction(bytes, format)
 		}
 		openButton.setText(actionTitleResId(isBinary))
+		openButton.updateTooltip()
 		openButton.setCompoundDrawablesRelativeWithIntrinsicBounds(
 			actionIconResId(isBinary), 0, 0, 0
 		)
