@@ -247,7 +247,7 @@
 	<string name="wifi_added">WiFi hinzugefügt</string>
 	<string name="sms_send">SMS senden</string>
 	<string name="sms_error">SMS konnte nicht gesendet werden</string>
-	<string name="tel_dial">Telefonnummer wählen</string>
+	<string name="tel_dial">Nummer wählen</string>
 	<string name="tel_error">Konnte Telefonnummer nicht wählen</string>
 	<string name="mail_send">E-Mail senden</string>
 	<string name="mail_error">Konnte E-Mail nicht senden</string>
@@ -541,7 +541,7 @@
 	<string name="easy_connect_mac_address">MAC-Adresse</string>
 	<string name="easy_connect_channels">Kanäle</string>
 	<string name="easy_connect_public_key">Öffentlicher Schlüssel</string>
-	<string name="connect_device">Gerät mit WLAN verbinden</string>
+	<string name="connect_device">Gerät verbinden</string>
 	<string name="formatted_json">Formatiertes JSON</string>
 	<string name="dynamic_colors">Dynamische Farben</string>
 	<string name="dynamic_colors_summary">Systemfarben für das App-Design verwenden. Erfordert Android 12 oder höher.</string>
