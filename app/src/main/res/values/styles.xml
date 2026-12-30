@@ -121,14 +121,14 @@
 		<item name="android:drawablePadding">8dp</item>
 		<item name="android:gravity">start|center_vertical</item>
 		<item name="android:maxLines">2</item>
-		<item name="android:paddingStart">14dp</item>
-		<item name="android:paddingEnd">12dp</item>
+		<item name="android:paddingStart">@dimen/toolbar_primary_padding_start</item>
+		<item name="android:paddingEnd">@dimen/toolbar_primary_padding_end</item>
 		<item name="android:paddingTop">4dp</item>
 		<item name="android:paddingBottom">4dp</item>
 		<item name="android:textColor">?attr/colorOnPrimary</item>
 		<item name="drawableTint">?attr/colorOnPrimary</item>
 		<item name="android:textStyle">bold</item>
-		<item name="autoSizeMaxTextSize">14dp</item>
+		<item name="autoSizeMaxTextSize">@dimen/toolbar_primary_text_size</item>
 	</style>
 	<style name="Card" parent="">
 		<item name="android:layout_width">match_parent</item>

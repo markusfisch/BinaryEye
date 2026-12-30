@@ -1,6 +1,9 @@
 <resources>
 	<dimen name="toolbar_action_width">60dp</dimen>
 	<dimen name="toolbar_primary_action_width">132dp</dimen>
+	<dimen name="toolbar_primary_text_size">14dp</dimen>
+	<dimen name="toolbar_primary_padding_start">14dp</dimen>
+	<dimen name="toolbar_primary_padding_end">12dp</dimen>
 	<dimen name="barcode_action_width">48dp</dimen>
 	<dimen name="barcode_primary_action_width">104dp</dimen>
 </resources>

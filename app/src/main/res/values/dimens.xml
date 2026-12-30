@@ -14,6 +14,10 @@
 	<dimen name="top_control_space">68dp</dimen>
 	<dimen name="back_space">64dp</dimen>
 	<dimen name="toolbar_primary_action_width">108dp</dimen>
+	<!-- Small enough to not break words on narrow screens. -->
+	<dimen name="toolbar_primary_text_size">12dp</dimen>
+	<dimen name="toolbar_primary_padding_start">12dp</dimen>
+	<dimen name="toolbar_primary_padding_end">8dp</dimen>
 	<dimen name="group_corner">20dp</dimen>
 	<dimen name="group_inner_corner">4dp</dimen>
 	<dimen name="group_space">12dp</dimen>
