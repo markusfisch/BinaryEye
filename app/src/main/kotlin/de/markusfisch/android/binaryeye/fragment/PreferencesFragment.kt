@@ -506,6 +506,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		setIcon(SCREEN_OPEN, R.drawable.ic_action_open)
 		setIcon(SCREEN_FORWARDING, R.drawable.ic_action_forward)
 		setIcon(SCREEN_GENERAL, R.drawable.ic_action_preferences)
+		setIcon(KEYS, R.drawable.ic_action_key)
 		setIcon(OPEN_SOURCE_LICENSES, R.drawable.ic_action_link)
 	}
 
