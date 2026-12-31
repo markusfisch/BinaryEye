@@ -46,6 +46,7 @@ private val previewedTypes = setOf(
 	ParsedContentType.SERBIAN_PAYMENT,
 	ParsedContentType.UPI_PAYMENT,
 	ParsedContentType.BITCOIN_PAYMENT,
+	ParsedContentType.NANO_PAYMENT,
 	ParsedContentType.TWO_D_DOC,
 	ParsedContentType.PHARMACY_PRODUCT,
 	ParsedContentType.CONTACT_CARD

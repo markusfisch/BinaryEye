@@ -478,6 +478,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">رمز دفع</string>
 	<string name="parsed_type_bitcoin_payment">دفعة بيتكوين</string>
+	<string name="parsed_type_nano_payment">دفعة نانو</string>
 	<string name="parsed_type_swiss_qr_bill">فاتورة QR السويسرية</string>
 	<string name="parsed_type_email">بريد إلكتروني</string>
 	<string name="parsed_type_url">الموقع الإلكتروني</string>

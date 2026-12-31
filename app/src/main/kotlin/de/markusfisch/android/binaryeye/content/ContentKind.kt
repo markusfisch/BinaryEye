@@ -39,6 +39,10 @@ enum class ContentKind(val titleResId: Int, val iconResId: Int) {
 		R.string.parsed_type_bitcoin_payment,
 		R.drawable.ic_content_payment
 	),
+	NANO_PAYMENT(
+		R.string.parsed_type_nano_payment,
+		R.drawable.ic_content_payment
+	),
 	OTP(R.string.parsed_type_otp, R.drawable.ic_action_otpauth),
 	OTP_EXPORT(
 		R.string.parsed_type_otp_export,
@@ -136,6 +140,7 @@ fun contentKind(
 	ParsedContentType.SERBIAN_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.UPI_PAYMENT -> ContentKind.MERCHANT_PAYMENT
 	ParsedContentType.BITCOIN_PAYMENT -> ContentKind.BITCOIN_PAYMENT
+	ParsedContentType.NANO_PAYMENT -> ContentKind.NANO_PAYMENT
 	ParsedContentType.TWO_D_DOC -> ContentKind.TWO_D_DOC
 	ParsedContentType.PHARMACY_PRODUCT -> ContentKind.PHARMACY_PRODUCT
 }

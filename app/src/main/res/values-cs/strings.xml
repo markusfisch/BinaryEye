@@ -466,6 +466,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Platební kód</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoinová platba</string>
+	<string name="parsed_type_nano_payment">Platba Nano</string>
 	<string name="parsed_type_swiss_qr_bill">Švýcarská QR faktura</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Webová stránka</string>

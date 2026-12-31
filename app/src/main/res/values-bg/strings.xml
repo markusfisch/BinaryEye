@@ -454,6 +454,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Код за плащане</string>
 	<string name="parsed_type_bitcoin_payment">Плащане с биткойн</string>
+	<string name="parsed_type_nano_payment">Плащане с Nano</string>
 	<string name="parsed_type_swiss_qr_bill">Швейцарска QR сметка</string>
 	<string name="parsed_type_email">Имейл</string>
 	<string name="parsed_type_url">Уебсайт</string>

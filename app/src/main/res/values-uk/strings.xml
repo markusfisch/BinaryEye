@@ -466,6 +466,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Платіжний код</string>
 	<string name="parsed_type_bitcoin_payment">Платіж у біткоїнах</string>
+	<string name="parsed_type_nano_payment">Платіж у Nano</string>
 	<string name="parsed_type_swiss_qr_bill">Швейцарський QR-рахунок</string>
 	<string name="parsed_type_email">Ел. пошта</string>
 	<string name="parsed_type_url">Вебсайт</string>
