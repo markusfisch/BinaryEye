@@ -27,6 +27,7 @@ import de.markusfisch.android.binaryeye.adapter.prettifyFormatName
 import de.markusfisch.android.binaryeye.app.hasLocationPermission
 import de.markusfisch.android.binaryeye.app.hasWritePermission
 import de.markusfisch.android.binaryeye.content.ParsedData
+import de.markusfisch.android.binaryeye.content.SealStatus
 import de.markusfisch.android.binaryeye.content.UrlCheck
 import de.markusfisch.android.binaryeye.content.UrlWarning
 import de.markusfisch.android.binaryeye.content.contentKind
@@ -37,6 +38,7 @@ import de.markusfisch.android.binaryeye.io.askForFileName
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.io.writeExternalFile
 import de.markusfisch.android.binaryeye.search.search
+import de.markusfisch.android.binaryeye.view.showSealStatus
 import de.markusfisch.android.binaryeye.widget.toast
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,6 +54,7 @@ abstract class ContentActivity : AbstractBaseActivity() {
 	protected lateinit var format: String
 	protected var action = ActionRegistry.DEFAULT_ACTION
 	protected var closeAutomatically = false
+	private var isAddingCertificate = false
 
 	private val parentJob = Job()
 	protected val scope: CoroutineScope = CoroutineScope(
@@ -173,6 +176,27 @@ abstract class ContentActivity : AbstractBaseActivity() {
 
 		UrlWarning.SHORTENER -> getString(R.string.url_warning_shortener)
 		UrlWarning.INSECURE -> getString(R.string.url_warning_insecure)
+	}
+
+	protected fun View.showSealStatus(status: SealStatus?) = showSealStatus(
+		status
+	) {
+		// The seal needs to be checked again afterwards.
+		isAddingCertificate = true
+		startActivity(
+			KeysActivity.newIntent(
+				this@ContentActivity,
+				status?.signer?.encoded,
+				add = true
+			)
+		)
+	}
+
+	override fun onRestart() {
+		super.onRestart()
+		if (isAddingCertificate) {
+			recreate()
+		}
 	}
 
 	protected fun LinearLayout.addFields(

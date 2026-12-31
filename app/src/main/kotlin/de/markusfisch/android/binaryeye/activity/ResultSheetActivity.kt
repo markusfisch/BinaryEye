@@ -82,6 +82,7 @@ class ResultSheetActivity : ContentActivity() {
 		val textOrHex = if (isBinary) raw.toHexString() else text
 
 		showHeading(parsedData, text)
+		findViewById<View>(R.id.seal_status).showSealStatus(parsedData.sealStatus)
 		if (check != null && check.warnings.isNotEmpty()) {
 			findViewById<TextView>(R.id.url_warning).apply {
 				this.text = describeWarnings(check)

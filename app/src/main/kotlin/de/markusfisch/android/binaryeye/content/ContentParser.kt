@@ -62,7 +62,8 @@ enum class ParsedContentType(
 
 data class ParsedData(
 	val type: ParsedContentType,
-	val fields: List<ParsedField>
+	val fields: List<ParsedField>,
+	val sealStatus: SealStatus? = null
 )
 
 data class ParsedField(
@@ -126,11 +127,11 @@ fun parseData(
 		return ParsedData(ParsedContentType.INTERNATIONAL_DRIVER_LICENSE, fields)
 	}
 
-	SealParser.parse(context, bytes)?.let { sealFields ->
-		sealFields.forEach { vf ->
+	SealParser.parse(context, bytes)?.let { seal ->
+		seal.fields.forEach { vf ->
 			fields.addField(vf.name, vf.value)
 		}
-		return ParsedData(ParsedContentType.DIGITAL_SEAL, fields)
+		return ParsedData(ParsedContentType.DIGITAL_SEAL, fields, seal.status)
 	}
 
 	EpcQrParser.parse(text)?.let {

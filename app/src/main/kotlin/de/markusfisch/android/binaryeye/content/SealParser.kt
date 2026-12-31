@@ -11,6 +11,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import de.tsenger.vdstools.generic.SealParser as VdsSealParser
 
+class ParsedSeal(val status: SealStatus, val fields: List<SealField>)
+
 data class SealField(val name: Any, val value: String)
 private data class IdbChildMessageDefinition(
 	val name: String,
@@ -25,18 +27,52 @@ object SealParser {
 	fun parse(
 		context: Context,
 		bytes: ByteArray
-	): List<SealField>? = try {
-		context.buildFields(
-			VdsSealParser().parse(bytes.toString(Charsets.ISO_8859_1))
-		)
+	): ParsedSeal? = try {
+		val seal = VdsSealParser().parse(bytes.toString(Charsets.ISO_8859_1))
+		val status = SealVerifier.verify(context, seal)
+		ParsedSeal(status, context.buildFields(seal, status))
 	} catch (_: Exception) {
 		null
 	}
 
-	private fun Context.buildFields(seal: Seal): List<SealField> = buildList {
+	private fun Context.buildFields(
+		seal: Seal,
+		status: SealStatus
+	): List<SealField> = buildList {
 		add(SealField(R.string.vds_document_type, seal.documentType))
 		add(SealField(R.string.vds_issuing_country, seal.issuingCountry))
-		addAll(SealVerifier.verify(this@buildFields, seal))
+		add(
+			SealField(
+				R.string.idb_verification,
+				getString(status.verification.labelResId)
+			)
+		)
+		status.keyName?.let { add(SealField(R.string.seal_added_key, it)) }
+		seal.signatureInfo?.let {
+			add(
+				SealField(
+					R.string.idb_certificate_reference,
+					it.signerCertificateReference
+				)
+			)
+			add(
+				SealField(R.string.vds_signing_date, it.signingDate.toString())
+			)
+		}
+		status.signer?.let {
+			add(
+				SealField(
+					R.string.idb_signer_certificate_subject,
+					it.subject.toString()
+				)
+			)
+			add(
+				SealField(
+					R.string.idb_signer_certificate_issuer,
+					it.issuer.toString()
+				)
+			)
+		}
 		for (message in seal.messageList) {
 			addAll(message.toFields())
 		}

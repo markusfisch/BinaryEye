@@ -31,6 +31,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.activity.AutomatedActionsActivity
 import de.markusfisch.android.binaryeye.activity.IgnoreCodesActivity
+import de.markusfisch.android.binaryeye.activity.KeysActivity
 import de.markusfisch.android.binaryeye.activity.LicensesActivity
 import de.markusfisch.android.binaryeye.activity.NetworkSuggestionsActivity
 import de.markusfisch.android.binaryeye.activity.ProfilesActivity
@@ -128,6 +129,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		wireProfiles()
 		wireSearchTargets()
 		wireAutomatedActions()
+		wireKeys()
 		wireIgnoreCodes()
 		setBluetoothResources()
 		wireClearNetworkPreferences()
@@ -234,6 +236,15 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 			summary = SearchKind.values().joinToString { getString(it.titleResId) }
 			onPreferenceClickListener = Preference.OnPreferenceClickListener {
 				startActivity(Intent(activity, SearchTargetsActivity::class.java))
+				true
+			}
+		}
+	}
+
+	private fun wireKeys() {
+		findPreference<Preference>(KEYS)?.apply {
+			onPreferenceClickListener = Preference.OnPreferenceClickListener {
+				startActivity(KeysActivity.newIntent(context))
 				true
 			}
 		}
@@ -613,6 +624,7 @@ class PreferencesFragment : PreferenceFragmentCompat() {
 		private const val SEND_SCAN_ACTIVE = "send_scan_active"
 		private const val PROFILE = "profile"
 		private const val SEARCH_TARGETS = "search_targets"
+		private const val KEYS = "keys"
 		private const val AUTOMATED_ACTIONS = "automated_actions"
 		private const val BEEP_TONE_NAME = "beep_tone_name"
 		private const val BEEP_STREAM_NAME = "beep_stream_name"

@@ -15,4 +15,6 @@
 	<color name="legacy_on_secondary_container">#111111</color>
 	<color name="legacy_on_surface">#ffffff</color>
 	<color name="legacy_on_surface_variant">#bbbbbb</color>
+	<color name="seal_official">#1f5128</color>
+	<color name="on_seal_official">#d3f5d4</color>
 </resources>

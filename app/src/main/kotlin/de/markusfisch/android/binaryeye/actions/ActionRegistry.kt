@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.actions
 import de.markusfisch.android.binaryeye.actions.esim.EsimAction
 import de.markusfisch.android.binaryeye.actions.fido.FidoAction
 import de.markusfisch.android.binaryeye.actions.geo.GeoAction
+import de.markusfisch.android.binaryeye.actions.keys.ImportKeyAction
 import de.markusfisch.android.binaryeye.actions.mail.MailAction
 import de.markusfisch.android.binaryeye.actions.mail.MatMsgAction
 import de.markusfisch.android.binaryeye.actions.otpauth.OtpExportAction
@@ -29,6 +30,7 @@ object ActionRegistry {
 		EsimAction,
 		FidoAction,
 		GeoAction,
+		ImportKeyAction,
 		OtpauthAction,
 		OtpExportAction,
 		PaymentAction,

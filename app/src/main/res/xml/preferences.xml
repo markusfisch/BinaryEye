@@ -235,6 +235,10 @@
 			android:key="brighten_screen"
 			android:title="@string/brighten_screen"
 			android:summary="@string/brighten_screen_summary"/>
+		<Preference
+			android:key="keys"
+			android:title="@string/keys"
+			android:summary="@string/keys_summary"/>
 	</PreferenceScreen>
 	<Preference
 		android:key="open_source_licenses"

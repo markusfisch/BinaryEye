@@ -180,6 +180,18 @@
 			android:name=".activity.SearchLinkActivity"
 			android:exported="false"/>
 		<activity
+			android:name=".activity.KeysActivity"
+			android:exported="false"/>
+		<activity
+			android:name=".activity.KeyActivity"
+			android:exported="false"/>
+		<activity
+			android:name=".activity.CreateKeyActivity"
+			android:exported="false"/>
+		<activity
+			android:name=".activity.MasterListActivity"
+			android:exported="false"/>
+		<activity
 			android:name=".activity.IgnoreCodesActivity"
 			android:exported="false"/>
 		<activity

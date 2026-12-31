@@ -5,6 +5,9 @@ Binary Eye does not collect any personal information.
 Android can include your scan history in backups and device transfers
 according to your system backup settings.
 
+This also includes certificates you add to check digital seals. Private
+keys never leave your device unless you export them to a file yourself.
+
 If you have any questions or suggestions about my Privacy Policy, do not
 hesitate to contact me.
 
@@ -36,6 +39,11 @@ Required to read a barcode from the camera image.
 Required to send a scanned code to a custom URL you can specify in settings.
 If you choose a request type with a camera image, the camera frame used to
 read the code is also sent to that URL.
+
+Also required to update the list of certificates that is used to check
+digital seals. The list is downloaded from the German Federal Office for
+Information Security (www.bsi.bund.de), but only if you tap the button to
+do so, or if you turn on automatic updates.
 
 ### [VIBRATE][VIBRATE]
 

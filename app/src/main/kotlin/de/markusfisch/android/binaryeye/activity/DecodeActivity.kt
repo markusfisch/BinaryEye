@@ -572,6 +572,8 @@ class DecodeActivity : ContentActivity() {
 		val parsedData = parseData(this@DecodeActivity, text, bytes, format, action)
 		val kind = contentKind(parsedData.type, action, text, format)
 		setTitle(kind.titleResId)
+		this@DecodeActivity.findViewById<View>(R.id.seal_status)
+			.showSealStatus(parsedData.sealStatus)
 		val items = if (parsedData.type == ParsedContentType.UNKNOWN) {
 			emptyList()
 		} else {

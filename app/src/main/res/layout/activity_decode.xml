@@ -15,6 +15,7 @@
 			android:paddingTop="16dp"
 			android:paddingRight="16dp"
 			android:paddingBottom="@dimen/fab_clearance">
+			<include layout="@layout/seal_status"/>
 			<TextView
 				android:id="@+id/url_warning"
 				android:layout_width="match_parent"

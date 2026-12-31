@@ -61,7 +61,8 @@ class PreferencesFragmentTest {
 					"show_checksum", "show_recreation", "close_automatically",
 					"search_targets",
 					"automated_actions", "clear_network_suggestions",
-					"brighten_screen", "custom_locale", "dynamic_colors",
+					"brighten_screen",
+			"keys", "custom_locale", "dynamic_colors",
 					"open_source_licenses"
 				),
 				keys.toSet()

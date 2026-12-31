@@ -21,6 +21,7 @@
 			android:paddingEnd="24dp"
 			android:paddingStart="24dp">
 			<include layout="@layout/content_heading"/>
+			<include layout="@layout/seal_status"/>
 			<TextView
 				android:id="@+id/url_warning"
 				android:layout_width="match_parent"

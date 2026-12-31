@@ -1,10 +1,12 @@
 package de.markusfisch.android.binaryeye.content
 
 import de.markusfisch.android.binaryeye.R
-import de.markusfisch.android.binaryeye.content.SealVerifier.idbReference
-import de.markusfisch.android.binaryeye.content.SealVerifier.isIssuedByAnyOf
 import de.markusfisch.android.binaryeye.content.SealVerifier.loadCertificates
-import de.markusfisch.android.binaryeye.content.SealVerifier.vdsReference
+import de.markusfisch.android.binaryeye.keys.KeyEntry
+import de.markusfisch.android.binaryeye.keys.curveNameOf
+import de.markusfisch.android.binaryeye.keys.idbReference
+import de.markusfisch.android.binaryeye.keys.isIssuedByAnyOf
+import de.markusfisch.android.binaryeye.keys.vdsReference
 import de.tsenger.vdstools.EcdsaSigner
 import de.tsenger.vdstools.generic.Seal
 import de.tsenger.vdstools.idb.IdbSeal
@@ -62,11 +64,14 @@ class SealVerificationTest {
 		expected: SealVerification,
 		seal: Seal,
 		signers: List<X509CertificateHolder>,
-		issuers: List<X509CertificateHolder>
+		issuers: List<X509CertificateHolder>,
+		added: List<KeyEntry> = emptyList()
 	) = assertEquals(
-		context.getString(expected.labelResId),
-		SealVerifier.verify(context, seal, SealCertificates(signers) { issuers })
-			.first { it.name == R.string.idb_verification }.value
+		expected,
+		SealVerifier.verify(
+			seal,
+			SealCertificates(signers, added) { issuers }
+		).verification
 	)
 
 	private fun generateKeyPair(curve: String): KeyPair = KeyPairGenerator
@@ -173,6 +178,41 @@ class SealVerificationTest {
 	}
 
 	@Test
+	fun verifiesSealsWithAddedKeys() {
+		val name = "added"
+		val key = signer.subjectPublicKeyInfo
+		for (added in listOf(
+			KeyEntry(name, key, signer),
+			KeyEntry(name, key)
+		)) {
+			for (seal in listOf(vds(), idb())) {
+				assertVerification(
+					SealVerification.VERIFIED_BY_ADDED_KEY,
+					seal,
+					listOf(),
+					listOf(),
+					listOf(added)
+				)
+			}
+		}
+		// It doesn't matter who has added an official certificate.
+		assertVerification(
+			SealVerification.VERIFIED,
+			vds(),
+			listOf(),
+			listOf(issuer),
+			listOf(KeyEntry(name, key, signer))
+		)
+		assertVerification(
+			SealVerification.SIGNER_MISSING,
+			vds(),
+			listOf(),
+			listOf(),
+			listOf(KeyEntry(name, issuer.subjectPublicKeyInfo))
+		)
+	}
+
+	@Test
 	fun reportsMissingSigner() {
 		for (seal in listOf(vds(), idb())) {
 			assertVerification(
@@ -246,7 +286,10 @@ class SealVerificationTest {
 		for (signer in certificates.signers) {
 			val name = signer.vdsReference()
 			assertTrue(name, signer.isIssuedByAnyOf(certificates.issuers))
-			assertNotNull(name, SealVerifier.namedCurveKeyOf(signer))
+			assertNotNull(
+				name,
+				curveNameOf(signer.subjectPublicKeyInfo.algorithm)
+			)
 		}
 	}
 
@@ -258,7 +301,7 @@ class SealVerificationTest {
 		)) {
 			assertEquals(
 				context.getString(SealVerification.SIGNER_MISSING.labelResId),
-				checkNotNull(SealParser.parse(context, seal))
+				checkNotNull(SealParser.parse(context, seal)).fields
 					.first { it.name == R.string.idb_verification }.value
 			)
 		}
