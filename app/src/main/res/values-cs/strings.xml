@@ -752,6 +752,22 @@
 	<string name="seal_invalid_summary">Obsah byl změněn nebo podepsán někým jiným. Nedůvěřujte mu.</string>
 	<string name="seal_signer_invalid_summary">Certifikát podepisujícího nebyl v době podpisu platný. Pečeti nedůvěřujte.</string>
 	<string name="seal_add_certificate">Přidat certifikát</string>
+	<string name="seal_create_summary">Podepsaná vaším vlastním klíčem</string>
+	<string name="seal_sign_with">Podepsat pomocí</string>
+	<string name="seal_embed_certificate">Vložit certifikát</string>
+	<string name="seal_embed_certificate_summary">Ostatní nemusí certifikát získávat zvlášť, ale kód bude větší</string>
+	<string name="seal_needs_key_pair">Nejprve vytvořte pár klíčů</string>
+	<string name="seal_invalid_characters">Pouze A až Z, číslice a mezery</string>
+	<string name="seal_invalid_length">Délka musí být %1$d až %2$d znaků</string>
+	<string name="seal_document_number">Číslo dokumentu</string>
+	<string name="seal_document_reference">Reference dokumentu</string>
+	<string name="seal_ags">Kód obce (AGS)</string>
+	<string name="seal_social_insurance_number">Číslo sociálního pojištění</string>
+	<string name="seal_birth_name">Rodné příjmení</string>
+	<string name="seal_type_idb">Čárový kód ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">Adresní nálepka na občanský průkaz</string>
+	<string name="seal_type_address_sticker_passport">Nálepka s bydlištěm do pasu</string>
+	<string name="seal_type_social_insurance_card">Průkaz sociálního pojištění</string>
 	<string name="seal_verified_by_added_key">Platná, ale ne úřední</string>
 	<string name="seal_added_key">Přidaný klíč</string>
 </resources>

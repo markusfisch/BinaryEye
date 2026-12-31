@@ -742,4 +742,20 @@
 	<string name="seal_invalid_summary">Der Inhalt wurde verändert oder von jemand anderem signiert. Vertraue ihm nicht.</string>
 	<string name="seal_signer_invalid_summary">Das Zertifikat des Signierers war zum Zeitpunkt der Signatur nicht gültig. Vertraue dem Siegel nicht.</string>
 	<string name="seal_add_certificate">Zertifikat hinzufügen</string>
+	<string name="seal_create_summary">Mit deinem eigenen Schlüssel signiert</string>
+	<string name="seal_sign_with">Signieren mit</string>
+	<string name="seal_embed_certificate">Zertifikat einbetten</string>
+	<string name="seal_embed_certificate_summary">Andere brauchen das Zertifikat nicht extra, aber der Code wird größer</string>
+	<string name="seal_needs_key_pair">Erstelle zuerst ein Schlüsselpaar</string>
+	<string name="seal_invalid_characters">Nur A bis Z, Ziffern und Leerzeichen</string>
+	<string name="seal_invalid_length">Die Länge muss %1$d bis %2$d Zeichen betragen</string>
+	<string name="seal_document_number">Dokumentennummer</string>
+	<string name="seal_document_reference">Dokumentenreferenz</string>
+	<string name="seal_ags">Gemeindeschlüssel (AGS)</string>
+	<string name="seal_social_insurance_number">Sozialversicherungsnummer</string>
+	<string name="seal_birth_name">Geburtsname</string>
+	<string name="seal_type_idb">ICAO-Barcode (IDB)</string>
+	<string name="seal_type_address_sticker_id">Adressaufkleber für den Personalausweis</string>
+	<string name="seal_type_address_sticker_passport">Wohnortaufkleber für den Reisepass</string>
+	<string name="seal_type_social_insurance_card">Sozialversicherungsausweis</string>
 </resources>

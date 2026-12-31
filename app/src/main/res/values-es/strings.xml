@@ -741,6 +741,22 @@
 	<string name="seal_invalid_summary">El contenido fue modificado o firmado por otra persona. No confíes en él.</string>
 	<string name="seal_signer_invalid_summary">El certificado del firmante no era válido en el momento de la firma. No confíes en el sello.</string>
 	<string name="seal_add_certificate">Añadir certificado</string>
+	<string name="seal_create_summary">Firmado con tu propia clave</string>
+	<string name="seal_sign_with">Firmar con</string>
+	<string name="seal_embed_certificate">Incrustar certificado</string>
+	<string name="seal_embed_certificate_summary">Los demás no necesitan obtener el certificado por separado, pero el código es más grande</string>
+	<string name="seal_needs_key_pair">Crea primero un par de claves</string>
+	<string name="seal_invalid_characters">Solo de A a Z, dígitos y espacios</string>
+	<string name="seal_invalid_length">La longitud debe ser de %1$d a %2$d caracteres</string>
+	<string name="seal_document_number">Número de documento</string>
+	<string name="seal_document_reference">Referencia del documento</string>
+	<string name="seal_ags">Clave municipal (AGS)</string>
+	<string name="seal_social_insurance_number">Número de seguridad social</string>
+	<string name="seal_birth_name">Apellido de nacimiento</string>
+	<string name="seal_type_idb">Código de barras OACI (IDB)</string>
+	<string name="seal_type_address_sticker_id">Etiqueta de dirección para el documento de identidad</string>
+	<string name="seal_type_address_sticker_passport">Etiqueta de residencia para el pasaporte</string>
+	<string name="seal_type_social_insurance_card">Tarjeta de la seguridad social</string>
 	<string name="seal_verified_by_added_key">Válido, pero no oficial</string>
 	<string name="seal_added_key">Clave añadida</string>
 </resources>

@@ -738,6 +738,22 @@
 	<string name="seal_invalid_summary">内容が変更されたか、別の人が署名しています。信頼しないでください。</string>
 	<string name="seal_signer_invalid_summary">署名時に署名者の証明書が有効ではありませんでした。信頼しないでください。</string>
 	<string name="seal_add_certificate">証明書を追加</string>
+	<string name="seal_create_summary">自分の鍵で署名</string>
+	<string name="seal_sign_with">署名に使う鍵</string>
+	<string name="seal_embed_certificate">証明書を埋め込む</string>
+	<string name="seal_embed_certificate_summary">相手は証明書を別途入手する必要がなくなりますが、コードが大きくなります</string>
+	<string name="seal_needs_key_pair">先に鍵ペアを作成してください</string>
+	<string name="seal_invalid_characters">A～Z、数字、スペースのみ</string>
+	<string name="seal_invalid_length">長さは %1$d～%2$d 文字にしてください</string>
+	<string name="seal_document_number">文書番号</string>
+	<string name="seal_document_reference">文書参照番号</string>
+	<string name="seal_ags">自治体コード（AGS）</string>
+	<string name="seal_social_insurance_number">社会保険番号</string>
+	<string name="seal_birth_name">出生時の姓</string>
+	<string name="seal_type_idb">ICAO バーコード（IDB）</string>
+	<string name="seal_type_address_sticker_id">身分証明書用の住所ステッカー</string>
+	<string name="seal_type_address_sticker_passport">パスポート用の居住地ステッカー</string>
+	<string name="seal_type_social_insurance_card">社会保険証</string>
 	<string name="seal_verified_by_added_key">有効ですが公的ではありません</string>
 	<string name="seal_added_key">追加された鍵</string>
 </resources>

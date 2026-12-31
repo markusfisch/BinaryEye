@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">Indholdet er ændret eller signeret af en anden. Stol ikke på det.</string>
 	<string name="seal_signer_invalid_summary">Underskriverens certifikat var ikke gyldigt på signeringstidspunktet. Stol ikke på seglet.</string>
 	<string name="seal_add_certificate">Tilføj certifikat</string>
+	<string name="seal_create_summary">Signeret med din egen nøgle</string>
+	<string name="seal_sign_with">Signér med</string>
+	<string name="seal_embed_certificate">Indlejr certifikat</string>
+	<string name="seal_embed_certificate_summary">Andre behøver ikke hente certifikatet separat, men koden bliver større</string>
+	<string name="seal_needs_key_pair">Opret først et nøglepar</string>
+	<string name="seal_invalid_characters">Kun A til Z, cifre og mellemrum</string>
+	<string name="seal_invalid_length">Længden skal være %1$d til %2$d tegn</string>
+	<string name="seal_document_number">Dokumentnummer</string>
+	<string name="seal_document_reference">Dokumentreference</string>
+	<string name="seal_ags">Kommunenøgle (AGS)</string>
+	<string name="seal_social_insurance_number">Socialsikringsnummer</string>
+	<string name="seal_birth_name">Fødenavn</string>
+	<string name="seal_type_idb">ICAO-stregkode (IDB)</string>
+	<string name="seal_type_address_sticker_id">Adressemærkat til id-kort</string>
+	<string name="seal_type_address_sticker_passport">Bopælsmærkat til pas</string>
+	<string name="seal_type_social_insurance_card">Socialsikringskort</string>
 	<string name="seal_verified_by_added_key">Gyldig, men ikke officiel</string>
 	<string name="seal_added_key">Tilføjet nøgle</string>
 </resources>

@@ -741,6 +741,22 @@
 	<string name="seal_invalid_summary">Le contenu a été modifié ou signé par quelqu\'un d\'autre. Ne vous y fiez pas.</string>
 	<string name="seal_signer_invalid_summary">Le certificat du signataire n\'était pas valide au moment de la signature. Ne vous y fiez pas.</string>
 	<string name="seal_add_certificate">Ajouter un certificat</string>
+	<string name="seal_create_summary">Signé avec votre propre clé</string>
+	<string name="seal_sign_with">Signer avec</string>
+	<string name="seal_embed_certificate">Intégrer le certificat</string>
+	<string name="seal_embed_certificate_summary">Les autres n\'ont pas besoin d\'obtenir le certificat séparément, mais le code devient plus grand</string>
+	<string name="seal_needs_key_pair">Créez d\'abord une paire de clés</string>
+	<string name="seal_invalid_characters">Uniquement A à Z, chiffres et espaces</string>
+	<string name="seal_invalid_length">La longueur doit être de %1$d à %2$d caractères</string>
+	<string name="seal_document_number">Numéro du document</string>
+	<string name="seal_document_reference">Référence du document</string>
+	<string name="seal_ags">Code de la commune (AGS)</string>
+	<string name="seal_social_insurance_number">Numéro de sécurité sociale</string>
+	<string name="seal_birth_name">Nom de naissance</string>
+	<string name="seal_type_idb">Code-barres OACI (IDB)</string>
+	<string name="seal_type_address_sticker_id">Autocollant d\'adresse pour carte d\'identité</string>
+	<string name="seal_type_address_sticker_passport">Autocollant de résidence pour passeport</string>
+	<string name="seal_type_social_insurance_card">Carte de sécurité sociale</string>
 	<string name="seal_verified_by_added_key">Valide, mais pas officiel</string>
 	<string name="seal_added_key">Clé ajoutée</string>
 </resources>

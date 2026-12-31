@@ -738,6 +738,22 @@
 	<string name="seal_invalid_summary">Isinya telah diubah atau ditandatangani orang lain. Jangan percayai.</string>
 	<string name="seal_signer_invalid_summary">Sertifikat penanda tangan tidak berlaku saat penandatanganan. Jangan percayai segel ini.</string>
 	<string name="seal_add_certificate">Tambah sertifikat</string>
+	<string name="seal_create_summary">Ditandatangani dengan kunci Anda sendiri</string>
+	<string name="seal_sign_with">Tanda tangani dengan</string>
+	<string name="seal_embed_certificate">Sematkan sertifikat</string>
+	<string name="seal_embed_certificate_summary">Orang lain tidak perlu mendapatkan sertifikat secara terpisah, tetapi kodenya menjadi lebih besar</string>
+	<string name="seal_needs_key_pair">Buat pasangan kunci terlebih dahulu</string>
+	<string name="seal_invalid_characters">Hanya A sampai Z, angka, dan spasi</string>
+	<string name="seal_invalid_length">Panjang harus %1$d hingga %2$d karakter</string>
+	<string name="seal_document_number">Nomor dokumen</string>
+	<string name="seal_document_reference">Referensi dokumen</string>
+	<string name="seal_ags">Kode munisipalitas (AGS)</string>
+	<string name="seal_social_insurance_number">Nomor jaminan sosial</string>
+	<string name="seal_birth_name">Nama lahir</string>
+	<string name="seal_type_idb">Barcode ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">Stiker alamat untuk kartu identitas</string>
+	<string name="seal_type_address_sticker_passport">Stiker tempat tinggal untuk paspor</string>
+	<string name="seal_type_social_insurance_card">Kartu jaminan sosial</string>
 	<string name="seal_verified_by_added_key">Sah, tetapi tidak resmi</string>
 	<string name="seal_added_key">Kunci yang ditambahkan</string>
 </resources>

@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">De inhoud is gewijzigd of door iemand anders ondertekend. Vertrouw deze niet.</string>
 	<string name="seal_signer_invalid_summary">Het certificaat van de ondertekenaar was niet geldig op het moment van ondertekening. Vertrouw het zegel niet.</string>
 	<string name="seal_add_certificate">Certificaat toevoegen</string>
+	<string name="seal_create_summary">Ondertekend met je eigen sleutel</string>
+	<string name="seal_sign_with">Ondertekenen met</string>
+	<string name="seal_embed_certificate">Certificaat insluiten</string>
+	<string name="seal_embed_certificate_summary">Anderen hoeven het certificaat niet apart op te halen, maar de code wordt groter</string>
+	<string name="seal_needs_key_pair">Maak eerst een sleutelpaar</string>
+	<string name="seal_invalid_characters">Alleen A tot Z, cijfers en spaties</string>
+	<string name="seal_invalid_length">De lengte moet %1$d tot %2$d tekens zijn</string>
+	<string name="seal_document_number">Documentnummer</string>
+	<string name="seal_document_reference">Documentreferentie</string>
+	<string name="seal_ags">Gemeentecode (AGS)</string>
+	<string name="seal_social_insurance_number">Socialezekerheidsnummer</string>
+	<string name="seal_birth_name">Geboortenaam</string>
+	<string name="seal_type_idb">ICAO-barcode (IDB)</string>
+	<string name="seal_type_address_sticker_id">Adressticker voor identiteitskaart</string>
+	<string name="seal_type_address_sticker_passport">Woonplaatssticker voor paspoort</string>
+	<string name="seal_type_social_insurance_card">Socialezekerheidskaart</string>
 	<string name="seal_verified_by_added_key">Geldig, maar niet officieel</string>
 	<string name="seal_added_key">Toegevoegde sleutel</string>
 </resources>

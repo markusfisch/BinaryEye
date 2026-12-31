@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">বিষয়বস্তু পরিবর্তন করা হয়েছে বা অন্য কেউ স্বাক্ষর করেছে। এটি বিশ্বাস করবেন না।</string>
 	<string name="seal_signer_invalid_summary">স্বাক্ষরের সময় স্বাক্ষরকারীর সার্টিফিকেট বৈধ ছিল না। সিলটি বিশ্বাস করবেন না।</string>
 	<string name="seal_add_certificate">সার্টিফিকেট যোগ করুন</string>
+	<string name="seal_create_summary">আপনার নিজের কী দিয়ে স্বাক্ষরিত</string>
+	<string name="seal_sign_with">যা দিয়ে স্বাক্ষর করবেন</string>
+	<string name="seal_embed_certificate">সার্টিফিকেট এম্বেড করুন</string>
+	<string name="seal_embed_certificate_summary">অন্যদের আলাদাভাবে সার্টিফিকেট নিতে হবে না, তবে কোডটি বড় হবে</string>
+	<string name="seal_needs_key_pair">আগে একটি কী জোড়া তৈরি করুন</string>
+	<string name="seal_invalid_characters">শুধু A থেকে Z, সংখ্যা ও ফাঁকা স্থান</string>
+	<string name="seal_invalid_length">দৈর্ঘ্য %1$d থেকে %2$d অক্ষর হতে হবে</string>
+	<string name="seal_document_number">নথি নম্বর</string>
+	<string name="seal_document_reference">নথির রেফারেন্স</string>
+	<string name="seal_ags">পৌরসভা কোড (AGS)</string>
+	<string name="seal_social_insurance_number">সামাজিক বীমা নম্বর</string>
+	<string name="seal_birth_name">জন্মকালীন পদবি</string>
+	<string name="seal_type_idb">ICAO বারকোড (IDB)</string>
+	<string name="seal_type_address_sticker_id">পরিচয়পত্রের ঠিকানা স্টিকার</string>
+	<string name="seal_type_address_sticker_passport">পাসপোর্টের বাসস্থান স্টিকার</string>
+	<string name="seal_type_social_insurance_card">সামাজিক বীমা কার্ড</string>
 	<string name="seal_verified_by_added_key">বৈধ, তবে সরকারি নয়</string>
 	<string name="seal_added_key">যোগ করা কী</string>
 </resources>

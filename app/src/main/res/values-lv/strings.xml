@@ -746,6 +746,22 @@
 	<string name="seal_invalid_summary">Saturs ir mainīts vai to parakstījis kāds cits. Neuzticieties tam.</string>
 	<string name="seal_signer_invalid_summary">Parakstītāja sertifikāts parakstīšanas brīdī nebija derīgs. Neuzticieties zīmogam.</string>
 	<string name="seal_add_certificate">Pievienot sertifikātu</string>
+	<string name="seal_create_summary">Parakstīts ar jūsu atslēgu</string>
+	<string name="seal_sign_with">Parakstīt ar</string>
+	<string name="seal_embed_certificate">Iegult sertifikātu</string>
+	<string name="seal_embed_certificate_summary">Citiem sertifikāts nav jāiegūst atsevišķi, bet kods kļūst lielāks</string>
+	<string name="seal_needs_key_pair">Vispirms izveidojiet atslēgu pāri</string>
+	<string name="seal_invalid_characters">Tikai A līdz Z, cipari un atstarpes</string>
+	<string name="seal_invalid_length">Garumam jābūt no %1$d līdz %2$d rakstzīmēm</string>
+	<string name="seal_document_number">Dokumenta numurs</string>
+	<string name="seal_document_reference">Dokumenta atsauce</string>
+	<string name="seal_ags">Pašvaldības kods (AGS)</string>
+	<string name="seal_social_insurance_number">Sociālās apdrošināšanas numurs</string>
+	<string name="seal_birth_name">Dzimtais uzvārds</string>
+	<string name="seal_type_idb">ICAO svītrkods (IDB)</string>
+	<string name="seal_type_address_sticker_id">Adreses uzlīme personas apliecībai</string>
+	<string name="seal_type_address_sticker_passport">Dzīvesvietas uzlīme pasei</string>
+	<string name="seal_type_social_insurance_card">Sociālās apdrošināšanas karte</string>
 	<string name="seal_verified_by_added_key">Derīgs, bet nav oficiāls</string>
 	<string name="seal_added_key">Pievienotā atslēga</string>
 </resources>

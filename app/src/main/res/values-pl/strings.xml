@@ -752,6 +752,22 @@
 	<string name="seal_invalid_summary">Treść została zmieniona lub podpisana przez kogoś innego. Nie ufaj jej.</string>
 	<string name="seal_signer_invalid_summary">Certyfikat podpisującego nie był ważny w chwili podpisania. Nie ufaj pieczęci.</string>
 	<string name="seal_add_certificate">Dodaj certyfikat</string>
+	<string name="seal_create_summary">Podpisana Twoim własnym kluczem</string>
+	<string name="seal_sign_with">Podpisz za pomocą</string>
+	<string name="seal_embed_certificate">Osadź certyfikat</string>
+	<string name="seal_embed_certificate_summary">Inni nie muszą osobno pobierać certyfikatu, ale kod będzie większy</string>
+	<string name="seal_needs_key_pair">Najpierw utwórz parę kluczy</string>
+	<string name="seal_invalid_characters">Tylko litery A–Z, cyfry i spacje</string>
+	<string name="seal_invalid_length">Długość musi wynosić od %1$d do %2$d znaków</string>
+	<string name="seal_document_number">Numer dokumentu</string>
+	<string name="seal_document_reference">Sygnatura dokumentu</string>
+	<string name="seal_ags">Kod gminy (AGS)</string>
+	<string name="seal_social_insurance_number">Numer ubezpieczenia społecznego</string>
+	<string name="seal_birth_name">Nazwisko rodowe</string>
+	<string name="seal_type_idb">Kod kreskowy ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">Naklejka adresowa na dowód osobisty</string>
+	<string name="seal_type_address_sticker_passport">Naklejka z miejscem zamieszkania do paszportu</string>
+	<string name="seal_type_social_insurance_card">Karta ubezpieczenia społecznego</string>
 	<string name="seal_verified_by_added_key">Ważna, ale nie urzędowa</string>
 	<string name="seal_added_key">Dodany klucz</string>
 </resources>

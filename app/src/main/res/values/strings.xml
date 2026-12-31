@@ -742,4 +742,20 @@
 	<string name="seal_invalid_summary">The content was changed or signed by somebody else. Don\'t trust it.</string>
 	<string name="seal_signer_invalid_summary">The certificate of the signer was not valid when this was signed. Don\'t trust it.</string>
 	<string name="seal_add_certificate">Add certificate</string>
+	<string name="seal_create_summary">Signed with your own key</string>
+	<string name="seal_sign_with">Sign with</string>
+	<string name="seal_embed_certificate">Embed certificate</string>
+	<string name="seal_embed_certificate_summary">Others don\'t need to get the certificate separately, but the code gets larger</string>
+	<string name="seal_needs_key_pair">Create a key pair first</string>
+	<string name="seal_invalid_characters">Only A to Z, digits and spaces</string>
+	<string name="seal_invalid_length">Length must be %1$d to %2$d characters</string>
+	<string name="seal_document_number">Document number</string>
+	<string name="seal_document_reference">Document reference</string>
+	<string name="seal_ags">Municipality key (AGS)</string>
+	<string name="seal_social_insurance_number">Social insurance number</string>
+	<string name="seal_birth_name">Birth name</string>
+	<string name="seal_type_idb">ICAO barcode (IDB)</string>
+	<string name="seal_type_address_sticker_id">Address sticker for ID card</string>
+	<string name="seal_type_address_sticker_passport">Residence sticker for passport</string>
+	<string name="seal_type_social_insurance_card">Social insurance card</string>
 </resources>

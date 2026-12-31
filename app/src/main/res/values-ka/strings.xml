@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">შიგთავსი შეიცვალა ან სხვამ მოაწერა ხელი. ნუ ენდობით.</string>
 	<string name="seal_signer_invalid_summary">ხელმომწერის სერტიფიკატი ხელმოწერის დროს არ იყო მოქმედი. ნუ ენდობით ბეჭედს.</string>
 	<string name="seal_add_certificate">სერტიფიკატის დამატება</string>
+	<string name="seal_create_summary">ხელმოწერილი თქვენი გასაღებით</string>
+	<string name="seal_sign_with">ხელმოწერის გასაღები</string>
+	<string name="seal_embed_certificate">სერტიფიკატის ჩაშენება</string>
+	<string name="seal_embed_certificate_summary">სხვებს სერტიფიკატის ცალკე მიღება არ სჭირდებათ, მაგრამ კოდი უფრო დიდი ხდება</string>
+	<string name="seal_needs_key_pair">ჯერ შექმენით გასაღებების წყვილი</string>
+	<string name="seal_invalid_characters">მხოლოდ A-დან Z-მდე, ციფრები და შორისები</string>
+	<string name="seal_invalid_length">სიგრძე უნდა იყოს %1$d-დან %2$d სიმბოლომდე</string>
+	<string name="seal_document_number">დოკუმენტის ნომერი</string>
+	<string name="seal_document_reference">დოკუმენტის მითითება</string>
+	<string name="seal_ags">მუნიციპალიტეტის კოდი (AGS)</string>
+	<string name="seal_social_insurance_number">სოციალური დაზღვევის ნომერი</string>
+	<string name="seal_birth_name">დაბადებისას მიღებული გვარი</string>
+	<string name="seal_type_idb">ICAO შტრიხკოდი (IDB)</string>
+	<string name="seal_type_address_sticker_id">მისამართის სტიკერი პირადობის მოწმობისთვის</string>
+	<string name="seal_type_address_sticker_passport">საცხოვრებლის სტიკერი პასპორტისთვის</string>
+	<string name="seal_type_social_insurance_card">სოციალური დაზღვევის ბარათი</string>
 	<string name="seal_verified_by_added_key">მოქმედია, მაგრამ არა ოფიციალური</string>
 	<string name="seal_added_key">დამატებული გასაღები</string>
 </resources>

@@ -738,6 +738,22 @@
 	<string name="seal_invalid_summary">Nội dung đã bị thay đổi hoặc do người khác ký. Đừng tin tưởng.</string>
 	<string name="seal_signer_invalid_summary">Chứng chỉ của bên ký không có hiệu lực tại thời điểm ký. Đừng tin tưởng con dấu này.</string>
 	<string name="seal_add_certificate">Thêm chứng chỉ</string>
+	<string name="seal_create_summary">Được ký bằng khóa của chính bạn</string>
+	<string name="seal_sign_with">Ký bằng</string>
+	<string name="seal_embed_certificate">Nhúng chứng chỉ</string>
+	<string name="seal_embed_certificate_summary">Người khác không cần lấy chứng chỉ riêng, nhưng mã sẽ lớn hơn</string>
+	<string name="seal_needs_key_pair">Trước tiên hãy tạo một cặp khóa</string>
+	<string name="seal_invalid_characters">Chỉ A đến Z, chữ số và dấu cách</string>
+	<string name="seal_invalid_length">Độ dài phải từ %1$d đến %2$d ký tự</string>
+	<string name="seal_document_number">Số giấy tờ</string>
+	<string name="seal_document_reference">Tham chiếu giấy tờ</string>
+	<string name="seal_ags">Mã đô thị (AGS)</string>
+	<string name="seal_social_insurance_number">Số an sinh xã hội</string>
+	<string name="seal_birth_name">Họ khi sinh</string>
+	<string name="seal_type_idb">Mã vạch ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">Nhãn địa chỉ cho thẻ căn cước</string>
+	<string name="seal_type_address_sticker_passport">Nhãn nơi cư trú cho hộ chiếu</string>
+	<string name="seal_type_social_insurance_card">Thẻ an sinh xã hội</string>
 	<string name="seal_verified_by_added_key">Hợp lệ nhưng không chính thức</string>
 	<string name="seal_added_key">Khóa đã thêm</string>
 </resources>

@@ -527,6 +527,13 @@ class EncodeActivity : AbstractBaseActivity() {
 			listOf(
 				itemFor(ContentTemplate.EPC),
 				ContentPickerItem(
+					R.drawable.ic_seal_verified,
+					getString(R.string.parsed_type_digital_seal),
+					getString(R.string.seal_create_summary)
+				) {
+					startActivity(Intent(this, CreateSealActivity::class.java))
+				},
+				ContentPickerItem(
 					R.drawable.ic_content_barcode,
 					getString(R.string.create_specific_format),
 					popularFormats.joinToString { it.name.prettifyFormatName() }

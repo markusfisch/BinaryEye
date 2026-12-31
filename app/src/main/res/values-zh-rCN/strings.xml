@@ -738,6 +738,22 @@
 	<string name="seal_invalid_summary">内容已被更改或由他人签署。请勿信任。</string>
 	<string name="seal_signer_invalid_summary">签署时签署者的证书无效。请勿信任。</string>
 	<string name="seal_add_certificate">添加证书</string>
+	<string name="seal_create_summary">使用您自己的密钥签署</string>
+	<string name="seal_sign_with">签署密钥</string>
+	<string name="seal_embed_certificate">嵌入证书</string>
+	<string name="seal_embed_certificate_summary">他人无需另外获取证书，但条码会变大</string>
+	<string name="seal_needs_key_pair">请先创建密钥对</string>
+	<string name="seal_invalid_characters">仅限 A 到 Z、数字和空格</string>
+	<string name="seal_invalid_length">长度必须为 %1$d 到 %2$d 个字符</string>
+	<string name="seal_document_number">证件号码</string>
+	<string name="seal_document_reference">证件参考号</string>
+	<string name="seal_ags">市镇代码 (AGS)</string>
+	<string name="seal_social_insurance_number">社会保险号</string>
+	<string name="seal_birth_name">出生时姓氏</string>
+	<string name="seal_type_idb">ICAO 条码 (IDB)</string>
+	<string name="seal_type_address_sticker_id">身份证地址贴纸</string>
+	<string name="seal_type_address_sticker_passport">护照居住地贴纸</string>
+	<string name="seal_type_social_insurance_card">社会保险卡</string>
 	<string name="seal_verified_by_added_key">有效，但非官方</string>
 	<string name="seal_added_key">已添加的密钥</string>
 </resources>

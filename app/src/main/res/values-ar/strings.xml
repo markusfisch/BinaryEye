@@ -764,6 +764,22 @@
 	<string name="seal_invalid_summary">تم تغيير المحتوى أو وقّعه شخص آخر. لا تثق به.</string>
 	<string name="seal_signer_invalid_summary">لم تكن شهادة الموقِّع صالحة وقت التوقيع. لا تثق بهذا الختم.</string>
 	<string name="seal_add_certificate">إضافة شهادة</string>
+	<string name="seal_create_summary">موقَّع بمفتاحك الخاص</string>
+	<string name="seal_sign_with">التوقيع باستخدام</string>
+	<string name="seal_embed_certificate">تضمين الشهادة</string>
+	<string name="seal_embed_certificate_summary">لا يحتاج الآخرون إلى الحصول على الشهادة بشكل منفصل، لكن الرمز يصبح أكبر</string>
+	<string name="seal_needs_key_pair">أنشئ زوج مفاتيح أولًا</string>
+	<string name="seal_invalid_characters">الأحرف من A إلى Z والأرقام والمسافات فقط</string>
+	<string name="seal_invalid_length">يجب أن يكون الطول من %1$d إلى %2$d حرفًا</string>
+	<string name="seal_document_number">رقم الوثيقة</string>
+	<string name="seal_document_reference">مرجع الوثيقة</string>
+	<string name="seal_ags">رمز البلدية (AGS)</string>
+	<string name="seal_social_insurance_number">رقم الضمان الاجتماعي</string>
+	<string name="seal_birth_name">اسم العائلة عند الولادة</string>
+	<string name="seal_type_idb">باركود ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">ملصق العنوان لبطاقة الهوية</string>
+	<string name="seal_type_address_sticker_passport">ملصق محل الإقامة لجواز السفر</string>
+	<string name="seal_type_social_insurance_card">بطاقة الضمان الاجتماعي</string>
 	<string name="seal_verified_by_added_key">صالح ولكن غير رسمي</string>
 	<string name="seal_added_key">المفتاح المضاف</string>
 </resources>

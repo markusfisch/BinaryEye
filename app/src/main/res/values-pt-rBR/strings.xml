@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">O conteúdo foi alterado ou assinado por outra pessoa. Não confie nele.</string>
 	<string name="seal_signer_invalid_summary">O certificado do signatário não era válido no momento da assinatura. Não confie no selo.</string>
 	<string name="seal_add_certificate">Adicionar certificado</string>
+	<string name="seal_create_summary">Assinado com sua própria chave</string>
+	<string name="seal_sign_with">Assinar com</string>
+	<string name="seal_embed_certificate">Incorporar certificado</string>
+	<string name="seal_embed_certificate_summary">Os outros não precisam obter o certificado separadamente, mas o código fica maior</string>
+	<string name="seal_needs_key_pair">Crie primeiro um par de chaves</string>
+	<string name="seal_invalid_characters">Somente A a Z, dígitos e espaços</string>
+	<string name="seal_invalid_length">O comprimento deve ser de %1$d a %2$d caracteres</string>
+	<string name="seal_document_number">Número do documento</string>
+	<string name="seal_document_reference">Referência do documento</string>
+	<string name="seal_ags">Código do município (AGS)</string>
+	<string name="seal_social_insurance_number">Número da previdência social</string>
+	<string name="seal_birth_name">Nome de nascimento</string>
+	<string name="seal_type_idb">Código de barras ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">Adesivo de endereço para carteira de identidade</string>
+	<string name="seal_type_address_sticker_passport">Adesivo de residência para passaporte</string>
+	<string name="seal_type_social_insurance_card">Cartão da previdência social</string>
 	<string name="seal_verified_by_added_key">Válido, mas não oficial</string>
 	<string name="seal_added_key">Chave adicionada</string>
 </resources>

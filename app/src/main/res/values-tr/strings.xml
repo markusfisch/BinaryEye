@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">İçerik değiştirilmiş veya başka biri tarafından imzalanmış. Güvenmeyin.</string>
 	<string name="seal_signer_invalid_summary">İmzalayanın sertifikası imza sırasında geçerli değildi. Mühre güvenmeyin.</string>
 	<string name="seal_add_certificate">Sertifika ekle</string>
+	<string name="seal_create_summary">Kendi anahtarınızla imzalanır</string>
+	<string name="seal_sign_with">Şununla imzala</string>
+	<string name="seal_embed_certificate">Sertifikayı göm</string>
+	<string name="seal_embed_certificate_summary">Başkalarının sertifikayı ayrıca alması gerekmez, ancak kod büyür</string>
+	<string name="seal_needs_key_pair">Önce bir anahtar çifti oluşturun</string>
+	<string name="seal_invalid_characters">Yalnızca A–Z, rakamlar ve boşluklar</string>
+	<string name="seal_invalid_length">Uzunluk %1$d ile %2$d karakter arasında olmalı</string>
+	<string name="seal_document_number">Belge numarası</string>
+	<string name="seal_document_reference">Belge referansı</string>
+	<string name="seal_ags">Belediye kodu (AGS)</string>
+	<string name="seal_social_insurance_number">Sosyal güvenlik numarası</string>
+	<string name="seal_birth_name">Doğum soyadı</string>
+	<string name="seal_type_idb">ICAO barkodu (IDB)</string>
+	<string name="seal_type_address_sticker_id">Kimlik kartı için adres etiketi</string>
+	<string name="seal_type_address_sticker_passport">Pasaport için ikamet etiketi</string>
+	<string name="seal_type_social_insurance_card">Sosyal güvenlik kartı</string>
 	<string name="seal_verified_by_added_key">Geçerli, ancak resmî değil</string>
 	<string name="seal_added_key">Eklenen anahtar</string>
 </resources>

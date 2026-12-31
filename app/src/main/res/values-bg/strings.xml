@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">Съдържанието е променено или подписано от някой друг. Не му се доверявайте.</string>
 	<string name="seal_signer_invalid_summary">Сертификатът на подписващия не е бил валиден към момента на подписване. Не се доверявайте на печата.</string>
 	<string name="seal_add_certificate">Добавяне на сертификат</string>
+	<string name="seal_create_summary">Подписан с вашия собствен ключ</string>
+	<string name="seal_sign_with">Подписване с</string>
+	<string name="seal_embed_certificate">Вграждане на сертификата</string>
+	<string name="seal_embed_certificate_summary">Другите не трябва да получават сертификата отделно, но кодът става по-голям</string>
+	<string name="seal_needs_key_pair">Първо създайте двойка ключове</string>
+	<string name="seal_invalid_characters">Само A до Z, цифри и интервали</string>
+	<string name="seal_invalid_length">Дължината трябва да е от %1$d до %2$d знака</string>
+	<string name="seal_document_number">Номер на документа</string>
+	<string name="seal_document_reference">Референция на документа</string>
+	<string name="seal_ags">Код на общината (AGS)</string>
+	<string name="seal_social_insurance_number">Социалноосигурителен номер</string>
+	<string name="seal_birth_name">Фамилия по рождение</string>
+	<string name="seal_type_idb">Баркод на ИКАО (IDB)</string>
+	<string name="seal_type_address_sticker_id">Стикер с адрес за лична карта</string>
+	<string name="seal_type_address_sticker_passport">Стикер с местожителство за паспорт</string>
+	<string name="seal_type_social_insurance_card">Социалноосигурителна карта</string>
 	<string name="seal_verified_by_added_key">Валиден, но не официален</string>
 	<string name="seal_added_key">Добавен ключ</string>
 </resources>

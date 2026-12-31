@@ -752,6 +752,22 @@
 	<string name="seal_invalid_summary">Содержимое изменено или подписано кем-то другим. Не доверяйте ему.</string>
 	<string name="seal_signer_invalid_summary">Сертификат подписанта не был действителен в момент подписи. Не доверяйте печати.</string>
 	<string name="seal_add_certificate">Добавить сертификат</string>
+	<string name="seal_create_summary">Подписана вашим ключом</string>
+	<string name="seal_sign_with">Подписать с помощью</string>
+	<string name="seal_embed_certificate">Встроить сертификат</string>
+	<string name="seal_embed_certificate_summary">Другим не нужно получать сертификат отдельно, но код становится больше</string>
+	<string name="seal_needs_key_pair">Сначала создайте пару ключей</string>
+	<string name="seal_invalid_characters">Только A–Z, цифры и пробелы</string>
+	<string name="seal_invalid_length">Длина должна быть от %1$d до %2$d символов</string>
+	<string name="seal_document_number">Номер документа</string>
+	<string name="seal_document_reference">Ссылка на документ</string>
+	<string name="seal_ags">Код муниципалитета (AGS)</string>
+	<string name="seal_social_insurance_number">Номер социального страхования</string>
+	<string name="seal_birth_name">Фамилия при рождении</string>
+	<string name="seal_type_idb">Штрихкод ИКАО (IDB)</string>
+	<string name="seal_type_address_sticker_id">Наклейка с адресом для удостоверения личности</string>
+	<string name="seal_type_address_sticker_passport">Наклейка с местом жительства для паспорта</string>
+	<string name="seal_type_social_insurance_card">Карта социального страхования</string>
 	<string name="seal_verified_by_added_key">Действительна, но не официальна</string>
 	<string name="seal_added_key">Добавленный ключ</string>
 </resources>

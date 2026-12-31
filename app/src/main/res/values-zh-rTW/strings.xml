@@ -738,6 +738,22 @@
 	<string name="seal_invalid_summary">內容已遭變更或由他人簽署。請勿信任。</string>
 	<string name="seal_signer_invalid_summary">簽署時簽署者的憑證無效。請勿信任。</string>
 	<string name="seal_add_certificate">新增憑證</string>
+	<string name="seal_create_summary">使用您自己的金鑰簽署</string>
+	<string name="seal_sign_with">簽署金鑰</string>
+	<string name="seal_embed_certificate">嵌入憑證</string>
+	<string name="seal_embed_certificate_summary">他人不需另外取得憑證，但條碼會變大</string>
+	<string name="seal_needs_key_pair">請先建立金鑰對</string>
+	<string name="seal_invalid_characters">僅限 A 到 Z、數字和空格</string>
+	<string name="seal_invalid_length">長度必須為 %1$d 到 %2$d 個字元</string>
+	<string name="seal_document_number">證件號碼</string>
+	<string name="seal_document_reference">證件參考號</string>
+	<string name="seal_ags">市鎮代碼 (AGS)</string>
+	<string name="seal_social_insurance_number">社會保險號碼</string>
+	<string name="seal_birth_name">出生時姓氏</string>
+	<string name="seal_type_idb">ICAO 條碼 (IDB)</string>
+	<string name="seal_type_address_sticker_id">身分證地址貼紙</string>
+	<string name="seal_type_address_sticker_passport">護照居住地貼紙</string>
+	<string name="seal_type_social_insurance_card">社會保險卡</string>
 	<string name="seal_verified_by_added_key">有效，但非官方</string>
 	<string name="seal_added_key">已新增的金鑰</string>
 </resources>

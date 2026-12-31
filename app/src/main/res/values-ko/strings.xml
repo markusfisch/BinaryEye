@@ -738,6 +738,22 @@
 	<string name="seal_invalid_summary">내용이 변경되었거나 다른 사람이 서명했습니다. 신뢰하지 마세요.</string>
 	<string name="seal_signer_invalid_summary">서명 당시 서명자의 인증서가 유효하지 않았습니다. 신뢰하지 마세요.</string>
 	<string name="seal_add_certificate">인증서 추가</string>
+	<string name="seal_create_summary">내 키로 서명</string>
+	<string name="seal_sign_with">서명에 사용할 키</string>
+	<string name="seal_embed_certificate">인증서 포함</string>
+	<string name="seal_embed_certificate_summary">다른 사람이 인증서를 따로 받을 필요가 없지만 코드가 커집니다</string>
+	<string name="seal_needs_key_pair">먼저 키 쌍을 만드세요</string>
+	<string name="seal_invalid_characters">A~Z, 숫자 및 공백만 가능</string>
+	<string name="seal_invalid_length">길이는 %1$d~%2$d자여야 합니다</string>
+	<string name="seal_document_number">문서 번호</string>
+	<string name="seal_document_reference">문서 참조</string>
+	<string name="seal_ags">지방자치단체 코드 (AGS)</string>
+	<string name="seal_social_insurance_number">사회보험 번호</string>
+	<string name="seal_birth_name">출생 시 성</string>
+	<string name="seal_type_idb">ICAO 바코드 (IDB)</string>
+	<string name="seal_type_address_sticker_id">신분증용 주소 스티커</string>
+	<string name="seal_type_address_sticker_passport">여권용 거주지 스티커</string>
+	<string name="seal_type_social_insurance_card">사회보험증</string>
 	<string name="seal_verified_by_added_key">유효하지만 공식은 아님</string>
 	<string name="seal_added_key">추가된 키</string>
 </resources>

@@ -11,6 +11,7 @@ import androidx.core.view.children
 import androidx.core.view.isVisible
 import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.app.prefs
+import de.markusfisch.android.binaryeye.content.SealInput
 import de.markusfisch.android.binaryeye.database.Scan
 import de.markusfisch.android.binaryeye.keys.EcKeyPair
 import de.markusfisch.android.binaryeye.keys.FlippedBits
@@ -188,6 +189,45 @@ class KeysActivityTest {
 			View.FIND_VIEWS_WITH_TEXT
 		)
 		return views.first().parent.parent as View
+	}
+
+	@Test
+	fun createsAndVerifiesSeal() {
+		keyRing.add(PAIR_NAME, keyPair, certificate)
+		var seal: Intent? = null
+		launch<CreateSealActivity> {
+			it.findViewById<EditText>(SealInput.DOCUMENT_NUMBER.labelResId)
+				.setText("ab123456")
+			it.findViewById<View>(R.id.list_action).performClick()
+			waitFor {
+				seal = shadowOf(it).nextStartedActivity ?: seal
+				seal != null
+			}
+		}
+		val text = checkNotNull(seal?.getStringExtra("content_text"))
+		assertStatus(text, R.string.seal_verified_by_added_key, false)
+		keyRing.remove(keyRing.entries().single().id)
+		assertStatus(text, R.string.seal_unverifiable, true)
+	}
+
+	private fun assertStatus(
+		text: String,
+		titleResId: Int,
+		canAddCertificate: Boolean
+	) = launch<DecodeActivity>(
+		DecodeActivity.newIntent(
+			context,
+			Scan(text, null, BarcodeFormat.DataMatrix)
+		)
+	) {
+		val card = it.findViewById<View>(R.id.seal_status)
+		assertTrue(card.isVisible)
+		assertEquals(
+			context.getString(titleResId),
+			card.findViewById<TextView>(R.id.seal_title).text.toString()
+		)
+		val button = card.findViewById<View>(R.id.add_certificate)
+		assertEquals(canAddCertificate, button.isVisible)
 	}
 
 	@Test

@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">محتوا تغییر کرده یا شخص دیگری آن را امضا کرده است. به آن اعتماد نکنید.</string>
 	<string name="seal_signer_invalid_summary">گواهی امضاکننده هنگام امضا معتبر نبوده است. به این مهر اعتماد نکنید.</string>
 	<string name="seal_add_certificate">افزودن گواهی</string>
+	<string name="seal_create_summary">امضاشده با کلید خودتان</string>
+	<string name="seal_sign_with">امضا با</string>
+	<string name="seal_embed_certificate">جاسازی گواهی</string>
+	<string name="seal_embed_certificate_summary">دیگران نیازی به دریافت جداگانه گواهی ندارند، اما کد بزرگ‌تر می‌شود</string>
+	<string name="seal_needs_key_pair">ابتدا یک جفت‌کلید ایجاد کنید</string>
+	<string name="seal_invalid_characters">فقط A تا Z، رقم و فاصله</string>
+	<string name="seal_invalid_length">طول باید بین %1$d تا %2$d نویسه باشد</string>
+	<string name="seal_document_number">شماره سند</string>
+	<string name="seal_document_reference">مرجع سند</string>
+	<string name="seal_ags">کد شهرداری (AGS)</string>
+	<string name="seal_social_insurance_number">شماره تأمین اجتماعی</string>
+	<string name="seal_birth_name">نام خانوادگی هنگام تولد</string>
+	<string name="seal_type_idb">بارکد ICAO (IDB)</string>
+	<string name="seal_type_address_sticker_id">برچسب نشانی برای کارت شناسایی</string>
+	<string name="seal_type_address_sticker_passport">برچسب محل سکونت برای گذرنامه</string>
+	<string name="seal_type_social_insurance_card">کارت تأمین اجتماعی</string>
 	<string name="seal_verified_by_added_key">معتبر، اما غیررسمی</string>
 	<string name="seal_added_key">کلید افزوده‌شده</string>
 </resources>

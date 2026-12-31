@@ -740,6 +740,22 @@
 	<string name="seal_invalid_summary">A tartalmat módosították, vagy valaki más írta alá. Ne bízz benne.</string>
 	<string name="seal_signer_invalid_summary">Az aláíró tanúsítványa az aláíráskor nem volt érvényes. Ne bízz a pecsétben.</string>
 	<string name="seal_add_certificate">Tanúsítvány hozzáadása</string>
+	<string name="seal_create_summary">A saját kulcsoddal aláírva</string>
+	<string name="seal_sign_with">Aláírás ezzel</string>
+	<string name="seal_embed_certificate">Tanúsítvány beágyazása</string>
+	<string name="seal_embed_certificate_summary">Másoknak nem kell külön beszerezniük a tanúsítványt, de a kód nagyobb lesz</string>
+	<string name="seal_needs_key_pair">Először hozz létre egy kulcspárt</string>
+	<string name="seal_invalid_characters">Csak A–Z betűk, számjegyek és szóközök</string>
+	<string name="seal_invalid_length">A hossznak %1$d és %2$d karakter között kell lennie</string>
+	<string name="seal_document_number">Okmányszám</string>
+	<string name="seal_document_reference">Okmányhivatkozás</string>
+	<string name="seal_ags">Településkód (AGS)</string>
+	<string name="seal_social_insurance_number">Társadalombiztosítási szám</string>
+	<string name="seal_birth_name">Születési név</string>
+	<string name="seal_type_idb">ICAO-vonalkód (IDB)</string>
+	<string name="seal_type_address_sticker_id">Címmatrica személyi igazolványhoz</string>
+	<string name="seal_type_address_sticker_passport">Lakóhelymatrica útlevélhez</string>
+	<string name="seal_type_social_insurance_card">Társadalombiztosítási kártya</string>
 	<string name="seal_verified_by_added_key">Érvényes, de nem hivatalos</string>
 	<string name="seal_added_key">Hozzáadott kulcs</string>
 </resources>

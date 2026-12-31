@@ -192,6 +192,9 @@
 			android:name=".activity.MasterListActivity"
 			android:exported="false"/>
 		<activity
+			android:name=".activity.CreateSealActivity"
+			android:exported="false"/>
+		<activity
 			android:name=".activity.IgnoreCodesActivity"
 			android:exported="false"/>
 		<activity
