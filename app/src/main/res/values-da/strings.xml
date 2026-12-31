@@ -454,6 +454,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Betalingskode</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin-betaling</string>
+	<string name="parsed_type_nano_payment">Nano-betaling</string>
 	<string name="parsed_type_swiss_qr_bill">Schweizisk QR-regning</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Websted</string>

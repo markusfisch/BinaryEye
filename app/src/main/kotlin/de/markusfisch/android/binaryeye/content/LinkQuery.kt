@@ -11,6 +11,9 @@ internal fun hasAmbiguousPaymentQuery(text: String): Boolean {
 		link.startsWith(BitcoinPaymentParser.SCHEME, ignoreCase = true) ->
 			BitcoinPaymentParser.parseQuery(link) == null
 
+		link.startsWith(NanoPaymentParser.SCHEME, ignoreCase = true) ->
+			NanoPaymentParser.parseQuery(link) == null
+
 		else -> false
 	}
 }

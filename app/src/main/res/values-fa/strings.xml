@@ -454,6 +454,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">کد پرداخت</string>
 	<string name="parsed_type_bitcoin_payment">پرداخت بیت‌کوین</string>
+	<string name="parsed_type_nano_payment">پرداخت نانو</string>
 	<string name="parsed_type_swiss_qr_bill">صورت‌حساب QR سوئیس</string>
 	<string name="parsed_type_email">ایمیل</string>
 	<string name="parsed_type_url">وب‌سایت</string>

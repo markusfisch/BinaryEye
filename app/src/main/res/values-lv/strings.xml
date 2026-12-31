@@ -344,6 +344,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Maksājuma kods</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin maksājums</string>
+	<string name="parsed_type_nano_payment">Nano maksājums</string>
 	<string name="parsed_type_swiss_qr_bill">Šveices QR rēķins</string>
 	<string name="parsed_type_email">E-pasts</string>
 	<string name="parsed_type_url">Tīmekļa vietne</string>

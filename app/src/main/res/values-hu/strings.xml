@@ -454,6 +454,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">Fizetési kód</string>
 	<string name="parsed_type_bitcoin_payment">Bitcoin-fizetés</string>
+	<string name="parsed_type_nano_payment">Nano-fizetés</string>
 	<string name="parsed_type_swiss_qr_bill">Svájci QR-számla</string>
 	<string name="parsed_type_email">E-mail</string>
 	<string name="parsed_type_url">Weboldal</string>

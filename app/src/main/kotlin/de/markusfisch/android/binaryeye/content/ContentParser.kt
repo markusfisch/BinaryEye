@@ -55,6 +55,7 @@ enum class ParsedContentType(
 	SERBIAN_PAYMENT(R.string.parsed_type_emv_payment),
 	UPI_PAYMENT(R.string.parsed_type_emv_payment),
 	BITCOIN_PAYMENT(R.string.parsed_type_bitcoin_payment),
+	NANO_PAYMENT(R.string.parsed_type_nano_payment),
 	TWO_D_DOC(R.string.parsed_type_2d_doc),
 	PHARMACY_PRODUCT(R.string.parsed_type_pharmacy_product);
 }
@@ -389,6 +390,20 @@ fun parseData(
 			fields.addField(name, value)
 		}
 		return ParsedData(ParsedContentType.BITCOIN_PAYMENT, fields)
+	}
+
+	NanoPaymentParser.parse(text)?.let { payment ->
+		fields.addField(R.string.epc_name, payment.name)
+		payment.amount?.let {
+			fields.addField(R.string.epc_amount, it)
+			fields.addField(
+				R.string.emv_currency,
+				NanoPaymentParser.CURRENCY
+			)
+		}
+		fields.addField(R.string.epc_text, payment.message)
+		fields.addField(R.string.emv_account, payment.address)
+		return ParsedData(ParsedContentType.NANO_PAYMENT, fields)
 	}
 
 	TwoDDocParser.parse(String(bytes))?.let { doc ->

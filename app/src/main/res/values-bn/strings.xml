@@ -454,6 +454,7 @@
 	<string name="parsed_type_sepa_epc_qr">SEPA EPC QR</string>
 	<string name="parsed_type_emv_payment">পেমেন্ট কোড</string>
 	<string name="parsed_type_bitcoin_payment">বিটকয়েন পেমেন্ট</string>
+	<string name="parsed_type_nano_payment">ন্যানো পেমেন্ট</string>
 	<string name="parsed_type_swiss_qr_bill">সুইস QR বিল</string>
 	<string name="parsed_type_email">ইমেইল</string>
 	<string name="parsed_type_url">ওয়েবসাইট</string>
