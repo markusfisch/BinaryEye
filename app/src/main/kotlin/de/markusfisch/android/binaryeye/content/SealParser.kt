@@ -7,7 +7,6 @@ import de.tsenger.vdstools.generic.Message
 import de.tsenger.vdstools.generic.MessageCoding
 import de.tsenger.vdstools.generic.MessageValue
 import de.tsenger.vdstools.generic.Seal
-import de.tsenger.vdstools.idb.IdbSeal
 import org.json.JSONArray
 import org.json.JSONObject
 import de.tsenger.vdstools.generic.SealParser as VdsSealParser
@@ -37,9 +36,7 @@ object SealParser {
 	private fun Context.buildFields(seal: Seal): List<SealField> = buildList {
 		add(SealField(R.string.vds_document_type, seal.documentType))
 		add(SealField(R.string.vds_issuing_country, seal.issuingCountry))
-		if (seal is IdbSeal) {
-			addAll(IdbVerifier.verify(this@buildFields, seal))
-		}
+		addAll(SealVerifier.verify(this@buildFields, seal))
 		for (message in seal.messageList) {
 			addAll(message.toFields())
 		}
