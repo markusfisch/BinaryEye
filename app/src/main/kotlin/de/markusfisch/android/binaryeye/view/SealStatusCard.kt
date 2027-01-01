@@ -27,6 +27,7 @@ fun View.showSealStatus(status: SealStatus?, addCertificate: () -> Unit) {
 			.setAllCornerSizes(resources.getDimension(R.dimen.group_corner))
 			.build()
 	)
+
 	fun attr(id: Int) = MaterialColors.getColor(this, id)
 	fun color(id: Int) = ContextCompat.getColor(context, id)
 	var background = attr(
