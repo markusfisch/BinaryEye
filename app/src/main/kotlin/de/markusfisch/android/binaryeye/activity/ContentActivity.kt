@@ -1,7 +1,6 @@
 package de.markusfisch.android.binaryeye.activity
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface

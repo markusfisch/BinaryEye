@@ -40,7 +40,6 @@ import de.markusfisch.android.binaryeye.content.ReplayScans
 import de.markusfisch.android.binaryeye.content.addField
 import de.markusfisch.android.binaryeye.content.checkUrl
 import de.markusfisch.android.binaryeye.content.contentKind
-import de.markusfisch.android.binaryeye.content.copyToClipboard
 import de.markusfisch.android.binaryeye.content.parseData
 import de.markusfisch.android.binaryeye.content.shareAsFile
 import de.markusfisch.android.binaryeye.content.shareText
