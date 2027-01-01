@@ -14,11 +14,11 @@ import android.view.ViewTreeObserver
 import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.descendants
-import com.google.android.material.R as MaterialR
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.floatingtoolbar.FloatingToolbarLayout
 import de.markusfisch.android.binaryeye.R
 import kotlin.math.max
+import com.google.android.material.R as MaterialR
 
 // Fades out what's behind the floating toolbar, so it stands out and no
 // text shows above and below it. Follows the toolbar of the screen, for

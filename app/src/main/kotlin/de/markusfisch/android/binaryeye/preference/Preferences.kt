@@ -14,9 +14,9 @@ import de.markusfisch.android.binaryeye.automation.AutomatedAction.Companion.fro
 import de.markusfisch.android.binaryeye.automation.AutomatedAction.Companion.toJsonArray
 import de.markusfisch.android.binaryeye.net.isHttpCallback
 import de.markusfisch.android.binaryeye.net.isImageSendType
+import de.markusfisch.android.binaryeye.search.SearchSettings
 import de.markusfisch.android.binaryeye.zxingcpp.migrateBarcodeFormatName
 import de.markusfisch.android.binaryeye.zxingcpp.toBarcodeFormatOrNull
-import de.markusfisch.android.binaryeye.search.SearchSettings
 import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.json.JSONArray
 import org.json.JSONObject
