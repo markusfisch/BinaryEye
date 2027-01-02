@@ -86,14 +86,16 @@ internal class VCardProperty(
 	fun components() = decoded.splitUnescaped(';').map { it.unescapeVCard() }
 }
 
-private fun String.toProperty(): VCardProperty? {
+private fun String.toProperty(
+	respectQuotes: Boolean = true
+): VCardProperty? {
 	// A quoted parameter like ALTREP="https://example.org/a;b" can
 	// contain both delimiters.
 	val head = mutableListOf<String>()
 	var start = 0
 	var quoted = false
 	for ((i, c) in withIndex()) {
-		if (c == '"') {
+		if (respectQuotes && c == '"') {
 			quoted = !quoted
 		}
 		if (quoted || (c != ';' && c != ':')) {
@@ -110,7 +112,8 @@ private fun String.toProperty(): VCardProperty? {
 			return VCardProperty(name, head.drop(1), substring(start))
 		}
 	}
-	return null
+	// Without a colon outside quotes, a quote is probably unclosed.
+	return if (respectQuotes) toProperty(false) else null
 }
 
 internal fun String.unfoldContentLines(): List<String> {

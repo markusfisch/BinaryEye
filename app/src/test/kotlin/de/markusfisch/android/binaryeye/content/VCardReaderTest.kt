@@ -95,6 +95,16 @@ class VCardReaderTest {
 	}
 
 	@Test
+	fun keepsPropertiesWithUnclosedQuotes() {
+		for (note in listOf("Hello: World", "Size 5\"", "A \"quoted\" word")) {
+			val values = readVCardForForm(
+				"BEGIN:VCARD\nNOTE;X-LABEL=\"a;b:$note\nEND:VCARD"
+			)
+			assertEquals(note, values?.get(KEY_NOTE))
+		}
+	}
+
+	@Test
 	fun fallsBackToFormattedNameAndTelUri() {
 		val values = readVCardForForm(
 			"BEGIN:VCARD\nVERSION:4.0\nFN:Jane Doe\nTEL;VALUE=uri:tel:+1-555-0100\nEND:VCARD"
