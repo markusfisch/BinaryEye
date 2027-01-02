@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.actions.vtype
 import de.markusfisch.android.binaryeye.content.readVCardProperties
 import de.markusfisch.android.binaryeye.content.splitUnescaped
 import de.markusfisch.android.binaryeye.content.unescapeVCard
+import de.markusfisch.android.binaryeye.content.unfoldContentLines
 import java.util.Locale
 
 object VTypeParser {
@@ -12,9 +13,6 @@ object VTypeParser {
 		"""^BEGIN:(V.+)(?:$BACKSLASH_R_LEGACY.+?:[\s\S]+?)+?${BACKSLASH_R_LEGACY}END:\1$BACKSLASH_R_LEGACY?$""".toRegex(
 			RegexOption.IGNORE_CASE
 		)
-	private val propertyRegex = """^(.+?):([\s\S]*?)$""".toRegex(
-		RegexOption.MULTILINE
-	)
 
 	fun parseVType(data: String): String? = parseMeCard(data)?.let {
 		"VCARD"
@@ -24,22 +22,19 @@ object VTypeParser {
 
 	fun parseMap(
 		data: String
-	): Map<String, List<VTypeProperty>> = parseMeCard(
-		data
-	) ?: parseVCard(
-		data
-	) ?: propertyRegex.findAll(data).map {
-		it.groupValues[1].split(';').let { typeAndInfo ->
-			typeAndInfo[0] to VTypeProperty(
-				typeAndInfo.drop(1),
-				it.groupValues[2]
-			)
+	): Map<String, List<VTypeProperty>> =
+		parseMeCard(data) ?: parseLines(data.unfoldContentLines())
+
+	// vCard and iCalendar share the syntax of unfolded content lines.
+	internal fun parseLines(
+		lines: List<String>
+	): Map<String, List<VTypeProperty>> =
+		readVCardProperties(lines).groupBy({ it.name }) {
+			VTypeProperty(it.parameters, it.text(), it.components())
 		}
-	}.groupBy({ it.first.uppercase(Locale.US) }) { it.second }
 }
 
 private const val MECARD = "MECARD:"
-private const val VCARD = "BEGIN:VCARD"
 
 internal const val FULL_NAME = "FN"
 internal const val STRUCTURED_NAME = "N"
@@ -80,16 +75,6 @@ private fun parseMeCard(data: String): Map<String, List<VTypeProperty>>? {
 			else -> name to VTypeProperty(emptyList(), value.unescapeVCard())
 		}
 	}.groupBy({ it.first }) { it.second }.takeIf { it.isNotEmpty() }
-}
-
-// Returns null if the data isn't a vCard.
-private fun parseVCard(data: String): Map<String, List<VTypeProperty>>? {
-	if (!data.startsWith(VCARD, true)) {
-		return null
-	}
-	return readVCardProperties(data).groupBy({ it.name }) {
-		VTypeProperty(it.parameters, it.text(), it.components())
-	}
 }
 
 data class VTypeProperty(

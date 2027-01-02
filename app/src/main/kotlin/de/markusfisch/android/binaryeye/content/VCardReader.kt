@@ -8,14 +8,14 @@ import java.util.Locale
 // or 4.0), like the ones contact apps share. Returns null if the text
 // isn't a vCard.
 fun readVCardForForm(text: String): Map<String, String>? {
-	val lines = text.unfoldVCard()
+	val lines = text.unfoldContentLines()
 	if (!lines.firstOrNull().equals("BEGIN:VCARD", true) ||
 		!lines.lastOrNull().equals("END:VCARD", true) ||
 		lines.count { it.equals("BEGIN:VCARD", true) } != 1
 	) {
 		return null
 	}
-	val properties = lines.mapNotNull { it.toProperty() }
+	val properties = readVCardProperties(lines)
 	fun first(name: String) = properties.firstOrNull {
 		it.name == name && it.value.isNotBlank()
 	}
@@ -47,23 +47,25 @@ fun readVCardForForm(text: String): Map<String, String>? {
 	return values.mapValues { it.value.trim() }.filterValues { it.isNotEmpty() }
 }
 
-// Reads the properties of a vCard, without a group prefix and in upper case.
+// Read unfolded lines, dropping group prefixes and uppercasing names.
 internal fun readVCardProperties(
-	text: String
-): List<VCardProperty> = text.unfoldVCard().mapNotNull { it.toProperty() }
+	lines: List<String>
+): List<VCardProperty> = lines.mapNotNull { it.toProperty() }
 
 internal class VCardProperty(
 	val name: String,
 	val parameters: List<String>,
 	val value: String
 ) {
-	// Decoded value with escapes still in place.
-	private val decoded: String by lazy {
-		val quotedPrintable = parameters.any {
+	val isQuotedPrintable: Boolean
+		get() = parameters.any {
 			it.equals("ENCODING=QUOTED-PRINTABLE", true) ||
 					it.equals("QUOTED-PRINTABLE", true)
 		}
-		if (quotedPrintable) {
+
+	// Decoded value with escapes still in place.
+	private val decoded: String by lazy {
+		if (isQuotedPrintable) {
 			val charset = parameters.firstOrNull {
 				it.startsWith("CHARSET=", true)
 			}?.substring(8)?.let {
@@ -84,30 +86,55 @@ internal class VCardProperty(
 	fun components() = decoded.splitUnescaped(';').map { it.unescapeVCard() }
 }
 
-private fun String.toProperty(): VCardProperty? {
-	val colon = indexOf(':')
-	if (colon < 1) {
-		return null
+private fun String.toProperty(
+	allowQuotedColon: Boolean = false
+): VCardProperty? {
+	// A quoted parameter like ALTREP="https://example.org/a;b" can
+	// contain both delimiters.
+	val head = mutableListOf<String>()
+	var start = 0
+	var quoted = false
+	for ((i, c) in withIndex()) {
+		when (c) {
+			'"' -> {
+				quoted = !quoted
+				continue
+			}
+
+			';' -> if (quoted) continue
+			':' -> if (quoted && !allowQuotedColon) continue
+			else -> continue
+		}
+		head.add(substring(start, i))
+		start = i + 1
+		if (c == ':') {
+			if (head[0].isEmpty()) {
+				return null
+			}
+			// Drop a group prefix like "item1.".
+			val name = head[0].substringAfterLast('.').uppercase(Locale.US)
+			return VCardProperty(name, head.drop(1), substring(start))
+		}
 	}
-	val head = substring(0, colon).split(';')
-	// Drop a group prefix like "item1.".
-	val name = head[0].substringAfterLast('.').uppercase(Locale.US)
-	return VCardProperty(name, head.drop(1), substring(colon + 1))
+	// If a quote is unclosed, try the first colon but keep semicolons
+	// inside the quoted parameter.
+	return if (allowQuotedColon) null else toProperty(allowQuotedColon = true)
 }
 
-private fun String.unfoldVCard(): List<String> {
+internal fun String.unfoldContentLines(): List<String> {
 	val result = mutableListOf<String>()
 	for (line in trim().replace("\r\n", "\n").replace('\r', '\n').split('\n')) {
 		val last = result.lastOrNull()
 		when {
+			// Soft line break of a quoted-printable value. Comes first
+			// because white space after it belongs to the value.
+			last != null && last.endsWith("=") &&
+					last.toProperty()?.isQuotedPrintable == true ->
+				result[result.size - 1] = last.dropLast(1) + line
+
 			// RFC folding: a continuation starts with white space.
 			last != null && (line.startsWith(" ") || line.startsWith("\t")) ->
 				result[result.size - 1] = last + line.substring(1)
-
-			// Soft line break of a quoted-printable value.
-			last != null && last.endsWith("=") &&
-					last.contains("QUOTED-PRINTABLE", true) ->
-				result[result.size - 1] = last.dropLast(1) + line
 
 			line.isNotEmpty() -> result.add(line)
 		}
