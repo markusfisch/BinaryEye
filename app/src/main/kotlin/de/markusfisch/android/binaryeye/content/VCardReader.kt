@@ -8,14 +8,14 @@ import java.util.Locale
 // or 4.0), like the ones contact apps share. Returns null if the text
 // isn't a vCard.
 fun readVCardForForm(text: String): Map<String, String>? {
-	val lines = text.unfoldVCard()
+	val lines = text.unfoldContentLines()
 	if (!lines.firstOrNull().equals("BEGIN:VCARD", true) ||
 		!lines.lastOrNull().equals("END:VCARD", true) ||
 		lines.count { it.equals("BEGIN:VCARD", true) } != 1
 	) {
 		return null
 	}
-	val properties = lines.mapNotNull { it.toProperty() }
+	val properties = readVCardProperties(lines)
 	fun first(name: String) = properties.firstOrNull {
 		it.name == name && it.value.isNotBlank()
 	}
@@ -47,10 +47,10 @@ fun readVCardForForm(text: String): Map<String, String>? {
 	return values.mapValues { it.value.trim() }.filterValues { it.isNotEmpty() }
 }
 
-// Reads the properties of a vCard, without a group prefix and in upper case.
+// Read unfolded lines, dropping group prefixes and uppercasing names.
 internal fun readVCardProperties(
-	text: String
-): List<VCardProperty> = text.unfoldVCard().mapNotNull { it.toProperty() }
+	lines: List<String>
+): List<VCardProperty> = lines.mapNotNull { it.toProperty() }
 
 internal class VCardProperty(
 	val name: String,
@@ -97,7 +97,7 @@ private fun String.toProperty(): VCardProperty? {
 	return VCardProperty(name, head.drop(1), substring(colon + 1))
 }
 
-private fun String.unfoldVCard(): List<String> {
+internal fun String.unfoldContentLines(): List<String> {
 	val result = mutableListOf<String>()
 	for (line in trim().replace("\r\n", "\n").replace('\r', '\n').split('\n')) {
 		val last = result.lastOrNull()

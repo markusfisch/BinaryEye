@@ -7,6 +7,7 @@ import de.markusfisch.android.binaryeye.R
 import de.markusfisch.android.binaryeye.actions.IntentAction
 import de.markusfisch.android.binaryeye.actions.vtype.VTypeParser
 import de.markusfisch.android.binaryeye.actions.vtype.VTypeProperty
+import de.markusfisch.android.binaryeye.content.unfoldContentLines
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -71,10 +72,11 @@ private const val EVENT = "VEVENT"
 // which has its own DESCRIPTION. Falls back to all properties if there's
 // no event.
 internal fun eventProperties(data: String): Map<String, List<VTypeProperty>> {
-	val lines = mutableListOf<String>()
+	val lines = data.unfoldContentLines()
+	val event = mutableListOf<String>()
 	var depth = 0
 	var found = false
-	for (line in data.lines()) {
+	for (line in lines) {
 		val trimmed = line.trim()
 		when {
 			trimmed.startsWith(BEGIN, true) -> if (depth > 0) {
@@ -88,10 +90,10 @@ internal fun eventProperties(data: String): Map<String, List<VTypeProperty>> {
 				break
 			}
 
-			depth == 1 -> lines.add(line)
+			depth == 1 -> event.add(line)
 		}
 	}
-	return VTypeParser.parseMap(if (found) lines.joinToString("\n") else data)
+	return VTypeParser.parseLines(if (found) event else lines)
 }
 
 private val dateFormats = listOf(

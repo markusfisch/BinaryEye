@@ -59,6 +59,42 @@ class VEventPropertiesTest {
 	}
 
 	@Test
+	fun unfoldsTextBeforeLookingForComponentBoundaries() {
+		val properties = eventProperties(
+			listOf(
+				"BEGIN:VEVENT",
+				"DESCRIPTION:WEEK",
+				" END: Sunday",
+				"SUMMARY:To ",
+				"\tBEGIN: Monday",
+				"DTSTART:$start",
+				"END:VEVENT"
+			).joinToString("\r\n")
+		)
+		assertEquals("WEEKEND: Sunday", properties["DESCRIPTION"]?.singleOrNull()?.value)
+		assertEquals("To BEGIN: Monday", properties["SUMMARY"]?.singleOrNull()?.value)
+		assertEquals(start, properties["DTSTART"]?.singleOrNull()?.value)
+	}
+
+	@Test
+	fun ignoresAlarmsWithFoldedComponentBoundaries() {
+		val properties = eventProperties(
+			listOf(
+				"BEGIN:VEVENT",
+				"DESCRIPTION:$description",
+				"BEGI",
+				" N:VALARM",
+				"DESCRIPTION:Reminder",
+				"END:VALARM",
+				"DTSTART:$start",
+				"END:VEVENT"
+			).joinToString("\r\n")
+		)
+		assertEquals(description, properties["DESCRIPTION"]?.singleOrNull()?.value)
+		assertEquals(start, properties["DTSTART"]?.singleOrNull()?.value)
+	}
+
+	@Test
 	fun unfoldsLongLines() {
 		val properties = eventProperties(
 			listOf(

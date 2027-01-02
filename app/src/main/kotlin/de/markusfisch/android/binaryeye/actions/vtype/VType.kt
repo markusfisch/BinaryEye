@@ -3,6 +3,7 @@ package de.markusfisch.android.binaryeye.actions.vtype
 import de.markusfisch.android.binaryeye.content.readVCardProperties
 import de.markusfisch.android.binaryeye.content.splitUnescaped
 import de.markusfisch.android.binaryeye.content.unescapeVCard
+import de.markusfisch.android.binaryeye.content.unfoldContentLines
 import java.util.Locale
 
 object VTypeParser {
@@ -21,7 +22,16 @@ object VTypeParser {
 
 	fun parseMap(
 		data: String
-	): Map<String, List<VTypeProperty>> = parseMeCard(data) ?: parseLines(data)
+	): Map<String, List<VTypeProperty>> =
+		parseMeCard(data) ?: parseLines(data.unfoldContentLines())
+
+	// vCard and iCalendar share the syntax of unfolded content lines.
+	internal fun parseLines(
+		lines: List<String>
+	): Map<String, List<VTypeProperty>> =
+		readVCardProperties(lines).groupBy({ it.name }) {
+			VTypeProperty(it.parameters, it.text(), it.components())
+		}
 }
 
 private const val MECARD = "MECARD:"
@@ -66,13 +76,6 @@ private fun parseMeCard(data: String): Map<String, List<VTypeProperty>>? {
 		}
 	}.groupBy({ it.first }) { it.second }.takeIf { it.isNotEmpty() }
 }
-
-// vCard and iCalendar share the syntax of their lines, including folding
-// and escaping.
-private fun parseLines(data: String): Map<String, List<VTypeProperty>> =
-	readVCardProperties(data).groupBy({ it.name }) {
-		VTypeProperty(it.parameters, it.text(), it.components())
-	}
 
 data class VTypeProperty(
 	val info: List<String>,
