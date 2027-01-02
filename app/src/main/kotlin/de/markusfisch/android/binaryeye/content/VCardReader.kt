@@ -57,13 +57,15 @@ internal class VCardProperty(
 	val parameters: List<String>,
 	val value: String
 ) {
-	// Decoded value with escapes still in place.
-	private val decoded: String by lazy {
-		val quotedPrintable = parameters.any {
+	val isQuotedPrintable: Boolean
+		get() = parameters.any {
 			it.equals("ENCODING=QUOTED-PRINTABLE", true) ||
 					it.equals("QUOTED-PRINTABLE", true)
 		}
-		if (quotedPrintable) {
+
+	// Decoded value with escapes still in place.
+	private val decoded: String by lazy {
+		if (isQuotedPrintable) {
 			val charset = parameters.firstOrNull {
 				it.startsWith("CHARSET=", true)
 			}?.substring(8)?.let {
@@ -106,7 +108,7 @@ private fun String.unfoldVCard(): List<String> {
 
 			// Soft line break of a quoted-printable value.
 			last != null && last.endsWith("=") &&
-					last.contains("QUOTED-PRINTABLE", true) ->
+					last.toProperty()?.isQuotedPrintable == true ->
 				result[result.size - 1] = last.dropLast(1) + line
 
 			line.isNotEmpty() -> result.add(line)

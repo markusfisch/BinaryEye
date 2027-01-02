@@ -9,6 +9,15 @@ class VEventPropertiesTest {
 	private val description = "Meeting"
 
 	@Test
+	fun keepsQuotedPrintableInTheTitle() {
+		val event = "BEGIN:VEVENT\nSUMMARY:QUOTED-PRINTABLE=\nDTSTART:$start\nEND:VEVENT"
+		for (properties in listOf(VTypeParser.parseMap(event), eventProperties(event))) {
+			assertEquals("QUOTED-PRINTABLE=", properties["SUMMARY"]?.singleOrNull()?.value)
+			assertEquals(start, properties["DTSTART"]?.singleOrNull()?.value)
+		}
+	}
+
+	@Test
 	fun ignoresPropertiesOfOtherComponents() {
 		val properties = eventProperties(
 			listOf(

@@ -55,6 +55,20 @@ class VCardReaderTest {
 	}
 
 	@Test
+	fun onlyJoinsSoftLineBreaksForQuotedPrintableValues() {
+		val values = readVCardForForm(
+			"BEGIN:VCARD\n" +
+					"VERSION:2.1\n" +
+					"NOTE;X-LABEL=QUOTED-PRINTABLE:1+1=\n" +
+					"FN;quoted-printable:Jane=20=\n" +
+					"Doe\n" +
+					"END:VCARD"
+		)
+		assertEquals("1+1=", values?.get(KEY_NOTE))
+		assertEquals("Jane Doe", values?.get(KEY_FIRST_NAME))
+	}
+
+	@Test
 	fun fallsBackToFormattedNameAndTelUri() {
 		val values = readVCardForForm(
 			"BEGIN:VCARD\nVERSION:4.0\nFN:Jane Doe\nTEL;VALUE=uri:tel:+1-555-0100\nEND:VCARD"
