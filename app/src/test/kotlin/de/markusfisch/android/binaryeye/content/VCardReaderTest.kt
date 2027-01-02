@@ -69,6 +69,20 @@ class VCardReaderTest {
 	}
 
 	@Test
+	fun keepsWhiteSpaceAfterSoftLineBreaks() {
+		val first = "Hello"
+		for (second in listOf(" World", "\tWorld")) {
+			val values = readVCardForForm(
+				"BEGIN:VCARD\n" +
+						"NOTE;ENCODING=QUOTED-PRINTABLE:$first=\n" +
+						"$second\n" +
+						"END:VCARD"
+			)
+			assertEquals(first + second, values?.get(KEY_NOTE))
+		}
+	}
+
+	@Test
 	fun ignoresEncodingNamesInsideQuotedParameters() {
 		val values = readVCardForForm(
 			"BEGIN:VCARD\n" +

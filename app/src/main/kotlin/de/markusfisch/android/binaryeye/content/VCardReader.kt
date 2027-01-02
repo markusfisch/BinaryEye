@@ -118,14 +118,15 @@ internal fun String.unfoldContentLines(): List<String> {
 	for (line in trim().replace("\r\n", "\n").replace('\r', '\n').split('\n')) {
 		val last = result.lastOrNull()
 		when {
-			// RFC folding: a continuation starts with white space.
-			last != null && (line.startsWith(" ") || line.startsWith("\t")) ->
-				result[result.size - 1] = last + line.substring(1)
-
-			// Soft line break of a quoted-printable value.
+			// Soft line break of a quoted-printable value. Comes first
+			// because white space after it belongs to the value.
 			last != null && last.endsWith("=") &&
 					last.toProperty()?.isQuotedPrintable == true ->
 				result[result.size - 1] = last.dropLast(1) + line
+
+			// RFC folding: a continuation starts with white space.
+			last != null && (line.startsWith(" ") || line.startsWith("\t")) ->
+				result[result.size - 1] = last + line.substring(1)
 
 			line.isNotEmpty() -> result.add(line)
 		}
