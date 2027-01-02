@@ -1,5 +1,6 @@
 package de.markusfisch.android.binaryeye.actions.vtype.vevent
 
+import de.markusfisch.android.binaryeye.actions.vtype.VTypeParser
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -30,5 +31,49 @@ class VEventPropertiesTest {
 		)
 		assertEquals(start, properties["DTSTART"]?.singleOrNull()?.value)
 		assertEquals(description, properties["DESCRIPTION"]?.singleOrNull()?.value)
+	}
+
+	@Test
+	fun unescapesTextValues() {
+		val properties = eventProperties(
+			listOf(
+				"BEGIN:VEVENT",
+				"SUMMARY:Lunch\\, then talks",
+				"LOCATION:Main Street 1\\; Room 2",
+				"DESCRIPTION:First line\\nC:\\\\new",
+				"END:VEVENT"
+			).joinToString("\n")
+		)
+		assertEquals("Lunch, then talks", properties["SUMMARY"]?.singleOrNull()?.value)
+		assertEquals("Main Street 1; Room 2", properties["LOCATION"]?.singleOrNull()?.value)
+		assertEquals("First line\nC:\\new", properties["DESCRIPTION"]?.singleOrNull()?.value)
+	}
+
+	@Test
+	fun unfoldsLongLines() {
+		val properties = eventProperties(
+			listOf(
+				"BEGIN:VCALENDAR",
+				"BEGIN:VEVENT",
+				"DESCRIPTION:Bring the printed tic",
+				" ket: it is checked at the door",
+				"URL:https://example.org/a?b=1,2",
+				"END:VEVENT",
+				"END:VCALENDAR"
+			).joinToString("\r\n")
+		)
+		assertEquals(
+			"Bring the printed ticket: it is checked at the door",
+			properties["DESCRIPTION"]?.singleOrNull()?.value
+		)
+		assertEquals("https://example.org/a?b=1,2", properties["URL"]?.singleOrNull()?.value)
+	}
+
+	@Test
+	fun unescapesTheWholeCalendarForDisplay() {
+		val properties = VTypeParser.parseMap(
+			"BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:A\\, B\nEND:VEVENT\nEND:VCALENDAR"
+		)
+		assertEquals("A, B", properties["SUMMARY"]?.singleOrNull()?.value)
 	}
 }

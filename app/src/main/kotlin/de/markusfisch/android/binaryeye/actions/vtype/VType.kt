@@ -12,9 +12,6 @@ object VTypeParser {
 		"""^BEGIN:(V.+)(?:$BACKSLASH_R_LEGACY.+?:[\s\S]+?)+?${BACKSLASH_R_LEGACY}END:\1$BACKSLASH_R_LEGACY?$""".toRegex(
 			RegexOption.IGNORE_CASE
 		)
-	private val propertyRegex = """^(.+?):([\s\S]*?)$""".toRegex(
-		RegexOption.MULTILINE
-	)
 
 	fun parseVType(data: String): String? = parseMeCard(data)?.let {
 		"VCARD"
@@ -24,22 +21,10 @@ object VTypeParser {
 
 	fun parseMap(
 		data: String
-	): Map<String, List<VTypeProperty>> = parseMeCard(
-		data
-	) ?: parseVCard(
-		data
-	) ?: propertyRegex.findAll(data).map {
-		it.groupValues[1].split(';').let { typeAndInfo ->
-			typeAndInfo[0] to VTypeProperty(
-				typeAndInfo.drop(1),
-				it.groupValues[2]
-			)
-		}
-	}.groupBy({ it.first.uppercase(Locale.US) }) { it.second }
+	): Map<String, List<VTypeProperty>> = parseMeCard(data) ?: parseLines(data)
 }
 
 private const val MECARD = "MECARD:"
-private const val VCARD = "BEGIN:VCARD"
 
 internal const val FULL_NAME = "FN"
 internal const val STRUCTURED_NAME = "N"
@@ -82,15 +67,12 @@ private fun parseMeCard(data: String): Map<String, List<VTypeProperty>>? {
 	}.groupBy({ it.first }) { it.second }.takeIf { it.isNotEmpty() }
 }
 
-// Returns null if the data isn't a vCard.
-private fun parseVCard(data: String): Map<String, List<VTypeProperty>>? {
-	if (!data.startsWith(VCARD, true)) {
-		return null
-	}
-	return readVCardProperties(data).groupBy({ it.name }) {
+// vCard and iCalendar share the syntax of their lines, including folding
+// and escaping.
+private fun parseLines(data: String): Map<String, List<VTypeProperty>> =
+	readVCardProperties(data).groupBy({ it.name }) {
 		VTypeProperty(it.parameters, it.text(), it.components())
 	}
-}
 
 data class VTypeProperty(
 	val info: List<String>,
