@@ -99,14 +99,24 @@ class VCardReaderTest {
 	@Test
 	fun ignoresEncodingNamesInsideQuotedParameters() {
 		val note = "A=20B="
-		val values = readVCardForForm(
-			"$beginCard\n" +
-					"NOTE;X-LABEL=\"a;QUOTED-PRINTABLE;b\":$note\n" +
-					"FN:$fullName\n" +
-					endCard
-		)
-		assertEquals(note, values?.get(KEY_NOTE))
-		assertEquals(fullName, values?.get(KEY_FIRST_NAME))
+		for (closingQuote in listOf("\"", "")) {
+			val values = readVCardForForm(
+				"$beginCard\n" +
+						"NOTE;X-LABEL=\"a;QUOTED-PRINTABLE;b$closingQuote:$note\n" +
+						"FN:$fullName\n" +
+						endCard
+			)
+			assertEquals(note, values?.get(KEY_NOTE))
+			assertEquals(fullName, values?.get(KEY_FIRST_NAME))
+		}
+	}
+
+	@Test
+	fun keepsEqualsSignInFoldedQuotedParameter() {
+		val prefix = "NOTE;X-LABEL=\"a;QUOTED-PRINTABLE;b:c="
+		val suffix = "d\":Hello"
+		val lines = "$prefix\r\n $suffix".unfoldContentLines()
+		assertEquals(listOf(prefix + suffix), lines)
 	}
 
 	@Test

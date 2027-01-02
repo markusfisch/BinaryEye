@@ -87,7 +87,7 @@ internal class VCardProperty(
 }
 
 private fun String.toProperty(
-	respectQuotes: Boolean = true
+	allowQuotedColon: Boolean = false
 ): VCardProperty? {
 	// A quoted parameter like ALTREP="https://example.org/a;b" can
 	// contain both delimiters.
@@ -95,11 +95,15 @@ private fun String.toProperty(
 	var start = 0
 	var quoted = false
 	for ((i, c) in withIndex()) {
-		if (respectQuotes && c == '"') {
-			quoted = !quoted
-		}
-		if (quoted || (c != ';' && c != ':')) {
-			continue
+		when (c) {
+			'"' -> {
+				quoted = !quoted
+				continue
+			}
+
+			';' -> if (quoted) continue
+			':' -> if (quoted && !allowQuotedColon) continue
+			else -> continue
 		}
 		head.add(substring(start, i))
 		start = i + 1
@@ -112,8 +116,9 @@ private fun String.toProperty(
 			return VCardProperty(name, head.drop(1), substring(start))
 		}
 	}
-	// Without a colon outside quotes, a quote is probably unclosed.
-	return if (respectQuotes) toProperty(false) else null
+	// If a quote is unclosed, try the first colon but keep semicolons
+	// inside the quoted parameter.
+	return if (allowQuotedColon) null else toProperty(allowQuotedColon = true)
 }
 
 internal fun String.unfoldContentLines(): List<String> {
