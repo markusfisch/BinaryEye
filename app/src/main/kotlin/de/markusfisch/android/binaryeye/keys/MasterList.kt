@@ -5,6 +5,7 @@ import org.bouncycastle.asn1.cms.CMSAttributes
 import org.bouncycastle.asn1.cms.Time
 import org.bouncycastle.asn1.icao.CscaMasterList
 import org.bouncycastle.asn1.icao.ICAOObjectIdentifiers
+import org.bouncycastle.asn1.x509.BasicConstraints
 import org.bouncycastle.asn1.x509.ExtendedKeyUsage
 import org.bouncycastle.asn1.x509.KeyPurposeId
 import org.bouncycastle.cert.X509CertificateHolder
@@ -27,16 +28,23 @@ class MasterList private constructor(
 ) {
 	val countries = certificates.map { it.country().uppercase() }.distinct()
 
-	// Only what replaces the current list needs to be trusted already.
-	fun isTrustedBy(current: MasterList) =
-		ExtendedKeyUsage.fromExtensions(signer.extensions)
+	// Only a list that is signed by Germany may be used without asking. New
+	// issuers are certified by their predecessors, so even very old issuers
+	// lead to the one that has issued the signer.
+	fun isTrustedBy(issuers: List<X509CertificateHolder>): Boolean {
+		val candidates = certificates.filter { it.isGerman() && it.isIssuer() }
+		var trusted = issuers.filter { it.isGerman() }
+		do {
+			val added = candidates.filter {
+				it !in trusted && it.isIssuedByAnyOf(trusted)
+			}
+			trusted = trusted + added
+		} while (added.isNotEmpty())
+		return ExtendedKeyUsage.fromExtensions(signer.extensions)
 			?.hasKeyPurposeId(masterListSigning) == true &&
 				signer.isValidOn(date) &&
-				signer.isIssuedByAnyOf(
-					current.certificates.filter {
-						it.country().equals(ISSUER_COUNTRY, ignoreCase = true)
-					}
-				)
+				signer.isIssuedByAnyOf(trusted)
+	}
 
 	companion object {
 		fun isMasterList(signedData: CMSSignedData) =
@@ -75,3 +83,9 @@ class MasterList private constructor(
 		}
 	}
 }
+
+private fun X509CertificateHolder.isGerman() =
+	country().equals(ISSUER_COUNTRY, ignoreCase = true)
+
+private fun X509CertificateHolder.isIssuer() =
+	BasicConstraints.fromExtensions(extensions)?.isCA == true

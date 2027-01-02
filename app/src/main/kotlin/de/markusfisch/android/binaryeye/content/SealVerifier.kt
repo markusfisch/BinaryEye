@@ -8,6 +8,7 @@ import de.markusfisch.android.binaryeye.keys.MasterLists
 import de.markusfisch.android.binaryeye.keys.curveNameOf
 import de.markusfisch.android.binaryeye.keys.idbReference
 import de.markusfisch.android.binaryeye.keys.isIssuedByAnyOf
+import de.markusfisch.android.binaryeye.keys.loadCertificateAssets
 import de.markusfisch.android.binaryeye.keys.vdsReference
 import de.markusfisch.android.binaryeye.keys.withNamedCurve
 import de.tsenger.vdstools.Verifier
@@ -29,6 +30,7 @@ import java.util.TimeZone
 class SealCertificates(
 	val signers: List<X509CertificateHolder>,
 	val added: List<KeyEntry> = emptyList(),
+	val isMasterListOutdated: () -> Boolean = { false },
 	loadIssuers: () -> List<X509CertificateHolder>
 ) {
 	val issuers by lazy(loadIssuers)
@@ -52,7 +54,9 @@ class SealStatus(
 	val verification: SealVerification,
 	val signer: X509CertificateHolder? = null,
 	// What the user calls the key.
-	val keyName: String? = null
+	val keyName: String? = null,
+	// Only the master list can tell if the signer is official.
+	val needsMasterList: Boolean = false
 )
 
 object SealVerifier {
@@ -96,27 +100,33 @@ object SealVerifier {
 	): SealStatus {
 		val added = certificates.added.find { it.certificate == signer }
 		val isOfficial = signer.isIssuedByAnyOf(certificates.issuers)
+		val verification = when {
+			!isOfficial && added == null -> SealVerification.ISSUER_UNKNOWN
+
+			// Documents are valid for longer than their signer signs,
+			// so only the date of the signature matters.
+			!signer.isValidOn(signatureInfo.signingDate) ->
+				SealVerification.SIGNER_INVALID
+
+			else -> verifySignature(
+				signatureInfo,
+				signer.subjectPublicKeyInfo,
+				if (isOfficial) {
+					SealVerification.VERIFIED
+				} else {
+					SealVerification.VERIFIED_BY_ADDED_KEY
+				}
+			)
+		}
 		return SealStatus(
-			when {
-				!isOfficial && added == null -> SealVerification.ISSUER_UNKNOWN
-
-				// Documents are valid for longer than their signer signs,
-				// so only the date of the signature matters.
-				!signer.isValidOn(signatureInfo.signingDate) ->
-					SealVerification.SIGNER_INVALID
-
-				else -> verifySignature(
-					signatureInfo,
-					signer.subjectPublicKeyInfo,
-					if (isOfficial) {
-						SealVerification.VERIFIED
-					} else {
-						SealVerification.VERIFIED_BY_ADDED_KEY
-					}
-				)
-			},
+			verification,
 			signer,
-			added?.name
+			added?.name,
+			(verification == SealVerification.ISSUER_UNKNOWN ||
+					verification == SealVerification.VERIFIED_BY_ADDED_KEY) &&
+					// States don't let signers issue themselves.
+					signer.issuer != signer.subject &&
+					certificates.isMasterListOutdated()
 		)
 	}
 
@@ -181,17 +191,11 @@ object SealVerifier {
 	}.format(this)
 
 	internal fun Context.loadCertificates() = SealCertificates(
-		bundledSigners ?: loadSigners().also { bundledSigners = it },
-		KeyRing(this).entries()
+		bundledSigners ?: loadCertificateAssets(SIGNERS_ASSET)
+			.also { bundledSigners = it },
+		KeyRing(this).entries(),
+		{ MasterLists(this).isOutdated() }
 	) {
 		MasterLists(this).issuers()
 	}
-
-	private fun Context.loadSigners() = assets.list(SIGNERS_ASSET)
-		.orEmpty()
-		.map { name ->
-			assets.open("$SIGNERS_ASSET/$name").use {
-				X509CertificateHolder(it.readBytes())
-			}
-		}
 }

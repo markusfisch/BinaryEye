@@ -722,8 +722,10 @@
 	<string name="master_list_hint">L\'Ufficio federale tedesco per la sicurezza informatica (BSI) raccoglie e firma i certificati con cui i paesi emettono quelli dei loro firmatari. Un sigillo è ufficiale se uno di questi paesi ha certificato il suo firmatario.</string>
 	<string name="master_list_state">Stato</string>
 	<string name="master_list_source">Fonte</string>
-	<string name="master_list_auto">Aggiorna automaticamente</string>
-	<string name="master_list_auto_summary">Una volta al mese e solo tramite Wi-Fi, da %1$s</string>
+	<string name="master_list_none">Non ancora caricata</string>
+	<string name="master_list_load">Carica master list</string>
+	<string name="master_list_loading">Caricamento della master list…</string>
+	<string name="master_list_usage">La lista viene scaricata solo se un sigillo non può essere verificato senza di essa o se la carichi qui. I sigilli tedeschi non ne hanno bisogno.</string>
 	<string name="master_list_update">Aggiorna ora</string>
 	<string name="master_list_updated">Master list aggiornata</string>
 	<string name="master_list_up_to_date">La master list è già aggiornata</string>

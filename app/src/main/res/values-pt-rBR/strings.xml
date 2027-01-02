@@ -723,8 +723,10 @@
 	<string name="master_list_hint">O Departamento Federal de Segurança da Informação da Alemanha (BSI) reúne e assina os certificados com que os países emitem os de seus signatários. Um selo é oficial se um desses países certificou seu signatário.</string>
 	<string name="master_list_state">Situação</string>
 	<string name="master_list_source">Fonte</string>
-	<string name="master_list_auto">Atualizar automaticamente</string>
-	<string name="master_list_auto_summary">Uma vez por mês e somente por Wi-Fi, de %1$s</string>
+	<string name="master_list_none">Ainda não carregada</string>
+	<string name="master_list_load">Carregar lista mestra</string>
+	<string name="master_list_loading">Carregando lista mestra…</string>
+	<string name="master_list_usage">A lista só é baixada se um selo não puder ser verificado sem ela ou se você a carregar aqui. Selos alemães não precisam dela.</string>
 	<string name="master_list_update">Atualizar agora</string>
 	<string name="master_list_updated">Lista mestra atualizada</string>
 	<string name="master_list_up_to_date">A lista mestra já está atualizada</string>

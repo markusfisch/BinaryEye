@@ -2,6 +2,7 @@ package de.markusfisch.android.binaryeye.keys
 
 import android.content.Context
 import android.util.AtomicFile
+import androidx.annotation.VisibleForTesting
 import androidx.core.util.writeBytes
 import de.markusfisch.android.binaryeye.R
 import org.bouncycastle.cert.X509CertificateHolder
@@ -9,6 +10,7 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.TimeUnit
 
 enum class MasterListUpdate(val messageResId: Int) {
 	UPDATED(R.string.master_list_updated),
@@ -17,24 +19,25 @@ enum class MasterListUpdate(val messageResId: Int) {
 	FAILED(R.string.master_list_failed)
 }
 
-// The German list comes with the app and can be replaced by a newer one.
+// The German list is only downloaded if it's needed. The app just comes with
+// the German issuers, which are required to trust that list.
 // Other lists only exist if somebody has imported them.
 class MasterLists(private val context: Context) {
 	private val directory = File(context.noBackupFilesDir, "master_lists")
-	private val updateFile = File(directory, "german.ml")
+	private val germanFile = File(directory, "german.ml")
 
-	fun german(): MasterList {
+	fun german(): MasterList? {
 		cachedGerman?.let { return it }
 		return synchronized(MasterLists) {
-			cachedGerman ?: loadGerman().also { cachedGerman = it }
+			cachedGerman ?: read(germanFile)?.also { cachedGerman = it }
 		}
 	}
 
-	// A new version of the app may come with a newer list.
-	private fun loadGerman(): MasterList = listOfNotNull(
-		context.assets.open(ASSET).use { MasterList.of(it.readBytes()) },
-		read(updateFile)
-	).maxByOrNull { it.date }!!
+	// A new list doesn't need to be downloaded for every unknown issuer.
+	fun isOutdated(now: Long = System.currentTimeMillis()) =
+		german() == null ||
+				// Also if the clock was wrong the last time.
+				now - germanFile.lastModified() !in 0 until UPDATE_INTERVAL
 
 	fun imported(): Map<String, MasterList> = directory.listFiles().orEmpty()
 		.filter { it.name.endsWith(IMPORTED_SUFFIX) }
@@ -45,8 +48,9 @@ class MasterLists(private val context: Context) {
 	fun issuers(): List<X509CertificateHolder> {
 		cachedIssuers?.let { return it }
 		return synchronized(MasterLists) {
-			cachedIssuers ?: (listOf(german()) + imported().values)
+			cachedIssuers ?: (listOfNotNull(german()) + imported().values)
 				.flatMap { it.certificates }
+				.plus(context.loadCertificateAssets(ISSUERS_ASSET))
 				.distinct()
 				.also { cachedIssuers = it }
 		}
@@ -58,17 +62,24 @@ class MasterLists(private val context: Context) {
 
 	// Never goes back to an older list.
 	@Throws(IOException::class)
-	fun replaceGerman(list: MasterList): MasterListUpdate {
-		val current = german()
-		return when {
-			!list.isTrustedBy(current) -> MasterListUpdate.UNTRUSTED
-			list.date <= current.date -> MasterListUpdate.UP_TO_DATE
-			else -> {
-				write(updateFile, list)
-				MasterListUpdate.UPDATED
+	fun replaceGerman(list: MasterList): MasterListUpdate =
+		synchronized(MasterLists) {
+			val current = german()
+			val trusted = context.loadCertificateAssets(ISSUERS_ASSET) +
+					current?.certificates.orEmpty()
+			when {
+				!list.isTrustedBy(trusted) -> MasterListUpdate.UNTRUSTED
+				current != null && list.date <= current.date ->
+					MasterListUpdate.UP_TO_DATE
+
+				else -> {
+					write(germanFile, list)
+					// An imported list may be older than the current one.
+					germanFile.setLastModified(list.date.time)
+					MasterListUpdate.UPDATED
+				}
 			}
 		}
-	}
 
 	// The list of the same signer gets replaced.
 	@Throws(IOException::class)
@@ -91,21 +102,29 @@ class MasterLists(private val context: Context) {
 		clearCache()
 	}
 
-	fun update(
-		download: () -> ByteArray = ::downloadGermanMasterList
-	): MasterListUpdate = try {
+	fun update(): MasterListUpdate = try {
 		readKeys(download())
 			.filterIsInstance<KeyItem.Issuers>()
 			.firstOrNull()
 			?.let { replaceGerman(it.masterList) }
+			?.also {
+				if (it != MasterListUpdate.UNTRUSTED) {
+					germanFile.setLastModified(System.currentTimeMillis())
+				}
+			}
 			?: MasterListUpdate.FAILED
 	} catch (_: IOException) {
 		MasterListUpdate.FAILED
 	}
 
 	companion object {
-		private const val ASSET = "DE_ML_2026-01-08-12-20-54.ml"
+		private const val ISSUERS_ASSET = "issuer_certificates"
 		private const val IMPORTED_SUFFIX = ".imported.ml"
+		private val UPDATE_INTERVAL = TimeUnit.DAYS.toMillis(30)
+
+		// Tests must not access the network.
+		@VisibleForTesting
+		internal var download: () -> ByteArray = ::downloadGermanMasterList
 
 		@Volatile
 		private var cachedGerman: MasterList? = null

@@ -723,8 +723,10 @@
 	<string name="master_list_hint">Alman Federal Bilgi Güvenliği Dairesi (BSI), ülkelerin imzalayanlarını onaylamak için kullandığı sertifikaları toplar ve imzalar. İmzalayanı bu ülkelerden biri onayladıysa mühür resmîdir.</string>
 	<string name="master_list_state">Durum</string>
 	<string name="master_list_source">Kaynak</string>
-	<string name="master_list_auto">Otomatik güncelle</string>
-	<string name="master_list_auto_summary">Ayda bir ve yalnızca Wi-Fi üzerinden, kaynak: %1$s</string>
+	<string name="master_list_none">Henüz yüklenmedi</string>
+	<string name="master_list_load">Ana listeyi yükle</string>
+	<string name="master_list_loading">Ana liste yükleniyor…</string>
+	<string name="master_list_usage">Liste yalnızca bir mühür onsuz doğrulanamadığında veya listeyi buradan yüklediğinizde indirilir. Alman mühürleri için gerekmez.</string>
 	<string name="master_list_update">Şimdi güncelle</string>
 	<string name="master_list_updated">Ana liste güncellendi</string>
 	<string name="master_list_up_to_date">Ana liste güncel</string>

@@ -724,8 +724,10 @@
 	<string name="master_list_hint">L\'Office fédéral allemand de la sécurité des technologies de l\'information (BSI) collecte et signe les certificats avec lesquels les pays délivrent ceux de leurs signataires. Un sceau est officiel si l\'un de ces pays a certifié son signataire.</string>
 	<string name="master_list_state">État</string>
 	<string name="master_list_source">Source</string>
-	<string name="master_list_auto">Mettre à jour automatiquement</string>
-	<string name="master_list_auto_summary">Une fois par mois et uniquement en Wi-Fi, depuis %1$s</string>
+	<string name="master_list_none">Pas encore chargée</string>
+	<string name="master_list_load">Charger la liste maîtresse</string>
+	<string name="master_list_loading">Chargement de la liste maîtresse…</string>
+	<string name="master_list_usage">La liste n\'est téléchargée que si un sceau ne peut pas être vérifié sans elle, ou si vous la chargez ici. Les sceaux allemands n\'en ont pas besoin.</string>
 	<string name="master_list_update">Mettre à jour</string>
 	<string name="master_list_updated">Liste maîtresse mise à jour</string>
 	<string name="master_list_up_to_date">La liste maîtresse est à jour</string>

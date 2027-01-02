@@ -723,8 +723,10 @@
 	<string name="master_list_hint">اداره فدرال امنیت اطلاعات آلمان (BSI) گواهی‌هایی را که کشورها با آن‌ها امضاکنندگان خود را تأیید می‌کنند گردآوری و امضا می‌کند. مهر زمانی رسمی است که یکی از این کشورها امضاکننده آن را تأیید کرده باشد.</string>
 	<string name="master_list_state">وضعیت</string>
 	<string name="master_list_source">منبع</string>
-	<string name="master_list_auto">به‌روزرسانی خودکار</string>
-	<string name="master_list_auto_summary">ماهی یک بار و فقط از طریق Wi-Fi، از %1$s</string>
+	<string name="master_list_none">هنوز بارگیری نشده</string>
+	<string name="master_list_load">بارگیری فهرست اصلی</string>
+	<string name="master_list_loading">در حال بارگیری فهرست اصلی…</string>
+	<string name="master_list_usage">این فهرست فقط زمانی بارگیری می‌شود که مهری بدون آن قابل بررسی نباشد یا خودتان آن را اینجا بارگیری کنید. مهرهای آلمانی به آن نیاز ندارند.</string>
 	<string name="master_list_update">اکنون به‌روزرسانی شود</string>
 	<string name="master_list_updated">فهرست اصلی به‌روزرسانی شد</string>
 	<string name="master_list_up_to_date">فهرست اصلی به‌روز است</string>

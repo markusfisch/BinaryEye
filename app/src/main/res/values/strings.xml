@@ -725,8 +725,10 @@
 	<string name="master_list_hint">The Federal Office for Information Security (BSI) collects and signs the certificates countries use to issue their signers. A seal is official if one of these countries has issued its signer.</string>
 	<string name="master_list_state">State</string>
 	<string name="master_list_source">Source</string>
-	<string name="master_list_auto">Update automatically</string>
-	<string name="master_list_auto_summary">Once a month and only over WiFi, from %1$s</string>
+	<string name="master_list_none">Not loaded yet</string>
+	<string name="master_list_load">Load master list</string>
+	<string name="master_list_loading">Loading master list…</string>
+	<string name="master_list_usage">The list is only downloaded if a seal can\'t be checked without it, or if you load it here. German seals don\'t need it.</string>
 	<string name="master_list_update">Update now</string>
 	<string name="master_list_updated">Master list updated</string>
 	<string name="master_list_up_to_date">The master list is up to date</string>

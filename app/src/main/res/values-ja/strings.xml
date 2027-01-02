@@ -721,8 +721,10 @@
 	<string name="master_list_hint">ドイツ連邦情報セキュリティ庁（BSI）は、各国が署名者を認証するための証明書を収集し、署名しています。これらの国のいずれかが署名者を認証していれば、シールは公的なものです。</string>
 	<string name="master_list_state">状態</string>
 	<string name="master_list_source">提供元</string>
-	<string name="master_list_auto">自動更新</string>
-	<string name="master_list_auto_summary">月に1回、Wi-Fi 接続時のみ、%1$s から</string>
+	<string name="master_list_none">未読み込み</string>
+	<string name="master_list_load">マスターリストを読み込む</string>
+	<string name="master_list_loading">マスターリストを読み込んでいます…</string>
+	<string name="master_list_usage">リストがダウンロードされるのは、リストなしではシールを検証できない場合、またはここで読み込んだ場合のみです。ドイツのシールには不要です。</string>
 	<string name="master_list_update">今すぐ更新</string>
 	<string name="master_list_updated">マスターリストを更新しました</string>
 	<string name="master_list_up_to_date">マスターリストは最新です</string>

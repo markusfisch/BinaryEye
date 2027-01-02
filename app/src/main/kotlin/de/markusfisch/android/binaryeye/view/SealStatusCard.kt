@@ -17,11 +17,18 @@ private const val OUTLINE_WIDTH = 2f
 
 // Official and own signers must not look alike, because everybody can call
 // themselves whatever they want.
-fun View.showSealStatus(status: SealStatus?, addCertificate: () -> Unit) {
+// The message tells what happens to the master list, if it's needed.
+fun View.showSealStatus(
+	status: SealStatus?,
+	masterListMessageResId: Int?,
+	loadMasterList: (() -> Unit)?,
+	addCertificate: () -> Unit
+) {
 	isVisible = status != null
 	val verification = status?.verification ?: return
 	val isMissing = verification == SealVerification.SIGNER_MISSING ||
 			verification == SealVerification.ISSUER_UNKNOWN
+	val waitsForMasterList = isMissing && masterListMessageResId != null
 	val shape = MaterialShapeDrawable(
 		ShapeAppearanceModel.builder()
 			.setAllCornerSizes(resources.getDimension(R.dimen.group_corner))
@@ -36,7 +43,10 @@ fun View.showSealStatus(status: SealStatus?, addCertificate: () -> Unit) {
 	var foreground = attr(com.google.android.material.R.attr.colorOnSurface)
 	var iconResId = R.drawable.ic_seal_unknown
 	var title = context.getString(R.string.seal_unverifiable)
-	var summary = context.getString(verification.labelResId)
+	var summary = context.getString(
+		masterListMessageResId.takeIf { waitsForMasterList }
+			?: verification.labelResId
+	)
 	when (verification) {
 		SealVerification.VERIFIED -> {
 			background = color(R.color.seal_official)
@@ -93,8 +103,14 @@ fun View.showSealStatus(status: SealStatus?, addCertificate: () -> Unit) {
 				setTextColor(foreground)
 			}
 		}
+	findViewById<View>(R.id.load_master_list).apply {
+		isVisible = waitsForMasterList && loadMasterList != null
+		setOnClickListener { loadMasterList?.invoke() }
+	}
 	findViewById<View>(R.id.add_certificate).apply {
-		isVisible = isMissing
+		// Nobody knows yet if there's something missing.
+		isVisible = isMissing &&
+				!(waitsForMasterList && loadMasterList == null)
 		setOnClickListener { addCertificate() }
 	}
 }

@@ -723,8 +723,10 @@
 	<string name="master_list_hint">A német Szövetségi Információbiztonsági Hivatal (BSI) gyűjti össze és írja alá azokat a tanúsítványokat, amelyekkel az országok hitelesítik aláíróikat. Egy pecsét akkor hivatalos, ha aláíróját ezen országok egyike hitelesítette.</string>
 	<string name="master_list_state">Állapot</string>
 	<string name="master_list_source">Forrás</string>
-	<string name="master_list_auto">Automatikus frissítés</string>
-	<string name="master_list_auto_summary">Havonta egyszer és csak Wi-Fi-n, innen: %1$s</string>
+	<string name="master_list_none">Még nincs betöltve</string>
+	<string name="master_list_load">Főlista betöltése</string>
+	<string name="master_list_loading">Főlista betöltése…</string>
+	<string name="master_list_usage">A lista csak akkor töltődik le, ha egy pecsét nélküle nem ellenőrizhető, vagy ha itt betöltöd. A német pecsétekhez nem szükséges.</string>
 	<string name="master_list_update">Frissítés most</string>
 	<string name="master_list_updated">Főlista frissítve</string>
 	<string name="master_list_up_to_date">A főlista naprakész</string>

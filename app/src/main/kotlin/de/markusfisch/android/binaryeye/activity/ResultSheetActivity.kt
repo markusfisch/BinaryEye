@@ -33,6 +33,8 @@ import de.markusfisch.android.binaryeye.os.showWhenLocked
 class ResultSheetActivity : ContentActivity() {
 	private var dialog: BottomSheetDialog? = null
 	private var showsDetails = false
+	private lateinit var scan: Scan
+	private lateinit var sheetView: View
 
 	// Dialogs do not have a parent view.
 	@SuppressLint("InflateParams")
@@ -42,13 +44,13 @@ class ResultSheetActivity : ContentActivity() {
 			showWhenLocked()
 		}
 		closeAutomatically = prefs.closeAutomatically
-		val scan = intent.getBundleExtra(DecodeActivity.SCAN_BUNDLE)?.toScan()
+		scan = intent.getBundleExtra(DecodeActivity.SCAN_BUNDLE)?.toScan()
 			?: throw IllegalArgumentException("ResultSheetActivity needs a Scan")
 
 		dialog = BottomSheetDialog(this).apply {
-			val view = layoutInflater.inflate(R.layout.sheet_result, null)
-			view.showScan(scan)
-			setContentView(view)
+			sheetView = layoutInflater.inflate(R.layout.sheet_result, null)
+			sheetView.showScan(scan)
+			setContentView(sheetView)
 			expandAtOnce()
 			setOnDismissListener { finish() }
 			show()
@@ -67,6 +69,8 @@ class ResultSheetActivity : ContentActivity() {
 			)
 		}
 	}
+
+	override fun refresh() = sheetView.showScan(scan)
 
 	private fun View.showScan(scan: Scan) {
 		val text = scan.text
@@ -101,7 +105,10 @@ class ResultSheetActivity : ContentActivity() {
 			contentView.text = textOrHex.emphasize(host)
 		} else {
 			contentView.visibility = View.GONE
-			findViewById<LinearLayout>(R.id.data).addFields(fields)
+			findViewById<LinearLayout>(R.id.data).apply {
+				removeAllViews()
+				addFields(fields)
+			}
 		}
 
 		findViewById<MaterialButton>(R.id.open).apply {

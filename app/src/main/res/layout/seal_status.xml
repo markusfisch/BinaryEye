@@ -38,6 +38,16 @@
 	</LinearLayout>
 	<com.google.android.material.button.MaterialButton
 		style="@style/Widget.Material3.Button.Icon"
+		android:id="@+id/load_master_list"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="12dp"
+		android:minHeight="48dp"
+		android:text="@string/master_list_load"
+		app:icon="@drawable/ic_action_rotate_clockwise"
+		app:iconGravity="textStart"/>
+	<com.google.android.material.button.MaterialButton
+		style="@style/Widget.Material3.Button.Icon"
 		android:id="@+id/add_certificate"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"

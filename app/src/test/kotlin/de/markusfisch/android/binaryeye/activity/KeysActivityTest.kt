@@ -23,7 +23,6 @@ import de.markusfisch.android.zxingcpp.ZxingCpp.BarcodeFormat
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -242,7 +241,7 @@ class KeysActivityTest {
 		val title = context.getString(R.string.master_list_state)
 		waitFor { title in it.texts() }
 		assertTrue(title in it.texts())
-		assertNotNull(it.findViewById(R.id.checked))
+		assertTrue(context.getString(R.string.master_list_none) in it.texts())
 	}
 
 	private companion object {

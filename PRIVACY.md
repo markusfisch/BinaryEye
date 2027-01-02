@@ -40,10 +40,12 @@ Required to send a scanned code to a custom URL you can specify in settings.
 If you choose a request type with a camera image, the camera frame used to
 read the code is also sent to that URL.
 
-Also required to update the list of certificates that is used to check
-digital seals. The list is downloaded from the German Federal Office for
-Information Security (www.bsi.bund.de), but only if you tap the button to
-do so, or if you turn on automatic updates.
+Also required to download the list of certificates that is used to check
+digital seals. The list comes from the German Federal Office for
+Information Security (www.bsi.bund.de). It is only downloaded if you open
+a digital seal that can't be checked without the list (or with a list that
+wasn't updated for a month), or if you start the download in the settings.
+Nothing about the seal is sent.
 
 ### [VIBRATE][VIBRATE]
 

@@ -36,6 +36,8 @@ import de.markusfisch.android.binaryeye.content.openUrl
 import de.markusfisch.android.binaryeye.io.askForFileName
 import de.markusfisch.android.binaryeye.io.toSaveResult
 import de.markusfisch.android.binaryeye.io.writeExternalFile
+import de.markusfisch.android.binaryeye.keys.MasterListUpdate
+import de.markusfisch.android.binaryeye.keys.MasterLists
 import de.markusfisch.android.binaryeye.search.search
 import de.markusfisch.android.binaryeye.view.showSealStatus
 import de.markusfisch.android.binaryeye.widget.toast
@@ -54,6 +56,8 @@ abstract class ContentActivity : AbstractBaseActivity() {
 	protected var action = ActionRegistry.DEFAULT_ACTION
 	protected var closeAutomatically = false
 	private var isAddingCertificate = false
+	private var isLoadingMasterList = false
+	private var masterListUpdate: MasterListUpdate? = null
 
 	private val parentJob = Job()
 	protected val scope: CoroutineScope = CoroutineScope(
@@ -177,24 +181,60 @@ abstract class ContentActivity : AbstractBaseActivity() {
 		UrlWarning.INSECURE -> getString(R.string.url_warning_insecure)
 	}
 
-	protected fun View.showSealStatus(status: SealStatus?) = showSealStatus(
-		status
-	) {
-		// The seal needs to be checked again afterwards.
-		isAddingCertificate = true
-		startActivity(
-			KeysActivity.newIntent(
-				this@ContentActivity,
-				status?.signer?.encoded,
-				add = true
+	// Shows the same content again, because there are new certificates.
+	protected abstract fun refresh()
+
+	protected fun View.showSealStatus(status: SealStatus?) {
+		val isNeeded = status?.needsMasterList == true
+		if (isNeeded && masterListUpdate == null) {
+			loadMasterList()
+		}
+		showSealStatus(
+			status,
+			when {
+				!isNeeded -> null
+				isLoadingMasterList -> R.string.master_list_loading
+				else -> masterListUpdate?.messageResId
+			},
+			if (isLoadingMasterList) null else ::retryMasterList
+		) {
+			// The seal needs to be checked again afterwards.
+			isAddingCertificate = true
+			startActivity(
+				KeysActivity.newIntent(
+					this@ContentActivity,
+					status?.signer?.encoded,
+					add = true
+				)
 			)
-		)
+		}
+	}
+
+	private fun retryMasterList() {
+		masterListUpdate = null
+		refresh()
+	}
+
+	// Only once, and then only if the user wants to try it again.
+	private fun loadMasterList() {
+		if (isLoadingMasterList) {
+			return
+		}
+		isLoadingMasterList = true
+		scope.launch {
+			masterListUpdate = withContext(Dispatchers.IO) {
+				MasterLists(this@ContentActivity).update()
+			}
+			isLoadingMasterList = false
+			refresh()
+		}
 	}
 
 	override fun onRestart() {
 		super.onRestart()
 		if (isAddingCertificate) {
-			recreate()
+			isAddingCertificate = false
+			refresh()
 		}
 	}
 

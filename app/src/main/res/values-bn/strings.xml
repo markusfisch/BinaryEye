@@ -723,8 +723,10 @@
 	<string name="master_list_hint">জার্মানির ফেডারেল তথ্য নিরাপত্তা দপ্তর (BSI) সেই সার্টিফিকেটগুলো সংগ্রহ ও স্বাক্ষর করে, যা দিয়ে দেশগুলো তাদের স্বাক্ষরকারীদের প্রত্যয়ন করে। এই দেশগুলোর কোনো একটি স্বাক্ষরকারীকে প্রত্যয়ন করলে সিলটি সরকারি।</string>
 	<string name="master_list_state">অবস্থা</string>
 	<string name="master_list_source">উৎস</string>
-	<string name="master_list_auto">স্বয়ংক্রিয়ভাবে আপডেট করুন</string>
-	<string name="master_list_auto_summary">মাসে একবার এবং শুধু Wi-Fi-এ, %1$s থেকে</string>
+	<string name="master_list_none">এখনও লোড হয়নি</string>
+	<string name="master_list_load">মাস্টার তালিকা লোড করুন</string>
+	<string name="master_list_loading">মাস্টার তালিকা লোড হচ্ছে…</string>
+	<string name="master_list_usage">তালিকাটি শুধু তখনই ডাউনলোড হয়, যখন এটি ছাড়া কোনো সিল যাচাই করা যায় না, অথবা আপনি এখানে এটি লোড করেন। জার্মান সিলের জন্য এটি প্রয়োজন নেই।</string>
 	<string name="master_list_update">এখনই আপডেট করুন</string>
 	<string name="master_list_updated">মাস্টার তালিকা আপডেট হয়েছে</string>
 	<string name="master_list_up_to_date">মাস্টার তালিকা হালনাগাদ আছে</string>

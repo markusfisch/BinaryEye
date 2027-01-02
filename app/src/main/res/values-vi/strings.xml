@@ -721,8 +721,10 @@
 	<string name="master_list_hint">Văn phòng Liên bang về An toàn Thông tin của Đức (BSI) thu thập và ký các chứng chỉ mà các quốc gia dùng để chứng nhận bên ký của họ. Con dấu là chính thức nếu một trong các quốc gia này đã chứng nhận bên ký.</string>
 	<string name="master_list_state">Trạng thái</string>
 	<string name="master_list_source">Nguồn</string>
-	<string name="master_list_auto">Tự động cập nhật</string>
-	<string name="master_list_auto_summary">Mỗi tháng một lần và chỉ qua Wi-Fi, từ %1$s</string>
+	<string name="master_list_none">Chưa tải</string>
+	<string name="master_list_load">Tải danh sách chính</string>
+	<string name="master_list_loading">Đang tải danh sách chính…</string>
+	<string name="master_list_usage">Danh sách chỉ được tải xuống nếu không thể kiểm tra con dấu khi thiếu nó, hoặc nếu bạn tải nó tại đây. Con dấu của Đức không cần danh sách này.</string>
 	<string name="master_list_update">Cập nhật ngay</string>
 	<string name="master_list_updated">Đã cập nhật danh sách chính</string>
 	<string name="master_list_up_to_date">Danh sách chính đã là mới nhất</string>

@@ -723,8 +723,10 @@
 	<string name="master_list_hint">Det tyske forbundskontor for informationssikkerhed (BSI) indsamler og signerer de certifikater, som lande bruger til at udstede deres underskriveres certifikater. Et segl er officielt, hvis et af disse lande har certificeret underskriveren.</string>
 	<string name="master_list_state">Status</string>
 	<string name="master_list_source">Kilde</string>
-	<string name="master_list_auto">Opdater automatisk</string>
-	<string name="master_list_auto_summary">En gang om måneden og kun via Wi-Fi, fra %1$s</string>
+	<string name="master_list_none">Ikke indlæst endnu</string>
+	<string name="master_list_load">Indlæs masterliste</string>
+	<string name="master_list_loading">Indlæser masterliste…</string>
+	<string name="master_list_usage">Listen hentes kun, hvis et segl ikke kan kontrolleres uden den, eller hvis du indlæser den her. Tyske segl har ikke brug for den.</string>
 	<string name="master_list_update">Opdater nu</string>
 	<string name="master_list_updated">Masterliste opdateret</string>
 	<string name="master_list_up_to_date">Masterlisten er opdateret</string>

@@ -735,8 +735,10 @@
 	<string name="master_list_hint">Федеральное управление по информационной безопасности Германии (BSI) собирает и подписывает сертификаты, которыми страны удостоверяют своих подписантов. Печать официальна, если её подписанта удостоверила одна из этих стран.</string>
 	<string name="master_list_state">Состояние</string>
 	<string name="master_list_source">Источник</string>
-	<string name="master_list_auto">Обновлять автоматически</string>
-	<string name="master_list_auto_summary">Раз в месяц и только по Wi-Fi, с %1$s</string>
+	<string name="master_list_none">Ещё не загружен</string>
+	<string name="master_list_load">Загрузить мастер-список</string>
+	<string name="master_list_loading">Загрузка мастер-списка…</string>
+	<string name="master_list_usage">Список загружается, только если без него нельзя проверить печать или если вы загрузите его здесь. Для немецких печатей он не нужен.</string>
 	<string name="master_list_update">Обновить сейчас</string>
 	<string name="master_list_updated">Мастер-список обновлён</string>
 	<string name="master_list_up_to_date">Мастер-список актуален</string>

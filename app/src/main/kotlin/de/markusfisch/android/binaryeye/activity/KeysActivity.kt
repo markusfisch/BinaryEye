@@ -87,7 +87,8 @@ class KeysActivity : RowsActivity() {
 				rows.addRow(
 					R.drawable.ic_seal_verified,
 					getString(R.string.master_list_german),
-					summaryOf(german)
+					german?.let { summaryOf(it) }
+						?: getString(R.string.master_list_none)
 				) {
 					startActivity(
 						Intent(this@KeysActivity, MasterListActivity::class.java)

@@ -723,8 +723,10 @@
 	<string name="master_list_hint">Германската федерална служба за информационна сигурност (BSI) събира и подписва сертификатите, с които държавите удостоверяват своите подписващи. Печатът е официален, ако подписващият е удостоверен от някоя от тези държави.</string>
 	<string name="master_list_state">Състояние</string>
 	<string name="master_list_source">Източник</string>
-	<string name="master_list_auto">Автоматично обновяване</string>
-	<string name="master_list_auto_summary">Веднъж месечно и само през Wi-Fi, от %1$s</string>
+	<string name="master_list_none">Още не е зареден</string>
+	<string name="master_list_load">Зареждане на главния списък</string>
+	<string name="master_list_loading">Главният списък се зарежда…</string>
+	<string name="master_list_usage">Списъкът се изтегля само ако печат не може да бъде проверен без него или ако го заредите тук. Германските печати не се нуждаят от него.</string>
 	<string name="master_list_update">Обновяване сега</string>
 	<string name="master_list_updated">Главният списък е обновен</string>
 	<string name="master_list_up_to_date">Главният списък е актуален</string>

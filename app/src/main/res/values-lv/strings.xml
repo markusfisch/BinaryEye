@@ -729,8 +729,10 @@
 	<string name="master_list_hint">Vācijas Federālais informācijas drošības birojs (BSI) apkopo un paraksta sertifikātus, ar kuriem valstis apliecina savus parakstītājus. Zīmogs ir oficiāls, ja tā parakstītāju ir apliecinājusi kāda no šīm valstīm.</string>
 	<string name="master_list_state">Stāvoklis</string>
 	<string name="master_list_source">Avots</string>
-	<string name="master_list_auto">Atjaunināt automātiski</string>
-	<string name="master_list_auto_summary">Reizi mēnesī un tikai Wi-Fi tīklā, no %1$s</string>
+	<string name="master_list_none">Vēl nav ielādēts</string>
+	<string name="master_list_load">Ielādēt galveno sarakstu</string>
+	<string name="master_list_loading">Ielādē galveno sarakstu…</string>
+	<string name="master_list_usage">Saraksts tiek lejupielādēts tikai tad, ja zīmogu bez tā nevar pārbaudīt vai ja to ielādējat šeit. Vācijas zīmogiem tas nav vajadzīgs.</string>
 	<string name="master_list_update">Atjaunināt tūlīt</string>
 	<string name="master_list_updated">Galvenais saraksts atjaunināts</string>
 	<string name="master_list_up_to_date">Galvenais saraksts ir aktuāls</string>

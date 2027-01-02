@@ -735,8 +735,10 @@
 	<string name="master_list_hint">Niemiecki Federalny Urząd Bezpieczeństwa Informacji (BSI) zbiera i podpisuje certyfikaty, którymi kraje poświadczają swoich podpisujących. Pieczęć jest urzędowa, jeśli jeden z tych krajów poświadczył podpisującego.</string>
 	<string name="master_list_state">Stan</string>
 	<string name="master_list_source">Źródło</string>
-	<string name="master_list_auto">Aktualizuj automatycznie</string>
-	<string name="master_list_auto_summary">Raz w miesiącu i tylko przez Wi-Fi, z %1$s</string>
+	<string name="master_list_none">Jeszcze nie wczytano</string>
+	<string name="master_list_load">Wczytaj listę główną</string>
+	<string name="master_list_loading">Wczytywanie listy głównej…</string>
+	<string name="master_list_usage">Lista jest pobierana tylko wtedy, gdy bez niej nie można sprawdzić pieczęci, lub gdy wczytasz ją tutaj. Niemieckie pieczęcie jej nie wymagają.</string>
 	<string name="master_list_update">Aktualizuj teraz</string>
 	<string name="master_list_updated">Zaktualizowano listę główną</string>
 	<string name="master_list_up_to_date">Lista główna jest aktualna</string>

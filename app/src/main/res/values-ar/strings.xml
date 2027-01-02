@@ -747,8 +747,10 @@
 	<string name="master_list_hint">يجمع المكتب الاتحادي الألماني لأمن المعلومات (BSI) الشهادات التي تعتمد بها الدول موقِّعيها ويوقّعها. يكون الختم رسميًا إذا اعتمدت إحدى هذه الدول موقِّعه.</string>
 	<string name="master_list_state">الحالة</string>
 	<string name="master_list_source">المصدر</string>
-	<string name="master_list_auto">التحديث تلقائيًا</string>
-	<string name="master_list_auto_summary">مرة في الشهر وعبر Wi-Fi فقط، من %1$s</string>
+	<string name="master_list_none">لم يتم التحميل بعد</string>
+	<string name="master_list_load">تحميل القائمة الرئيسية</string>
+	<string name="master_list_loading">جارٍ تحميل القائمة الرئيسية…</string>
+	<string name="master_list_usage">لا تُنزَّل القائمة إلا إذا تعذر التحقق من ختم بدونها أو إذا حمّلتها هنا. لا تحتاج الأختام الألمانية إليها.</string>
 	<string name="master_list_update">التحديث الآن</string>
 	<string name="master_list_updated">تم تحديث القائمة الرئيسية</string>
 	<string name="master_list_up_to_date">القائمة الرئيسية محدثة</string>

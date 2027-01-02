@@ -735,8 +735,10 @@
 	<string name="master_list_hint">Федеральне відомство з інформаційної безпеки Німеччини (BSI) збирає та підписує сертифікати, якими країни засвідчують своїх підписувачів. Печатка офіційна, якщо її підписувача засвідчила одна з цих країн.</string>
 	<string name="master_list_state">Стан</string>
 	<string name="master_list_source">Джерело</string>
-	<string name="master_list_auto">Оновлювати автоматично</string>
-	<string name="master_list_auto_summary">Раз на місяць і лише через Wi-Fi, з %1$s</string>
+	<string name="master_list_none">Ще не завантажено</string>
+	<string name="master_list_load">Завантажити майстер-список</string>
+	<string name="master_list_loading">Завантаження майстер-списку…</string>
+	<string name="master_list_usage">Список завантажується, лише якщо без нього не можна перевірити печатку або якщо ви завантажите його тут. Для німецьких печаток він не потрібен.</string>
 	<string name="master_list_update">Оновити зараз</string>
 	<string name="master_list_updated">Майстер-список оновлено</string>
 	<string name="master_list_up_to_date">Майстер-список актуальний</string>

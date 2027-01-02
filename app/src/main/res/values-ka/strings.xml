@@ -723,8 +723,10 @@
 	<string name="master_list_hint">გერმანიის ინფორმაციული უსაფრთხოების ფედერალური უწყება (BSI) აგროვებს და ხელს აწერს სერტიფიკატებს, რომლებითაც ქვეყნები თავიანთ ხელმომწერებს ადასტურებენ. ბეჭედი ოფიციალურია, თუ მისი ხელმომწერი ერთ-ერთმა ამ ქვეყანამ დაადასტურა.</string>
 	<string name="master_list_state">მდგომარეობა</string>
 	<string name="master_list_source">წყარო</string>
-	<string name="master_list_auto">ავტომატური განახლება</string>
-	<string name="master_list_auto_summary">თვეში ერთხელ და მხოლოდ Wi-Fi-ით, %1$s-დან</string>
+	<string name="master_list_none">ჯერ არ არის ჩატვირთული</string>
+	<string name="master_list_load">მთავარი სიის ჩატვირთვა</string>
+	<string name="master_list_loading">მთავარი სია იტვირთება…</string>
+	<string name="master_list_usage">სია ჩამოიტვირთება მხოლოდ მაშინ, თუ მის გარეშე ბეჭდის შემოწმება შეუძლებელია, ან თუ მას აქ ჩატვირთავთ. გერმანულ ბეჭდებს ის არ სჭირდება.</string>
 	<string name="master_list_update">განახლება ახლავე</string>
 	<string name="master_list_updated">მთავარი სია განახლდა</string>
 	<string name="master_list_up_to_date">მთავარი სია განახლებულია</string>

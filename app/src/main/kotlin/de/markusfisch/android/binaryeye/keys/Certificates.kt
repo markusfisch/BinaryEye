@@ -1,5 +1,6 @@
 package de.markusfisch.android.binaryeye.keys
 
+import android.content.Context
 import org.bouncycastle.asn1.ASN1ObjectIdentifier
 import org.bouncycastle.asn1.x500.style.BCStyle
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier
@@ -105,3 +106,11 @@ fun X509CertificateHolder.isIssuedByAnyOf(
 		)
 	}.getOrDefault(false)
 }
+
+fun Context.loadCertificateAssets(directory: String) = assets.list(directory)
+	.orEmpty()
+	.map { name ->
+		assets.open("$directory/$name").use {
+			X509CertificateHolder(it.readBytes())
+		}
+	}

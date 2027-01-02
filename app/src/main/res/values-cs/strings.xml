@@ -735,8 +735,10 @@
 	<string name="master_list_hint">Německý Spolkový úřad pro bezpečnost informační techniky (BSI) shromažďuje a podepisuje certifikáty, kterými země ověřují své podepisující. Pečeť je úřední, pokud jejího podepisujícího ověřila některá z těchto zemí.</string>
 	<string name="master_list_state">Stav</string>
 	<string name="master_list_source">Zdroj</string>
-	<string name="master_list_auto">Aktualizovat automaticky</string>
-	<string name="master_list_auto_summary">Jednou měsíčně a jen přes Wi-Fi, z %1$s</string>
+	<string name="master_list_none">Zatím nenačteno</string>
+	<string name="master_list_load">Načíst hlavní seznam</string>
+	<string name="master_list_loading">Načítání hlavního seznamu…</string>
+	<string name="master_list_usage">Seznam se stahuje, jen pokud bez něj nelze ověřit pečeť, nebo když ho načtete zde. Německé pečeti ho nepotřebují.</string>
 	<string name="master_list_update">Aktualizovat</string>
 	<string name="master_list_updated">Hlavní seznam aktualizován</string>
 	<string name="master_list_up_to_date">Hlavní seznam je aktuální</string>

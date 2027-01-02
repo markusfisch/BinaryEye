@@ -721,8 +721,10 @@
 	<string name="master_list_hint">德國聯邦資訊安全局 (BSI) 收集並簽署各國用來認證其簽署者的憑證。如果其中一個國家認證了簽署者，該封印即為官方封印。</string>
 	<string name="master_list_state">狀態</string>
 	<string name="master_list_source">來源</string>
-	<string name="master_list_auto">自動更新</string>
-	<string name="master_list_auto_summary">每月一次，僅透過 Wi-Fi，來自 %1$s</string>
+	<string name="master_list_none">尚未載入</string>
+	<string name="master_list_load">載入主清單</string>
+	<string name="master_list_loading">正在載入主清單…</string>
+	<string name="master_list_usage">僅當沒有此清單就無法驗證封印，或您在此處載入時，才會下載此清單。德國封印不需要它。</string>
 	<string name="master_list_update">立即更新</string>
 	<string name="master_list_updated">主清單已更新</string>
 	<string name="master_list_up_to_date">主清單已是最新</string>

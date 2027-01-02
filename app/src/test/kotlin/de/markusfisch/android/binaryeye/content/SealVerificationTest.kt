@@ -280,7 +280,7 @@ class SealVerificationTest {
 	}
 
 	@Test
-	fun bundledSignersAreIssuedByMasterList() {
+	fun bundledSignersAreIssuedByBundledIssuers() {
 		val certificates = context.loadCertificates()
 		assertFalse(certificates.signers.isEmpty())
 		for (signer in certificates.signers) {

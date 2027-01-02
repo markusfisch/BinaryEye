@@ -198,6 +198,11 @@ class DecodeActivity : ContentActivity() {
 		}
 	}
 
+	override fun refresh() = updateViewsAndAction(
+		if (isBinary) "" else content,
+		currentBytes
+	)
+
 	private fun initSections(): () -> Unit {
 		listOf(
 			Triple(recreationHeadlineView, R.id.recreation_section, SECTION_RECREATION),

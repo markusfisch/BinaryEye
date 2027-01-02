@@ -723,8 +723,10 @@
 	<string name="master_list_hint">Het Duitse federale bureau voor informatiebeveiliging (BSI) verzamelt en ondertekent de certificaten waarmee landen hun ondertekenaars certificeren. Een zegel is officieel als een van deze landen de ondertekenaar heeft gecertificeerd.</string>
 	<string name="master_list_state">Stand</string>
 	<string name="master_list_source">Bron</string>
-	<string name="master_list_auto">Automatisch bijwerken</string>
-	<string name="master_list_auto_summary">Eén keer per maand en alleen via wifi, van %1$s</string>
+	<string name="master_list_none">Nog niet geladen</string>
+	<string name="master_list_load">Masterlijst laden</string>
+	<string name="master_list_loading">Masterlijst laden…</string>
+	<string name="master_list_usage">De lijst wordt alleen gedownload als een zegel niet zonder kan worden gecontroleerd, of als je deze hier laadt. Duitse zegels hebben de lijst niet nodig.</string>
 	<string name="master_list_update">Nu bijwerken</string>
 	<string name="master_list_updated">Masterlijst bijgewerkt</string>
 	<string name="master_list_up_to_date">De masterlijst is actueel</string>

@@ -725,8 +725,10 @@
 	<string name="master_list_hint">Das Bundesamt für Sicherheit in der Informationstechnik (BSI) sammelt und signiert die Zertifikate, mit denen Länder ihre Signierer ausstellen. Ein Siegel ist amtlich, wenn eines dieser Länder den Signierer ausgestellt hat.</string>
 	<string name="master_list_state">Stand</string>
 	<string name="master_list_source">Quelle</string>
-	<string name="master_list_auto">Automatisch aktualisieren</string>
-	<string name="master_list_auto_summary">Einmal im Monat und nur über WLAN, von %1$s</string>
+	<string name="master_list_none">Noch nicht geladen</string>
+	<string name="master_list_load">Masterliste laden</string>
+	<string name="master_list_loading">Masterliste wird geladen…</string>
+	<string name="master_list_usage">Die Liste wird nur heruntergeladen, wenn ein Siegel ohne sie nicht geprüft werden kann, oder wenn du sie hier lädst. Deutsche Siegel brauchen sie nicht.</string>
 	<string name="master_list_update">Jetzt aktualisieren</string>
 	<string name="master_list_updated">Masterliste aktualisiert</string>
 	<string name="master_list_up_to_date">Die Masterliste ist aktuell</string>
