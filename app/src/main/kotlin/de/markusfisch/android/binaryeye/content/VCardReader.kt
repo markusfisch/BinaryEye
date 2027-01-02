@@ -87,14 +87,30 @@ internal class VCardProperty(
 }
 
 private fun String.toProperty(): VCardProperty? {
-	val colon = indexOf(':')
-	if (colon < 1) {
-		return null
+	// A quoted parameter like ALTREP="https://example.org/a;b" can
+	// contain both delimiters.
+	val head = mutableListOf<String>()
+	var start = 0
+	var quoted = false
+	for ((i, c) in withIndex()) {
+		if (c == '"') {
+			quoted = !quoted
+		}
+		if (quoted || (c != ';' && c != ':')) {
+			continue
+		}
+		head.add(substring(start, i))
+		start = i + 1
+		if (c == ':') {
+			if (head[0].isEmpty()) {
+				return null
+			}
+			// Drop a group prefix like "item1.".
+			val name = head[0].substringAfterLast('.').uppercase(Locale.US)
+			return VCardProperty(name, head.drop(1), substring(start))
+		}
 	}
-	val head = substring(0, colon).split(';')
-	// Drop a group prefix like "item1.".
-	val name = head[0].substringAfterLast('.').uppercase(Locale.US)
-	return VCardProperty(name, head.drop(1), substring(colon + 1))
+	return null
 }
 
 internal fun String.unfoldContentLines(): List<String> {

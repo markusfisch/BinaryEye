@@ -69,6 +69,18 @@ class VCardReaderTest {
 	}
 
 	@Test
+	fun ignoresEncodingNamesInsideQuotedParameters() {
+		val values = readVCardForForm(
+			"BEGIN:VCARD\n" +
+					"NOTE;X-LABEL=\"a;QUOTED-PRINTABLE;b\":A=20B=\n" +
+					"FN:Jane Doe\n" +
+					"END:VCARD"
+		)
+		assertEquals("A=20B=", values?.get(KEY_NOTE))
+		assertEquals("Jane Doe", values?.get(KEY_FIRST_NAME))
+	}
+
+	@Test
 	fun fallsBackToFormattedNameAndTelUri() {
 		val values = readVCardForForm(
 			"BEGIN:VCARD\nVERSION:4.0\nFN:Jane Doe\nTEL;VALUE=uri:tel:+1-555-0100\nEND:VCARD"

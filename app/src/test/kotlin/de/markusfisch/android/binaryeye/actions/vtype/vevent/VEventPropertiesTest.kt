@@ -43,6 +43,21 @@ class VEventPropertiesTest {
 	}
 
 	@Test
+	fun keepsDelimitersInsideQuotedParameters() {
+		val alternate = "ALTREP=\"https://example.org/a;b\""
+		val properties = eventProperties(
+			listOf(
+				"BEGIN:VEVENT",
+				"LOCATION;$alternate;LANGUAGE=en:Room 1\\, Berlin",
+				"END:VEVENT"
+			).joinToString("\r\n")
+		)
+		val location = properties["LOCATION"]?.singleOrNull()
+		assertEquals("Room 1, Berlin", location?.value)
+		assertEquals(listOf(alternate, "LANGUAGE=en"), location?.info)
+	}
+
+	@Test
 	fun unescapesTextValues() {
 		val properties = eventProperties(
 			listOf(
